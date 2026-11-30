@@ -1,0 +1,5 @@
+.env
+sorties/
+historique_envois.json
+__pycache__/
+*.py[cod]
