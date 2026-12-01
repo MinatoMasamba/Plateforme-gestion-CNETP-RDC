@@ -74,6 +74,7 @@ from .conseiller_analysis_views import (
 )
 from .president_sc_views import president_sc_observation_page, president_sc_observation_data
 from . import appstore_views
+from apps.documents import views as document_views
 
 app_name = 'web'
 
@@ -83,6 +84,7 @@ urlpatterns = [
     path('app-store/annonces/', appstore_views.announcements, name='appstore_announcements'),
     path('app-store/apps/<slug:slug>/', appstore_views.app_detail, name='appstore_detail'),
     path('app-store/telecharger/<int:file_id>/', appstore_views.download_release, name='appstore_download'),
+    path('documents/telecharger/<int:pk>/', document_views.download_document, name='document_download'),
     path('app-store/administration/', appstore_views.admin_home, name='appstore_admin_home'),
     path('app-store/administration/applications/nouvelle/', appstore_views.admin_app_edit, name='appstore_admin_app_new'),
     path('app-store/administration/applications/<int:pk>/', appstore_views.admin_app_edit, name='appstore_admin_app'),

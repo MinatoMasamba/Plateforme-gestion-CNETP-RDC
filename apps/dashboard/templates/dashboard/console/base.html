@@ -79,6 +79,10 @@
                    title="Accueil" class="console-nav-link{% if request.resolver_match.url_name == 'home' %} is-active{% endif %}">
                     <i data-lucide="layout-dashboard"></i><span>Accueil</span>
                 </a>
+                <a href="{% url 'console:downloads' %}"
+                   title="Téléchargements" class="console-nav-link{% if request.resolver_match.url_name == 'downloads' %} is-active{% endif %}">
+                    <i data-lucide="download"></i><span>Téléchargements</span>
+                </a>
                 <a href="{% url 'console:models' %}"
                    title="Modèles" class="console-nav-link{% if model_name != 'expert' %}{% if request.resolver_match.url_name == 'models' or request.resolver_match.url_name == 'model_list' or request.resolver_match.url_name == 'model_detail' or request.resolver_match.url_name == 'model_create' or request.resolver_match.url_name == 'model_edit' or request.resolver_match.url_name == 'model_delete' %} is-active{% endif %}{% endif %}">
                     <i data-lucide="boxes"></i><span>Modèles</span>

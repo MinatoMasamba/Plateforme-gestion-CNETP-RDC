@@ -1,0 +1,186 @@
+{% extends "dashboard/console/base.html" %}
+{% load static %}
+
+{% block subheading %}
+<p class="console-muted console-small">
+    Centre de téléchargement réservé aux utilisateurs authentifiés de la console.
+</p>
+{% endblock %}
+
+{% block content %}
+<section class="console-stats" aria-label="Statistiques de téléchargement">
+    {% for stat in stats %}
+    <div class="console-stat">
+        <div>
+            <div class="console-stat-label">{{ stat.label }}</div>
+            <div class="console-stat-value">{{ stat.value }}</div>
+            <div class="console-stat-detail">{{ stat.detail }}</div>
+        </div>
+        <span class="console-stat-icon"><i data-lucide="{{ stat.icon }}"></i></span>
+    </div>
+    {% endfor %}
+</section>
+
+<div class="console-grid console-grid-2">
+    <section class="console-card">
+        <div class="console-card-head">
+            <div>
+                <h2>Applications</h2>
+                <p>Binaires de distribution publiés depuis l’App Store.</p>
+            </div>
+        </div>
+        {% if applications %}
+        <div class="console-table-wrap">
+            <table class="console-table">
+                <thead>
+                    <tr>
+                        <th>Application</th>
+                        <th>Version</th>
+                        <th>Plateforme</th>
+                        <th>Taille</th>
+                        <th>Téléchargements</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for f in applications %}
+                    <tr>
+                        <td>{{ f.version.application.name }}</td>
+                        <td>{{ f.version.version_number }}</td>
+                        <td>{{ f.get_platform_display }} ({{ f.get_architecture_display }})</td>
+                        <td>{{ f.human_size }}</td>
+                        <td><strong>{{ f.download_count }}</strong></td>
+                        <td>
+                            <a class="console-btn console-btn-primary" href="{% url 'web:appstore_download' f.id %}">
+                                <i data-lucide="download"></i> Télécharger
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="console-empty">Aucune application téléchargeable.</div>
+        {% endif %}
+    </section>
+
+    <section class="console-card">
+        <div class="console-card-head">
+            <div>
+                <h2>Applications les plus téléchargées</h2>
+                <p>Classement sur l’ensemble de l’historique.</p>
+            </div>
+        </div>
+        {% if top_apps %}
+        <div class="console-table-wrap">
+            <table class="console-table">
+                <thead>
+                    <tr><th>Application</th><th>Téléchargements</th></tr>
+                </thead>
+                <tbody>
+                    {% for row in top_apps %}
+                    <tr>
+                        <td>{{ row.application__name }}</td>
+                        <td><strong>{{ row.total }}</strong></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="console-empty">Aucun téléchargement enregistré.</div>
+        {% endif %}
+    </section>
+</div>
+
+<section class="console-card" style="margin-top: 16px;">
+    <div class="console-card-head">
+        <div>
+            <h2>Documents</h2>
+            <p>Documents déposés (rapports, annexes, documents de conférence…).</p>
+        </div>
+    </div>
+    {% if documents %}
+    <div class="console-table-wrap">
+        <table class="console-table">
+            <thead>
+                <tr>
+                    <th>Titre</th>
+                    <th>Catégorie</th>
+                    <th>Type</th>
+                    <th>Taille</th>
+                    <th>Téléchargements</th>
+                    <th>Déposé par</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in documents %}
+                <tr>
+                    <td>{{ d.title }}</td>
+                    <td>{{ d.category|default:"—" }}</td>
+                    <td>{{ d.get_file_type_display }}</td>
+                    <td>{{ d.get_file_size_display }}</td>
+                    <td><strong>{{ d.download_count }}</strong></td>
+                    <td>{{ d.uploaded_by.get_full_name|default:d.uploaded_by.username }}</td>
+                    <td>{{ d.created_at|date:"d/m/Y" }}</td>
+                    <td>
+                        <a class="console-btn console-btn-primary" href="{% url 'web:document_download' d.id %}">
+                            <i data-lucide="download"></i> Télécharger
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="console-empty">Aucun document téléchargeable.</div>
+    {% endif %}
+</section>
+
+<section class="console-card" style="margin-top: 16px;">
+    <div class="console-card-head">
+        <div>
+            <h2>Qui a téléchargé ?</h2>
+            <p>Historique des 50 derniers téléchargements (applications et documents).</p>
+        </div>
+    </div>
+    {% if history %}
+    <div class="console-table-wrap">
+        <table class="console-table">
+            <thead>
+                <tr>
+                    <th>Utilisateur</th>
+                    <th>Élément</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Adresse IP</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in history %}
+                <tr>
+                    <td>
+                        {% if item.user %}
+                        {{ item.user.get_full_name|default:item.user.username }}
+                        {% else %}
+                        <span class="console-muted">Compte supprimé</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ item.label }}</td>
+                    <td>{{ item.kind }}</td>
+                    <td>{{ item.created_at|date:"d/m/Y H:i" }}</td>
+                    <td>{{ item.ip_address|default:"—" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="console-empty">Aucun téléchargement enregistré pour le moment.</div>
+    {% endif %}
+</section>
+{% endblock %}
