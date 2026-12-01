@@ -105,6 +105,38 @@ class DocumentFile(BaseModel):
         return f"{size:.1f} TB"
 
 
+class DocumentDownloadEvent(models.Model):
+    """Trace chaque téléchargement de document (qui, quand, depuis où)."""
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='document_downloads',
+    )
+    document = models.ForeignKey(
+        DocumentFile,
+        on_delete=models.CASCADE,
+        related_name='download_events',
+    )
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    user_agent = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'Téléchargement de document'
+        verbose_name_plural = 'Téléchargements de documents'
+        indexes = [
+            models.Index(fields=['document', 'created_at']),
+            models.Index(fields=['created_at']),
+        ]
+
+    def __str__(self):
+        return f'{self.document_id} @ {self.created_at}'
+
+
 class DriveSyncSettings(BaseModel):
     """Activation explicite du transfert CNE-ITP, distincte des identifiants OAuth."""
 

@@ -452,15 +452,18 @@ def intelligence_document(request, pk):
 
 
 def intelligence_document_media(request, path):
-    """Guard legacy /media/documents/... URLs that otherwise bypass view permissions."""
+    """Guard legacy /media/documents/... URLs that otherwise bypass view permissions.
+
+    L'authentification est obligatoire pour tout document, y compris ceux marqués
+    publics, afin qu'aucun fichier ne puisse être récupéré anonymement.
+    """
     if '..' in path.split('/'):
         raise Http404
+    if not request.user.is_authenticated:
+        raise PermissionDenied
     document = get_object_or_404(DocumentFile.objects.all(), file='documents/' + path)
-    if not document.is_public:
-        if not request.user.is_authenticated:
-            raise PermissionDenied
-        if not _document_queryset(request.user).filter(pk=document.pk).exists():
-            raise PermissionDenied
+    if not _document_queryset(request.user).filter(pk=document.pk).exists():
+        raise PermissionDenied
     try:
         return FileResponse(document.file.open('rb'), as_attachment=False)
     except FileNotFoundError:
