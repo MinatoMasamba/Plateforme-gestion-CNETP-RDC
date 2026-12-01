@@ -874,3 +874,15 @@ class ProcessusVerbauxViewSet(MeetingScopedRecords, viewsets.ReadOnlyModelViewSe
                 {'detail': 'L\'utilisateur n\'est pas un expert.'},
                 status=status.HTTP_403_FORBIDDEN
             )
+
+    @action(detail=True, methods=['get'])
+    def pdf(self, request, pk=None):
+        """Télécharger le PDF officiel du procès-verbal."""
+        pv = self.get_object()
+        from ..pdf_utils import generate_pv_pdf
+
+        pdf_bytes = generate_pv_pdf(pv)
+        response = HttpResponse(pdf_bytes, content_type='application/pdf')
+        response['Content-Disposition'] = f'inline; filename="PV-{pv.pk}.pdf"'
+        response['Cache-Control'] = 'private, no-store'
+        return response

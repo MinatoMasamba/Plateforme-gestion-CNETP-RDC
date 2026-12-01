@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Simulation & entraînement — CNE-ITP{% endblock %}</title>
+  <style>
+    :root {
+      --sky: #00a3e0;
+      --blue: #0a4f8f;
+      --deep: #08324f;
+      --yellow: #fcd116;
+      --red: #ce1021;
+      --ink: #10233b;
+      --muted: #5b6b7c;
+      --bg: #f2f6fa;
+      --card: #ffffff;
+      --line: #dbe4ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    a { color: var(--blue); }
+    .topbar {
+      background: linear-gradient(90deg, var(--deep), var(--blue));
+      color: #fff;
+      border-bottom: 5px solid var(--yellow);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+    .brand .flag {
+      display: inline-flex; flex-direction: column;
+      width: 30px; height: 22px; border-radius: 3px; overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.5);
+    }
+    .brand .flag span { flex: 1; }
+    .brand .flag span:nth-child(1) { background: var(--sky); }
+    .brand .flag span:nth-child(2) { background: var(--yellow); }
+    .brand .flag span:nth-child(3) { background: var(--red); }
+    .brand small { display: block; font-weight: 400; opacity: .8; font-size: 11px; }
+    .topnav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .topnav a {
+      color: #fff; text-decoration: none; padding: 7px 12px; border-radius: 8px;
+      font-size: 14px; background: rgba(255,255,255,.12);
+    }
+    .topnav a:hover { background: rgba(255,255,255,.24); }
+    .container { max-width: 1040px; margin: 0 auto; padding: 26px 20px 60px; }
+    .page-title { margin: 0 0 4px; font-size: 26px; }
+    .page-sub { margin: 0 0 24px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 20px; box-shadow: 0 6px 18px rgba(16,35,59,.05);
+    }
+    .card h3 { margin: 0 0 6px; font-size: 18px; }
+    .card p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 9px;
+      border-radius: 999px; background: #e8f3fb; color: var(--blue);
+    }
+    .badge.yellow { background: #fdf5d1; color: #8a6d00; }
+    .badge.red { background: #fbe3e5; color: var(--red); }
+    .badge.green { background: #e3f6ea; color: #1c7a43; }
+    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-block; border: 0; cursor: pointer; font: inherit; font-weight: 600;
+      padding: 9px 14px; border-radius: 9px; background: var(--blue); color: #fff;
+      text-decoration: none; font-size: 14px;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn.secondary { background: #e8eef5; color: var(--deep); }
+    .btn.yellow { background: var(--yellow); color: #4a3a00; }
+    .btn.danger { background: var(--red); color: #fff; }
+    .btn.small { padding: 6px 10px; font-size: 13px; }
+    .messages { max-width: 1040px; margin: 16px auto 0; padding: 0 20px; }
+    .message {
+      padding: 11px 14px; border-radius: 10px; margin-bottom: 8px; font-size: 14px;
+      border: 1px solid transparent;
+    }
+    .message.success { background: #e3f6ea; border-color: #b9e6c9; color: #1c7a43; }
+    .message.error { background: #fbe3e5; border-color: #f3c0c5; color: #a20d1c; }
+    .message.info { background: #e8f3fb; border-color: #c7e1f4; color: var(--blue); }
+    .input {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px;
+      font: inherit; background: #fff;
+    }
+    textarea.input { min-height: 110px; resize: vertical; }
+    .divider { height: 1px; background: var(--line); margin: 20px 0; border: 0; }
+    .muted { color: var(--muted); }
+    .progress {
+      height: 10px; border-radius: 999px; background: #e3eaf2; overflow: hidden; margin: 8px 0 0;
+    }
+    .progress > span { display: block; height: 100%; background: linear-gradient(90deg, var(--sky), var(--blue)); }
+    .code-chip {
+      font-family: ui-monospace, monospace; font-weight: 700; letter-spacing: 3px;
+      background: var(--deep); color: #fff; padding: 8px 14px; border-radius: 10px;
+      font-size: 20px; display: inline-block;
+    }
+    .step {
+      border-left: 4px solid var(--line); padding: 4px 0 4px 14px; margin-bottom: 14px;
+    }
+    .step.current { border-left-color: var(--yellow); background: #fffdf0; border-radius: 0 10px 10px 0; padding: 12px 16px; }
+    .step.done { border-left-color: #43b06a; opacity: .75; }
+    .step h4 { margin: 0 0 4px; }
+    .timeline { list-style: none; margin: 0; padding: 0; }
+    .timeline li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .timeline li:last-child { border-bottom: 0; }
+    table.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .table th, .table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+    .table th { color: var(--muted); font-weight: 600; }
+    .footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px 20px; }
+    .two-col { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
+    @media (max-width: 760px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="flag"><span></span><span></span><span></span></span>
+        <div>
+          CNE-ITP
+          <small>Simulation &amp; entraînement des experts</small>
+        </div>
+      </div>
+      <nav class="topnav">
+        <a href="{% url 'simulation:home' %}">Scénarios</a>
+        <a href="{% url 'simulation:history' %}">Mon historique</a>
+        <a href="{% url 'simulation:join' %}">Rejoindre une équipe</a>
+      </nav>
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    CNE-ITP — environnement d'entraînement isolé. Les actions de simulation ne modifient aucune donnée réelle.
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

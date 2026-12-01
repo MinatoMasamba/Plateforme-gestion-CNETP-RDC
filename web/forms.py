@@ -556,26 +556,46 @@ class ExpertRegistrationForm(forms.ModelForm):
         return cv
     
     def save(self, commit=True):
-        """Créer l'utilisateur et l'expert avec ses affiliations aux comités"""
-        # Créer l'utilisateur Django
-        user = User.objects.create_user(
-            username=self.cleaned_data['email'],
-            email=self.cleaned_data['email'],
-            first_name=self.cleaned_data['first_name'],
-            last_name=self.cleaned_data['last_name'],
-            password=self.cleaned_data['password'],
-            is_expert=True
-        )
+        """Créer l'utilisateur et l'expert avec ses affiliations aux comités.
 
-        # Créer l'expert
-        expert = super().save(commit=False)
-        expert.user = user
-        expert.status = 'PENDING'
-        expert.whatsapp_number = self.cleaned_data.get('whatsapp_number', '')
+        Le CTM sélectionné est persisté sur l'expert et, si un groupe de travail
+        est fourni, une affectation de gouvernance est créée. Tout est atomique :
+        une erreur annule la création de l'utilisateur et de l'expert.
+        """
+        from django.db import transaction
 
-        if commit:
-            expert.save()
-        
+        from apps.governance.models import Affectation
+
+        with transaction.atomic():
+            user = User.objects.create_user(
+                username=self.cleaned_data['email'],
+                email=self.cleaned_data['email'],
+                first_name=self.cleaned_data['first_name'],
+                last_name=self.cleaned_data['last_name'],
+                password=self.cleaned_data['password'],
+                is_expert=True,
+            )
+
+            expert = super().save(commit=False)
+            expert.user = user
+            expert.status = 'PENDING'
+            expert.whatsapp_number = self.cleaned_data.get('whatsapp_number', '')
+
+            ctm = self.cleaned_data.get('ctm')
+            wg = self.cleaned_data.get('wg')
+            if ctm:
+                expert.ctm = ctm
+
+            if commit:
+                expert.save()
+                if ctm and wg:
+                    Affectation.objects.get_or_create(
+                        expert=expert,
+                        ctm=ctm,
+                        wg=wg,
+                        defaults={'is_primary_ctm': True, 'is_primary_wg': True},
+                    )
+
         return expert
 
 

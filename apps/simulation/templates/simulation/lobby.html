@@ -1,0 +1,43 @@
+{% extends "simulation/base.html" %}
+{% block title %}Salle d'attente — {{ session.scenario.title }}{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ session.scenario.title }}</h1>
+<p class="page-sub">{{ session.get_mode_display }} · salle d'attente</p>
+
+<div class="two-col">
+  <section class="card">
+    <h3>Participants ({{ participants|length }}/{{ session.scenario.max_team_size }})</h3>
+    <ul class="timeline">
+      {% for p in participants %}
+        <li>
+          <strong>{{ p.display_name|default:p.user.get_full_name|default:p.user.username }}</strong>
+          <span class="badge {% if p.role == 'FACILITATEUR' %}yellow{% endif %}">{{ p.get_role_display }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    <hr class="divider">
+    {% if is_facilitator %}
+      <form method="post" action="{% url 'simulation:start' session.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="btn">Démarrer la simulation</button>
+      </form>
+      <p class="muted" style="font-size:13px;margin-top:10px">Partagez le code ci-contre avant de démarrer.</p>
+    {% else %}
+      <p class="muted">En attente du démarrage par le facilitateur…</p>
+    {% endif %}
+  </section>
+
+  <aside class="card">
+    <h3>Code d'équipe</h3>
+    <p class="muted">À communiquer aux autres participants.</p>
+    <div class="code-chip">{{ session.join_code }}</div>
+    <hr class="divider">
+    <p class="muted" style="font-size:13px">
+      Scénario : {{ session.scenario.title }}<br>
+      Difficulté : {{ session.scenario.get_difficulty_display }}<br>
+      Étapes : {{ session.scenario.step_count }}
+    </p>
+    <a href="{% url 'simulation:home' %}" class="btn secondary small">Retour aux scénarios</a>
+  </aside>
+</div>
+{% endblock %}
