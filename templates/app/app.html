@@ -970,8 +970,8 @@
                             <input type="text" id="ed-ref-desc" placeholder="Commentaires..." class="w-full text-xs px-3 py-2 rounded-lg border focus:outline-hidden bg-white border-slate-300 text-slate-800 dark:border-white/10 dark:bg-black/40 dark:text-slate-200 dark:placeholder-slate-700" />
                         </div>
                         <div class="space-y-1">
-                            <label class="text-[10px] font-bold uppercase text-slate-600 dark:text-slate-500">Taille</label>
-                            <select id="ed-ref-size" class="w-full text-xs px-3 py-2 rounded-lg border focus:outline-hidden bg-white border-slate-300 text-slate-800 dark:border-white/10 dark:bg-black/45 dark:text-slate-200"><option>1.2 MB</option><option>2.4 MB</option><option>5.8 MB</option></select>
+                            <label class="text-[10px] font-bold uppercase text-slate-600 dark:text-slate-500">Fichier</label>
+                            <input type="file" id="ed-ref-file" required accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.zip" class="w-full text-xs px-3 py-1.5 rounded-lg border focus:outline-hidden bg-white border-slate-300 text-slate-800 dark:border-white/10 dark:bg-black/40 dark:text-slate-200 file:mr-2 file:rounded file:border-0 file:bg-blue-50 file:px-2 file:py-1 file:text-[10px] file:font-bold file:text-blue-600 dark:file:bg-white/10 dark:file:text-blue-300" />
                         </div>
                     </div>
                     <div class="flex items-center justify-between pt-1">
@@ -1077,7 +1077,7 @@
             editorState.text = document.getElementById('ed-main-textarea').value;
         }
 
-        await Promise.all([loadShareContacts(), loadCurrentExpert(), loadNormeVotes()]);
+        await Promise.all([loadShareContacts(), loadCurrentExpert(), loadNormeVotes(), loadNormReferences()]);
         
         // Populate Chat Select
         const chatSelect = document.getElementById('ed-share-recipient');
@@ -1784,40 +1784,128 @@
         }, 1000);
     }
 
-    function addReference(e) {
+    function escapeRefHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[char]));
+    }
+
+    function formatFileSize(bytes) {
+        const size = Number(bytes) || 0;
+        if (size <= 0) return '—';
+        if (size < 1024) return `${size} o`;
+        if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} Ko`;
+        return `${(size / (1024 * 1024)).toFixed(1)} Mo`;
+    }
+
+    function refFileType(filename) {
+        const extension = String(filename || '').split('.').pop().toLowerCase();
+        if (extension === 'pdf') return 'PDF';
+        if (['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'].includes(extension)) return 'IMAGE';
+        if (['doc', 'docx', 'odt', 'rtf', 'txt', 'md'].includes(extension)) return 'DOC';
+        if (['xls', 'xlsx', 'csv', 'ods'].includes(extension)) return 'SHEET';
+        if (['zip', 'rar', '7z', 'tar', 'gz'].includes(extension)) return 'ARCHIVE';
+        return 'OTHER';
+    }
+
+    function referenceDownloadLink(reference) {
+        const classes = 'text-[10px] text-blue-600 hover:text-blue-800 dark:text-indigo-400 dark:hover:text-white hover:underline shrink-0 font-bold pt-1';
+        if (reference.url) {
+            return `<a href="${escapeRefHtml(reference.url)}" target="_blank" rel="noopener" class="${classes}">Télécharger</a>`;
+        }
+        return `<a href="#" onclick="event.preventDefault(); if (window.showAppToast) window.showAppToast('Fichier non disponible.', 'warning');" class="${classes}">Télécharger</a>`;
+    }
+
+    async function loadNormReferences() {
+        const normeId = editorState.document?.id;
+        if (!normeId) return;
+        try {
+            const response = await window.fetchWithTimeout(`/api/v1/documents/?norme=${encodeURIComponent(normeId)}`, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            });
+            if (!response.ok) return;
+            const payload = await response.json();
+            const documents = Array.isArray(payload) ? payload : (payload.results || []);
+            editorState.references = documents.map((doc) => ({
+                id: doc.id,
+                name: doc.title,
+                type: doc.file_type,
+                description: doc.description || '',
+                size: formatFileSize(doc.file_size),
+                url: doc.file,
+            }));
+        } catch (error) {
+            console.error('Chargement des pièces jointes impossible', error);
+        }
+    }
+
+    async function addReference(e) {
         e.preventDefault();
         const btn = document.getElementById('ed-ref-submit');
         const icon = document.getElementById('ed-ref-submit-icon');
+        const fileInput = document.getElementById('ed-ref-file');
+        const file = fileInput?.files?.[0];
+
+        if (!file) {
+            if (window.showAppToast) window.showAppToast('Sélectionnez un fichier à joindre.', 'error');
+            return;
+        }
+
+        const nameInput = document.getElementById('ed-ref-name');
+        const title = (nameInput.value || file.name).trim();
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('title', title);
+        formData.append('description', document.getElementById('ed-ref-desc').value.trim());
+        formData.append('file_type', refFileType(file.name));
+        formData.append('is_public', 'true');
+        if (editorState.document?.id) formData.append('norme', editorState.document.id);
+
         icon.setAttribute('data-lucide', 'loader-2');
         icon.classList.add('animate-spin');
         btn.disabled = true;
         lucide.createIcons();
 
-        setTimeout(() => {
-            const name = document.getElementById('ed-ref-name').value;
-            editorState.references.push({
-                id: `ref-${Date.now()}`,
-                name: name,
-                type: document.getElementById('ed-ref-type').value,
-                description: document.getElementById('ed-ref-desc').value,
-                size: document.getElementById('ed-ref-size').value
+        try {
+            const response = await window.fetchWithTimeout('/api/v1/documents/', {
+                method: 'POST',
+                headers: { 'X-CSRFToken': getCookie('csrftoken') },
+                body: formData
             });
-            
-            document.getElementById('ed-ref-name').value = "";
-            document.getElementById('ed-ref-desc').value = "";
-            
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.detail || data.title?.[0] || data.file?.[0] || `HTTP ${response.status}`);
+            }
+
+            editorState.references.push({
+                id: data.id,
+                name: data.title,
+                type: data.file_type,
+                description: data.description || '',
+                size: formatFileSize(data.file_size || file.size),
+                url: data.file,
+            });
+
+            nameInput.value = '';
+            document.getElementById('ed-ref-desc').value = '';
+            fileInput.value = '';
+
+            const feedback = document.getElementById('ed-ref-feedback');
+            feedback.innerHTML = `<i data-lucide="check-circle" class="h-3 w-3 text-blue-500 inline"></i> <span class="text-blue-500">Fichier rattaché</span>`;
+            renderReferences();
+            if (window.showAppToast) window.showAppToast('Pièce jointe ajoutée.');
+            setTimeout(() => {
+                feedback.innerHTML = `<i data-lucide="info" class="h-3 w-3 inline"></i> Contrôle à la source`;
+            }, 3000);
+        } catch (error) {
+            console.error('Ajout de pièce jointe impossible', error);
+            if (window.showAppToast) window.showAppToast(error.message || 'Ajout de pièce jointe impossible.', 'error');
+        } finally {
             icon.setAttribute('data-lucide', 'paperclip');
             icon.classList.remove('animate-spin');
-            btn.disabled = false;
-            
-            const fb = document.getElementById('ed-ref-feedback');
-            fb.innerHTML = `<i data-lucide="check-circle" class="h-3 w-3 text-blue-500 inline"></i> <span class="text-blue-500">Fichier rattaché</span>`;
-            
-            renderReferences();
+            btn.disabled = !nameInput.value;
             lucide.createIcons();
-            setTimeout(() => fb.innerHTML = `<i data-lucide="info" class="h-3 w-3 inline"></i> Contrôle à la source`, 3000);
-            if(window.showAppToast) window.showAppToast("Pièce jointe ajoutée");
-        }, 1000);
+        }
     }
 
     function renderReferences() {
@@ -1838,14 +1926,14 @@
                         <div class="p-2 rounded bg-slate-100 text-slate-500 dark:bg-white/5 dark:text-slate-400 shrink-0"><i data-lucide="file-text" class="h-4 w-4"></i></div>
                         <div>
                             <div class="flex items-center gap=2">
-                                <span class="text-xs font-bold leading-tight ${isDark ? 'text-slate-200' : 'text-slate-800'}">${r.name}</span>
-                                <span class="text-[9px] font-mono px-1.5 py-0.5 rounded uppercase ${isDark ? 'bg-white/10 text-slate-350' : 'bg-slate-100 text-slate-600 border'}">${r.type}</span>
+                                <span class="text-xs font-bold leading-tight ${isDark ? 'text-slate-200' : 'text-slate-800'}">${escapeRefHtml(r.name)}</span>
+                                <span class="text-[9px] font-mono px-1.5 py-0.5 rounded uppercase ${isDark ? 'bg-white/10 text-slate-350' : 'bg-slate-100 text-slate-600 border'}">${escapeRefHtml(r.type)}</span>
                             </div>
-                            ${r.description ? `<p class="text-[10.5px] mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}">${r.description}</p>` : ''}
-                            <span class="text-[9.5px] block mt-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}">Taille : ${r.size}</span>
+                            ${r.description ? `<p class="text-[10.5px] mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}">${escapeRefHtml(r.description)}</p>` : ''}
+                            <span class="text-[9.5px] block mt-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}">Taille : ${escapeRefHtml(r.size)}</span>
                         </div>
                     </div>
-                    <a href="#" onclick="alert('Téléchargement...'); event.preventDefault();" class="text-[10px] text-blue-600 hover:text-blue-800 dark:text-indigo-400 dark:hover:text-white hover:underline shrink-0 font-bold pt-1">Télécharger</a>
+                    ${referenceDownloadLink(r)}
                 </div>
             `).join('');
         }
