@@ -369,8 +369,33 @@
 
     </style>
     <link rel="stylesheet" href="{% static 'css/expert-workspace.css' %}?v=20261127-2">
+    <style>
+        #workspace-splash-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: #f6f9fe;
+            opacity: 1;
+            transition: opacity .35s ease;
+        }
+        #workspace-splash-overlay.is-hidden { opacity: 0; pointer-events: none; }
+        #workspace-splash-overlay iframe { display: block; width: 100%; height: 100%; border: 0; }
+    </style>
 </head>
 <body class="bg-[#020204] text-slate-300 h-screen w-screen overflow-hidden flex font-sans transition-colors duration-300">
+    <div id="workspace-splash-overlay" aria-hidden="true">
+        <iframe src="{% static 'app/animation_ouverture_CNE_ITP.html' %}?v=20261201-7s" title="Animation d’ouverture de l’espace de travail" loading="eager" allow="autoplay"></iframe>
+    </div>
+    <script>
+        (function () {
+            var splashOverlay = document.getElementById('workspace-splash-overlay');
+            if (!splashOverlay) return;
+            window.setTimeout(function () {
+                splashOverlay.classList.add('is-hidden');
+                window.setTimeout(function () { splashOverlay.remove(); }, 400);
+            }, 7000);
+        })();
+    </script>
     <div id="pwa-install-banner" class="fixed bottom-4 left-4 right-4 z-[60] hidden">
         <div class="mx-auto max-w-3xl rounded-2xl border border-slate-700 bg-slate-950/95 shadow-2xl backdrop-blur px-4 py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div class="min-w-0">
@@ -7194,6 +7219,11 @@
             return params.get('norme_id') || params.get('norme') || params.get('id') || null;
         }
 
+        function getSharedNormeVersionFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('version') || params.get('norme_version') || null;
+        }
+
         function buildNormeShareUrl(normeId) {
             const shareUrl = new URL(window.location.href);
             shareUrl.searchParams.set('norme_id', String(normeId));
@@ -7368,8 +7398,9 @@
                     const sharedDocMatch = sidebarState.documents.find(doc => String(doc.id) === String(sharedNormeId));
                     if (sharedDocMatch) {
                         sidebarState.selectedDocId = sharedNormeId;
-                        loadModule('editor');
-                        loadDocumentDetails(sharedNormeId);
+                        await loadModule('editor');
+                        await loadDocumentDetails(sharedNormeId);
+                        await applySharedNormeVersion(sharedNormeId);
                     } else {
                         window.showAppToast?.('Cette norme n’est pas disponible dans votre espace de travail.', 'warning');
                     }
@@ -7441,6 +7472,28 @@
             } catch (error) {
                 console.error("Error loading document details:", error);
                 if (window.showAppToast) window.showAppToast("Erreur lors du chargement des détails.", "error");
+            }
+        }
+
+        async function applySharedNormeVersion(normeId) {
+            const versionNumber = getSharedNormeVersionFromUrl();
+            if (!versionNumber || typeof editorState === 'undefined' || !editorState.document) return;
+
+            try {
+                const version = await apiFetch(`/api/v1/norms/${normeId}/versions/${encodeURIComponent(versionNumber)}/`);
+                if (!version || version.content === undefined) return;
+
+                editorState.document.latest_version = version;
+                editorState.text = version.content || "";
+                const textarea = document.getElementById('ed-main-textarea');
+                if (textarea) {
+                    textarea.value = editorState.text;
+                    textarea.dispatchEvent(new Event('input'));
+                }
+                window.showAppToast?.(`Version v${version.version_number} ouverte dans l’éditeur.`);
+            } catch (error) {
+                console.warn('Version partagée introuvable:', error);
+                window.showAppToast?.('Cette version n’est pas disponible dans votre espace de travail.', 'warning');
             }
         }
 

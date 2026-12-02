@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }}</title>
+  <style>
+    body { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f6f9; color: #10294f; }
+    .wrapper { max-width: 600px; margin: 32px auto; background: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    .header { background: #10294f; padding: 28px 40px; text-align: center; }
+    .header-title { color: #fff24b; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 8px 0; }
+    .header h1 { color: #ffffff; font-size: 21px; margin: 0; font-weight: 700; }
+    .body { padding: 34px 40px; }
+    .greeting { font-size: 16px; font-weight: 600; color: #10294f; margin-bottom: 16px; }
+    .text { font-size: 15px; line-height: 1.7; color: #334155; margin-bottom: 16px; }
+    .highlight-box { background: #f0f7fb; border-left: 4px solid #0095c9; border-radius: 4px; padding: 16px 20px; margin: 24px 0; }
+    .highlight-box p { margin: 0 0 6px 0; font-size: 14px; color: #334155; }
+    .highlight-box strong { color: #10294f; }
+    .btn-container { text-align: center; margin: 30px 0; }
+    .btn { display: inline-block; background: #0095c9; color: #ffffff !important; text-decoration: none; padding: 14px 32px; border-radius: 6px; font-size: 15px; font-weight: 600; }
+    .footer { background: #f9fafb; padding: 20px 40px; text-align: center; border-top: 1px solid #e5e7eb; }
+    .footer p { font-size: 12px; color: #94a3b8; margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <p class="header-title">République Démocratique du Congo — Ministère ITP</p>
+      <h1>CNE-ITP — Espace de travail</h1>
+    </div>
+    <div class="body">
+      <p class="greeting">Bonjour {{ user.get_full_name|default:user.email }},</p>
+      <p class="text">{{ body }}</p>
+
+      {% if data.event_label or data.norm_reference %}
+      <div class="highlight-box">
+        {% if data.event_label %}<p><strong>{{ data.event_label }}</strong></p>{% endif %}
+        {% if data.norm_reference %}<p>Référence : <strong>{{ data.norm_reference }}</strong></p>{% endif %}
+        {% if data.norm_title %}<p>Titre : {{ data.norm_title }}</p>{% endif %}
+        {% if data.wg_name %}<p>Groupe de travail : {{ data.wg_name }}</p>{% endif %}
+      </div>
+      {% endif %}
+
+      {% if data.action_url %}
+      <div class="btn-container">
+        <a href="{{ data.action_url }}" class="btn">{{ data.action_label|default:"Ouvrir dans l'éditeur" }}</a>
+      </div>
+      <p class="text" style="font-size:12px;color:#64748b;">
+        Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :<br>
+        <span style="word-break:break-all;">{{ data.action_url }}</span>
+      </p>
+      {% endif %}
+
+      <p class="text">Cordialement,<br>Le Secrétariat technique CNE-ITP</p>
+    </div>
+    <div class="footer">
+      <p>&copy; 2026 CNE-ITP. Tous droits réservés.</p>
+    </div>
+  </div>
+</body>
+</html>
