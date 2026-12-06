@@ -20,6 +20,12 @@ READ_ONLY_MODELS = {
     'mobileapp.pushtoken',
     'governance.activityaccesslog',
     'governance.activityaggregate',
+    'messaging.communicationcampaign',
+    'messaging.communicationversion',
+    'messaging.communicationattachment',
+    'messaging.communicationrecipient',
+    'messaging.communicationdeliveryattempt',
+    'messaging.communicationevent',
 }
 
 

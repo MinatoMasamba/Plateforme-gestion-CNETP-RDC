@@ -545,3 +545,13 @@ html.dark .expert-status--neutral { color: #c5d1df; background: #223248; border-
     .console-list-controls .console-search input { width: auto; flex: 1; min-width: 120px; }
     .console-list-controls .console-search > svg { width: 16px; flex: 0 0 16px; }
 }
+
+/* Centre de communication CNE-ITP */
+.console-input{width:100%;border:1px solid #d7e3ee;border-radius:10px;background:#fff;color:#172b43;padding:10px 12px;font:inherit;font-size:14px;line-height:1.45;box-shadow:inset 0 1px 2px rgba(16,31,53,.04)}
+.console-input:focus{outline:2px solid rgba(0,143,197,.35);outline-offset:1px;border-color:#008fc5}
+.console-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;tab-size:2}
+.console-check{width:16px;height:16px;accent-color:#008fc5;vertical-align:-2px;margin-right:6px}
+.console-check-field label{display:flex;align-items:flex-start;gap:6px;font-weight:600}
+.console-list{margin:0;padding-left:20px;color:#40566e;font-size:13px;line-height:1.6}
+.console-btn-sm{padding:6px 10px;font-size:12px}
+html.dark .console-input{background:#16263a;border-color:#2b4058;color:#e6eef7}

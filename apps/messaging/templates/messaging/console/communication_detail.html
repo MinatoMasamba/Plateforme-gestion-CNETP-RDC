@@ -1,0 +1,181 @@
+{% extends 'dashboard/console/base.html' %}
+{% block title %}{{ campaign.title }} — Communications CNE-ITP{% endblock %}
+{% block eyebrow %}Centre de communication{% endblock %}
+{% block heading %}{{ campaign.title }}{% endblock %}
+{% block subheading %}
+<p class="console-page-subtitle">
+  {{ campaign.get_kind_display }} · Référence {{ campaign.reference }}
+  {% if campaign.official_number %}· <strong>N° officiel {{ campaign.official_number_label }}</strong>{% endif %}
+</p>
+{% endblock %}
+{% block page_actions %}
+<a href="{% url 'console:communications' %}" class="console-btn console-btn-ghost"><i data-lucide="arrow-left"></i>Communications</a>
+{% if campaign.status == 'DRAFT' %}
+<a href="{% url 'console:communication_edit' campaign.reference %}" class="console-btn console-btn-ghost"><i data-lucide="pencil"></i>Modifier</a>
+<a href="{% url 'console:communication_audience' campaign.reference %}" class="console-btn console-btn-ghost"><i data-lucide="users"></i>Destinataires</a>
+<a href="{% url 'console:communication_attachments' campaign.reference %}" class="console-btn console-btn-ghost"><i data-lucide="paperclip"></i>Pièces jointes</a>
+{% endif %}
+{% endblock %}
+{% block content %}
+<div class="console-badges">
+  <span class="console-badge {% if campaign.status == 'SENT' %}console-badge-green{% elif campaign.status == 'FAILED' or campaign.status == 'PARTIAL' %}console-badge-red{% elif campaign.status == 'PENDING_APPROVAL' or campaign.status == 'QUEUED' or campaign.status == 'SENDING' or campaign.status == 'APPROVED' %}console-badge-gold{% else %}console-badge-blue{% endif %}">{{ campaign.get_status_display }}</span>
+  {% if campaign.requires_approval %}<span class="console-badge console-badge-blue">Validation requise</span>{% endif %}
+  {% if campaign.official_number %}<span class="console-badge console-badge-gold">Communiqué n° {{ campaign.official_number_label }}</span>{% endif %}
+</div>
+
+<div class="console-metrics">
+  <div class="console-metric console-metric--neutral"><span class="console-metric-heading">Retenus</span><strong class="console-metric-value">{{ counts.TOTAL|default:0 }}</strong></div>
+  <div class="console-metric console-metric--success"><span class="console-metric-heading">Envoyés</span><strong class="console-metric-value">{{ counts.SENT|default:0 }}</strong></div>
+  <div class="console-metric console-metric--warning"><span class="console-metric-heading">En attente</span><strong class="console-metric-value">{{ counts.PENDING|default:0 }}</strong></div>
+  <div class="console-metric console-metric--neutral"><span class="console-metric-heading">Ignorés</span><strong class="console-metric-value">{{ counts.SKIPPED|default:0 }}</strong></div>
+  <div class="console-metric console-metric--neutral"><span class="console-metric-heading">Échecs</span><strong class="console-metric-value">{{ counts.FAILED|default:0 }}</strong></div>
+</div>
+
+{% if campaign.status == 'DRAFT' %}
+<section class="console-card">
+  <div class="console-card-head"><div><h2>Soumettre ou envoyer</h2><p class="console-muted">La soumission fige une version et recalcule les destinataires. L’envoi collectif exige une confirmation explicite.</p></div></div>
+  <div class="console-stack">
+    <form method="post" action="{% url 'console:communication_submit' campaign.reference %}">
+      {% csrf_token %}
+      <button type="submit" class="console-btn console-btn-primary"><i data-lucide="send"></i>Soumettre à approbation</button>
+    </form>
+    {% if not campaign.requires_approval %}
+    <form method="post" action="{% url 'console:communication_send' campaign.reference %}">
+      {% csrf_token %}
+      <label class="console-small">{{ send_form.confirm }} {{ send_form.confirm.label }}</label>
+      <button type="submit" class="console-btn console-btn-danger"><i data-lucide="mail"></i>Envoyer collectivement</button>
+    </form>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if campaign.status == 'PENDING_APPROVAL' and can_approve %}
+<section class="console-card">
+  <div class="console-card-head"><div><h2>Décision d’approbation</h2><p class="console-muted">Un auteur ne peut pas approuver sa propre communication, sauf superadministrateur.</p></div></div>
+  <div class="console-grid console-grid-2">
+    <form method="post" action="{% url 'console:communication_approve' campaign.reference %}" class="console-form">
+      {% csrf_token %}
+      <div class="console-field"><label for="{{ approval_form.comment.id_for_label }}">Commentaire d’approbation</label>{{ approval_form.comment }}</div>
+      <button type="submit" class="console-btn console-btn-primary"><i data-lucide="check-circle-2"></i>Approuver</button>
+    </form>
+    <form method="post" action="{% url 'console:communication_reject' campaign.reference %}" class="console-form">
+      {% csrf_token %}
+      <div class="console-field"><label for="id_reject_comment">Motif du renvoi</label><textarea name="comment" id="id_reject_comment" class="console-input" rows="3"></textarea></div>
+      <button type="submit" class="console-btn console-btn-danger"><i data-lucide="rotate-ccw"></i>Renvoyer en brouillon</button>
+    </form>
+  </div>
+</section>
+{% endif %}
+
+{% if campaign.status == 'APPROVED' or campaign.status == 'DRAFT' %}
+<section class="console-card">
+  <div class="console-card-head"><div><h2>Envoi de test et diffusion</h2><p class="console-muted">Le test ne crée aucun destinataire et n’altère pas le statut. L’envoi collectif est réservé aux responsables habilités.</p></div></div>
+  <div class="console-grid console-grid-2">
+    <form method="post" action="{% url 'console:communication_test' campaign.reference %}" class="console-form">
+      {% csrf_token %}
+      <div class="console-field"><label for="{{ test_form.email.id_for_label }}">Adresse interne autorisée</label>{{ test_form.email }}</div>
+      <button type="submit" class="console-btn console-btn-ghost"><i data-lucide="flask-conical"></i>Envoyer un test</button>
+    </form>
+    {% if campaign.status == 'APPROVED' and can_send %}
+    <form method="post" action="{% url 'console:communication_send' campaign.reference %}" class="console-form">
+      {% csrf_token %}
+      <label class="console-small">{{ send_form.confirm }} {{ send_form.confirm.label }}</label>
+      <p class="console-small console-muted">Aucune adresse ne sera placée en copie visible. Le statut final dépendra de l’acceptation du fournisseur.</p>
+      <button type="submit" class="console-btn console-btn-danger"><i data-lucide="mail"></i>Lancer l’envoi collectif</button>
+    </form>
+    {% endif %}
+    {% if campaign.status == 'APPROVED' and not can_send %}
+    <p class="console-small console-muted">Votre compte peut consulter cette communication mais ne dispose pas du droit d’envoi collectif.</p>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if campaign.status == 'PARTIAL' or campaign.status == 'FAILED' %}
+<section class="console-card">
+  <div class="console-card-head"><div><h2>Relance</h2><p class="console-muted">Seuls les destinataires en échec seront relancés. Les envois déjà confirmés ne sont jamais répétés.</p></div></div>
+  <form method="post" action="{% url 'console:communication_retry' campaign.reference %}">{% csrf_token %}<button type="submit" class="console-btn console-btn-primary"><i data-lucide="refresh-cw"></i>Relancer les échecs</button></form>
+</section>
+{% endif %}
+
+<section class="console-card">
+  <div class="console-card-head"><div><h2>Aperçu du message</h2><p class="console-muted">Rendu HTML institutionnel, compatible clients de messagerie.</p></div><a href="{% url 'console:communication_preview' campaign.reference %}" target="_blank" rel="noopener" class="console-text-link">Ouvrir dans un onglet <i data-lucide="external-link"></i></a></div>
+  <iframe src="{% url 'console:communication_preview' campaign.reference %}" title="Aperçu de la communication" style="width:100%;min-height:520px;border:1px solid #d7e3ee;border-radius:12px;background:#eef4f9;"></iframe>
+</section>
+
+{% if campaign.sent_snapshot_at %}
+<section class="console-card">
+  <div class="console-card-head"><div><h2>Contenu réellement envoyé</h2><p class="console-muted">Instantané figé le {{ campaign.sent_snapshot_at|date:"d/m/Y à H:i" }}. Les modifications ultérieures ne l’écrasent pas.</p></div></div>
+  <div class="console-detail-list">
+    <div><span>Objet envoyé</span><strong>{{ campaign.sent_subject }}</strong></div>
+    <div><span>Version</span><strong>v{{ campaign.sent_version.version_number|default:"—" }}</strong></div>
+    <div><span>Pièces jointes</span><strong>{{ campaign.sent_attachment_manifest|length }}</strong></div>
+  </div>
+  <details><summary class="console-text-link">Afficher le corps HTML envoyé</summary><pre class="console-pre">{{ campaign.sent_body_html }}</pre></details>
+</section>
+{% endif %}
+
+<section class="console-card">
+  <div class="console-card-head"><div><h2>Destinataires retenus</h2><p class="console-muted">Liste nominative à accès restreint, issue des critères enregistrés.</p></div></div>
+  {% if recipients %}
+  <div class="console-table-wrap"><table class="console-table"><thead><tr><th>Nom</th><th>Adresse</th><th>Source</th><th>Statut</th><th>Tentatives</th></tr></thead><tbody>
+    {% for recipient in recipients %}
+    <tr><td>{{ recipient.name }}</td><td>{{ recipient.email|default:"—" }}</td><td class="console-small console-muted">{{ recipient.source }}</td><td><span class="console-badge {% if recipient.status == 'SENT' %}console-badge-green{% elif recipient.status == 'FAILED' %}console-badge-red{% elif recipient.status == 'SKIPPED' %}console-badge-blue{% else %}console-badge-gold{% endif %}">{{ recipient.get_status_display }}</span>{% if recipient.reason %}<div class="console-small console-muted">{{ recipient.reason }}</div>{% endif %}</td><td>{{ recipient.attempts }}</td></tr>
+    {% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="console-empty"><p>Aucun destinataire retenu.</p>{% if campaign.status == 'DRAFT' %}<a href="{% url 'console:communication_audience' campaign.reference %}" class="console-btn console-btn-primary">Définir les destinataires</a>{% endif %}</div>{% endif %}
+</section>
+
+{% if report.excluded %}
+<section class="console-card">
+  <div class="console-card-head"><div><h2>Exclusions et doublons évités</h2><p class="console-muted">{{ report.excluded_count }} exclusion(s) enregistrée(s) avec leur motif.</p></div></div>
+  <div class="console-table-wrap"><table class="console-table"><thead><tr><th>Nom</th><th>Adresse</th><th>Source</th><th>Motif</th></tr></thead><tbody>
+    {% for item in report.excluded|slice:":200" %}<tr><td>{{ item.name }}</td><td>{{ item.email|default:"—" }}</td><td class="console-small console-muted">{{ item.source }}</td><td>{{ item.reason }}</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endif %}
+
+{% if report.warnings %}
+<section class="console-card">
+  <div class="console-card-head"><div><h2>Anomalies d’adresses</h2><p class="console-muted">La validation syntaxique ne garantit pas l’existence de la boîte.</p></div></div>
+  <ul class="console-list">{% for warning in report.warnings %}<li>{{ warning }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+<section class="console-card">
+  <div class="console-card-head"><div><h2>Pièces jointes archivées</h2></div>{% if campaign.status == 'DRAFT' %}<a href="{% url 'console:communication_attachments' campaign.reference %}" class="console-text-link">Gérer les pièces <i data-lucide="arrow-right"></i></a>{% endif %}</div>
+  {% if attachments %}
+  <div class="console-table-wrap"><table class="console-table"><thead><tr><th>Fichier</th><th>Type</th><th>Taille</th><th>Empreinte SHA-256</th></tr></thead><tbody>
+    {% for attachment in attachments %}<tr><td><a href="{% url 'console:communication_attachment_download' campaign.reference attachment.pk %}" class="console-text-link">{{ attachment.original_filename }}</a></td><td>{{ attachment.mime }}</td><td>{{ attachment.size|filesizeformat }}</td><td class="console-small console-muted">{{ attachment.sha256 }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<p class="console-muted">Aucune pièce jointe.</p>{% endif %}
+</section>
+
+<div class="console-grid console-grid-2">
+  <section class="console-card">
+    <div class="console-card-head"><div><h2>Versions</h2></div></div>
+    <div class="console-table-wrap"><table class="console-table"><thead><tr><th>Version</th><th>Objet</th><th>Créée le</th><th>Note</th></tr></thead><tbody>
+      {% for version in versions %}<tr><td>v{{ version.version_number }}{% if campaign.sent_version_id == version.pk %} <span class="console-badge console-badge-gold">Envoyée</span>{% endif %}</td><td>{{ version.subject }}</td><td>{{ version.created_at|date:"d/m/Y H:i" }}</td><td class="console-small console-muted">{{ version.change_note }}</td></tr>{% empty %}<tr><td colspan="4">Aucune version figée.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </section>
+  <section class="console-card">
+    <div class="console-card-head"><div><h2>Traçabilité</h2></div></div>
+    <ul class="console-detail-list">
+      <li><span>Créée par</span><strong>{{ campaign.created_by.get_full_name|default:campaign.created_by.username|default:"—" }}</strong></li>
+      <li><span>Créée le</span><strong>{{ campaign.created_at|date:"d/m/Y H:i" }}</strong></li>
+      <li><span>Soumise par</span><strong>{{ campaign.submitted_by.get_full_name|default:campaign.submitted_by.username|default:"—" }}</strong></li>
+      <li><span>Approuvée par</span><strong>{{ campaign.approved_by.get_full_name|default:campaign.approved_by.username|default:"—" }}</strong></li>
+      <li><span>Envoyée par</span><strong>{{ campaign.sent_by.get_full_name|default:campaign.sent_by.username|default:"—" }}</strong></li>
+      <li><span>Dernière erreur</span><strong>{{ campaign.last_error|default:"—" }}</strong></li>
+    </ul>
+  </section>
+</div>
+
+<section class="console-card">
+  <div class="console-card-head"><div><h2>Historique des actions et des envois</h2></div></div>
+  <div class="console-table-wrap"><table class="console-table"><thead><tr><th>Date</th><th>Action</th><th>Acteur</th><th>Détail</th></tr></thead><tbody>
+    {% for event in events %}<tr><td>{{ event.created_at|date:"d/m/Y H:i:s" }}</td><td>{{ event.kind }}</td><td>{{ event.actor.get_full_name|default:event.actor.username|default:"—" }}</td><td class="console-small console-muted">{{ event.detail }}</td></tr>{% empty %}<tr><td colspan="4">Aucun événement.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

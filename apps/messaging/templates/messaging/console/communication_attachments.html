@@ -1,0 +1,39 @@
+{% extends 'dashboard/console/base.html' %}
+{% block title %}Pièces jointes — {{ campaign.title }}{% endblock %}
+{% block eyebrow %}Centre de communication{% endblock %}
+{% block heading %}Pièces jointes{% endblock %}
+{% block subheading %}<p class="console-page-subtitle">{{ campaign.title }} · PDF, Office, ODT/ODS, TXT/CSV, PNG/JPG, 10 Mo maximum par fichier.</p>{% endblock %}
+{% block page_actions %}
+<a href="{% url 'console:communication_detail' campaign.reference %}" class="console-btn console-btn-ghost"><i data-lucide="arrow-left"></i>Retour au suivi</a>
+{% endblock %}
+{% block content %}
+<div class="console-grid console-grid-2">
+  <section class="console-card">
+    <div class="console-card-head"><div><h2>Ajouter des pièces</h2><p class="console-muted">Chaque fichier est contrôlé (taille, extension, signature) et stocké dans l’espace privé.</p></div></div>
+    <form method="post" enctype="multipart/form-data" class="console-form">
+      {% csrf_token %}
+      <div class="console-field"><label for="files">Fichiers</label><input type="file" id="files" name="files" multiple class="console-input"></div>
+      <div class="console-form-actions"><button type="submit" class="console-btn console-btn-primary"><i data-lucide="upload"></i>Ajouter</button></div>
+    </form>
+  </section>
+  <section class="console-card">
+    <div class="console-card-head"><div><h2>Pièces jointes de la communication</h2><p class="console-muted">La liste est figée au moment de l’envoi et conservée dans l’archive.</p></div></div>
+    {% if attachments %}
+    <div class="console-table-wrap"><table class="console-table"><thead><tr><th>Fichier</th><th>Taille</th><th>Empreinte</th><th></th></tr></thead><tbody>
+      {% for attachment in attachments %}
+      <tr>
+        <td><a href="{% url 'console:communication_attachment_download' campaign.reference attachment.pk %}" class="console-text-link">{{ attachment.original_filename }}</a><div class="console-small console-muted">{{ attachment.mime }}</div></td>
+        <td>{{ attachment.size|filesizeformat }}</td>
+        <td><span class="console-small console-muted">{{ attachment.sha256|slice:":16" }}…</span></td>
+        <td>
+          <form method="post" action="{% url 'console:communication_attachment_delete' campaign.reference attachment.pk %}" onsubmit="return confirm('Supprimer cette pièce jointe ?');">{% csrf_token %}<button type="submit" class="console-btn console-btn-danger">Supprimer</button></form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody></table></div>
+    {% else %}
+    <div class="console-empty"><i data-lucide="paperclip"></i><p>Aucune pièce jointe.</p></div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

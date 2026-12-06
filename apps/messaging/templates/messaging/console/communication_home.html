@@ -1,0 +1,48 @@
+{% extends 'dashboard/console/base.html' %}
+{% block title %}Communications officielles — CNE-ITP{% endblock %}
+{% block eyebrow %}Centre de communication{% endblock %}
+{% block heading %}Communications officielles{% endblock %}
+{% block subheading %}<p class="console-page-subtitle">Rédiger, vérifier, approuver, envoyer et archiver les communications institutionnelles depuis une interface unique.</p>{% endblock %}
+{% block page_actions %}
+<a href="{% url 'console:communication_create' %}" class="console-btn console-btn-primary"><i data-lucide="plus"></i>Nouvelle communication</a>
+<a href="{% url 'console:communication_archive' %}" class="console-btn console-btn-ghost"><i data-lucide="archive"></i>Archives</a>
+{% endblock %}
+{% block content %}
+<div class="console-metrics console-metrics--five">
+  <div class="console-metric console-metric--neutral"><span class="console-metric-heading">Brouillons</span><strong class="console-metric-value">{{ counts.draft }}</strong></div>
+  <div class="console-metric console-metric--warning"><span class="console-metric-heading">En attente d’approbation</span><strong class="console-metric-value">{{ counts.pending }}</strong></div>
+  <div class="console-metric console-metric--neutral"><span class="console-metric-heading">Approuvées</span><strong class="console-metric-value">{{ counts.approved }}</strong></div>
+  <div class="console-metric console-metric--warning"><span class="console-metric-heading">En file d’envoi</span><strong class="console-metric-value">{{ counts.queued }}</strong></div>
+  <div class="console-metric console-metric--success"><span class="console-metric-heading">Envoyées</span><strong class="console-metric-value">{{ counts.sent }}</strong></div>
+  <div class="console-metric console-metric--neutral"><span class="console-metric-heading">Échecs / partiels</span><strong class="console-metric-value">{{ counts.failed }}</strong></div>
+</div>
+
+<section class="console-card">
+  <div class="console-card-head">
+    <div><h2>Dernières communications</h2><p class="console-muted">Le statut « Envoyé » n’est affiché qu’après l’acceptation du fournisseur pour au moins un destinataire.</p></div>
+    <a href="{% url 'console:communication_archive' %}" class="console-text-link">Voir toutes les archives <i data-lucide="arrow-right"></i></a>
+  </div>
+  {% if campaigns %}
+  <div class="console-table-wrap">
+    <table class="console-table">
+      <thead><tr><th>Titre</th><th>Type</th><th>N° officiel</th><th>Statut</th><th>Destinataires</th><th>Créée le</th><th></th></tr></thead>
+      <tbody>
+        {% for campaign in campaigns %}
+        <tr>
+          <td><a href="{% url 'console:communication_detail' campaign.reference %}" class="console-text-link">{{ campaign.title }}</a><div class="console-small console-muted">{{ campaign.subject }}</div></td>
+          <td>{{ campaign.get_kind_display }}</td>
+          <td>{{ campaign.official_number_label|default:"—" }}</td>
+          <td><span class="console-badge {% if campaign.status == 'SENT' %}console-badge-green{% elif campaign.status == 'PENDING_APPROVAL' or campaign.status == 'QUEUED' or campaign.status == 'SENDING' or campaign.status == 'APPROVED' %}console-badge-gold{% elif campaign.status == 'FAILED' or campaign.status == 'PARTIAL' %}console-badge-red{% else %}console-badge-blue{% endif %}">{{ campaign.get_status_display }}</span></td>
+          <td>{{ campaign.recipients.count }}</td>
+          <td>{{ campaign.created_at|date:"d/m/Y H:i" }}</td>
+          <td><a href="{% url 'console:communication_detail' campaign.reference %}" class="console-btn console-btn-ghost console-btn-sm">Ouvrir</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="console-empty"><i data-lucide="message-square"></i><p>Aucune communication pour le moment.</p><a href="{% url 'console:communication_create' %}" class="console-btn console-btn-primary">Rédiger la première communication</a></div>
+  {% endif %}
+</section>
+{% endblock %}
