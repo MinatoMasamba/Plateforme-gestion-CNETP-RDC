@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cnetp-portail-v7';
+const CACHE_NAME = 'cnetp-portail-v8';
 
 const PRECACHE_URLS = [
     '/',

@@ -3,7 +3,8 @@
 **Date de l'audit :** 6 décembre 2026  
 **Dépôt :** `MinatoMasamba/Plateforme-gestion-CNETP-RDC`  
 **Révision auditée :** `26c38ccf` — `feat(messaging): ajouter le centre de communication et d archivage` (branche `feature/centre-communication-admin-2026-12-06`, socle commun `581276c9`)  
-**Mode :** lecture seule. Aucun code applicatif n'a été modifié pour produire ce rapport.  
+**Mode :** audit réalisé en lecture seule. Aucun code applicatif n'a été modifié pour produire ce rapport.  
+**Correctif de branding :** le logo de la section 5 a été remplacé dans une livraison distincte du 6 décembre 2026, après autorisation.  
 **Périmètre :** parcours experts, CTC, Comité de pilotage, Secrétariat technique v3 (ST v3), GED/codification, normes, documents, paiements, simulation, intégrations.
 
 > **État de l'arbre de travail :** des fichiers `cne_itp_agent/*` sont modifiés ou non suivis par un autre intervenant. Ils n'ont pas été touchés. Ce rapport ne vaut pas validation de ces fichiers.
@@ -38,7 +39,7 @@ L'audit combine :
 - **3 points sont absents** : actes de reprise/abrogation/modification, vente de normes, statut d'expert indépendant.
 - **1 point reste à préciser** : les intégrations externes, dont l'intitulé manuscrit n'est pas exploitable tel quel.
 - Les fonctions les plus proches d'un état complet sont : **la reprise après correction ST v3 (point 11)**, **le versionnage/diff (point 06)**, **la codification ST v3 (point 04)** et **la veille ISO/ACGT (point 15)**.
-- **Écart transversal majeur, hors des 15 points :** le logo principal et les icônes PWA sont les **armoiries de la RDC**, pas le logo CNE-ITP. Le logo fourni par la présidence de la commission n'est utilisé que sur l'écran de lancement. Voir section 5.
+- **Écart transversal majeur, hors des 15 points :** le logo principal et les icônes PWA étaient les **armoiries de la RDC**, pas le logo CNE-ITP. **Corrigé dans la livraison de branding** : assets, icônes, textes alternatifs et cache. Voir section 5.
 
 ### Tableau de synthèse
 
@@ -413,35 +414,40 @@ L'audit combine :
 
 ---
 
-## 5. Écart transversal majeur : identité visuelle et logo
+## 5. Écart transversal : identité visuelle et logo (corrigé)
 
-**Constat.** Le logo principal du portail, des barres supérieures, des icônes PWA et de l'application Flutter est l'**armoirie de la République Démocratique du Congo**, et non le logo de la CNE-ITP.
+**Constat historique (révision `26c38ccf`).** Le logo principal du portail, des barres supérieures, des icônes PWA et de l'application Flutter était l'**armoirie de la République Démocratique du Congo**, et non le logo de la CNE-ITP.
 
-**Preuves.**
+**Preuves historiques.**
 
 - `templates/composants/logo_block.html:8` — `img/logo-cnetp.png`, `alt="République Démocratique du Congo"`.
 - `templates/app/app.html:453,544` — même logo, même alt.
-- `templates/ctc/app/components/topbar_module.html:23` — même logo.
-- `templates/ctc/app/norme_read.html:89`, `templates/ctc/copil_rapport.html:69`, `templates/ctc/ctm_detail.html:62` — même logo.
-- `templates/expert/organisation_update.html:43`, `templates/expert/subcommission.html:17` — même logo.
-- `templates/ia_agent/composants/agent_widget.html:48`, `templates/ia_agent/pilotage_console/console.html:68` — même logo.
-- `templates/pilotage/*` — même logo dans les barres et les pages.
+- `templates/ctc/*`, `templates/expert/*`, `templates/ia_agent/*`, `templates/pilotage/*` — même logo dans les barres et les pages.
 - `web/static/dist/sw.js:6-8` — mise en cache de `logo-cnetp.png`, `logo-cnetp-192.png`, `logo-cnetp-512.png`.
 - `web/static/dist/manifest.json` et `web/static/dist/app-manifest.json` — icônes `android-chrome-192x192.png` et `android-chrome-512x512.png`.
-- `flutter_app/assets/img/logo-cnetp.png` — même fichier que le logo erroné (même SHA-256 que `templates/static/img/logo-cnetp.png`).
+- `flutter_app/assets/img/logo-cnetp.png` — même fichier que le logo erroné.
 
-**Identification par empreintes :**
+**Identification par empreintes (avant correction).**
 
 - `templates/static/img/logo-cnetp.png` : `09c9fd8061d20e16d4895ecb1c3e55d8d83c13dd7d1b62eae041be3e77f8ade1` (720×726).
 - `web/static/dist/img/logo-cnetp.png` et `flutter_app/assets/img/logo-cnetp.png` : **même empreinte**.
 - `android-chrome-192x192.png` : même empreinte que `logo-cnetp-192.png` (`d347f15b...`).
 - `android-chrome-512x512.png` : même empreinte que `logo-cnetp-512.png` (`89f2138a...`).
-- `logo-cne-itp-splash.png` : logo CNE-ITP correct, mais 1254×1254 et 1,25 Mo ; utilisé uniquement par l'animation d'ouverture (`templates/static/app/animation_ouverture_CNE_ITP.html`).
+- `logo-cne-itp-splash.png` : logo CNE-ITP correct, mais 1254×1254 et 1,25 Mo ; utilisé uniquement par l'animation d'ouverture.
 - Logo fourni par la présidence : `/sdcard/Download/logo_CNE_ITP.png`, 600×600, SHA-256 `ac31e04c5310693b4040d932cbe17807129061c639383f0da4a08151bdc3851e`.
 
-**Risque.** Erreur d'identité institutionnelle sur tous les écrans, les documents imprimés, les icônes installées et l'application mobile. Le logo correct existe mais n'est pas déployé.
+**Correction appliquée (livraison de branding du 6 décembre 2026).**
 
-**Recommandation.** Ne pas remplacer sans autorisation explicite. Lorsque l'autorisation sera donnée : remplacer les assets, régénérer 16/32/180/192/512, mettre à jour les manifestes et le cache du service worker, remplacer les assets Flutter, corriger les textes alternatifs et ajouter un test de présence/empreinte.
+- Source : logo CNE-ITP fourni par la présidence, 600×600 RGBA.
+- Remplacé : `templates/static/img/logo-cnetp.png`, `web/static/dist/img/logo-cnetp.png`, `flutter_app/assets/img/logo-cnetp.png` — 600×600, SHA-256 `ca5661c174c2156f16c547a96874d3c2e62d27feafe08c31b9714b833bbcf56a`.
+- Régénéré : favicon 16/32, apple-touch 180, `android-chrome` 192/512, `logo-cnetp` 192/512, icônes Flutter web 192/512 et maskables 192/512, mipmaps Android 48/72/96/144/192.
+- `logo-cnetp-192.png` : SHA-256 `83a1c6fb61777e35d9bdc987f637c577e652c6f51aec615dacccc7e0515c7a51`.
+- `logo-cnetp-512.png` : SHA-256 `4208c588fe523002125364309275cb3cc1e6fa564e4d16da60d3294fe53e1dc5`.
+- Textes alternatifs corrigés dans 22 templates : `alt="Logo CNE-ITP"`.
+- Manifestes PWA mis à jour avec `?v=20261206-brand-2` ; service worker passé à `cnetp-portail-v8`.
+- Splash `logo-cne-itp-splash.png` conservé : déjà correct (`3a9061ed...`).
+
+**Risque résiduel.** Validation visuelle des écrans, des icônes installées et de l'application Flutter à refaire ; un test automatique d'empreinte reste à ajouter pour empêcher le retour des armoiries. Les navigateurs peuvent conserver l'ancien logo jusqu'au rechargement ou à la mise à jour du service worker.
 
 ---
 
@@ -450,7 +456,7 @@ L'audit combine :
 1. **Gouvernance des affectations** : auto-affectation immédiate, sans approbation ni historique (points 01-02). Risque élevé.
 2. **Références normatives** : double circuit et référence modifiable sans trace (points 04, 09). Risque de citations erronées et de doublons.
 3. **Reprise/abrogation** : absence de modèle juridique (point 05). Risque de sécurité juridique.
-4. **Identité visuelle** : mauvais logo partout (section 5). Risque institutionnel immédiat.
+4. **Identité visuelle** : logo corrigé dans la livraison de branding (section 5) ; validation visuelle et test d'empreinte restants.
 5. **Circuit LEGACY vs ST v3** : les rôles, statuts et identifiants ne sont pas équivalents. Ne pas transposer les permissions sans matrice dédiée.
 6. **Tests** : la suite complète et les E2E ne sont pas validés dans cet audit ; `livekit` manque dans le venv de test.
 7. **Environnement** : `mon_env/` est corrompu ; ne pas l'utiliser ni le committer.
@@ -474,9 +480,9 @@ Ces trois points doivent être reconfirmés et corrigés avant de considérer le
 - **Incomplètes, à consolider :** 01, 02, 03, 04, 06, 08, 09, 10, 11, 12, 15.
 - **À développer comme nouveaux modules :** 05 (actes de reprise/abrogation/modification), 07 (vente de normes), 13 (expert indépendant).
 - **À clarifier avant développement :** 14 (intégration externe visée), 13 (statut indépendant), 05 (règles juridiques), 07 (modèle commercial).
-- **Écart critique hors liste :** le logo principal et les icônes PWA sont à remplacer par le logo CNE-ITP fourni, après autorisation.
+- **Écart critique hors liste :** logo principal et icônes PWA corrigés dans la livraison de branding ; reste la validation visuelle et le test d'empreinte.
 
-**Conclusion.** Le socle est riche : la plateforme dispose déjà de nombreux modules opérationnels. Mais les 15 améliorations, prises comme exigences fonctionnelles complètes, ne sont pas encore satisfaites. Le plan d'implémentation associé (`PLAN_IMPLEMENTATION_15_AMELIORATIONS.md`) propose de sécuriser d'abord les points de gouvernance et d'identité, puis de compléter les parcours, et enfin de développer les modules nécessitant des décisions institutionnelles ou commerciales.
+**Conclusion.** Le socle est riche : la plateforme dispose déjà de nombreux modules opérationnels. Mais les 15 améliorations, prises comme exigences fonctionnelles complètes, ne sont pas encore satisfaites. Le plan d'implémentation associé (`PLAN_IMPLEMENTATION_15_AMELIORATIONS.md`) propose de sécuriser d'abord la gouvernance, l'identité visuelle étant corrigée, puis de compléter les parcours, et enfin de développer les modules nécessitant des décisions institutionnelles ou commerciales.
 
 ---
 

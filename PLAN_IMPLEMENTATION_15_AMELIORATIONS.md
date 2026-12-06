@@ -23,7 +23,7 @@
 
 | Sujet | Décision attendue | Responsable | Impact |
 |---|---|---|---|
-| Logo | Autorisation de remplacer les armoiries RDC par le logo CNE-ITP fourni | Présidence / Communication | Tous les écrans, PWA, Flutter, documents |
+| Logo | Autorisation de remplacer les armoiries RDC par le logo CNE-ITP fourni | Présidence / Communication | **Réalisé** : assets, PWA, Flutter, documents et cache mis à jour |
 | Affectation | Qui approuve ? Chef de SC, président CTM, coordonnateur CTC, ou plusieurs niveaux ? | Direction / Gouvernance | Lot A1 |
 | Référence normative | Format officiel, moment du passage provisoire → officiel, règles d'alias | Direction technique / ST v3 | Lot A2 |
 | Reprise/abrogation | Doctrine juridique, types d'actes, dispositions impactées | Juridique / Direction | Lot C1 |
@@ -41,7 +41,7 @@
 | A1 | 01, 02 | Circuit d'affectation avec approbation et historique | P1 | Décision « qui approuve » | 6-10 j |
 | A2 | 04, 09 | Référence normative fiable, renumérotation tracée | P1 | Décision format | 6-9 j |
 | A3 | 11 | Reprise après correction LEGACY | P2 | A1/A2 non bloquants | 2-4 j |
-| A4 | Transversal | Remplacement du logo et des icônes | P1 | Autorisation | 1-2 j |
+| A4 | Transversal | Remplacement du logo et des icônes | P1 | **Réalisé** | 0 j |
 | B1 | 03, 12 | « Mon espace » et « Mes normes » | P2 | A1 (affectations fiables) | 8-12 j |
 | B2 | 04, 06 | Codification unifiée et indice de révision | P2 | A2 | 8-12 j |
 | B3 | 10 | Profil CTC complet | P2 | A1, B1 | 4-6 j |
@@ -221,33 +221,32 @@
 
 ---
 
-### A4 — Identité visuelle et logo (transversal, P1)
+### A4 — Identité visuelle et logo (transversal, P1) — RÉALISÉ
 
-**Objectif.** Remplacer les armoiries RDC par le logo CNE-ITP fourni, partout.
+**Statut.** Réalisé dans la livraison de branding du 6 décembre 2026 : assets remplacés, icônes régénérées, alt corrigés, manifestes et cache mis à jour.
 
-**Actions.**
+**Actions réalisées.**
 
-- Remplacer `templates/static/img/logo-cnetp.png` par le logo fourni (`/sdcard/Download/logo_CNE_ITP.png`, 600×600).
-- Générer proprement : `favicon-16`, `favicon-32`, `apple-touch-icon-180`, `android-chrome-192`, `android-chrome-512`, `logo-cnetp-192`, `logo-cnetp-512`.
-- Mettre à jour `web/static/dist/manifest.json` et `web/static/dist/app-manifest.json`.
-- Mettre à jour `web/static/dist/sw.js` (cache version) et les chemins d'icônes.
-- Remplacer `web/static/dist/img/logo-cnetp.png` et `flutter_app/assets/img/logo-cnetp.png`.
-- Corriger les textes alternatifs (`alt`) : « Logo CNE-ITP », et non « République Démocratique du Congo ».
-- Conserver `logo-cne-itp-splash.png` ou le régénérer en version optimisée.
-- Ajouter un test de présence/empreinte du logo dans les templates critiques.
+- `templates/static/img/logo-cnetp.png` remplacé par le logo fourni (`/sdcard/Download/logo_CNE_ITP.png`, 600×600 ; SHA-256 `ca5661c1...`).
+- Générés : `favicon-16`, `favicon-32`, `apple-touch-icon-180`, `android-chrome-192`, `android-chrome-512`, `logo-cnetp-192`, `logo-cnetp-512`.
+- `web/static/dist/manifest.json` et `web/static/dist/app-manifest.json` mis à jour (`?v=20261206-brand-2`).
+- `web/static/dist/sw.js` passé à `cnetp-portail-v8`.
+- `web/static/dist/img/logo-cnetp.png`, `flutter_app/assets/img/logo-cnetp.png` et les icônes Flutter/Android remplacés.
+- Textes alternatifs corrigés dans 22 templates : `alt="Logo CNE-ITP"`.
+- `logo-cne-itp-splash.png` conservé : déjà correct.
 
-**Tests.**
+**Actions restantes.**
 
 - Vérification visuelle des principaux écrans : base, app expert, CTC, pilotage, documents imprimés.
-- Vérification des icônes PWA installées.
-- Vérification Flutter.
-- Test automatique : le fichier principal n'a plus l'empreinte des armoiries RDC.
+- Vérification des icônes PWA installées et de l'application Flutter.
+- Ajouter un test automatique d'empreinte pour empêcher le retour des armoiries RDC.
 
 **Critères d'acceptation.**
 
 - Tous les écrans et supports utilisent le logo CNE-ITP.
 - Les textes alternatifs sont corrects.
 - Le cache du service worker est incrémenté.
+- Le test d'empreinte passe.
 
 ---
 
@@ -548,7 +547,7 @@
 ### Vague 1 — Sécuriser (0 à 3 semaines)
 
 1. A0 — corriger les régressions d'habilitation et de périmètre.
-2. A4 — logo (dès autorisation).
+2. A4 — logo (réalisé).
 3. A1 — affectation + historique.
 4. A2 — référence normative.
 5. A3 — reprise LEGACY.
@@ -658,8 +657,8 @@ Une amélioration est considérée comme terminée lorsque :
 ## 12. Prochaines étapes immédiates
 
 1. **Valider cet audit et ce plan** avec la direction technique et la gouvernance.
-2. **Trancher les décisions** : logo, approbateur d'affectation, format de référence, doctrine de reprise, vente, expert indépendant, intégration 14.
-3. **Lancer la vague 1** : A4 (dès autorisation), A1, A2, A3.
+2. **Trancher les décisions restantes** : approbateur d'affectation, format de référence, doctrine de reprise, vente, expert indépendant, intégration 14. Le logo est déjà corrigé.
+3. **Lancer la vague 1** : A0, A1, A2, A3 (A4 réalisé).
 4. **Créer les tests manquants** avant toute nouvelle fonctionnalité : ISO/ACGT, « mes normes », profil CTC.
 5. **Ne pas committer** `mon_env/`, les secrets, la base de production ni les fichiers d'un autre intervenant.
 6. **Réviser l'audit** après chaque lot et mettre à jour les statuts.
