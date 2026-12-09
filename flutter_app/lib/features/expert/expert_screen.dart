@@ -1118,8 +1118,9 @@ class _ExpertSidebar extends StatelessWidget {
     final names = <String>[];
     for (final doc in documents) {
       final name = doc['updatedBy'] as String?;
-      if (name != null && name.trim().isNotEmpty && !names.contains(name))
+      if (name != null && name.trim().isNotEmpty && !names.contains(name)) {
         names.add(name);
+      }
     }
     return [
       (userName, 'Compte connecté'),
