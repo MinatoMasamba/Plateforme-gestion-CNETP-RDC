@@ -1,11 +1,11 @@
 {% load static %}
 <!-- ═══════════════════════════════════════════════════════════════════
-     BLOC LOGO — Armoiries RDC + barre tricolore + identité CNE-ITP
+     BLOC LOGO — Logo CNE-ITP + barre tricolore + identité CNE-ITP
      Variables attendues : size (px, défaut 44), on_dark (true/false)
 ═══════════════════════════════════════════════════════════════════ -->
 <div class="flex items-center gap-2.5 shrink-0 select-none">
     <div class="rounded-full overflow-hidden shrink-0 border border-[#d4af37] bg-white dark:bg-[#171717]" style="width:{{ size|default:44 }}px;height:{{ size|default:44 }}px;">
-        <img src="{% static 'img/logo-cnetp.png' %}" alt="République Démocratique du Congo"
+        <img src="{% static 'img/logo-cnetp.png' %}" alt="Logo CNE-ITP"
              width="{{ size|default:44 }}" height="{{ size|default:44 }}" class="w-full h-full object-cover">
     </div>
     <div class="w-[3px] h-[30px] flex flex-col rounded-sm overflow-hidden shrink-0">

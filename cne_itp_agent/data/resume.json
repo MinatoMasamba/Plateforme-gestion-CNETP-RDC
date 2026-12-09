@@ -1,0 +1,15 @@
+{
+  "origine": "Copie locale SQLite (aucun accès live), communique n°003 et annexes 1-2",
+  "date_snapshot": "2026-11-02",
+  "date_preparation": "2026-11-06",
+  "experts_non_superadministrateurs": 157,
+  "comptes_experts_superadministrateurs_exclus": 3,
+  "comptes_avec_une_adresse_non_vide": 157,
+  "adresses_uniques": 156,
+  "fiches_a_revoir_pour_anomalie_adresse": 3,
+  "adresses_email_confirmees": 0,
+  "inscriptions_nominatives_dans_les_annexes": 177,
+  "inscriptions_communiques_non_appariees": 36,
+  "inscriptions_ambigues": 5,
+  "note": "Ce dossier ne permet pas de connaître les connexions après le 02/11/2026 ni de confirmer le dépassement de 60 heures."
+}

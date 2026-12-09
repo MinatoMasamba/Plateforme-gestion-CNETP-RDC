@@ -43,8 +43,11 @@
       </p>
 
       <p class="text">
-        Vous êtes désormais reconnu(e) comme membre actif de la Commission et pouvez
-        accéder à l'ensemble des fonctionnalités de la plateforme (web et mobile).
+        Vous êtes désormais reconnu(e) comme membre actif de la Commission. Avant de
+        commencer vos travaux, <strong>merci de mettre à jour votre profil</strong> :
+        identité, coordonnées, spécialités, CV, sous-commission et groupe de travail.
+        Ces informations sont indispensables à la constitution des commissions et à
+        l’organisation de vos activités.
       </p>
 
       <!-- Informations expert -->
@@ -56,10 +59,20 @@
         <p><strong>Statut :</strong> Actif</p>
       </div>
 
-      <!-- Bouton d'accès -->
+      <!-- Bouton de mise à jour du profil -->
       <div class="btn-container">
-        <a href=" https://workalldomain.pythonanywhere.com/se-connecter/" class="btn">Accéder à la plateforme</a>
+        <a href="{{ profile_update_url }}" class="btn">Mettre à jour mon profil</a>
       </div>
+
+      <p class="text" style="font-size:12px;color:#6b7280;">
+        Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :<br>
+        <span style="word-break:break-all;">{{ profile_update_url }}</span>
+      </p>
+
+      <p class="text">
+        Après connexion, vous pourrez également accéder à la plateforme depuis
+        <a href="{{ site_url }}">{{ site_url }}</a>.
+      </p>
 
       <p class="text">
         Pour toute question, le Service de Support Technique reste à votre entière

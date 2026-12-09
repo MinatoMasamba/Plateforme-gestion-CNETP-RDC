@@ -1,0 +1,18 @@
+{% extends "simulation/base.html" %}
+{% block title %}Rejoindre une équipe — Simulation CNE-ITP{% endblock %}
+{% block content %}
+<h1 class="page-title">Rejoindre une équipe</h1>
+<p class="page-sub">Entrez le code à 6 caractères fourni par le facilitateur de la session.</p>
+
+<div class="card" style="max-width:460px">
+  <form method="post" action="{% url 'simulation:join' %}">
+    {% csrf_token %}
+    <label for="join_code" class="muted" style="font-size:13px">Code d'équipe</label>
+    <input id="join_code" class="input" type="text" name="join_code" maxlength="8"
+           placeholder="7KQ2MZ" autocomplete="off" required autofocus
+           style="text-transform:uppercase;letter-spacing:4px;text-align:center;font-weight:700;font-size:20px">
+    <div style="height:14px"></div>
+    <button type="submit" class="btn yellow" style="width:100%">Rejoindre la salle d'attente</button>
+  </form>
+</div>
+{% endblock %}

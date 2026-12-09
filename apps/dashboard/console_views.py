@@ -1,6 +1,6 @@
 """Vues de la console d'administration."""
 import json
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from django.apps import apps
 from django.conf import settings
@@ -283,6 +283,105 @@ def home(request):
             {'label': 'Créer une norme', 'url': reverse('console:model_create', args=['norms', 'norme']), 'icon': 'file-plus'},
             {'label': 'Consulter le journal', 'url': reverse('console:audit'), 'icon': 'history'},
         ],
+    })
+
+
+@console_required
+def downloads(request):
+    """Centre de téléchargement authentifié + statistiques et historique."""
+    AppReleaseFile = apps.get_model('appstore', 'AppReleaseFile')
+    AppDownloadEvent = apps.get_model('appstore', 'AppDownloadEvent')
+    DocumentFile = apps.get_model('documents', 'DocumentFile')
+    DocumentDownloadEvent = apps.get_model('documents', 'DocumentDownloadEvent')
+
+    since = timezone.now() - timedelta(days=30)
+
+    applications = list(
+        AppReleaseFile.objects
+        .select_related('version__application')
+        .exclude(file='')
+        .annotate(download_count=Count('download_events'))
+        .order_by('version__application__name', 'version__version_number', 'platform')
+    )
+    documents = list(
+        DocumentFile.objects
+        .select_related('uploaded_by', 'expert')
+        .annotate(download_count=Count('download_events'))
+        .order_by('-created_at')
+    )
+
+    app_events = AppDownloadEvent.objects.select_related(
+        'user', 'application', 'version', 'release_file',
+    )
+    doc_events = DocumentDownloadEvent.objects.select_related('user', 'document')
+
+    app_total = app_events.count()
+    doc_total = doc_events.count()
+    app_recent = app_events.filter(completed_at__gte=since).count()
+    doc_recent = doc_events.filter(created_at__gte=since).count()
+
+    user_ids = set(
+        app_events.exclude(user__isnull=True).values_list('user_id', flat=True)
+    ) | set(
+        doc_events.exclude(user__isnull=True).values_list('user_id', flat=True)
+    )
+
+    history = []
+    for event in app_events.order_by('-completed_at')[:50]:
+        history.append({
+            'user': event.user,
+            'label': f'{event.application.name} {event.version.version_number}',
+            'kind': 'Application',
+            'ip_address': event.ip_address,
+            'created_at': event.completed_at,
+        })
+    for event in doc_events.order_by('-created_at')[:50]:
+        history.append({
+            'user': event.user,
+            'label': event.document.title,
+            'kind': 'Document',
+            'ip_address': event.ip_address,
+            'created_at': event.created_at,
+        })
+    history.sort(key=lambda item: item['created_at'], reverse=True)
+    history = history[:50]
+
+    top_apps = list(
+        app_events.values('application__name')
+        .annotate(total=Count('id'))
+        .order_by('-total')[:10]
+    )
+
+    stats = [
+        {
+            'label': 'Téléchargements (applications)',
+            'value': app_total,
+            'detail': f'{app_recent} sur 30 jours',
+            'icon': 'smartphone',
+        },
+        {
+            'label': 'Téléchargements (documents)',
+            'value': doc_total,
+            'detail': f'{doc_recent} sur 30 jours',
+            'icon': 'file-down',
+        },
+        {
+            'label': 'Utilisateurs ayant téléchargé',
+            'value': len(user_ids),
+            'detail': 'comptes distincts',
+            'icon': 'users',
+        },
+    ]
+
+    return render(request, 'dashboard/console/downloads.html', {
+        'page_title': 'Téléchargements',
+        'applications': applications,
+        'documents': documents,
+        'application_count': len(applications),
+        'document_count': len(documents),
+        'stats': stats,
+        'history': history,
+        'top_apps': top_apps,
     })
 
 

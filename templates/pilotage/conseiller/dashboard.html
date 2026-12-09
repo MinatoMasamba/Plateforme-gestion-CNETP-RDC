@@ -14,7 +14,7 @@
 <body class="cnetp-premium">
   <div class="republic-line" aria-hidden="true"><span></span><span></span><span></span></div>
   <header class="counselor-topbar">
-    <div class="brand"><img src="{% static 'img/logo-cnetp.png' %}" alt="République démocratique du Congo"><div><small>Comité de pilotage</small><strong>CNE-ITP · Conseiller général</strong></div></div>
+    <div class="brand"><img src="{% static 'img/logo-cnetp.png' %}" alt="Logo CNE-ITP"><div><small>Comité de pilotage</small><strong>CNE-ITP · Conseiller général</strong></div></div>
     <div class="top-actions"><button type="button" id="counselor-menu" class="menu-button" aria-controls="counselor-sidebar" aria-expanded="false">☰ <span>Menu</span></button>{% if request.user.is_superuser %}<a href="{% url 'web:conseiller_spaces' %}">Aperçu · expertise technique</a>{% endif %}<a href="{% url 'web:conseiller_analysis_list' %}">Demandes d’analyse</a>{% include 'pilotage/composants/theme_toggle.html' %}</div>
   </header>
   <div class="counselor-layout">

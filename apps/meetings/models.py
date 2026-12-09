@@ -36,6 +36,11 @@ class Reunion(BaseModel):
     description = models.TextField(blank=True, null=True)
     ctm = models.ForeignKey(CTM, on_delete=models.SET_NULL, null=True, blank=True, related_name='reunions')
     wg = models.ForeignKey(WG, on_delete=models.SET_NULL, null=True, blank=True, related_name='reunions')
+    norme = models.ForeignKey(
+        'norms.Norme', on_delete=models.SET_NULL, null=True, blank=True,
+        related_name='reunions',
+        help_text="Norme soumise au vote de cette réunion (facultatif).",
+    )
     document_reglementaire = models.CharField(max_length=255, blank=True)
     date = models.DateTimeField()
     lieu = models.CharField(max_length=255, blank=True, null=True)

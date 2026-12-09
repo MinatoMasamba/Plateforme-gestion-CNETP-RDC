@@ -1,0 +1,74 @@
+{% extends "simulation/base.html" %}
+{% block title %}Scénarios — Simulation CNE-ITP{% endblock %}
+{% block content %}
+{% include "simulation/animation_ouverture_CNE_ITP.html" %}
+
+<h1 class="page-title">Scénarios d'entraînement</h1>
+<p class="page-sub">Choisissez un exercice, puis entraînez-vous seul ou constituez une équipe.</p>
+
+<div class="two-col">
+  <section>
+    <div class="grid">
+      {% for scenario in scenarios %}
+        <article class="card">
+          <span class="badge {% if scenario.difficulty == 'AVANCE' %}red{% elif scenario.difficulty == 'INTERMEDIAIRE' %}yellow{% endif %}">
+            {{ scenario.get_difficulty_display }}
+          </span>
+          <h3>{{ scenario.title }}</h3>
+          <p>{{ scenario.description|default:"Scénario d'entraînement." }}</p>
+          <p class="muted" style="font-size:13px">
+            {{ scenario.step_count }} étape{{ scenario.step_count|pluralize }} · jusqu'à {{ scenario.max_team_size }} participant{{ scenario.max_team_size|pluralize }}
+          </p>
+          <div class="actions-row">
+            <form method="post" action="{% url 'simulation:start_solo' scenario.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="btn">Démarrer seul</button>
+            </form>
+            <form method="post" action="{% url 'simulation:create_team' scenario.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="btn secondary">Créer une équipe</button>
+            </form>
+          </div>
+        </article>
+      {% empty %}
+        <div class="card">
+          <h3>Aucun scénario disponible</h3>
+          <p>Un facilitateur doit d'abord créer les scénarios d'entraînement.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h3>Rejoindre une équipe</h3>
+      <p>Saisissez le code communiqué par le facilitateur.</p>
+      <form method="post" action="{% url 'simulation:join' %}">
+        {% csrf_token %}
+        <input class="input" type="text" name="join_code" maxlength="8" placeholder="Ex : 7KQ2MZ" autocomplete="off" required style="text-transform:uppercase;letter-spacing:3px;text-align:center;font-weight:700">
+        <div style="height:10px"></div>
+        <button type="submit" class="btn yellow" style="width:100%">Rejoindre</button>
+      </form>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3>Mes dernières sessions</h3>
+      {% if recent_sessions %}
+        <ul class="timeline">
+          {% for s in recent_sessions %}
+            <li>
+              <strong>{{ s.scenario.title }}</strong><br>
+              <span class="muted">{{ s.get_mode_display }} · {{ s.get_status_display }} · {{ s.created_at|date:"d/m/Y H:i" }}</span><br>
+              <a href="{% if s.status == 'LOBBY' %}{% url 'simulation:lobby' s.pk %}{% else %}{% url 'simulation:play' s.pk %}{% endif %}">Ouvrir</a>
+            </li>
+          {% endfor %}
+        </ul>
+        <div style="height:12px"></div>
+        <a class="btn secondary small" href="{% url 'simulation:history' %}">Tout l'historique</a>
+      {% else %}
+        <p class="muted">Aucune session pour le moment.</p>
+      {% endif %}
+    </div>
+  </aside>
+</div>
+{% endblock %}

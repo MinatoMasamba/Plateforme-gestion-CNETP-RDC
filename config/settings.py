@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'apps.gemini_drafts.apps.GeminiDraftsConfig',
     'apps.reporting.apps.ReportingConfig',
     'apps.appstore.apps.AppstoreConfig',
+    'apps.simulation.apps.SimulationConfig',
 ]
 
 MIDDLEWARE = [

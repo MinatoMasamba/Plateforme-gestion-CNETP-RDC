@@ -108,11 +108,13 @@ class ReunionBasicSerializer(MeetingJoinAvailabilityMixin, serializers.ModelSeri
     presences_count = serializers.SerializerMethodField()
     ctm_name = serializers.CharField(source='ctm.name', read_only=True)
     wg_name = serializers.CharField(source='wg.name', read_only=True)
+    norme_reference = serializers.CharField(source='norme.reference_number', read_only=True)
 
     class Meta:
         model = Reunion
         fields = [
             'id', 'type', 'titre', 'description', 'ctm', 'ctm_name', 'wg', 'wg_name',
+            'norme', 'norme_reference',
             'document_reglementaire', 'date', 'lieu', 'lien_reunion_virtuelle',
             'mode', 'room_name', 'ouverture_salle', 'cloture_salle',
             'enregistrement_actif', 'consentement_enregistrement',
@@ -151,6 +153,7 @@ class ReunionDetailSerializer(MeetingJoinAvailabilityMixin, serializers.ModelSer
         }
     ctm_name = serializers.CharField(source='ctm.name', read_only=True)
     wg_name = serializers.CharField(source='wg.name', read_only=True)
+    norme_reference = serializers.CharField(source='norme.reference_number', read_only=True)
     organisateur_name = serializers.CharField(
         source='organisateur.user.get_full_name',
         read_only=True
@@ -160,6 +163,7 @@ class ReunionDetailSerializer(MeetingJoinAvailabilityMixin, serializers.ModelSer
         model = Reunion
         fields = [
             'id', 'type', 'titre', 'description', 'ctm', 'ctm_name', 'wg', 'wg_name',
+            'norme', 'norme_reference',
             'document_reglementaire', 'date', 'lieu',
             'lien_reunion_virtuelle', 'mode', 'room_name', 'ouverture_salle',
             'cloture_salle', 'enregistrement_actif', 'consentement_enregistrement',
@@ -181,7 +185,7 @@ class ReunionCreateUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Reunion
         fields = [
-            'type', 'titre', 'description', 'ctm', 'wg', 'document_reglementaire', 'date', 'lieu',
+            'type', 'titre', 'description', 'ctm', 'wg', 'norme', 'document_reglementaire', 'date', 'lieu',
             'lien_reunion_virtuelle', 'mode', 'enregistrement_actif', 'consentement_enregistrement',
             'ordre_jour', 'commencer_maintenant',
         ]

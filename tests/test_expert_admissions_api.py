@@ -94,3 +94,27 @@ def test_leader_rejection_records_reason(expert_factory, user_factory, ctm_facto
     assert candidate.status == 'REJECTED'
     assert candidate.rejection_reason == 'Dossier incomplet'
     assert candidate.rejected_by_id == leader.pk
+
+
+def test_admission_emails_profile_update_link(expert_factory, user_factory, ctm_factory, wg_factory, monkeypatch):
+    from django.core import mail
+    from apps.mobileapp.models import ActivationToken
+
+    leader = expert_factory()
+    ctm = ctm_factory(scientific_president=leader)
+    wg = wg_factory(ctm=ctm)
+    candidate = _pending(expert_factory, user_factory, ctm)
+    monkeypatch.setattr(ActivationToken, 'create_for_expert', lambda expert: None)
+    mail.outbox = []
+
+    response = _client(leader).post(
+        f'{BASE}{candidate.pk}/admit-to-ctm/',
+        {'ctm_id': ctm.pk, 'wg_id': wg.pk},
+        format='json',
+    )
+    assert response.status_code == 200
+
+    messages = [m for m in mail.outbox if candidate.user.email in m.to]
+    assert messages
+    assert 'mise-a-jour-profil/formulaire' in messages[0].body
+    assert 'mettez à jour votre profil' in messages[0].subject.lower()

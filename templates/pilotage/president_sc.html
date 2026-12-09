@@ -15,7 +15,7 @@
   <div class="shell">
     <header class="plan-header">
       <div class="header-main">
-        <div class="brand"><img src="{% static 'img/logo-cnetp.png' %}" alt="" class="president-logo"><span class="president-flag" aria-hidden="true"></span><span class="president-brand-text"><b>CNE-ITP</b><small>{% if observer %}Observation des sous-commissions{% else %}Suivi des normes de ma SC{% endif %}</small></span></div>
+        <div class="brand"><img src="{% static 'img/logo-cnetp.png' %}" alt="Logo CNE-ITP" class="president-logo"><span class="president-flag" aria-hidden="true"></span><span class="president-brand-text"><b>CNE-ITP</b><small>{% if observer %}Observation des sous-commissions{% else %}Suivi des normes de ma SC{% endif %}</small></span></div>
         <div class="header-commission"><b>{{ selected.code }} — {{ selected.name }}</b><span>Commission nationale d’élaboration des normes ITP</span></div>
       </div>
       <div class="header-right"><button type="button" id="theme-toggle" aria-label="Changer le thème" aria-pressed="false">Thème clair</button><span class="header-separator">|</span><a href="{% if observer %}{% url 'web:conseiller_dashboard' %}{% else %}{% url 'web:app' %}{% endif %}">{% if observer %}Retour au conseiller{% else %}Espace de travail{% endif %}</a></div>

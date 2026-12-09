@@ -1,0 +1,44 @@
+{% extends "simulation/base.html" %}
+{% block title %}Mon historique — Simulation CNE-ITP{% endblock %}
+{% block content %}
+<h1 class="page-title">Mon historique d'entraînement</h1>
+<p class="page-sub">Toutes vos sessions de simulation, seules ou en équipe.</p>
+
+<div class="card">
+  {% if sessions %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Scénario</th>
+          <th>Mode</th>
+          <th>Statut</th>
+          <th>Progression</th>
+          <th>Date</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in sessions %}
+          <tr>
+            <td>{{ s.scenario.title }}</td>
+            <td>{{ s.get_mode_display }}</td>
+            <td>
+              <span class="badge {% if s.status == 'COMPLETED' %}green{% elif s.status == 'RUNNING' %}yellow{% elif s.status == 'ABANDONED' %}red{% endif %}">
+                {{ s.get_status_display }}
+              </span>
+            </td>
+            <td>{{ s.current_step }}/{{ s.step_count }}</td>
+            <td class="muted">{{ s.created_at|date:"d/m/Y H:i" }}</td>
+            <td>
+              <a class="btn small secondary" href="{% if s.status == 'LOBBY' %}{% url 'simulation:lobby' s.pk %}{% else %}{% url 'simulation:play' s.pk %}{% endif %}">Ouvrir</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">Vous n'avez encore aucune session. Choisissez un scénario pour commencer.</p>
+    <a class="btn" href="{% url 'simulation:home' %}">Voir les scénarios</a>
+  {% endif %}
+</div>
+{% endblock %}

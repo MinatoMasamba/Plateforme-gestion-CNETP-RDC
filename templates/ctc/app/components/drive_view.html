@@ -97,7 +97,7 @@
         files: [
             {% for item in ctms_list %}
             {% for norme in item.ctm.normes.all|slice:":3" %}
-            { id: {{ forloop.parentloop.counter }}{{ forloop.counter }}, name: '{{ norme.reference_number|escapejs }}_{{ norme.title|escapejs }}.pdf', type: 'pdf', size: '1.2 MB', date: '{{ norme.created_at|date:"Y-m-d" }}', folder: 'CTM {{ item.ctm.number }} — {{ item.ctm.name|escapejs }}' },
+            { id: {{ norme.id }}, normeId: {{ norme.id }}, name: '{{ norme.reference_number|escapejs }}_{{ norme.title|escapejs }}.pdf', type: 'pdf', size: '1.2 MB', date: '{{ norme.created_at|date:"Y-m-d" }}', folder: 'CTM {{ item.ctm.number }} — {{ item.ctm.name|escapejs }}', url: '/api/v1/norms/{{ norme.id }}/pdf/' },
             {% endfor %}
             {% endfor %}
         ]
@@ -211,7 +211,7 @@
                 <td class="px-6 py-3 text-slate-500 dark:text-slate-400 text-xs hidden lg:table-cell">${file.date}</td>
                 <td class="px-6 py-3 text-slate-500 dark:text-slate-400 text-xs font-mono hidden lg:table-cell">${file.size}</td>
                 <td class="px-3 sm:px-4 py-2.5 sm:py-3 text-right">
-                    <button onclick="event.stopPropagation(); alert('Options complémentaires de fichier: #' + ${file.id})" class="p-1 rounded-lg opacity-100 sm:opacity-0 group-hover:opacity-100 text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-white/5 dark:hover:text-white transition cursor-pointer">
+                    <button onclick="event.stopPropagation(); downloadDriveFile(${file.id})" title="Télécharger" class="p-1 rounded-lg opacity-100 sm:opacity-0 group-hover:opacity-100 text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-white/5 dark:hover:text-white transition cursor-pointer">
                         <i data-lucide="more-vertical" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                     </button>
                 </td>
@@ -329,8 +329,36 @@
         }
     }
 
+    function triggerDriveDownload(file) {
+        if (!file || !file.url) return false;
+        const link = document.createElement('a');
+        link.href = file.url;
+        link.download = file.name;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        return true;
+    }
+
+    function downloadDriveFile(fileId) {
+        const file = driveState.files.find((item) => item.id === fileId);
+        if (!triggerDriveDownload(file)) {
+            if (window.showAppToast) window.showAppToast('Fichier non téléchargeable.', 'warning');
+            return;
+        }
+        if (window.showAppToast) window.showAppToast(`Téléchargement de ${file.name}.`);
+    }
+
     function executeDownload() {
-        alert(`Téléchargement de ${driveState.selectedFiles.length} fichier(s) en cours...`);
+        const files = driveState.files.filter((file) => driveState.selectedFiles.includes(file.id));
+        const started = files.filter(triggerDriveDownload).length;
+        if (started) {
+            if (window.showAppToast) window.showAppToast(`${started} fichier(s) en téléchargement.`);
+        } else if (window.showAppToast) {
+            window.showAppToast('Aucun fichier téléchargeable sélectionné.', 'warning');
+        }
         driveState.selectedFiles = [];
         renderDriveView();
     }

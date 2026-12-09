@@ -8,6 +8,7 @@ app_name = 'console'
 urlpatterns = [
     path('conferences/', conferences, name='conferences'),
     path('', views.home, name='home'),
+    path('telechargements/', views.downloads, name='downloads'),
     path('modeles/', views.models_index, name='models'),
     path(
         'modeles/<str:app_label>/<str:model_name>/creer/',

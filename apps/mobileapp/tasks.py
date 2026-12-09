@@ -3,6 +3,7 @@ from django.utils import timezone
 from django.core.mail import send_mail
 from django.template.loader import render_to_string
 from django.conf import settings
+from django.urls import reverse
 import logging
 import os
 import json
@@ -320,11 +321,14 @@ def send_expert_acceptance_email(self, expert_id):
 
         expert = Expert.objects.select_related('user', 'structure', 'ctm').get(id=expert_id)
         user = expert.user
+        site_url = settings.SITE_URL.rstrip('/')
+        profile_update_url = f"{site_url}{reverse('web:expert_profile_update')}"
 
         context = {
             'expert': expert,
             'user': user,
-            'site_url': getattr(settings, 'SITE_URL', 'http://localhost:8000'),
+            'site_url': site_url,
+            'profile_update_url': profile_update_url,
         }
 
         try:
@@ -334,15 +338,20 @@ def send_expert_acceptance_email(self, expert_id):
                 f"<h2>Félicitations {user.get_full_name()}</h2>"
                 f"<p>Votre inscription au CNETP a été validée. Vous êtes désormais "
                 f"un membre actif de la Commission.</p>"
+                f"<p>Merci de mettre à jour votre profil : "
+                f"<a href=\"{profile_update_url}\">{profile_update_url}</a></p>"
             )
 
         send_mail(
-            subject='[CNETP] Votre inscription a été validée',
+            subject='[CNETP] Votre inscription a été validée — mettez à jour votre profil',
             message=(
                 f"Bonjour {user.get_full_name()},\n\n"
                 f"Nous avons le plaisir de vous informer que votre inscription au "
                 f"CNETP a été validée. Vous êtes désormais un membre actif de la "
-                f"Commission et pouvez accéder à la plateforme.\n"
+                f"Commission.\n\n"
+                f"Merci de mettre à jour votre profil (identité, contacts, "
+                f"spécialités, CV, sous-commission et groupe de travail) :\n"
+                f"{profile_update_url}\n"
             ),
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[user.email],

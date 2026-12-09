@@ -19,6 +19,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter, OrderingFilter
 
 from apps.norms.models import Norme, NormeVersion, ChangementVersion, NormeVote, NormeComment
+from apps.norms.notifications import notify_working_group_norm_event
 from apps.norms.diff_utils import build_inline_diff_segments
 from apps.experts.models import Expert
 from .serializers import (
@@ -134,10 +135,15 @@ class NormeViewSet(viewsets.ModelViewSet):
                     reference_number = candidate
                     break
         
-        serializer.save(
+        norme = serializer.save(
             created_by=self.request.user, 
             updated_by=self.request.user,
             reference_number=reference_number
+        )
+        notify_working_group_norm_event(
+            norme,
+            event='created',
+            actor=self.request.user,
         )
 
     def perform_update(self, serializer):
@@ -358,6 +364,16 @@ class NormeViewSet(viewsets.ModelViewSet):
         )
         serializer.is_valid(raise_exception=True)
         version = serializer.save()
+
+        # La version initiale est déjà couverte par l'email de création de la
+        # norme : seules les versions suivantes déclenchent un nouvel envoi.
+        if version.version_number > 1:
+            notify_working_group_norm_event(
+                norme,
+                event='version',
+                version=version,
+                actor=request.user,
+            )
 
         return Response(
             NormeVersionSerializer(version).data,

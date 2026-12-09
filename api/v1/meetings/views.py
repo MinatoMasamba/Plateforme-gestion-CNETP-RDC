@@ -29,6 +29,7 @@ from apps.meetings.services.participants import (
 from apps.meetings.services.presence import (
     apply_presence_at_close, presence_seconds_for_expert, real_duration_seconds,
 )
+from apps.meetings.services.votes import apply_reunion_votes_to_norme
 from ..permissions import (
     IsExpert, IsCTCCoordinator, IsMeetingOrganizerOrCTC,
     IsReunionManager, IsInvitedToReunion, IsReunionParticipantOrManager,
@@ -241,6 +242,8 @@ class ReunionViewSet(viewsets.ModelViewSet):
         )
         serializer.is_valid(raise_exception=True)
         serializer.save()
+        if serializer.validated_data.get('status') == 'COMPLETED':
+            apply_reunion_votes_to_norme(reunion)
         if (
             serializer.validated_data.get('status') in ('IN_PROGRESS', 'PLANNED')
             and reunion.cloture_salle
@@ -449,6 +452,7 @@ class ReunionViewSet(viewsets.ModelViewSet):
             reunion.save(update_fields=['cloture_salle', 'status', 'updated_at'])
             if reunion.mode == 'SALLE':
                 apply_presence_at_close(reunion)
+            apply_reunion_votes_to_norme(reunion)
         return self.generate_pv(request, pk=pk)
 
     @action(detail=True, methods=['post'], permission_classes=[IsCTCCoordinator])
@@ -722,6 +726,7 @@ Généré le: {timezone.now().strftime('%Y-%m-%d %H:%M:%S')}
                 update_fields.append('status')
             reunion.save(update_fields=update_fields)
             apply_presence_at_close(reunion)
+            apply_reunion_votes_to_norme(reunion)
         return Response(ReunionDetailSerializer(reunion).data)
 
     @action(detail=True, methods=['get'])
@@ -920,3 +925,15 @@ class ProcessusVerbauxViewSet(MeetingScopedRecords, viewsets.ReadOnlyModelViewSe
                 {'detail': 'L\'utilisateur n\'est pas un expert.'},
                 status=status.HTTP_403_FORBIDDEN
             )
+
+    @action(detail=True, methods=['get'])
+    def pdf(self, request, pk=None):
+        """Télécharger le PDF officiel du procès-verbal."""
+        pv = self.get_object()
+        from ..pdf_utils import generate_pv_pdf
+
+        pdf_bytes = generate_pv_pdf(pv)
+        response = HttpResponse(pdf_bytes, content_type='application/pdf')
+        response['Content-Disposition'] = f'inline; filename="PV-{pv.pk}.pdf"'
+        response['Cache-Control'] = 'private, no-store'
+        return response

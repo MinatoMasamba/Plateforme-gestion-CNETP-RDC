@@ -7,6 +7,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter, OrderingFilter
 
 from apps.documents.models import DocumentFile
+from apps.documents.services import visible_documents_for
 from .serializers import DocumentFileSerializer
 
 
@@ -21,6 +22,9 @@ class DocumentFileViewSet(viewsets.ModelViewSet):
     search_fields = ['title', 'description', 'expert__user__first_name', 'expert__user__last_name']
     ordering_fields = ['created_at']
     ordering = ['-created_at']
+
+    def get_queryset(self):
+        return visible_documents_for(self.request.user)
 
     def perform_create(self, serializer):
         """Associer l'utilisateur courant et son profil expert le cas échéant."""
