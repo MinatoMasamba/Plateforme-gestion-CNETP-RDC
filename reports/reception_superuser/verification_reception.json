@@ -1,0 +1,40 @@
+{
+  "live_read_only": false,
+  "username": "superuser",
+  "user_id": 162,
+  "role": "assistant_executif",
+  "post": "ST-V3-06",
+  "is_superuser": true,
+  "cases": [
+    {
+      "format": "desktop",
+      "process_id": 2,
+      "errors": [],
+      "receive_http": 200,
+      "receipt_text": "Réception enregistrée le 31/10/2026 à 10:08 par Eddy Masamba mpaka-yoka.",
+      "duplicate_http": 400,
+      "overflow": false,
+      "received_by_id": 156,
+      "received_at": "2026-10-31T09:08:52.323374+00:00",
+      "unchanged_stage": "RECEPTION",
+      "audit_count": 1,
+      "index_http": 403,
+      "validate_intake_http": 403
+    },
+    {
+      "format": "mobile",
+      "process_id": 3,
+      "errors": [],
+      "receive_http": 200,
+      "receipt_text": "Réception enregistrée le 31/10/2026 à 10:09 par Eddy Masamba mpaka-yoka.",
+      "duplicate_http": 400,
+      "overflow": false,
+      "received_by_id": 156,
+      "received_at": "2026-10-31T09:09:12.993213+00:00",
+      "unchanged_stage": "RECEPTION",
+      "audit_count": 1,
+      "index_http": 403,
+      "validate_intake_http": 403
+    }
+  ]
+}

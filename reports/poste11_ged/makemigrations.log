@@ -1,0 +1,7 @@
+Migrations for 'governance':
+  apps/governance/migrations/0045_st_ged.py
+    + Create model STGEDAnomaly
+    + Create model STGEDCode
+    + Create model STGEDFile
+    + Create model STGEDIndexation
+    + Create model STGEDConfirmation

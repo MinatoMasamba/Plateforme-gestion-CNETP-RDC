@@ -1,0 +1,784 @@
+# Référentiel des rapports professionnels CNE-ITP
+
+Organisation par poste, destinataire, données nécessaires, documents justificatifs et circuit de validation · 28 octobre 2026
+
+Après examen des rapports transmis, de la structure du Secrétariat technique et des interfaces CTC, je propose d'organiser le reporting de la CNE-ITP en trois niveaux distincts :
+
+1. Rapports opérationnels : produits par les agents, experts, sous-commissions et responsables de pôles, sur leurs travaux effectivement réalisés.
+2. Rapports de coordination : consolidés par le Secrétariat technique, concernant une norme, plusieurs normes, les ressources, les performances et les difficultés.
+3. Rapports institutionnels : destinés au Comité de pilotage ou au Cabinet du Ministre des ITP, pour présenter les résultats, besoins, risques et décisions à prendre.
+
+Ce classement doit éviter un problème fréquent : envoyer au Ministre un rapport rempli de détails techniques, mais incapable de répondre à trois questions simples : qu'est-ce qui a été réalisé, qu'est-ce qui bloque et quelle décision ou quel financement faut-il autoriser ?
+
+## 1. Les données dont nous disposons déjà
+
+# 149
+
+Experts enregistrés
+
+Base arrêtée au 22/10/2026
+
+# 52
+
+Experts connectés
+
+Au moins une connexion
+
+# 47
+
+Profils mis à jour
+
+Selon la définition du rapport
+
+# 1
+
+Édition par un expert
+
+Hors comptes administrateurs
+
+Chiffres du rapport d'activité du 22 octobre, et non statistiques actualisées au 28 octobre.&#x20;
+
+Rapport_activite_experts_CNE-ITP_Ecosys_RDC.docx
+
+Le rapport d'activité fournit déjà une base particulièrement utile : les structures d'origine, nouvelles affectations, connexions, durées d'activité, éditions de normes et notifications. Il distingue également l'activité effective de la simple présence sur la plateforme.&#x20;
+
+Rapport_activite_experts_CNE-ITP_Ecosys_RDC.docx
+
+
+
+Autres points à conserver dans les prochains rapports :
+
+- Le rapport adopté du 15 octobre décrit 22 postes au COPIL et 24 au Secrétariat technique, avec cinq pôles institutionnels.&#x20;
+
+  RAPPORT DES RAVAUX DE RÉORGANISATION DE LA CNE-ITP 15-10-2026 VERSION ADOPTEE.docx
+
+- Ce même document utilise une base de 143 fiches d'experts, tandis que le rapport du 22 octobre en utilise 149. Ce sont deux états documentaires distincts, à rapprocher avant d'interpréter l'écart.&#x20;
+
+  RAPPORT DES RAVAUX DE RÉORGANISATION DE LA CNE-ITP 15-10-2026 VERSION ADOPTEE.docx
+
+- Les rapports ne doivent pas assimiler une édition à une norme achevée, une connexion à du travail productif, ni une affectation proposée à une nomination officiellement confirmée.
+
+La suite classe chaque rapport selon son responsable de préparation, son destinataire et les données nécessaires pour le remplir.
+
+## 2. Classement des rapports par poste
+
+Je prends ici les 24 postes de la matrice institutionnelle, et non les 19 sous-rôles informatiques. Les intitulés des collaborateurs non officiellement désignés restent des fonctions de travail proposées.
+
+### A. Coordination centrale : 4 postes
+
+| Poste                                        | Rapport dont il assure la préparation ou la consolidation                                                                             | Données indispensables                                                                                                  | Destinataire proposé                                              |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 1. Coordonnateur principal                   | Rapport général mensuel CTC, rapport de transmission d'une norme, rapport trimestriel d'avancement, rapport de besoins et d'arbitrage | Dossiers par étape, examens clôturés, retards, instructions, effectifs mobilisés, besoins validés, décisions en attente | COPIL ; Cabinet du Ministre par le circuit institutionnel         |
+| 2. Coordonnateur adjoint                     | Rapport de contrôle de l'exécution, rapport des dossiers bloqués, rapport des échéances et des corrections                            | Référence de chaque dossier, responsable, date d'entrée, étape, retard, motif, prochaine action, date cible             | Coordonnateur principal                                           |
+| 3. Assistant exécutif SG-ITP                 | Rapport de réception des normes, registre des demandes opérationnelles, rapport des transmissions internes                            | Dossier reçu, origine, émetteur, date, pièces reçues, décision de réception, destinataire suivant                       | Coordonnateur et services concernés                               |
+| 4. Assistant exécutif SG à la Reconstruction | Rapport de liaison administrative et de suivi des dossiers transmis par sa structure                                                  | Correspondances, dossiers concernés, dates, demandes, réponses, pièces et décisions                                     | Coordination centrale ; SG à la Reconstruction selon autorisation |
+
+Exemple concret : pour ARS 1:1986, l'Assistant Exécutif relève sa réception, l'Adjoint contrôle son état d'indexation et le Coordonnateur décide de son introduction dans le circuit. Le rapport du Coordonnateur ne doit pas effacer les observations faites par les agents.
+
+### B. Pôle 1 : Analyse documentaire
+
+| Poste                                 | Rapport à produire                                                                                    | Données à retrouver                                                                                                | Destinataire          |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------- |
+| 5. Responsable du Pôle 1              | Rapport de conformité documentaire d'une norme et rapport consolidé des anomalies de plusieurs normes | Nombre de dossiers contrôlés, références, anomalies critiques ou majeures, versions manquantes, corrections reçues | Coordonnateur         |
+| 6. Agent de contrôle documentaire     | Fiche de vérification de recevabilité et rapport des non-conformités                                  | Code NCD/ARS, titre, origine, annexes, références normatives, gabarit, pièces absentes, observations               | Responsable du Pôle 1 |
+| 7. Agent de gestion des versions      | Rapport de versions, modifications et état documentaire                                               | Version précédente et actuelle, auteur, date, changements, justificatif, état de validation, version de référence  | Responsable du Pôle 1 |
+| 8. Agent d'archivage et de classement | Rapport d'inventaire et de traçabilité documentaire                                                   | Emplacement Drive, dossier, nom du fichier, édition, statut, documents remplacés, pièces archivables               | Responsable du Pôle 1 |
+
+Exemple : NCD 602, accessibilité des bâtiments publics.
+
+L'Agent de contrôle vérifie la présence de la norme et de ses annexes. L'Agent des versions identifie les différences entre deux éditions. L'Agent d'archivage contrôle leur classement. Le Responsable produit un seul rapport de conformité, qui précise exactement quelles corrections restent nécessaires.
+
+Ce rapport ne vaut pas validation juridique ou scientifique : les avis spécialisés doivent venir des experts habilités.
+
+### C. Pôle 2 : Appui technique et formation
+
+| Poste                               | Rapport à produire                                                                                   | Données à retrouver                                                                                                 | Destinataire          |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| 9. Responsable du Pôle 2            | Rapport d'exploitation technique et de formation, rapport des besoins de fonctionnement informatique | Disponibilité des services, formations réalisées, incidents, besoins matériels, licences, coûts justifiés           | Coordonnateur         |
+| 10. Formateur fonctionnel           | Rapport individuel et collectif de formation, rapport d'évaluation des compétences                   | Participants, postes, modules, dates, présences, exercices, scores, difficultés, acquis                             | Responsable du Pôle 2 |
+| 11. Agent d'assistance utilisateurs | Rapport d'incidents et d'assistance                                                                  | Numéro d'incident, module, heure, message d'erreur, diagnostic, correction, état de résolution                      | Responsable du Pôle 2 |
+| 12. Agent d'exploitation technique  | Rapport de sauvegarde, restauration, disponibilité et sécurité technique                             | Instance, dates de sauvegarde, résultats, contrôles d'intégrité, journaux, incidents, vérifications de restauration | Responsable du Pôle 2 |
+
+Exemple concret : sur 24 participants attendus à une formation, le Formateur doit communiquer le nombre réellement présent, les profils formés, les exercices réussis et les participants nécessitant un accompagnement. Les chiffres doivent provenir des feuilles de présence et des grilles d'évaluation, pas d'une estimation.
+
+Le Responsable du Pôle 2 consolide ces données avec l'état de l'environnement technique pour produire un rapport de préparation à la mise en service.
+
+### D. Pôle 3 : Logistique et communication
+
+| Poste                            | Rapport à produire                                                                   | Données à retrouver                                                                                       | Destinataire                                          |
+| -------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| 13. Responsable du Pôle 3        | Rapport des besoins logistiques, plan de mobilisation et rapport de moyens par étape | Sessions prévues, participants, salles, équipements, déplacements, besoins non couverts, coûts estimés    | Coordonnateur, avec contribution au dossier financier |
+| 14. Agent de logistique          | État des équipements, inventaire et rapport de dépenses logistiques justifiées       | Matériel existant, quantité requise, état, devis, livraisons, factures, preuves de service fait           | Responsable du Pôle 3                                 |
+| 15. Agent de communication       | Rapport de communication aux experts et partenaires                                  | Campagnes, groupes ciblés, destinataires, messages, dates, canaux, statuts d'envoi et accusés vérifiables | Responsable du Pôle 3                                 |
+| 16. Agent de suivi des activités | Rapport de présence, participation et organisation des séances                       | Dates, objectifs, convocations, présence effective, décisions, actions attribuées, échéances              | Responsable du Pôle 3                                 |
+
+Exemple concret : organiser une séance de revue de NCD 101 avec les experts techniques.
+
+L'Agent de logistique identifie les équipements et fournit les devis. L'Agent de suivi établit le nombre de participants attendus. L'Agent de communication prépare les notifications. Le Responsable consolide les besoins en un seul dossier.
+
+Les dépenses à demander doivent correspondre à des activités identifiées : une séance, une mission, une impression, une intervention technique ou une formation.
+
+### E. Pôle 4 : Relations extérieures et ARM
+
+| Poste                                      | Rapport à produire                                                   | Données à retrouver                                                                                             | Destinataire          |
+| ------------------------------------------ | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------- |
+| 17. Responsable du Pôle 4                  | Rapport des consultations institutionnelles et relations extérieures | Organismes consultés, objets, réponses, contributions, décisions requises                                       | Coordonnateur         |
+| 18. Chargé des relations institutionnelles | Rapport de correspondances et demandes adressées aux institutions    | Institution, référence du courrier, date, objet, pièces, réponse, relance, échéance                             | Responsable du Pôle 4 |
+| 19. Chargé des partenariats                | Rapport des contributions et besoins de partenariat                  | Partenaire, domaine, contribution proposée, convention, coût ou valeur déclarée, conditions, état d'approbation | Responsable du Pôle 4 |
+| 20. Chargé du suivi des dossiers ARM       | État de suivi des dossiers relevant du périmètre ARM                 | Référence, origine, pièces, étapes, observations, décisions en attente                                          | Responsable du Pôle 4 |
+
+Le sens exact d'ARM et les responsabilités du poste 20 ne sont pas encore confirmés dans les documents étudiés. Il serait donc prématuré de lui attribuer des pouvoirs de validation.
+
+Exemple concret : NCD 501, directives relatives aux EIES. Le Pôle 4 peut produire un rapport sur les institutions et partenaires consultés, les contributions reçues et les réponses attendues.
+
+La consultation industrielle formelle de la CTC, en revanche, relève du profil informatique habilité `liaison_fec`, qui ne doit pas être attribué automatiquement à un poste du Pôle 4 sans validation.
+
+### F. Pôle 5 : Coordination des sous-commissions
+
+| Poste                                      | Rapport à produire                                                           | Données à retrouver                                                                             | Destinataire          |
+| ------------------------------------------ | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------- |
+| 21. Responsable du Pôle 5                  | Rapport consolidé des sept sous-commissions, tableau d'avancement des normes | SC, tomes, groupes, projets, responsables, jalons, retards, livrables et difficultés            | Coordonnateur         |
+| 22. Agent de suivi des sous-commissions    | Rapport individuel par sous-commission                                       | Bureau confirmé, membres, effectifs, normes affectées, réunions, décisions, mandats vacants     | Responsable du Pôle 5 |
+| 23. Agent de suivi des groupes de travail  | Rapport de production par GT                                                 | Groupe, animateur, experts, norme confiée, tâches, dates, versions, observations, livrables     | Responsable du Pôle 5 |
+| 24. Agent de consolidation et de reporting | Rapport global multi-normes, tableau comparatif, synthèse périodique         | Ensemble des dossiers, dates, étapes, responsables, statuts, réalisations, anomalies, échéances | Responsable du Pôle 5 |
+
+Exemple concret : un rapport sur les normes NCD 101, 102 et 103, associées au domaine des infrastructures de transport dans le catalogue visible sur Drive.
+
+L'Agent de suivi des GT collecte les livrables de chaque groupe. L'Agent des sous-commissions vérifie la responsabilité institutionnelle confirmée. L'Agent de consolidation rapproche les états individuels pour préparer un rapport unique.
+
+Attention : le classement des dossiers Drive n'établit pas, à lui seul, leur affectation définitive dans Phoenix.
+
+## 3. Les rapports spécialisés des sous-rôles CTC
+
+La matrice des 24 postes ne couvre pas explicitement toutes les fonctions d'examen présentes dans le logiciel. Il faut donc prévoir les rapports spécialisés suivants, sans les attribuer artificiellement à un poste institutionnel.
+
+| Sous-rôle CTC              | Rapport spécialisé                             | Données nécessaires                                                                                        |
+| -------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `veille_sg`, `veille_acgt` | Rapport de veille et conformité internationale | Référentiel source, édition, clauses comparées, divergence, proposition d'harmonisation, décision de revue |
+| `expert_juridique`         | Rapport de contrôle de légistique              | Articles examinés, fondements juridiques, formulations contestées, observations, corrections, validation   |
+| `sauvegardes_ci`           | Rapport d'examen environnemental               | Impacts, mesures proposées, pièces justificatives, risques, avis et statut d'examen                        |
+| `economiste_foner`         | Rapport économique d'une norme                 | Hypothèses, coûts d'application, avantages attendus, acteurs concernés, réserves                           |
+| `planification_recons`     | Rapport méthodologique et chronogramme         | Tâches, dépendances, jalons, délais, responsables, retards, avis                                           |
+| `scientifique_inbtp`       | Rapport de vérification scientifique           | Méthodes, hypothèses, essais, résultats, incohérences, justification des corrections                       |
+| `responsable_enquetes`     | Rapport d'enquête publique                     | Période, contributions, auteurs selon droits, thèmes, réponses, amendements, preuves                       |
+| `liaison_fec`              | Rapport de consultation industrielle           | Projet soumis, organismes consultés, observations, faisabilité, conclusion motivée                         |
+| `sig_beau`, `sig_ovd`      | Rapport géospatial                             | Cartes, sources, échelles, systèmes de coordonnées, versions et anomalies                                  |
+| `gaf`                      | Rapport d'exécution budgétaire                 | Crédits confirmés, engagements, liquidations, paiements, justificatifs, écarts                             |
+
+La règle importante est la suivante : le rédacteur d'un rapport n'est pas nécessairement l'autorité qui approuve les opérations décrites. Cette séparation doit rester visible dans tous les documents.
+
+## 4. À qui les rapports doivent-ils être envoyés ?
+
+Il faut distinguer le producteur, le contrôleur, le signataire et le destinataire.
+
+Circuit de transmission recommandé
+
+Agents et experts
+
+Constats, observations, pièces et résultats techniques
+
+Responsables de pôles / Présidents de SC
+
+Vérification, consolidation et validation dans leur périmètre
+
+Coordination du Secrétariat technique
+
+Contrôle transversal, arbitrage opérationnel, préparation de transmission
+
+COPIL
+
+Orientations, décisions, validation relevant de son mandat
+
+Cabinet du Ministre ITP
+
+Information institutionnelle, décisions ou moyens relevant de l'autorité compétente
+
+Schéma de reporting proposé. Il ne remplace pas le circuit de correspondance officiellement approuvé.
+
+### Les quatre catégories de destinataires
+
+| Destinataire                    | Rapports à lui remettre                                                                                                                  | Ce qu'il doit trouver                                                                                       |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Experts / GT / Sous-commissions | Fiche d'assignation, observations techniques, retour de conformité, demande de correction, état des versions                             | Travail précis à effectuer, norme concernée, article à corriger, preuve demandée, échéance                  |
+| Coordonnateur CTC               | Rapport individuel d'une norme, consolidation multi-normes, rapports des cinq pôles, incidents, finances et besoins                      | Réalisations, état des dossiers, blocages, responsables, ressources et décisions opérationnelles            |
+| Comité de pilotage              | Rapport d'avancement global, dossier soumis au Pilotage, arbitrage, programme de production, propositions de ressources                  | Normes prêtes à examiner, priorités, écarts, alternatives, décisions sollicitées et preuves                 |
+| Cabinet du Ministre ITP         | Rapport institutionnel, rapport d'étape, état d'exécution, demande de financement, rapport de réception/transfert, dossier réglementaire | Résultats consolidés, intérêt institutionnel, justificatifs, risques, budget, arbitrages et actes éventuels |
+
+Le rapport du 15 octobre établit justement une distinction entre le COPIL, chargé de l'orientation et de l'arbitrage, et le Secrétariat technique, chargé de l'organisation opérationnelle.&#x20;
+
+RAPPORT DES RAVAUX DE RÉORGANISATION DE LA CNE-ITP 15-10-2026 VERSION ADOPTEE.docx
+
+
+
+Un rapport à un expert peut contenir des remarques article par article. Le rapport au COPIL doit présenter la conséquence de ces remarques sur la décision à prendre. Le rapport au Ministre doit préciser, lorsque nécessaire, les moyens, l'autorisation ou l'acte attendu.
+
+## 5. Les rapports à produire pour une norme particulière
+
+Prenons le dossier réel visible ARS 1:1986.
+
+Fiche de départ : ARS 1:1986
+
+Constats des captures
+
+SI et recommandations pour l'emploi de leurs multiples et de certaines autres unités
+
+Réception indiquée
+
+23/06/2026
+
+Étape CTC
+
+Étape 1 : Réception, Numérisation & Cadrage
+
+Version de lecture
+
+Non disponible
+
+Statut documentaire affiché
+
+Toilettage légistique
+
+La phase CTC et le statut de la norme sont deux informations différentes. Les captures ne démontrent pas que les examens sont terminés.
+
+### Rapport N1 : Réception et recevabilité d'une norme
+
+Préparateur : Assistant Exécutif, avec les éléments d'indexation fournis par l'Opérateur Saisie.
+
+Destinataire : Direction des Opérations.
+
+Il faut extraire :
+
+| Donnée obligatoire           | Valeur connue ou recherche à effectuer                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------ |
+| Référence                    | ARS 1:1986                                                                           |
+| Titre                        | SI et recommandations pour l'emploi de leurs multiples et de certaines autres unités |
+| Date de réception            | 23/06/2026 sur la capture                                                            |
+| Origine historique           | CTM indiqué dans la fiche du dossier                                                 |
+| Nouvelle SC                  | Correspondance institutionnelle à confirmer                                          |
+| Pièces reçues                | Liste exacte à ouvrir dans le dossier                                                |
+| Fichier principal            | Présence et lisibilité à vérifier                                                    |
+| Version exploitable          | Non disponible sur la page de lecture                                                |
+| Agent ayant réceptionné      | Journal de réception à consulter                                                     |
+| Agent chargé de l'indexation | Affectation réelle à consulter                                                       |
+| Date d'indexation            | À obtenir du système                                                                 |
+| Anomalies                    | Fiche de contrôle à établir                                                          |
+| Décision attendue            | Compléter, vérifier ou poursuivre selon le circuit                                   |
+
+Annexes : bordereau de réception, inventaire des fichiers, fiche d'anomalie, preuve de réception et journal de l'opération.
+
+Le rapport ne peut pas conclure « dossier complet » tant que les pièces nécessaires ne sont pas vérifiées.
+
+### Rapport N2 : Conformité documentaire et gestion des versions
+
+Préparateur : Pôle 1, avec les avis des spécialistes habilités.
+
+Destinataire : Coordonnateur.
+
+Les données nécessaires sont plus précises :
+
+- Version courante : identifiant, numéro, date, auteur et état.
+- Version précédente : référence, date, état de conservation.
+- Changements : articles ajoutés, supprimés ou modifiés.
+- Origine des changements : observation d'expert, demande de correction, décision enregistrée.
+- Références normatives : documents sources et éditions utilisées.
+- Présence des huit rubriques documentaires lorsqu'elles sont exigées par le gabarit applicable.
+- Observations critiques, majeures et éditoriales.
+- Observations résolues et restant ouvertes.
+- Preuve de l'examen et de la validation documentaire.
+
+Le manuel d'organisation du 7 octobre propose une codification des versions et une classification des observations. Elles sont utiles pour définir les champs de ce rapport, mais il faut vérifier leur adoption dans la configuration institutionnelle postérieure au 15 octobre.&#x20;
+
+09_10_2026 MANUEL CNE-ITP PDF.pdf
+
+
+
+### Rapport N3 : Rapport consolidé des examens CTC
+
+Préparateur : Coordination CTC, à partir des résultats des examinateurs réellement assignés.
+
+Destinataire : Coordonnateur, puis COPIL lorsque la transmission est autorisée.
+
+Ce rapport doit contenir une ligne par examen attendu, pas une simple phrase « examens effectués ».
+
+| Examen                    | Informations à extraire                                                |
+| ------------------------- | ---------------------------------------------------------------------- |
+| Veille internationale     | Référentiel comparé, version, clauses examinées, avis, date de clôture |
+| Juridique                 | Articles concernés, observations, corrections, statut de validation    |
+| Environnemental           | Impacts examinés, mesures, réserves, décision                          |
+| Économique                | Hypothèses et coûts examinés, observations, décision                   |
+| Scientifique              | Méthodes, preuves, résultats et réserves                               |
+| Planification             | Planning, dépendances, échéances, statut                               |
+| Géospatial, si applicable | Cartes, contrôles et anomalies                                         |
+| Consultation industrielle | Parties consultées, résultats, observations et décision                |
+
+Chaque ligne doit aussi comporter l'identité de l'examinateur habilité, sa date d'assignation, la date de fin et la référence de l'avis.
+
+Dans le code documenté de la CTC, plusieurs de ces examens existent sous des objets distincts, notamment `ISOReview`, `LegisticReview`, `EcologicalReview`, `EconomicReview` et `ScheduleReview`. Ils constituent des sources à exploiter pour le reporting, après vérification de leurs données sur l'instance concernée.
+
+L'ISO recommande également de conserver les observations et les réponses motivées lors des examens de projets normatifs. C'est une référence méthodologique utile, pas une substitution au circuit juridique congolais.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.iso.org\&sz=32)
+
+ISO+1
+
+
+
+### Rapport N4 : Dossier de transmission d'une norme au COPIL
+
+Préparateur : Coordination centrale.
+
+Signataire : autorité habilitée selon le mandat applicable.
+
+Destinataire : Secrétariat/Rapporteur du COPIL.
+
+Le dossier devrait comporter :
+
+1. La fiche d'identification de la norme.
+2. La version précisément soumise.
+3. Le mandat ou l'instruction ayant lancé les travaux.
+4. Le résultat de la sous-commission compétente.
+5. Le contrôle de conformité documentaire.
+6. Le tableau des examens achevés.
+7. Le traitement des observations et objections.
+8. Le compte rendu de consultation industrielle, lorsque requis.
+9. Les questions non résolues nécessitant un arbitrage.
+10. La décision précisément sollicitée au COPIL.
+
+Exemple : pour NCD 602, une conclusion utile ne serait pas simplement « travail terminé », mais : « les observations juridiques portant sur les articles identifiés ont été traitées dans la version soumise ; les pièces de revue et la décision de la sous-commission sont jointes ».
+
+Les numéros d'articles, dates de validation et références de pièces doivent être extraits du dossier réel. Ils ne figurent pas dans les captures fournies.
+
+## 6. Rapports de plusieurs normes : production, suivi et performances
+
+Ici, je recommande un rapport par sous-commission, groupe de travail ou ensemble de dossiers sélectionné, et non un mélange de toutes les activités de la plateforme.
+
+### Exemple : rapport de portefeuille normatif au 22 octobre 2026
+
+Le rapport d'activité fourni contient ces données :
+
+# 25
+
+Dossiers de normes
+
+# 41
+
+Versions enregistrées
+
+# 3
+
+Votes enregistrés
+
+Normes en brouillon
+
+24
+
+Norme en revue légistique
+
+1
+
+Données historiques du rapport au 22 octobre. Sur les 41 versions, 40 proviennent de deux comptes administrateurs et une d'un expert. Il ne faut donc pas annoncer 41 contributions d'experts.
+
+### Rapport M1 : Tableau d'avancement de plusieurs normes
+
+Responsables : Agent de consolidation du Pôle 5, Responsable du Pôle 5 et Coordonnateur.
+
+Le tableau de travail doit avoir cette structure :
+
+| Référence  | Étape CTC                      | SC/GT confirmé | Dernier livrable       | Prochain traitement                      |
+| ---------- | ------------------------------ | -------------- | ---------------------- | ---------------------------------------- |
+| ARS 1:1986 | Réception / cadrage            | À vérifier     | Fiche de dossier       | Confirmer les pièces et l'indexation     |
+| NCD 101    | Non établi dans le circuit CTC | À vérifier     | PDF visible dans Drive | Vérifier l'existence du dossier CTC      |
+| NCD 102    | Non établi dans le circuit CTC | À vérifier     | PDF visible dans Drive | Vérifier le dossier et son affectation   |
+| NCD 602    | Non établi dans le circuit CTC | À vérifier     | PDF visible dans Drive | Identifier les examens et versions       |
+| NCD 501    | Non établi dans le circuit CTC | À vérifier     | PDF visible dans Drive | Confirmer le circuit et les assignations |
+
+Ce tableau évite de confondre la présence d'un PDF sur Drive avec l'existence d'un dossier entré dans le circuit de traitement CTC.
+
+Pour chaque ligne, il faut ensuite ajouter : date de début, échéance, responsable nominatif, nombre d'observations ouvertes, date de dernier travail, retard et décision attendue.
+
+### Rapport M2 : Production des sous-commissions
+
+Le rapport d'activité du 22 octobre fournit une première ventilation :
+
+| Sous-commission | Experts recensés | Profils mis à jour | Connectés |
+| --------------- | ---------------- | ------------------ | --------- |
+| SC-SOCLE        | 11               | 3                  | 3         |
+| SC-IT           | 27               | 9                  | 10        |
+| SC-GF           | 10               | 5                  | 5         |
+| SC-OH           | 17               | 9                  | 9         |
+| SC-VRD          | 0                | 0                  | 0         |
+| SC-ENV          | 7                | 3                  | 3         |
+| SC-BAT          | 28               | 11                 | 13        |
+| Sans SC         | 49               | 7                  | 9         |
+| Total           | 149              | 47                 | 52        |
+
+Ces effectifs constituent un état historique précis, mais pas une photographie actuelle des affectations confirmées.
+
+Le Responsable du Pôle 5 doit les rapprocher des bureaux officiellement nommés et des structures enregistrées dans Phoenix avant de les intégrer à un rapport institutionnel.
+
+À ces effectifs, il doit associer les indicateurs de production réels : normes confiées, versions rédigées par les membres, tâches terminées, examens achevés, observations résolues et livrables en retard.
+
+### Rapport M3 : Activité des experts
+
+C'est celui qui correspond le plus directement à ton document Rapport d'activité des experts et des sous-commissions.
+
+Il doit conserver les distinctions que ce rapport établit déjà :
+
+| Indicateur              | Source nécessaire                      | Précaution                                                  |
+| ----------------------- | -------------------------------------- | ----------------------------------------------------------- |
+| Experts enregistrés     | Profils experts                        | Exclure les comptes administratifs selon la méthode retenue |
+| Profils actualisés      | Champs du profil + historique          | Définir exactement ce que signifie « actualisé »            |
+| Affectations confirmées | Mandats et affectations validés        | Distinguer les propositions                                 |
+| Connexions              | Historique d'authentification          | Une connexion n'est pas une contribution                    |
+| Activité effective      | Sessions d'activité                    | Préciser la période de collecte                             |
+| Travail hors ligne      | Déclarations approuvées                | Ne pas additionner des déclarations non vérifiées           |
+| Versions produites      | Historique des versions                | Séparer experts et administrateurs                          |
+| Travaux terminés        | Tâches et livrables                    | Ne pas confondre avec le nombre d'éditions                  |
+| Courriels               | Notifications, envois et confirmations | Généré, envoyé et reçu sont des états différents            |
+
+Le rapport de conception du Conseiller général précise justement que les temps de présence ne représentent pas, à eux seuls, la qualité scientifique ou la totalité du travail.&#x20;
+
+rapport_conception_conseiller_general.docx
+
+
+
+C'est important pour la formation : un expert qui a passé 90 minutes connecté n'a pas nécessairement produit davantage qu'un autre qui a travaillé hors ligne et soumis une version complète après vérification.
+
+## 7. Rapports financiers : budget, besoins et exécution
+
+C'est l'un des domaines où la précision est la plus importante. Il faut séparer le budget demandé, le financement confirmé, les engagements et les paiements réellement effectués.
+
+### Qui prépare les rapports financiers ?
+
+La responsabilité doit être répartie ainsi :
+
+| Intervenant                                   | Travail                                                             |
+| --------------------------------------------- | ------------------------------------------------------------------- |
+| Agent ou expert demandeur                     | Justifie le besoin lié à sa mission ou à une norme                  |
+| Responsable de pôle                           | Vérifie la nécessité, les quantités et le calendrier                |
+| Gestionnaire administratif et financier (GAF) | Prépare les états financiers dans son périmètre habilité            |
+| Service financier compétent                   | Vérifie la conformité budgétaire et les pièces                      |
+| Coordonnateur CTC                             | Consolide les besoins, priorise et soumet les propositions          |
+| COPIL                                         | Examine les priorités et propositions relevant de son mandat        |
+| Autorité budgétaire compétente                | Autorise les opérations selon les crédits et procédures applicables |
+
+La loi congolaise n° 11/011 du 13 juillet 2011 relative aux finances publiques distingue notamment l'engagement, la liquidation, l'ordonnancement et le paiement. Ce sont quatre états qu'un système de suivi financier doit différencier.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://budget.gouv.cd\&sz=32)
+
+Ministère du Budget+1
+
+
+
+### Rapport F1 : Besoins financiers d'une norme, étape par étape
+
+Prenons NCD 101 : dimensionnement des chaussées.
+
+Le rapport de besoins ne doit pas simplement demander une somme forfaitaire. Il doit détailler le travail nécessaire à chaque phase.
+
+| Étape                            | Travail à financer si nécessaire                                          | Justificatifs indispensables                                            |
+| -------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 1. Réception et indexation       | Numérisation, vérification et organisation documentaire                   | Quantité de pages, pièces, équipements ou prestations nécessaires       |
+| 2. Contrôle géospatial           | Vérification des données cartographiques pertinentes                      | Cartes concernées, prestation requise, devis et objectif du contrôle    |
+| 3. Examens techniques            | Analyses, expertises, essais justifiés, revue juridique et documentaire   | Termes de référence, protocole, personnes mobilisées, unités de travail |
+| 4. Consultation industrielle     | Organisation des consultations et traitement des contributions            | Liste des organismes, modalités, participants, devis, calendrier        |
+| 5. Consolidation et transmission | Préparation de la version soumise, contrôle final, reproduction autorisée | Livrable attendu, format, quantité et bordereau                         |
+| Après transmission CTC           | Éventuelle séance COPIL, publication ou formalités réglementaires         | Décision, autorisation et procédure distinctes                          |
+
+Ces rubriques servent à déterminer les coûts nécessaires, pas à présumer que chaque norme doit financer toutes les opérations. Par exemple, une norme relative aux unités SI peut ne nécessiter aucun contrôle géospatial.
+
+### Le tableau détaillé que le GAF doit recevoir
+
+| Champ                  | Exemple de valeur à renseigner pour NCD 101     |
+| ---------------------- | ----------------------------------------------- |
+| Norme                  | NCD 101                                         |
+| Étape                  | Examens techniques                              |
+| Besoin                 | Vérification d'une annexe de dimensionnement    |
+| Résultat attendu       | Note technique et annexe vérifiée               |
+| Demandeur              | Responsable de l'examen assigné                 |
+| Quantité               | Nombre d'analyses, essais ou journées justifiés |
+| Unité                  | Analyse, essai, journée, prestation             |
+| Coût unitaire          | Prix issu d'un devis ou d'un barème approuvé    |
+| Montant total          | Quantité × coût unitaire                        |
+| Financement disponible | Montant confirmé par une pièce                  |
+| Financement demandé    | Besoin non couvert                              |
+| Échéance               | Date requise pour ne pas bloquer l'examen       |
+| Preuve                 | Devis, mandat, protocole ou justification       |
+| Autorisation           | Référence de la décision compétente             |
+
+Le GAF doit pouvoir relier chaque ligne budgétaire à une tâche, un livrable et une norme.
+
+Le guide de la GAO consacré à l'estimation des coûts recommande justement de documenter la portée du travail, les hypothèses, les données de coût, les risques et les écarts entre estimations et réalisations.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.gao.gov\&sz=32)
+
+U.S. GAO
+
+
+
+### Rapport F2 : Demande de financement de plusieurs normes
+
+Pour un programme comprenant NCD 101, NCD 102 et NCD 103, le GAF devrait consolider les besoins dans ce type de tableau :
+
+| Norme              | Étape à financer             | Besoin documenté                                  | Financement |
+| ------------------ | ---------------------------- | ------------------------------------------------- | ----------- |
+| NCD 101            | Examens techniques           | Vérifications des calculs de chaussées            | À chiffrer  |
+| NCD 102            | Examens techniques           | Vérification de prescriptions relatives aux ponts | À chiffrer  |
+| NCD 103            | Examens techniques           | Contrôle des prescriptions de géométrie routière  | À chiffrer  |
+| Ensemble des trois | Séance commune, si justifiée | Logistique et documentation mutualisées           | À chiffrer  |
+
+Les dépenses communes doivent figurer séparément pour éviter de les compter trois fois.
+
+Chaque montant demandé devra ensuite être documenté avec sa quantité, son prix, sa source et son justificatif.
+
+### Rapport F3 : Exécution budgétaire
+
+Ta capture de l'espace « Budget & Comptabilité » montre les montants suivants :
+
+| Indicateur de la capture             | Montant    |
+| ------------------------------------ | ---------- |
+| Budget disponible affiché            | 47 200 USD |
+| Engagé                               | 12 850 USD |
+| À liquider                           | 3 400 USD  |
+| Jetons de présence, 20 membres CTC   | 8 100 USD  |
+| Indemnités de recherche et d'analyse | 4 750 USD  |
+| Enquête publique et logistique       | 2 400 USD  |
+| Impression et diffusion documentaire | 1 000 USD  |
+
+Ces montants sont statiques dans l'interface de démonstration. Ils ne constituent pas un état financier certifié de la CNE-ITP.
+
+Un rapport réel d'exécution doit contenir, pour chaque opération :
+
+- Référence de la ligne budgétaire.
+- Programme, norme ou activité concernée.
+- Crédit confirmé.
+- Engagement autorisé.
+- Montant liquidé.
+- Montant ordonnancé.
+- Montant payé.
+- Pièce de service fait.
+- Écart par rapport au budget.
+- Solde disponible vérifié.
+
+On ne doit notamment pas additionner automatiquement un montant « engagé » et un montant « à liquider » : ce dernier peut représenter une partie des engagements existants.
+
+### Rapport F4 : Demande de ressources au Ministère
+
+Préparateur : GAF et responsables des pôles, consolidés par le Coordonnateur.
+
+Destinataire : Cabinet du Ministre ITP, selon la procédure de transmission approuvée.
+
+Il devrait contenir cinq éléments vérifiables :
+
+1. Travaux à réaliser : référence des normes, opérations, livrables et calendrier.
+2. Travaux déjà réalisés : preuves et état d'avancement.
+3. Besoins non couverts : chaque dépense avec quantité, coût unitaire, devis et justification.
+4. Conséquences sur le programme : tâches qui ne pourront pas commencer ou finir sans les moyens demandés.
+5. Décision attendue : confirmation de crédits, autorisation de financement ou arbitrage, suivant les compétences.
+
+Il faut distinguer le financement sollicité d'un financement obtenu. La proposition budgétaire Ecosys RDC évoquée précédemment ne doit pas être présentée comme déjà approuvée ou transmise au Cabinet sans preuve de cette transmission.
+
+Le manuel d'organisation du 7 octobre mentionne une enveloppe indicative d'au moins 400 000 USD sur trois ans pour la formation, sans engagement financier. Ce chiffre historique n'est donc pas un crédit actuellement disponible.&#x20;
+
+09_10_2026 MANUEL CNE-ITP PDF.pdf
+
+
+
+## 8. Les rapports destinés spécifiquement au COPIL
+
+### C1. Rapport d'arbitrage sur une norme
+
+Exemple : NCD 602, accessibilité des bâtiments publics.
+
+Le rapport doit identifier les dispositions qui posent problème, les avis contradictoires, les versions examinées, les solutions proposées et les conséquences de chacune.
+
+Il faut présenter précisément au COPIL :
+
+| Information          | Source à réunir                       |
+| -------------------- | ------------------------------------- |
+| Texte soumis         | Version identifiée de NCD 602         |
+| Origine du désaccord | Observations juridiques et techniques |
+| Clauses concernées   | Numéros exacts des articles           |
+| Solution A           | Proposition documentée                |
+| Solution B           | Proposition alternative documentée    |
+| Effets des solutions | Avis des experts compétents           |
+| Points de consensus  | Résultats des revues ou consultations |
+| Question à arbitrer  | Proposition de décision motivée       |
+
+L'OCDE recommande, dans l'analyse des réglementations, d'étudier les solutions alternatives, leurs coûts et avantages et les éléments probants disponibles. Cette approche peut enrichir les notes d'arbitrage de la CNE-ITP.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.oecd.org\&sz=32)
+
+OECD
+
+
+
+### C2. Rapport général de production normative
+
+Préparateur : Coordonnateur, sur la base des données du Pôle 5 et des autres services.
+
+Destinataire : COPIL.
+
+Il doit présenter, sur une période explicite :
+
+- Le programme de normes approuvé.
+- Les normes effectivement engagées.
+- Les normes en rédaction, contrôle, examen et transmission.
+- Les normes ayant franchi une étape pendant la période.
+- Les dossiers en retard et les raisons identifiées.
+- Les sous-commissions ou groupes qui attendent un mandat.
+- Les ressources utilisées et les besoins restant à financer.
+- Les décisions que seul le COPIL peut prendre.
+
+Une section doit distinguer les réalisations pendant la période du stock total de dossiers, afin de ne pas déclarer plusieurs fois les mêmes normes comme de nouvelles productions.
+
+### C3. Rapport de suivi des décisions du COPIL
+
+Celui-ci doit être préparé par le secrétariat ou le rapporteur compétent du COPIL, avec les informations de la CTC.
+
+| Décision                                    | Responsable         | Échéance       | Preuve d'exécution         | Situation   |
+| ------------------------------------------- | ------------------- | -------------- | -------------------------- | ----------- |
+| Instruction de produire un groupe de normes | SC désignée         | Date du mandat | Versions et livrables      | À constater |
+| Demande de correction d'une norme           | Service concerné    | Date fixée     | Réponse aux observations   | À constater |
+| Mesure de formation                         | Pôle 2              | Date fixée     | Présences et évaluations   | À constater |
+| Demande de budget détaillé                  | GAF et coordination | Date fixée     | Budget chiffré et justifié | À constater |
+
+Chaque décision doit être reliée à une référence de procès-verbal ou d'instruction. Les états de ce tableau sont des exemples de structure, pas des décisions réelles constatées.
+
+## 9. Rapports destinés au Cabinet du Ministre ITP
+
+Les documents que tu as fournis donnent déjà deux modèles concrets.
+
+Le rapport de réorganisation du 15 octobre est un rapport institutionnel décrivant la nouvelle architecture et les travaux de migration.&#x20;
+
+RAPPORT DES RAVAUX DE RÉORGANISATION DE LA CNE-ITP 15-10-2026 VERSION ADOPTEE.docx
+
+
+
+Le rapport d'activité des experts du 22 octobre est un rapport de mobilisation et d'exploitation, fondé sur les données extraites de la plateforme.&#x20;
+
+Rapport_activite_experts_CNE-ITP_Ecosys_RDC.docx
+
+
+
+À partir de ces exemples, je recommande quatre catégories pour le Cabinet.
+
+| Rapport                                          | Responsable proposé                                   | Informations à intégrer                                                                                        | Finalité                                        |
+| ------------------------------------------------ | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| ITP-01 : Rapport d'étape institutionnel          | Coordonnateur / DRN, avec contributions des pôles     | Réorganisation effective, postes confirmés, plateforme, normes en traitement, difficultés et actions suivantes | Informer le Cabinet                             |
+| ITP-02 : Rapport de production et résultats      | Coordonnateur, Pôle 5, secrétariat du COPIL           | Normes par domaine, réalisations, étapes franchies, décisions, pièces de preuve                                | Présenter les résultats                         |
+| ITP-03 : Rapport de besoins et financement       | Coordination, GAF et service financier compétent      | Budget détaillé, crédits confirmés, financement manquant, échéances et livrables conditionnés                  | Obtenir les arbitrages compétents               |
+| ITP-04 : Rapport de mise en service et transfert | Coordination avec Pôle 2 et administrateurs habilités | Fonctions testées, utilisateurs formés, incidents, sauvegardes, droits, réserves, assistance                   | Constater l'état de préparation et le transfert |
+
+### Un bon exemple de rapport ministériel à préparer maintenant
+
+Objet proposé : Situation de la mobilisation des experts et des travaux normatifs de la CNE-ITP au 28 octobre 2026.
+
+Pour pouvoir réellement le rédiger, il faut disposer d'une nouvelle extraction arrêtée au 28 octobre, à comparer avec celle du 22 octobre.
+
+Il faudra alors répondre à ces questions précises :
+
+- Combien de comptes experts étaient enregistrés aux deux dates ?
+- Parmi les 80 experts classés « aucune activité » au 22 octobre, combien ont réalisé une première connexion depuis ?
+- Parmi les 49 experts alors sans sous-commission, combien disposent désormais d'une affectation confirmée ?
+- Combien de bureaux de sous-commission et de groupes possèdent désormais leurs responsables officiellement confirmés ?
+- Combien de nouvelles versions ont été créées par des experts, et non par les comptes administrateurs ?
+- Combien de dossiers sont entrés ou ont progressé dans le circuit CTC ?
+- Combien d'examens spécialisés ont été clôturés ?
+- Quelles difficultés empêchent les prochains jalons ?
+- Quelles décisions ou ressources sont sollicitées auprès du Cabinet ?
+
+Ce rapport serait plus utile qu'une présentation générale de l'application : il montrerait les évolutions réellement mesurées entre deux dates.
+
+## 10. Les données à extraire de la plateforme, module par module
+
+Voici la partie qui peut devenir un véritable cahier des charges pour ton agent de développement.
+
+| Source fonctionnelle    | Données à récupérer pour les rapports                                                                   | Rapports concernés            |
+| ----------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| Dossiers normatifs CTC  | Identifiant, référence, titre, origine, date de réception, phase, statut, intervenants et dates d'étape | N1, N3, N4, M1, C2            |
+| Normes et versions      | Référence, version, auteur, date, état, historique, commentaires, pièces                                | N2, N3, M1, M3                |
+| Assignations            | Tâche, catégorie, bénéficiaire, date d'attribution, échéance, état d'exécution                          | N3, M2, C2                    |
+| Examens spécialisés     | Type de revue, dossier, examinateur, observations, résultat, début et fin                               | N3, N4, C1                    |
+| Experts et affectations | Identité, structure, SC/GT, mandat, état du profil et habilitations                                     | M2, M3, rapports de formation |
+| Suivi statistique       | Tâches, normes par statut, production par groupe, périodes, retards                                     | M1, M2, C2, ITP-02            |
+| Traçabilité             | Date, acteur, objet, action, référence, résultat et preuve                                              | N1 à N4, audits               |
+| Instructions            | Émetteur, destinataire, objet, normes attendues, date, état d'exécution                                 | C2, C3, ITP-01                |
+| Espace Drive            | Dossier, chemin, nom de fichier, pièce, version et droit d'accès                                        | N1, N2, inventaires           |
+| Activité des experts    | Sessions, activité effective, éditions, tâches, contributions                                           | M3                            |
+| Budget et Comptabilité  | Lignes de dépenses et états financiers réels, après raccordement à une source vérifiée                  | F1 à F4                       |
+| COPIL / Phoenix         | Mandats, habilitations, instructions, dossiers transmis, décisions et signatures autorisées             | C1 à C3, ITP-01               |
+| Formation et assistance | Présences, évaluations, incidents, contrôles et preuves de réception                                    | ITP-04                        |
+
+Les écrans CTC ne suffisent pas encore à produire automatiquement tous ces documents. En particulier, le budget affiché est de démonstration, les réunions ne sont pas opérationnelles et certaines décisions Phoenix restent à vérifier.
+
+### Les champs à prévoir pour un moteur de rapports
+
+Je recommande de donner à chaque rapport un enregistrement indépendant contenant :
+
+`report_id`, `report_type`, `reference`, `period_start`, `period_end`, `generated_at`, `prepared_by`, `reviewed_by`, `approved_by`, `recipient`, `source_snapshot`, `source_records`, `evidence_files`, `status`, `reservations`, `decision_requested`.
+
+Ces noms sont une proposition de schéma, pas des champs Django dont j'ai vérifié l'existence.
+
+L'important est de sauvegarder les sources utilisées au moment de la génération du rapport. Si une norme change de statut le lendemain, un rapport signé la veille doit rester reproductible.
+
+Les statistiques devront conserver leur méthode de calcul :
+
+- Taux d'exécution des tâches = tâches achevées / tâches attendues pour la période et le périmètre.
+- Taux de résolution des observations = observations clôturées / observations à traiter.
+- Taux de mobilisation = experts répondant à un critère d'activité défini / experts concernés.
+- Écart budgétaire = coût réalisé ou engagé retenu / budget comparable, avec indication distincte des montants et écarts en valeur.
+
+Il ne faudra pas transformer automatiquement « étape 1 sur 5 » en « 20 % de travaux réalisés ». Les étapes n'ont ni la même charge de travail ni le même coût.
+
+## 11. Références institutionnelles : points à ne pas mélanger
+
+La recherche documentaire et les sources en ligne montrent trois nomenclatures et calendriers qui nécessitent une lecture chronologique.
+
+| Source                               | Ce qu'elle indique                                                                                                                     | Utilisation correcte                                                           |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Rapport d'orientation du 27 mai 2026 | Huit sous-commissions, objectif de 185 normes, feuille de route initiale sur six mois                                                  | Référence historique des objectifs initiaux                                    |
+| Manuel consolidé du 7 octobre        | Doctrine de production, cinq étapes documentaires, PTN, formation, calendrier pluriannuel ; statut de proposition soumise à validation | Référence méthodologique à rapprocher des décisions ultérieures                |
+| Rapport adopté du 15 octobre         | Nouvelle organisation de 22 + 24 postes, sept tomes et sous-commissions sectorielles                                                   | Base institutionnelle de la matrice actuelle, sous réserve d'actes postérieurs |
+
+Le manuel du 7 octobre comporte notamment une exigence utile pour les rapports normatifs : associer à chaque projet son code, son responsable, les référentiels accessibles, les preuves attendues et son enveloppe approuvée.&#x20;
+
+09_10_2026 MANUEL CNE-ITP PDF.pdf
+
+
+
+La presse congolaise rapporte également sept grandes étapes de production présentées lors de l'évaluation de juin 2026 : documentation, analyse, avant-projet, stabilisation, enquête publique, intégration des amendements et validation en sous-commission.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://acp.cd\&sz=32)
+
+ACP
+
+
+
+Il faut bien distinguer :
+
+- La production technique d'une norme par une SC/GT.
+- Son parcours de traitement dans la CTC.
+- Les décisions du COPIL.
+- Les actes éventuels de publication ou d'homologation relevant de l'autorité compétente.
+
+Ce sont des processus liés, mais ils ne sont pas interchangeables.
+
+## 12. Organisation finale recommandée : un catalogue de rapports CNE-ITP
+
+Je recommande de créer dans la plateforme une bibliothèque de modèles répartis en six familles :
+
+| Famille                        | Modèles                                                         | Premier responsable de production    |
+| ------------------------------ | --------------------------------------------------------------- | ------------------------------------ |
+| Norme individuelle             | Réception, conformité, versions, examens, transmission          | Agents concernés et coordination     |
+| Production collective          | Sous-commission, GT, portefeuille, retards, performances        | Pôle 5                               |
+| Experts et ressources humaines | Activité, affectations, compétences, formation                  | Pôles 2 et 5                         |
+| Finances et besoins            | Besoin par étape, budget par norme, budget consolidé, exécution | GAF et services compétents           |
+| Gouvernance et arbitrage       | Note de décision, suivi COPIL, rapport d'étape                  | Coordination et secrétariat COPIL    |
+| Ministère et transfert         | Rapport institutionnel, financement, exploitation, réception    | Coordination et autorités habilitées |
+
+Pour chaque modèle, le logiciel devra afficher les données réelles déjà disponibles, signaler celles qui sont absentes, demander les pièces justificatives manquantes et soumettre le rapport à la personne habilitée.
+
+Priorité de réalisation : commencer par trois modèles qui peuvent immédiatement réutiliser les données documentées : le rapport individuel ARS 1:1986, le rapport global des normes et le rapport d'activité des experts. Ensuite, développer les rapports financiers sur une source comptable réelle et les rapports décisionnels à partir des mandats et décisions confirmés.
+
+Cela permettrait de passer d'une plateforme qui affiche des informations à une plateforme qui produit des rapports institutionnels vérifiables, adaptés à chaque poste et à chaque destinataire, sans transformer des données de démonstration en résultats officiels.&#x20;

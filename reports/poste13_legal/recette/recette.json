@@ -1,0 +1,35 @@
+{
+  "desktop_transmit": {
+    "overflow": false,
+    "errors": []
+  },
+  "desktop_create_reference": "AJ-2026-A8A3FB94",
+  "piece_download": 200,
+  "ged_download": 200,
+  "desktop_errors": [],
+  "desktop_confirm": {
+    "status": "Répondue",
+    "overflow": false,
+    "errors": []
+  },
+  "desktop_close": {
+    "status": "Clôturée",
+    "errors": []
+  },
+  "tablette": {
+    "overflow": false,
+    "errors": []
+  },
+  "mobile": {
+    "overflow": false,
+    "errors": []
+  },
+  "database": {
+    "request_reference": "AJ-2026-8B816967",
+    "process": 1,
+    "ged_file": 1,
+    "reception": 1,
+    "chief_a": "legal.recette.13",
+    "chief_b": "legal.recette.14"
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1129/api/v1/mobile/notifications/unread_count/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1129/api/v1/activity/my-counter/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1129/api/v1/mobile/auth/bootstrap/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1129/api/v1/experts/pending-count-for-my-ctm/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1129/api/v1/sidebar/documents/?page_size=100"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1129/api/v1/mobile/expert/activity/heartbeat/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1129/api/v1/mobile/expert/meetings/?ordering=date"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1129/api/v1/mobile/expert/meetings/capabilities/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1129/api/v1/activity/my-counter/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1129/api/v1/norms/1/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1129/api/v1/experts/me/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1129/api/v1/mobile/expert/meetings/1/details/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1129/api/v1/mobile/expert/meetings/capabilities/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1129/api/v1/mobile/expert/meetings/?ordering=date"
+  }
+]

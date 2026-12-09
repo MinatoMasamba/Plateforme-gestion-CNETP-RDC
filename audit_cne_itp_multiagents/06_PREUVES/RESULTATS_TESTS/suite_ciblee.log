@@ -1,0 +1,19 @@
+.......................................................F................ [ 51%]
+....................................................................     [100%]
+=================================== FAILURES ===================================
+____________ test_pv_versions_freeze_on_submission_no_auto_approval ____________
+tests/test_post6_administration.py:152: in test_pv_versions_freeze_on_submission_no_auto_approval
+    assert client.post(f'/api/v1/pv/{meeting.pv.pk}/sign/').status_code==400
+E   assert 404 == 400
+E    +  where 404 = <Response status_code=404, "application/json">.status_code
+E    +    where <Response status_code=404, "application/json"> = post('/api/v1/pv/1/sign/')
+E    +      where post = <django.test.client.Client object at 0x75e00d8168d0>.post
+=============================== warnings summary ===============================
+tests/test_st_matrix_v3.py::test_report_is_required_before_v3_indexing
+  /home/minato/project/mon_env/lib/python3.12/site-packages/reportlab/lib/rl_safe_eval.py:12: DeprecationWarning: ast.NameConstant is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    haveNameConstant = hasattr(ast,'NameConstant')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_post6_administration.py::test_pv_versions_freeze_on_submission_no_auto_approval
+1 failed, 139 passed, 1 warning in 120.19s (0:02:00)

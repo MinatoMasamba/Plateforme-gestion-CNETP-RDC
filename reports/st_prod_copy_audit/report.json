@@ -1,0 +1,11 @@
+{
+  "source": "/home/minato/project/db.sqlite3",
+  "started_at": "2026-10-31T04:58:16.451763+00:00",
+  "passed": false,
+  "source_sha256_before": "dfb52db9ead02c4fdd9fc45aa3351f468b7fedd05b2a78cc86974ff552f8812a",
+  "isolated_workspace": "/tmp/st-prod-audit-x5_qomdn",
+  "error": "RuntimeError: Un WAL non vide accompagne la source : fournir un export SQLite cohérent avant de poursuivre.",
+  "source_sha256_after": "dfb52db9ead02c4fdd9fc45aa3351f468b7fedd05b2a78cc86974ff552f8812a",
+  "source_unchanged": true,
+  "finished_at": "2026-10-31T04:58:16.708840+00:00"
+}

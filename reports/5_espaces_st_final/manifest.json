@@ -1,0 +1,940 @@
+[
+  {
+    "post": "ST-V3-01",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-01",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-02",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-02",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-03",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-03",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-04",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-04",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-05",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-05",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-06",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "assistant_executif",
+        "hash": "assistant_executif",
+        "id": "view-assistant_executif",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-06",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "assistant_executif",
+        "hash": "assistant_executif",
+        "id": "view-assistant_executif",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-07",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "experts",
+        "hash": "experts",
+        "id": "view-experts",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-07",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "experts",
+        "hash": "experts",
+        "id": "view-experts",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  }
+]

@@ -1,0 +1,56 @@
+EEEE...............................                                      [100%]
+==================================== ERRORS ====================================
+____ ERROR at setup of test_plenary_invitee_can_return_but_outsider_cannot _____
+tests/test_sc_it_workflows.py:23: in actors
+    experts = [expert_factory(user=user_factory(username=f'scit-{i}', is_expert=True), status='ACTIVE') for i in range(4)]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:34: in _create_expert
+    return Expert.objects.create(user=user, structure=structure, status='ACTIVE', **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: django.db.models.query.QuerySet.create() got multiple values for keyword argument 'status'
+________ ERROR at setup of test_group_schedule_now_and_role_boundaries _________
+tests/test_sc_it_workflows.py:23: in actors
+    experts = [expert_factory(user=user_factory(username=f'scit-{i}', is_expert=True), status='ACTIVE') for i in range(4)]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:34: in _create_expert
+    return Expert.objects.create(user=user, structure=structure, status='ACTIVE', **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: django.db.models.query.QuerySet.create() got multiple values for keyword argument 'status'
+___ ERROR at setup of test_group_document_round_trip_and_other_group_denied ____
+tests/test_sc_it_workflows.py:23: in actors
+    experts = [expert_factory(user=user_factory(username=f'scit-{i}', is_expert=True), status='ACTIVE') for i in range(4)]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:34: in _create_expert
+    return Expert.objects.create(user=user, structure=structure, status='ACTIVE', **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: django.db.models.query.QuerySet.create() got multiple values for keyword argument 'status'
+_ ERROR at setup of test_upload_failure_is_explained_and_does_not_create_document _
+tests/test_sc_it_workflows.py:23: in actors
+    experts = [expert_factory(user=user_factory(username=f'scit-{i}', is_expert=True), status='ACTIVE') for i in range(4)]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:34: in _create_expert
+    return Expert.objects.create(user=user, structure=structure, status='ACTIVE', **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: django.db.models.query.QuerySet.create() got multiple values for keyword argument 'status'
+=============================== warnings summary ===============================
+tests/test_completion_meeting_join.py::test_api_join_availability_and_publish_rights
+  /home/minato/project/mon_env/lib/python3.12/site-packages/reportlab/lib/rl_safe_eval.py:12: DeprecationWarning: ast.NameConstant is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    haveNameConstant = hasattr(ast,'NameConstant')
+
+tests/test_reunions_salle.py::TestLiveKitWebhook::test_webhook_signe_cree_la_session
+tests/test_reunions_salle.py::TestLiveKitWebhook::test_room_finished_ne_cloture_pas_la_reunion
+  /home/minato/project/mon_env/lib/python3.12/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 11 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/test_reunions_salle.py::TestLiveKitWebhook::test_webhook_signe_cree_la_session
+tests/test_reunions_salle.py::TestLiveKitWebhook::test_room_finished_ne_cloture_pas_la_reunion
+  /home/minato/project/mon_env/lib/python3.12/site-packages/jwt/api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 11 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_sc_it_workflows.py::test_plenary_invitee_can_return_but_outsider_cannot
+ERROR tests/test_sc_it_workflows.py::test_group_schedule_now_and_role_boundaries
+ERROR tests/test_sc_it_workflows.py::test_group_document_round_trip_and_other_group_denied
+ERROR tests/test_sc_it_workflows.py::test_upload_failure_is_explained_and_does_not_create_document
+31 passed, 5 warnings, 4 errors in 424.16s (0:07:04)

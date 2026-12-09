@@ -1,0 +1,932 @@
+[
+  {
+    "path": "interfaces/archives_mobile.png",
+    "width": 390,
+    "height": 876,
+    "role": "coordonnateur_principal",
+    "view": "archives",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/archives_pc.png",
+    "width": 1440,
+    "height": 932,
+    "role": "coordonnateur_principal",
+    "view": "archives",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/assignations_analyste_mobile.png",
+    "width": 390,
+    "height": 876,
+    "role": "veille_sg",
+    "view": "assignations",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/assignations_analyste_pc.png",
+    "width": 1440,
+    "height": 932,
+    "role": "veille_sg",
+    "view": "assignations",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/assignations_juridique_mobile.png",
+    "width": 390,
+    "height": 876,
+    "role": "expert_juridique",
+    "view": "assignations",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/assignations_juridique_pc.png",
+    "width": 1440,
+    "height": 932,
+    "role": "expert_juridique",
+    "view": "assignations",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/assignations_mobile.png",
+    "width": 390,
+    "height": 876,
+    "role": "coordonnateur_principal",
+    "view": "assignations",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/assignations_pc.png",
+    "width": 1440,
+    "height": 932,
+    "role": "coordonnateur_principal",
+    "view": "assignations",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/assistant_executif_mobile.png",
+    "width": 390,
+    "height": 2013,
+    "role": "assistant_executif",
+    "view": "assistant_executif",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/assistant_executif_pc.png",
+    "width": 1440,
+    "height": 932,
+    "role": "assistant_executif",
+    "view": "assistant_executif",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/ctc_requests_mobile.png",
+    "width": 390,
+    "height": 876,
+    "role": "assistant_executif",
+    "view": "ctc_requests",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/ctc_requests_pc.png",
+    "width": 1440,
+    "height": 932,
+    "role": "assistant_executif",
+    "view": "ctc_requests",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/dossiers_assistant_mobile.png",
+    "width": 390,
+    "height": 876,
+    "role": "assistant_executif",
+    "view": "dossiers",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/dossiers_assistant_pc.png",
+    "width": 1440,
+    "height": 932,
+    "role": "assistant_executif",
+    "view": "dossiers",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/dossiers_mobile.png",
+    "width": 390,
+    "height": 876,
+    "role": "coordonnateur_principal",
+    "view": "dossiers",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/dossiers_operateur_mobile.png",
+    "width": 390,
+    "height": 876,
+    "role": "operateur_saisie",
+    "view": "dossiers",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/dossiers_operateur_pc.png",
+    "width": 1440,
+    "height": 932,
+    "role": "operateur_saisie",
+    "view": "dossiers",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/dossiers_pc.png",
+    "width": 1440,
+    "height": 932,
+    "role": "coordonnateur_principal",
+    "view": "dossiers",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/drive_mobile.png",
+    "width": 390,
+    "height": 1521,
+    "role": "it_sg_itp",
+    "view": "drive",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/drive_pc.png",
+    "width": 1440,
+    "height": 1457,
+    "role": "it_sg_itp",
+    "view": "drive",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/experts_mobile.png",
+    "width": 390,
+    "height": 20761,
+    "role": "coordonnateur_principal",
+    "view": "experts",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/experts_pc.png",
+    "width": 1440,
+    "height": 15386,
+    "role": "coordonnateur_principal",
+    "view": "experts",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/financial_mobile.png",
+    "width": 390,
+    "height": 2198,
+    "role": "gaf",
+    "view": "financial",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/financial_pc.png",
+    "width": 1440,
+    "height": 1063,
+    "role": "gaf",
+    "view": "financial",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/homologations_mobile.png",
+    "width": 390,
+    "height": 876,
+    "role": "coordonnateur_principal",
+    "view": "homologations",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/homologations_pc.png",
+    "width": 1440,
+    "height": 932,
+    "role": "coordonnateur_principal",
+    "view": "homologations",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/instructions_mobile.png",
+    "width": 390,
+    "height": 2631,
+    "role": "coordonnateur_principal",
+    "view": "instructions",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/instructions_pc.png",
+    "width": 1440,
+    "height": 1333,
+    "role": "coordonnateur_principal",
+    "view": "instructions",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/parametres_admin_mobile.png",
+    "width": 390,
+    "height": 1668,
+    "role": "it_sg_itp",
+    "view": "parametres",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/parametres_admin_pc.png",
+    "width": 1440,
+    "height": 1460,
+    "role": "it_sg_itp",
+    "view": "parametres",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/parametres_mobile.png",
+    "width": 390,
+    "height": 1521,
+    "role": "coordonnateur_principal",
+    "view": "parametres",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/parametres_pc.png",
+    "width": 1440,
+    "height": 1236,
+    "role": "coordonnateur_principal",
+    "view": "parametres",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/reunions_mobile.png",
+    "width": 390,
+    "height": 876,
+    "role": "coordonnateur_principal",
+    "view": "reunions",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/reunions_pc.png",
+    "width": 1440,
+    "height": 932,
+    "role": "coordonnateur_principal",
+    "view": "reunions",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/statistiques_mobile.png",
+    "width": 390,
+    "height": 5470,
+    "role": "coordonnateur_principal",
+    "view": "statistiques",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/statistiques_pc.png",
+    "width": 1440,
+    "height": 3029,
+    "role": "coordonnateur_principal",
+    "view": "statistiques",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "interfaces/tracabilite_mobile.png",
+    "width": 390,
+    "height": 6943,
+    "role": "coordonnateur_principal",
+    "view": "tracabilite",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "interfaces/tracabilite_pc.png",
+    "width": 1440,
+    "height": 3211,
+    "role": "coordonnateur_principal",
+    "view": "tracabilite",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "modales/annuaire_mobile.png",
+    "width": 390,
+    "height": 844,
+    "role": "coordonnateur_principal",
+    "view": "annuaire",
+    "kind": "annuaire",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "modales/annuaire_pc.png",
+    "width": 1440,
+    "height": 900,
+    "role": "coordonnateur_principal",
+    "view": "annuaire",
+    "kind": "annuaire",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "modales/instruction_mobile.png",
+    "width": 390,
+    "height": 1038,
+    "role": "coordonnateur_principal",
+    "view": "instruction",
+    "kind": "instruction",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "modales/instruction_pc.png",
+    "width": 1440,
+    "height": 900,
+    "role": "coordonnateur_principal",
+    "view": "instruction",
+    "kind": "instruction",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "modales/permission_mobile.png",
+    "width": 390,
+    "height": 844,
+    "role": "coordonnateur_principal",
+    "view": "permission",
+    "kind": "permission",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "modales/permission_pc.png",
+    "width": 1440,
+    "height": 900,
+    "role": "coordonnateur_principal",
+    "view": "permission",
+    "kind": "permission",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "modales/profil_pc.png",
+    "width": 1440,
+    "height": 900,
+    "role": "coordonnateur_principal",
+    "view": "profil",
+    "kind": "profil",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "navigation/menu_mobile_assistant_executif.png",
+    "width": 390,
+    "height": 844,
+    "role": "assistant_executif",
+    "view": "menu-assistant_executif",
+    "kind": "menu-assistant_executif",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "navigation/menu_mobile_defaut.png",
+    "width": 390,
+    "height": 844,
+    "role": "coordonnateur_principal",
+    "view": "menu-defaut",
+    "kind": "menu-defaut",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "navigation/menu_mobile_gaf.png",
+    "width": 390,
+    "height": 844,
+    "role": "gaf",
+    "view": "menu-gaf",
+    "kind": "menu-gaf",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "navigation/menu_mobile_it.png",
+    "width": 390,
+    "height": 844,
+    "role": "it_sg_itp",
+    "view": "menu-it",
+    "kind": "menu-it",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "pages/copil_rapport_mobile.png",
+    "width": 390,
+    "height": 1004,
+    "role": "coordonnateur_principal",
+    "view": "http://127.0.0.1:1112/ctc/copil/rapport/",
+    "kind": "copil_rapport",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "pages/copil_rapport_pc.png",
+    "width": 1440,
+    "height": 1298,
+    "role": "coordonnateur_principal",
+    "view": "http://127.0.0.1:1112/ctc/copil/rapport/",
+    "kind": "copil_rapport",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "pages/ctm_detail_mobile.png",
+    "width": 390,
+    "height": 3049,
+    "role": "coordonnateur_principal",
+    "view": "http://127.0.0.1:1112/ctc/ctm/1/",
+    "kind": "ctm_detail",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "pages/ctm_detail_pc.png",
+    "width": 1440,
+    "height": 1896,
+    "role": "coordonnateur_principal",
+    "view": "http://127.0.0.1:1112/ctc/ctm/1/",
+    "kind": "ctm_detail",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "pages/norme_read_mobile.png",
+    "width": 390,
+    "height": 1054,
+    "role": "coordonnateur_principal",
+    "view": "http://127.0.0.1:1112/ctc/norme/6/lecture/",
+    "kind": "norme_read",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "pages/norme_read_pc.png",
+    "width": 1440,
+    "height": 1378,
+    "role": "coordonnateur_principal",
+    "view": "http://127.0.0.1:1112/ctc/norme/6/lecture/",
+    "kind": "norme_read",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/01_coordonnateur_principal/coordonnateur_principal_dashboard_mobile.png",
+    "width": 390,
+    "height": 2557,
+    "role": "coordonnateur_principal",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/01_coordonnateur_principal/coordonnateur_principal_dashboard_pc.png",
+    "width": 1440,
+    "height": 1669,
+    "role": "coordonnateur_principal",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/02_coordonnateur_adjoint/coordonnateur_adjoint_dashboard_mobile.png",
+    "width": 390,
+    "height": 2557,
+    "role": "coordonnateur_adjoint",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/02_coordonnateur_adjoint/coordonnateur_adjoint_dashboard_pc.png",
+    "width": 1440,
+    "height": 1669,
+    "role": "coordonnateur_adjoint",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/03_assistant_executif/assistant_executif_dashboard_mobile.png",
+    "width": 390,
+    "height": 2557,
+    "role": "assistant_executif",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/03_assistant_executif/assistant_executif_dashboard_pc.png",
+    "width": 1440,
+    "height": 1669,
+    "role": "assistant_executif",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/04_veille_acgt/veille_acgt_dashboard_mobile.png",
+    "width": 390,
+    "height": 2730,
+    "role": "veille_acgt",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/04_veille_acgt/veille_acgt_dashboard_pc.png",
+    "width": 1440,
+    "height": 1853,
+    "role": "veille_acgt",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/05_veille_sg/veille_sg_dashboard_mobile.png",
+    "width": 390,
+    "height": 2730,
+    "role": "veille_sg",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/05_veille_sg/veille_sg_dashboard_pc.png",
+    "width": 1440,
+    "height": 1853,
+    "role": "veille_sg",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/06_expert_juridique/expert_juridique_dashboard_mobile.png",
+    "width": 390,
+    "height": 2730,
+    "role": "expert_juridique",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/06_expert_juridique/expert_juridique_dashboard_pc.png",
+    "width": 1440,
+    "height": 1853,
+    "role": "expert_juridique",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/07_sauvegardes_ci/sauvegardes_ci_dashboard_mobile.png",
+    "width": 390,
+    "height": 2771,
+    "role": "sauvegardes_ci",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/07_sauvegardes_ci/sauvegardes_ci_dashboard_pc.png",
+    "width": 1440,
+    "height": 1853,
+    "role": "sauvegardes_ci",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/08_planification_recons/planification_recons_dashboard_mobile.png",
+    "width": 390,
+    "height": 2820,
+    "role": "planification_recons",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/08_planification_recons/planification_recons_dashboard_pc.png",
+    "width": 1440,
+    "height": 1925,
+    "role": "planification_recons",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/09_economiste_foner/economiste_foner_dashboard_mobile.png",
+    "width": 390,
+    "height": 2771,
+    "role": "economiste_foner",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/09_economiste_foner/economiste_foner_dashboard_pc.png",
+    "width": 1440,
+    "height": 1853,
+    "role": "economiste_foner",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/10_scientifique_inbtp/scientifique_inbtp_dashboard_mobile.png",
+    "width": 390,
+    "height": 2820,
+    "role": "scientifique_inbtp",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/10_scientifique_inbtp/scientifique_inbtp_dashboard_pc.png",
+    "width": 1440,
+    "height": 1925,
+    "role": "scientifique_inbtp",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/11_gaf/gaf_dashboard_mobile.png",
+    "width": 390,
+    "height": 3364,
+    "role": "gaf",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/11_gaf/gaf_dashboard_pc.png",
+    "width": 1440,
+    "height": 2097,
+    "role": "gaf",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/12_responsable_enquetes/responsable_enquetes_dashboard_mobile.png",
+    "width": 390,
+    "height": 3421,
+    "role": "responsable_enquetes",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/12_responsable_enquetes/responsable_enquetes_dashboard_pc.png",
+    "width": 1440,
+    "height": 2186,
+    "role": "responsable_enquetes",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/13_liaison_fec/liaison_fec_dashboard_mobile.png",
+    "width": 390,
+    "height": 3005,
+    "role": "liaison_fec",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/13_liaison_fec/liaison_fec_dashboard_pc.png",
+    "width": 1440,
+    "height": 1968,
+    "role": "liaison_fec",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/14_communicateur/communicateur_dashboard_mobile.png",
+    "width": 390,
+    "height": 2768,
+    "role": "communicateur",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/14_communicateur/communicateur_dashboard_pc.png",
+    "width": 1440,
+    "height": 1955,
+    "role": "communicateur",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/15_sig_beau/sig_beau_dashboard_mobile.png",
+    "width": 390,
+    "height": 3589,
+    "role": "sig_beau",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/15_sig_beau/sig_beau_dashboard_pc.png",
+    "width": 1440,
+    "height": 2272,
+    "role": "sig_beau",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/16_sig_ovd/sig_ovd_dashboard_mobile.png",
+    "width": 390,
+    "height": 3589,
+    "role": "sig_ovd",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/16_sig_ovd/sig_ovd_dashboard_pc.png",
+    "width": 1440,
+    "height": 2272,
+    "role": "sig_ovd",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/17_operateur_saisie/operateur_saisie_dashboard_mobile.png",
+    "width": 390,
+    "height": 4083,
+    "role": "operateur_saisie",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/17_operateur_saisie/operateur_saisie_dashboard_pc.png",
+    "width": 1440,
+    "height": 2482,
+    "role": "operateur_saisie",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/18_it_btc/it_btc_dashboard_mobile.png",
+    "width": 390,
+    "height": 3512,
+    "role": "it_btc",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/18_it_btc/it_btc_dashboard_pc.png",
+    "width": 1440,
+    "height": 2248,
+    "role": "it_btc",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  },
+  {
+    "path": "par_role/19_it_sg_itp/it_sg_itp_dashboard_mobile.png",
+    "width": 390,
+    "height": 3512,
+    "role": "it_sg_itp",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": true,
+    "errors": []
+  },
+  {
+    "path": "par_role/19_it_sg_itp/it_sg_itp_dashboard_pc.png",
+    "width": 1440,
+    "height": 2248,
+    "role": "it_sg_itp",
+    "view": "dashboard",
+    "kind": "shell",
+    "scroll_ok": null,
+    "errors": []
+  }
+]

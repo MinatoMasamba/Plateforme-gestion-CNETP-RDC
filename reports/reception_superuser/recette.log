@@ -1,0 +1,17 @@
+WARNING 2026-10-31 10:08:20,758 connection 128647 125475919491200 No hostname was supplied. Reverting to default 'localhost'
+INFO 2026-10-31 10:08:20,861 trace 128647 125475919491200 Task apps.ia_agent.tasks.reindex_norme[5e1ef23f-2d5a-460d-bea6-ddaa119cab58] succeeded in 0.0973548350011697s: {'source_id': 90, 'status': 'INDEXED'}
+INFO 2026-10-31 10:08:20,959 trace 128647 125475919491200 Task apps.ia_agent.tasks.reindex_norme[863b15e9-b0e0-47d2-8d80-5575fac58e93] succeeded in 0.04166902399811079s: {'source_id': 91, 'status': 'INDEXED'}
+Bad Request: /ctc/dossiers/2/reception/
+WARNING 2026-10-31 10:09:05,521 log 128647 125475371341504 Bad Request: /ctc/dossiers/2/reception/
+recette desktop OK
+Bad Request: /ctc/dossiers/3/reception/
+WARNING 2026-10-31 10:09:18,580 log 128647 125475750905536 Bad Request: /ctc/dossiers/3/reception/
+recette mobile OK
+Forbidden: /ctc/dossiers/2/reception/
+WARNING 2026-10-31 10:09:19,617 log 128647 125475919491200 Forbidden: /ctc/dossiers/2/reception/
+Forbidden: /ctc/dossiers/2/reception/
+WARNING 2026-10-31 10:09:19,929 log 128647 125475919491200 Forbidden: /ctc/dossiers/2/reception/
+Forbidden: /ctc/dossiers/3/reception/
+WARNING 2026-10-31 10:09:20,463 log 128647 125475919491200 Forbidden: /ctc/dossiers/3/reception/
+Forbidden: /ctc/dossiers/3/reception/
+WARNING 2026-10-31 10:09:20,739 log 128647 125475919491200 Forbidden: /ctc/dossiers/3/reception/

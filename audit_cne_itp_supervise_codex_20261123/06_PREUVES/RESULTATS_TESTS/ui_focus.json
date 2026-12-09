@@ -1,0 +1,70 @@
+[
+  {
+    "profile": "ST01",
+    "view": "coordination",
+    "visible": true,
+    "capture": "CAPTURES/focus_ST01_coordination_desktop.png",
+    "dark_class_after_toggle": true,
+    "mobile_overflow": false
+  },
+  {
+    "profile": "ST06",
+    "view": "assistant_executif",
+    "visible": true,
+    "capture": "CAPTURES/focus_ST06_assistant_executif_desktop.png",
+    "dark_class_after_toggle": true,
+    "mobile_overflow": false
+  },
+  {
+    "profile": "ST11",
+    "view": "indexation",
+    "visible": true,
+    "capture": "CAPTURES/focus_ST11_indexation_desktop.png",
+    "dark_class_after_toggle": true,
+    "mobile_overflow": false
+  },
+  {
+    "profile": "ST13",
+    "view": "legal",
+    "visible": true,
+    "capture": "CAPTURES/focus_ST13_legal_desktop.png",
+    "dark_class_after_toggle": true,
+    "mobile_overflow": false
+  },
+  {
+    "profile": "ST15",
+    "view": "financial",
+    "visible": true,
+    "capture": "CAPTURES/focus_ST15_financial_desktop.png",
+    "literal_budget_visible": true,
+    "new_line_no_visible_change": true,
+    "dark_class_after_toggle": true,
+    "mobile_overflow": false
+  },
+  {
+    "profile": "ST18",
+    "view": "accounts",
+    "visible": true,
+    "capture": "CAPTURES/focus_ST18_accounts_desktop.png",
+    "dark_class_after_toggle": true,
+    "mobile_overflow": false
+  },
+  {
+    "profile": "ST19",
+    "view": "communication",
+    "visible": true,
+    "capture": "CAPTURES/focus_ST19_communication_desktop.png",
+    "dark_class_after_toggle": true,
+    "mobile_overflow": false
+  },
+  {
+    "profile": "ACGT",
+    "view": "assignations",
+    "visible": true,
+    "capture": "CAPTURES/focus_ACGT_assignations_desktop.png",
+    "opened_reader": true,
+    "approval_buttons": 0,
+    "reader_capture": "CAPTURES/focus_ACGT_lecteur.png",
+    "mobile_overflow": false
+  }
+]

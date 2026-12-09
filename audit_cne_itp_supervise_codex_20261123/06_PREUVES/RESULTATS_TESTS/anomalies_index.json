@@ -1,0 +1,128 @@
+[
+  {
+    "id": "AC-01",
+    "titre": "Coordonnées de contributeurs accessibles anonymement",
+    "priorite": "P1",
+    "niveau": "TESTÉ"
+  },
+  {
+    "id": "AC-02",
+    "titre": "Validation légistique par un IT hors rôle, hors phase et pendant gel",
+    "priorite": "P1",
+    "niveau": "TESTÉ"
+  },
+  {
+    "id": "AC-03",
+    "titre": "Introduction depuis le tableau de bord sans création des examens",
+    "priorite": "P1",
+    "niveau": "TESTÉ"
+  },
+  {
+    "id": "AC-04",
+    "titre": "Transmission possible après remplacement de l’accord FEC par un refus",
+    "priorite": "P1",
+    "niveau": "TESTÉ"
+  },
+  {
+    "id": "AC-05",
+    "titre": "Renvoi SC compatible avec une transmission ultérieure",
+    "priorite": "P1",
+    "niveau": "TESTÉ"
+  },
+  {
+    "id": "AC-06",
+    "titre": "Sortie persistée avant échec de la transition macro",
+    "priorite": "P1",
+    "niveau": "TESTÉ"
+  },
+  {
+    "id": "AC-07",
+    "titre": "Examen ISO attribué à SG alors que seul ACGT peut décider",
+    "priorite": "P1",
+    "niveau": "TESTÉ"
+  },
+  {
+    "id": "AC-08",
+    "titre": "Visas méthodologiques modifiables hors phase et statuts ambigus",
+    "priorite": "P1",
+    "niveau": "TESTÉ"
+  },
+  {
+    "id": "AC-09",
+    "titre": "Chemin d’assignation analytique vers un lecteur sans décision",
+    "priorite": "P1",
+    "niveau": "TESTÉ / VISIBLE / CODE"
+  },
+  {
+    "id": "AC-10",
+    "titre": "Avis économique approuvé sans motivation ni hypothèse renseignée",
+    "priorite": "P2",
+    "niveau": "TESTÉ"
+  },
+  {
+    "id": "AC-11",
+    "titre": "Budget statique présenté comme suivi réel et création de ligne sans effet",
+    "priorite": "P1",
+    "niveau": "TESTÉ / VISIBLE / CODE"
+  },
+  {
+    "id": "AC-12",
+    "titre": "Écrans Communication et Comptes encore à venir",
+    "priorite": "P2",
+    "niveau": "VISIBLE / CODE"
+  },
+  {
+    "id": "AC-13",
+    "titre": "Étape SIG conditionnelle sans clôture applicative retrouvée",
+    "priorite": "P1 conditionnel",
+    "niveau": "CODE / NON TESTÉ"
+  },
+  {
+    "id": "AC-14",
+    "titre": "Recherche de code GED accessible sans rôle ST",
+    "priorite": "P2",
+    "niveau": "TESTÉ"
+  },
+  {
+    "id": "AC-15",
+    "titre": "Versions GED légitimes comptées comme doublons de code",
+    "priorite": "P2",
+    "niveau": "TESTÉ"
+  },
+  {
+    "id": "AC-16",
+    "titre": "Périmètre de sauvegarde et volumes privés incomplets pour reprise globale",
+    "priorite": "P1 conditionnel",
+    "niveau": "CODE / NON TESTÉ"
+  },
+  {
+    "id": "AC-17",
+    "titre": "Vérifications de sauvegarde supprimables en mode Python optimisé",
+    "priorite": "P2",
+    "niveau": "CODE / NON TESTÉ"
+  },
+  {
+    "id": "AC-18",
+    "titre": "Preuve historique du mandat et analyses corrigées inégalement conservées",
+    "priorite": "P2",
+    "niveau": "CODE / NON TESTÉ"
+  },
+  {
+    "id": "AC-19",
+    "titre": "Contrat PV400 divergent du périmètre de lecture404",
+    "priorite": "P2 à arbitrer",
+    "niveau": "TESTÉ / CODE"
+  },
+  {
+    "id": "AC-20",
+    "titre": "Motif de décision facultatif sur mobile, obligatoire sur web",
+    "priorite": "P2",
+    "niveau": "CODE / NON TESTÉ"
+  },
+  {
+    "id": "AC-21",
+    "titre": "Création publique acceptée hors phase d’enquête",
+    "priorite": "P1",
+    "niveau": "TESTÉ"
+  }
+]

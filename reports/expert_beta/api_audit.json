@@ -1,0 +1,82 @@
+[
+  {
+    "path": "/api/v1/sidebar/documents/",
+    "status": 200,
+    "body": "{\"count\":1,\"next\":null,\"previous\":null,\"results\":[{\"id\":\"1\",\"code\":\"BETA-RECETTE-001\",\"title\":\"Projet de norme — sécurité des ouvrages\",\"category\":\"Général\",\"updatedBy\":\"Amina Recette\"}]}"
+  },
+  {
+    "path": "/api/v1/activity/my-counter/",
+    "status": 200,
+    "body": "{\"active_seconds_total\":0,\"active_seconds_today\":0,\"editions_total\":1,\"editions_today\":1,\"last_activity\":null}"
+  },
+  {
+    "path": "/api/v1/experts/me/",
+    "status": 200,
+    "body": "{\"id\":1,\"user\":{\"id\":1,\"username\":\"beta_review\",\"email\":\"beta_review@example.test\",\"first_name\":\"Amina\",\"last_name\":\"Recette\",\"phone\":null,\"province\":null},\"structure\":{\"id\":1,\"name\":\"Structure de recette\",\"acronym\":\"REC\",\"category\":\"ADMIN\",\"description\":\"\",\"email\":\"\",\"phone\":\"\",\"website\":\"\",\"contact_person\":\"\",\"expert_count\":2},\"status\":\"ACTIVE\",\"specialties\":\"\",\"appointment_decree_number\":\"\",\"ap"
+  },
+  {
+    "path": "/api/v1/experts/my-affiliation/",
+    "status": 200,
+    "body": "{\"ctm\":null,\"wgs\":[],\"bureau_ctm_ids\":[],\"ctms\":[{\"id\":1,\"number\":1,\"name\":\"Sous-commission de recette\"}],\"workgroups\":[{\"id\":1,\"ctm_id\":1,\"number\":1,\"name\":\"Groupe de recette\"}]}"
+  },
+  {
+    "path": "/api/v1/wg/",
+    "status": 200,
+    "body": "{\"count\":1,\"next\":null,\"previous\":null,\"results\":[{\"id\":1,\"number\":1,\"name\":\"Groupe de recette\",\"description\":\"\",\"ctm\":{\"id\":1,\"number\":1,\"name\":\"Sous-commission de recette\",\"description\":\"Recette isolée\"},\"president\":null,\"rapporteur\":null,\"secretary\":null,\"created_at\":\"2026-11-21T00:46:34.926556+01:00\",\"updated_at\":\"2026-11-21T00:46:34.926610+01:00\",\"expert_list\":[{\"id\":1,\"expert\":1,\"expert_name"
+  },
+  {
+    "path": "/api/v1/experts/",
+    "status": 200,
+    "body": "{\"count\":2,\"next\":null,\"previous\":null,\"results\":[{\"id\":2,\"user\":{\"id\":2,\"username\":\"beta_meeting_organizer\",\"email\":\"organizer@example.test\",\"first_name\":\"Jean\",\"last_name\":\"Recette\"},\"user_name\":\"Jean Recette\",\"structure\":1,\"structure_name\":\"Structure de recette\",\"status\":\"ACTIVE\",\"specialties\":\"\",\"ctm\":null,\"ctm_name\":null,\"affectations\":[],\"inscription_date\":\"2026-11-21T00:46:34.919233+01:00\"}"
+  },
+  {
+    "path": "/api/v1/mobile/expert/meetings/",
+    "status": 200,
+    "body": "{\"count\":3,\"next\":null,\"previous\":null,\"results\":[{\"id\":3,\"type\":\"WG\",\"titre\":\"Recette — session technique 3\",\"description\":null,\"ctm\":1,\"ctm_name\":\"Sous-commission de recette\",\"wg\":1,\"wg_name\":\"Groupe de recette\",\"document_reglementaire\":\"\",\"date\":\"2026-11-23T00:56:39.549769+01:00\",\"lieu\":null,\"lien_reunion_virtuelle\":\"https://meet.google.com/abc-defg-hij\",\"mode\":\"EXTERNE\",\"room_name\":null,\"ouver"
+  },
+  {
+    "path": "/api/v1/cotisations/dashboard/",
+    "status": 200,
+    "body": "{\"total_cotisations\":\"0.00\",\"total_paye\":\"0.00\",\"total_en_attente\":\"0.00\",\"percentage_paye\":\"0.00\",\"nombre_structures\":0,\"structures_payees\":0,\"structures_en_retard\":0}"
+  },
+  {
+    "path": "/api/v1/cotisations/",
+    "status": 200,
+    "body": "{\"count\":0,\"next\":null,\"previous\":null,\"results\":[]}"
+  },
+  {
+    "path": "/api/v1/paiements/",
+    "status": 200,
+    "body": "{\"count\":0,\"next\":null,\"previous\":null,\"results\":[]}"
+  },
+  {
+    "path": "/api/v1/jetons/",
+    "status": 200,
+    "body": "{\"count\":0,\"next\":null,\"previous\":null,\"results\":[]}"
+  },
+  {
+    "path": "/api/v1/legistic-reviews/workspace/",
+    "status": 200,
+    "body": "{\"steps\":[{\"id\":1,\"status\":\"DRAFT\",\"title\":\"Conception spécialisée WG\"},{\"id\":2,\"status\":\"CTM_REVIEW\",\"title\":\"Validation Sectorielle CTM\"},{\"id\":3,\"status\":\"LEGISTIC_REVIEW\",\"title\":\"Toilettage CTC\"},{\"id\":4,\"status\":\"PUBLIC_INQUIRY\",\"title\":\"Enquête Publique Numérique\"},{\"id\":5,\"status\":\"PILOTAGE_REVIEW\",\"title\":\"Dépôt Assemblée Plénière\"},{\"id\":6,\"status\":\"HOMOLOGATED\",\"title\":\"Sanction Ministé"
+  },
+  {
+    "path": "/api/v1/legistic-reviews/legistique-workspace/",
+    "status": 200,
+    "body": "{\"can_access\":false,\"reviews\":[]}"
+  },
+  {
+    "path": "/api/v1/mobile/notifications/",
+    "status": 200,
+    "body": "{\"count\":6,\"next\":null,\"previous\":null,\"results\":[{\"id\":\"3f38b20e-369e-4769-9532-8421c3070158\",\"title\":\"Réunion modifiée : Recette — session technique 3\",\"body\":\"« Recette — session technique 3 » : 23/11/2026 à 00:56. Consultez les informations et les documents de la séance.\",\"notification_type\":\"REUNION_UPDATE\",\"priority\":\"HIGH\",\"data\":{\"reunion_id\":\"3\",\"event\":\"UPDATED\",\"date\":\"2026-11-22T23:56:"
+  },
+  {
+    "path": "/api/v1/messages/contacts/",
+    "status": 200,
+    "body": "[]"
+  },
+  {
+    "path": "/api/v1/experts/pending-count-for-my-ctm/",
+    "status": 200,
+    "body": "{\"count\":0,\"is_ctm_leader\":false}"
+  }
+]

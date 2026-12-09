@@ -1,0 +1,12 @@
+{
+  "database": "/tmp/expert_beta_review.sqlite3",
+  "platform": "android",
+  "file": "/home/minato/project/external_redaction/releases/cne-itp-expert-1.0.0-beta.1+2.apk",
+  "bytes": 57738548,
+  "sha256": "24c993ab7b25e688741e31994a259f29c4cd5deefea3fe2d902b87ea8e44c78d",
+  "download_path": "/app-store/telecharger/1/",
+  "download_status": 200,
+  "admin_status": 200,
+  "downloaded_bytes_match": true,
+  "scope": "Recette locale isolée, aucun envoi au serveur distant."
+}

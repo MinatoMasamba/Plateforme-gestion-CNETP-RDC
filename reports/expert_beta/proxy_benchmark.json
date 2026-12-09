@@ -1,0 +1,22 @@
+{
+  "time_utc": "2026-11-20T16:17:30.278714Z",
+  "upstream": "https://workalldomain.pythonanywhere.com",
+  "path": "/api/v1/mobile/public/published_norms/",
+  "response_bytes": 2,
+  "scope": "Comparaison direct et proxy local vers le même serveur ; aucun relais alternatif distinct testé.",
+  "identical_responses": true,
+  "routes": {
+    "direct": {
+      "samples": 10,
+      "mean_ms": 564.1758000000001,
+      "median_ms": 607.982,
+      "p95_ms": 651.493
+    },
+    "local_proxy": {
+      "samples": 10,
+      "mean_ms": 575.8166,
+      "median_ms": 612.624,
+      "p95_ms": 671.822
+    }
+  }
+}

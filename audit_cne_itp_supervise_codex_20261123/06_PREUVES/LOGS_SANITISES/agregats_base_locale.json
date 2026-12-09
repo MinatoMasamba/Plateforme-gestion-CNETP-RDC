@@ -1,0 +1,91 @@
+{
+  "ctm_historiques": [
+    [
+      8
+    ]
+  ],
+  "wg_historiques": [
+    [
+      38
+    ]
+  ],
+  "normes_par_circuit": [
+    [
+      "LEGACY",
+      35
+    ]
+  ],
+  "organisations_par_statut": [
+    [
+      "PROPOSED",
+      2
+    ],
+    [
+      "SUSPENDED",
+      1
+    ]
+  ],
+  "organes_par_type_statut": [
+    [
+      "COPIL",
+      "PROPOSED",
+      2
+    ],
+    [
+      "SC",
+      "PROPOSED",
+      7
+    ],
+    [
+      "SC",
+      "VALIDATED",
+      7
+    ],
+    [
+      "ST",
+      "PROPOSED",
+      2
+    ],
+    [
+      "ST",
+      "VALIDATED",
+      1
+    ],
+    [
+      "ST_POLE",
+      "PROPOSED",
+      10
+    ],
+    [
+      "ST_POLE",
+      "VALIDATED",
+      4
+    ]
+  ],
+  "mandats_par_statut": [
+    [
+      "ACTIVE",
+      20
+    ],
+    [
+      "ENDED",
+      2
+    ]
+  ],
+  "dossiers_par_etape": [
+    [
+      "RECEPTION",
+      5
+    ]
+  ],
+  "migrations_cibles": [
+    [
+      "norms",
+      "0014_expertresource"
+    ],
+    [
+      "norms",
+      "0015_normeversion_content_format"
+    ]
+  ]
+}

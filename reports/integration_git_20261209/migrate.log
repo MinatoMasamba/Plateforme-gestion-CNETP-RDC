@@ -1,0 +1,13 @@
+Operations to perform:
+  Apply all migrations: admin, amendments, appstore, auth, contenttypes, core, documents, email_agent, experts, gemini_drafts, governance, ia_agent, meetings, messaging, mobileapp, norms, payments, public, reporting, sessions, simulation, token_blacklist, validation
+Running migrations:
+  Applying documents.0004_documentdownloadevent... OK
+  Applying documents.0005_merge_20261209... OK
+  Applying ia_agent.0007_alter_agentartifact_artifact_type... OK
+  Applying ia_agent.0014_merge_20261209... OK
+  Applying meetings.0009_reunion_norme... OK
+  Applying meetings.0010_merge_20261209... OK
+  Applying messaging.0010_communicationcampaign_communicationevent_and_more... OK
+  Applying messaging.0011_seed_communication_templates... OK
+  Applying public.0002_publicamendement_proposed_by_province... OK
+  Applying simulation.0001_initial... OK

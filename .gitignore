@@ -69,3 +69,10 @@ private/report_sources/
 .conference_documents/
 
 .group_documents/
+
+# Données et outils locaux privés (conservés sur le poste)
+/.cache/
+/private_advisory/
+/USERS_TEST_COMITES.txt
+/db.sqlite3.bak
+/flutter_app/test/*_temp_test.dart

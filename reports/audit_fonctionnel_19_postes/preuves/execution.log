@@ -1,0 +1,61 @@
+Forbidden: /api/v1/st/records/
+WARNING 2026-10-31 09:43:17,722 log 122155 133963889320064 Forbidden: /api/v1/st/records/
+Forbidden: /api/v1/st/records/
+WARNING 2026-10-31 09:43:17,903 log 122155 133963889320064 Forbidden: /api/v1/st/records/
+Forbidden: /api/v1/st/records/
+WARNING 2026-10-31 09:43:18,059 log 122155 133963889320064 Forbidden: /api/v1/st/records/
+Forbidden: /api/v1/st/records/
+WARNING 2026-10-31 09:43:18,206 log 122155 133963889320064 Forbidden: /api/v1/st/records/
+Forbidden: /api/v1/st/records/
+WARNING 2026-10-31 09:43:18,361 log 122155 133963889320064 Forbidden: /api/v1/st/records/
+Forbidden: /api/v1/st/records/
+WARNING 2026-10-31 09:43:18,522 log 122155 133963889320064 Forbidden: /api/v1/st/records/
+Forbidden: /api/v1/st/records/
+WARNING 2026-10-31 09:43:18,703 log 122155 133963889320064 Forbidden: /api/v1/st/records/
+WARNING 2026-10-31 09:43:20,984 connection 122155 133963889320064 No hostname was supplied. Reverting to default 'localhost'
+INFO 2026-10-31 09:43:21,041 trace 122155 133963889320064 Task apps.ia_agent.tasks.reindex_norme[439f4001-00e0-49f7-9354-40af33675b93] succeeded in 0.05324186000143527s: {'source_id': 90, 'status': 'INDEXED'}
+Bad Request: /ctc/dossiers/2/reception/
+WARNING 2026-10-31 09:43:21,747 log 122155 133963889320064 Bad Request: /ctc/dossiers/2/reception/
+Bad Request: /ctc/dossiers/2/consolidation/
+WARNING 2026-10-31 09:43:22,828 log 122155 133963889320064 Bad Request: /ctc/dossiers/2/consolidation/
+Bad Request: /ctc/dossiers/2/validation/
+WARNING 2026-10-31 09:43:23,052 log 122155 133963889320064 Bad Request: /ctc/dossiers/2/validation/
+VISUALISE poste=1 desktop OK
+VISUALISE poste=1 mobile OK
+VISUALISE poste=2 desktop OK
+VISUALISE poste=2 mobile OK
+VISUALISE poste=3 desktop OK
+VISUALISE poste=3 mobile OK
+VISUALISE poste=4 desktop OK
+VISUALISE poste=4 mobile OK
+VISUALISE poste=5 desktop OK
+VISUALISE poste=5 mobile OK
+VISUALISE poste=6 desktop OK
+VISUALISE poste=6 mobile OK
+VISUALISE poste=7 desktop OK
+VISUALISE poste=7 mobile OK
+VISUALISE poste=8 desktop OK
+VISUALISE poste=8 mobile OK
+VISUALISE poste=9 desktop OK
+VISUALISE poste=9 mobile OK
+VISUALISE poste=10 desktop OK
+VISUALISE poste=10 mobile OK
+VISUALISE poste=11 desktop OK
+VISUALISE poste=11 mobile OK
+VISUALISE poste=12 desktop OK
+VISUALISE poste=12 mobile OK
+VISUALISE poste=13 desktop OK
+VISUALISE poste=13 mobile OK
+VISUALISE poste=14 desktop OK
+VISUALISE poste=14 mobile OK
+VISUALISE poste=15 desktop OK
+VISUALISE poste=15 mobile OK
+VISUALISE poste=16 desktop OK
+VISUALISE poste=16 mobile OK
+VISUALISE poste=17 desktop OK
+VISUALISE poste=17 mobile OK
+VISUALISE poste=18 desktop OK
+VISUALISE poste=18 mobile OK
+VISUALISE poste=19 desktop OK
+VISUALISE poste=19 mobile OK
+Recette terminée : /home/minato/project/reports/audit_fonctionnel_19_postes

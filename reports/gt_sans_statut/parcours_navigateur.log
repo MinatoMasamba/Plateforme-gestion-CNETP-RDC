@@ -1,0 +1,17 @@
+WARNING 2026-11-01 00:22:59,501 connection 10253 133832681312384 No hostname was supplied. Reverting to default 'localhost'
+INFO 2026-11-01 00:22:59,554 trace 10253 133832681312384 Task apps.ia_agent.tasks.reindex_norme[b6913b62-06a8-4309-a15f-287d19896070] succeeded in 0.048949013000310515s: {'source_id': 90, 'status': 'INDEXED'}
+INFO 2026-11-01 00:22:59,569 trace 10253 133832681312384 Task apps.ia_agent.tasks.reindex_norme[f055db41-d1e1-4b11-b3eb-b457a9a6cf97] succeeded in 0.007728590999249718s: {'source_id': 91, 'status': 'INDEXED'}
+INFO 2026-11-01 00:22:59,583 trace 10253 133832681312384 Task apps.ia_agent.tasks.reindex_norme[75dc3b88-4141-43b0-8017-3db81c2a2ed1] succeeded in 0.008316679999552434s: {'source_id': 92, 'status': 'INDEXED'}
+WARNING 2026-11-01 00:23:11,569 tasks 10253 133832490575552 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 00:23:11,593 trace 10253 133832490575552 Task apps.mobileapp.tasks.dispatch_notification[2dc38867-fdf6-4abb-bcba-ff450d5a8092] succeeded in 0.029404762000922346s: True
+INFO 2026-11-01 00:23:11,593 signals 10253 133832490575552 Created notification 5854f590-d2c5-4e83-bcb7-edb25e5397b0 for user sender@example.invalid
+desktop PASS réception + accusé + registre
+WARNING 2026-11-01 00:23:27,318 tasks 10253 133832490575552 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 00:23:27,347 trace 10253 133832490575552 Task apps.mobileapp.tasks.dispatch_notification[96a4c1e5-69d0-4572-a65d-fbc2c956c499] succeeded in 0.03538719100106391s: True
+INFO 2026-11-01 00:23:27,347 signals 10253 133832490575552 Created notification 990ac929-7d31-45aa-83b8-475bb4c09260 for user sender@example.invalid
+tablet PASS réception + accusé + registre
+WARNING 2026-11-01 00:23:49,976 tasks 10253 133832507360960 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 00:23:50,027 trace 10253 133832507360960 Task apps.mobileapp.tasks.dispatch_notification[e8dcd6f0-cead-42ac-ab63-5c839035bdca] succeeded in 0.06270120699991821s: True
+INFO 2026-11-01 00:23:50,028 signals 10253 133832507360960 Created notification 9dedf04f-bcc7-416d-b477-8833ea9d2164 for user sender@example.invalid
+mobile PASS réception + accusé + registre
+PV versions 2

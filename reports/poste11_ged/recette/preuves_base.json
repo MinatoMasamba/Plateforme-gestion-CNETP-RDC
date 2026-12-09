@@ -1,0 +1,93 @@
+{
+  "database": "Copie SQLite isolée, sans modification de données métier réelles",
+  "authorized_codes": [
+    {
+      "code": "DOC-RECETTE-DESKTOP",
+      "norme__reference_number": "GED-RECETTE-DESKTOP",
+      "sc__code": "SC-IT",
+      "approved_by__username": "ged.recette.10",
+      "source_reference": "Autorisation de recette isolée, sans code officiel"
+    },
+    {
+      "code": "DOC-RECETTE-TABLET",
+      "norme__reference_number": "GED-RECETTE-TABLET",
+      "sc__code": "SC-IT",
+      "approved_by__username": "ged.recette.10",
+      "source_reference": "Autorisation de recette isolée, sans code officiel"
+    },
+    {
+      "code": "DOC-RECETTE-MOBILE",
+      "norme__reference_number": "GED-RECETTE-MOBILE",
+      "sc__code": "SC-IT",
+      "approved_by__username": "ged.recette.10",
+      "source_reference": "Autorisation de recette isolée, sans code officiel"
+    }
+  ],
+  "indexations": [
+    {
+      "process__norme__reference_number": "GED-RECETTE-DESKTOP",
+      "version__version_number": 1,
+      "code__code": "DOC-RECETTE-DESKTOP",
+      "sc__code": "SC-IT",
+      "group__code": "SC-IT-GT1",
+      "report_id": 3,
+      "source_id": 1,
+      "source__sha256": "b60b2d178d093cb5d0745b635cc22188f77ca0f0a5e6b61b3b5ca63e648a0f4b",
+      "author__username": "superuser",
+      "restored_from_id": null,
+      "confirmation__decision": null
+    },
+    {
+      "process__norme__reference_number": "GED-RECETTE-DESKTOP",
+      "version__version_number": 2,
+      "code__code": "DOC-RECETTE-DESKTOP",
+      "sc__code": "SC-IT",
+      "group__code": "SC-IT-GT1",
+      "report_id": 3,
+      "source_id": 2,
+      "source__sha256": "a9696abdd3bb45f2434580c26213d7a4ec29468d2d0ca059d322d93f8550c4df",
+      "author__username": "superuser",
+      "restored_from_id": null,
+      "confirmation__decision": null
+    },
+    {
+      "process__norme__reference_number": "GED-RECETTE-DESKTOP",
+      "version__version_number": 3,
+      "code__code": "DOC-RECETTE-DESKTOP",
+      "sc__code": "SC-IT",
+      "group__code": "SC-IT-GT1",
+      "report_id": 3,
+      "source_id": 1,
+      "source__sha256": "b60b2d178d093cb5d0745b635cc22188f77ca0f0a5e6b61b3b5ca63e648a0f4b",
+      "author__username": "superuser",
+      "restored_from_id": 1,
+      "confirmation__decision": "CONFIRMED"
+    },
+    {
+      "process__norme__reference_number": "GED-RECETTE-TABLET",
+      "version__version_number": 1,
+      "code__code": "DOC-RECETTE-TABLET",
+      "sc__code": "SC-IT",
+      "group__code": "SC-IT-GT1",
+      "report_id": 6,
+      "source_id": 3,
+      "source__sha256": "c3796b4eed28563ef7a40d4933e3e1042345d35c6f200d0bb38039d48fc854e5",
+      "author__username": "superuser",
+      "restored_from_id": null,
+      "confirmation__decision": null
+    },
+    {
+      "process__norme__reference_number": "GED-RECETTE-MOBILE",
+      "version__version_number": 1,
+      "code__code": "DOC-RECETTE-MOBILE",
+      "sc__code": "SC-IT",
+      "group__code": "SC-IT-GT1",
+      "report_id": 9,
+      "source_id": 4,
+      "source__sha256": "53473515bb2adbfa672f64562949c89d58b373fc0ffa86d81b1d895134be95dd",
+      "author__username": "superuser",
+      "restored_from_id": null,
+      "confirmation__decision": null
+    }
+  ]
+}

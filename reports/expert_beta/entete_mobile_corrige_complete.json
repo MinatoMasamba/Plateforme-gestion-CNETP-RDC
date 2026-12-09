@@ -1,0 +1,18 @@
+{
+  "widths": [
+    390
+  ],
+  "tabs": [
+    3
+  ],
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "blocked_routes": [
+    "/ctc",
+    "/pilotage",
+    "/pilotage/directoire"
+  ],
+  "completed": true
+}

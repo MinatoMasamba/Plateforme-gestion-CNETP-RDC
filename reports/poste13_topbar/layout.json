@@ -1,0 +1,86 @@
+[
+  {
+    "h1_height": 24,
+    "nav_heights": [
+      16,
+      16,
+      16,
+      0
+    ],
+    "overflow": false,
+    "scroll_width": 1600,
+    "inner_width": 1600,
+    "width": 1600,
+    "javascript_errors": []
+  },
+  {
+    "h1_height": 24,
+    "nav_heights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "overflow": false,
+    "scroll_width": 1440,
+    "inner_width": 1440,
+    "width": 1440,
+    "javascript_errors": []
+  },
+  {
+    "h1_height": 24,
+    "nav_heights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "overflow": false,
+    "scroll_width": 1280,
+    "inner_width": 1280,
+    "width": 1280,
+    "javascript_errors": []
+  },
+  {
+    "h1_height": 24,
+    "nav_heights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "overflow": false,
+    "scroll_width": 1024,
+    "inner_width": 1024,
+    "width": 1024,
+    "javascript_errors": []
+  },
+  {
+    "h1_height": 24,
+    "nav_heights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "overflow": false,
+    "scroll_width": 768,
+    "inner_width": 768,
+    "width": 768,
+    "javascript_errors": []
+  },
+  {
+    "h1_height": 17.5,
+    "nav_heights": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "overflow": false,
+    "scroll_width": 390,
+    "inner_width": 390,
+    "width": 390,
+    "javascript_errors": []
+  }
+]

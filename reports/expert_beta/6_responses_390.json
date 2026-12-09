@@ -1,0 +1,182 @@
+[
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/experts/pending-count-for-my-ctm/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/mobile/auth/bootstrap/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/sidebar/documents/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/activity/my-counter/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/mobile/expert/activity/heartbeat/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/activity/my-counter/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/norms/1/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/messages/contacts/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/norms/1/votes/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/experts/me/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/mobile/expert/norms/1/resources/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/mobile/notifications/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/norms/1/versions/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/mobile/notifications/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/messages/contacts/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/experts/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/experts/pending-count-for-my-ctm/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/experts/me/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/wg/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/mobile/notifications/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/mobile/expert/meetings/?ordering=date"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/experts/me/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/experts/my-affiliation/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/mobile/notifications/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/cotisations/dashboard/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/experts/me/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/paiements/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/cotisations/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/jetons/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/mobile/expert/activity/heartbeat/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/activity/my-counter/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/mobile/notifications/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/experts/me/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/legistic-reviews/workspace/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/mobile/notifications/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/legistic-reviews/legistique-workspace/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/mobile/notifications/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/experts/me/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/mobile/notification-preferences/list/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/experts/my-affiliation/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/mobile/notifications/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/experts/pending-count-for-my-ctm/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/experts/pending-for-my-ctm/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/wg/"
+  },
+  {
+    "status": 200,
+    "url": "http://127.0.0.1:1119/api/v1/mobile/notifications/"
+  }
+]

@@ -1,0 +1,2578 @@
+[
+  {
+    "post": "ST-V3-01",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-01",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-02",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-02",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-03",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-03",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-04",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-04",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-05",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-05",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "delays",
+        "hash": "delays",
+        "id": "view-delays",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-06",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "assistant_executif",
+        "hash": "assistant_executif",
+        "id": "view-assistant_executif",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-06",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "assistant_executif",
+        "hash": "assistant_executif",
+        "id": "view-assistant_executif",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ctc_requests",
+        "hash": "ctc_requests",
+        "id": "view-ctc_requests",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-07",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "experts",
+        "hash": "experts",
+        "id": "view-experts",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-07",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "coordination",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "experts",
+        "hash": "experts",
+        "id": "view-experts",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "dossiers",
+        "hash": "dossiers",
+        "id": "view-dossiers",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-08",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "espace_p1",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "planning",
+        "hash": "planning",
+        "id": "view-planning",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "deliverables",
+        "hash": "deliverables",
+        "id": "view-deliverables",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "statistiques",
+        "hash": "statistiques",
+        "id": "view-statistiques",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "exams",
+        "hash": "exams",
+        "id": "view-exams",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "planning",
+      "deliverables",
+      "exams"
+    ]
+  },
+  {
+    "post": "ST-V3-08",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "espace_p1",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "planning",
+        "hash": "planning",
+        "id": "view-planning",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "deliverables",
+        "hash": "deliverables",
+        "id": "view-deliverables",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "statistiques",
+        "hash": "statistiques",
+        "id": "view-statistiques",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "exams",
+        "hash": "exams",
+        "id": "view-exams",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "planning",
+      "deliverables",
+      "exams"
+    ]
+  },
+  {
+    "post": "ST-V3-09",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "espace_p1",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "deliverables",
+        "hash": "deliverables",
+        "id": "view-deliverables",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "alerts",
+        "hash": "alerts",
+        "id": "view-alerts",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "statistiques",
+        "hash": "statistiques",
+        "id": "view-statistiques",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "deliverables",
+      "alerts"
+    ]
+  },
+  {
+    "post": "ST-V3-09",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "espace_p1",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "deliverables",
+        "hash": "deliverables",
+        "id": "view-deliverables",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "alerts",
+        "hash": "alerts",
+        "id": "view-alerts",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "statistiques",
+        "hash": "statistiques",
+        "id": "view-statistiques",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "deliverables",
+      "alerts"
+    ]
+  },
+  {
+    "post": "ST-V3-10",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "espace_p2",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "accounts",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "indexation",
+        "hash": "indexation",
+        "id": "view-indexation",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ged",
+        "hash": "ged",
+        "id": "view-ged",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ptn",
+        "hash": "ptn",
+        "id": "view-ptn",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "consolidation",
+        "hash": "consolidation",
+        "id": "view-consolidation",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-10",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "espace_p2",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "accounts",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "indexation",
+        "hash": "indexation",
+        "id": "view-indexation",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ged",
+        "hash": "ged",
+        "id": "view-ged",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ptn",
+        "hash": "ptn",
+        "id": "view-ptn",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "consolidation",
+        "hash": "consolidation",
+        "id": "view-consolidation",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-11",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "espace_p2",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "indexation",
+        "hash": "indexation",
+        "id": "view-indexation",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ged",
+        "hash": "ged",
+        "id": "view-ged",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "versions",
+        "hash": "versions",
+        "id": "view-versions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-11",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "espace_p2",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "indexation",
+        "hash": "indexation",
+        "id": "view-indexation",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ged",
+        "hash": "ged",
+        "id": "view-ged",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "versions",
+        "hash": "versions",
+        "id": "view-versions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-12",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "espace_p2",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "accounts",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "ptn",
+        "hash": "ptn",
+        "id": "view-ptn",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ged",
+        "hash": "ged",
+        "id": "view-ged",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-12",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "espace_p2",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "accounts",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "ptn",
+        "hash": "ptn",
+        "id": "view-ptn",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ged",
+        "hash": "ged",
+        "id": "view-ged",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-13",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "espace_p3",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "legal",
+        "hash": "legal",
+        "id": "view-legal",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "financial",
+        "hash": "financial",
+        "id": "view-financial",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "contributions",
+        "hash": "contributions",
+        "id": "view-contributions",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "statements",
+        "hash": "statements",
+        "id": "view-statements",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "legal",
+      "contributions",
+      "statements"
+    ]
+  },
+  {
+    "post": "ST-V3-13",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "espace_p3",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "legal",
+        "hash": "legal",
+        "id": "view-legal",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "financial",
+        "hash": "financial",
+        "id": "view-financial",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "contributions",
+        "hash": "contributions",
+        "id": "view-contributions",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "statements",
+        "hash": "statements",
+        "id": "view-statements",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "legal",
+      "contributions",
+      "statements"
+    ]
+  },
+  {
+    "post": "ST-V3-14",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "espace_p3",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "legal",
+        "hash": "legal",
+        "id": "view-legal",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "financial",
+        "hash": "financial",
+        "id": "view-financial",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "contributions",
+        "hash": "contributions",
+        "id": "view-contributions",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "statements",
+        "hash": "statements",
+        "id": "view-statements",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "legal",
+      "contributions",
+      "statements"
+    ]
+  },
+  {
+    "post": "ST-V3-14",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "espace_p3",
+      "menu": 6,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "legal",
+        "hash": "legal",
+        "id": "view-legal",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "financial",
+        "hash": "financial",
+        "id": "view-financial",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "contributions",
+        "hash": "contributions",
+        "id": "view-contributions",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "statements",
+        "hash": "statements",
+        "id": "view-statements",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "legal",
+      "contributions",
+      "statements"
+    ]
+  },
+  {
+    "post": "ST-V3-15",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "espace_p3",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "financial",
+        "hash": "financial",
+        "id": "view-financial",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "contributions",
+        "hash": "contributions",
+        "id": "view-contributions",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "expenses",
+        "hash": "expenses",
+        "id": "view-expenses",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "contributions",
+      "expenses"
+    ]
+  },
+  {
+    "post": "ST-V3-15",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "espace_p3",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "financial",
+        "hash": "financial",
+        "id": "view-financial",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "contributions",
+        "hash": "contributions",
+        "id": "view-contributions",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "expenses",
+        "hash": "expenses",
+        "id": "view-expenses",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "contributions",
+      "expenses"
+    ]
+  },
+  {
+    "post": "ST-V3-16",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "espace_p3",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "financial",
+        "hash": "financial",
+        "id": "view-financial",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "contributions",
+        "hash": "contributions",
+        "id": "view-contributions",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "expenses",
+        "hash": "expenses",
+        "id": "view-expenses",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "contributions",
+      "expenses"
+    ]
+  },
+  {
+    "post": "ST-V3-16",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "espace_p3",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "financial",
+        "hash": "financial",
+        "id": "view-financial",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "contributions",
+        "hash": "contributions",
+        "id": "view-contributions",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "expenses",
+        "hash": "expenses",
+        "id": "view-expenses",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "contributions",
+      "expenses"
+    ]
+  },
+  {
+    "post": "ST-V3-17",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "espace_p4",
+      "menu": 7,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "accounts",
+        "hash": "accounts",
+        "id": "view-accounts",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "backups",
+        "hash": "backups",
+        "id": "view-backups",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "training",
+        "hash": "training",
+        "id": "view-training",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "communication",
+        "hash": "communication",
+        "id": "view-communication",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "usagers",
+        "hash": "usagers",
+        "id": "view-usagers",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "accounts",
+      "backups",
+      "training",
+      "communication",
+      "usagers"
+    ]
+  },
+  {
+    "post": "ST-V3-17",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "espace_p4",
+      "menu": 7,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "accounts",
+        "hash": "accounts",
+        "id": "view-accounts",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "backups",
+        "hash": "backups",
+        "id": "view-backups",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "training",
+        "hash": "training",
+        "id": "view-training",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "communication",
+        "hash": "communication",
+        "id": "view-communication",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "usagers",
+        "hash": "usagers",
+        "id": "view-usagers",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "accounts",
+      "backups",
+      "training",
+      "communication",
+      "usagers"
+    ]
+  },
+  {
+    "post": "ST-V3-18",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "espace_p4",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "accounts",
+        "hash": "accounts",
+        "id": "view-accounts",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "backups",
+        "hash": "backups",
+        "id": "view-backups",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "travaux",
+        "hash": "travaux",
+        "id": "view-travaux",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "accounts",
+      "backups"
+    ]
+  },
+  {
+    "post": "ST-V3-18",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "espace_p4",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "accounts",
+        "hash": "accounts",
+        "id": "view-accounts",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "backups",
+        "hash": "backups",
+        "id": "view-backups",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "travaux",
+        "hash": "travaux",
+        "id": "view-travaux",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "accounts",
+      "backups"
+    ]
+  },
+  {
+    "post": "ST-V3-19",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "espace_p4",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "communication",
+        "hash": "communication",
+        "id": "view-communication",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "usagers",
+        "hash": "usagers",
+        "id": "view-usagers",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "communication",
+      "usagers"
+    ]
+  },
+  {
+    "post": "ST-V3-19",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "espace_p4",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "ptn",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "communication",
+        "hash": "communication",
+        "id": "view-communication",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "usagers",
+        "hash": "usagers",
+        "id": "view-usagers",
+        "overflow": false,
+        "placeholder": true
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": [
+      "communication",
+      "usagers"
+    ]
+  }
+]

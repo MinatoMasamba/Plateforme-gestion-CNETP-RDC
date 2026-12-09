@@ -1,0 +1,21 @@
+{
+  "application_id": 1,
+  "version_id": 2,
+  "file_id": 2,
+  "version": "1.0.0-beta.1+3",
+  "download_url": "https://workalldomain.pythonanywhere.com/app-store/telecharger/2/",
+  "admin_url": "https://workalldomain.pythonanywhere.com/admin/appstore/appreleasefile/2/change/",
+  "channel": "beta",
+  "status": "published",
+  "active_expert_accounts": 153,
+  "bytes": 17688631,
+  "sha256": "da6a27d7677231683506ca22dc6b58959dac1aa44eac28ab0c3f766dbd0d63c9",
+  "remote_download_verified": true,
+  "backend_routes_deployed": false,
+  "anonymous_download_requires_login": true,
+  "backend_route_statuses": {
+    "/api/v1/mobile/diagnostics/": 404,
+    "/api/v1/mobile/expert/meetings/capabilities/": 404
+  },
+  "temporary_session_closed": true
+}

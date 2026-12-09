@@ -1,0 +1,52 @@
+documents
+ [X] 0001_initial
+ [X] 0002_alter_documentfile_options_and_more
+ [X] 0003_drivesyncsettings_drivesyncattempt
+ [X] 0004_group_document
+ [X] 0004_documentdownloadevent
+ [X] 0005_merge_20261209
+meetings
+ [X] 0001_initial
+ [X] 0002_message
+ [X] 0003_remove_message_meetings_me_reunion_45ec28_idx_and_more
+ [X] 0004_reunion_ctm_wg_document_reunionvote
+ [X] 0005_alter_reunion_type
+ [X] 0006_processusverbaux_actions_processusverbaux_decisions_and_more
+ [X] 0007_meetingreminder
+ [X] 0008_processusverbaux_revision_reunion_document_links_and_more
+ [X] 0009_reunion_norme
+ [X] 0009_conference_inter_sc
+ [X] 0010_merge_20261209
+ia_agent
+ [X] 0001_initial
+ [X] 0002_agentsession_provider
+ [X] 0003_agentscopeconfig
+ [X] 0004_agentscopeconfig_initial_data
+ [X] 0005_agentpostecontext
+ [X] 0006_agentpostecontext_initial_data
+ [X] 0007_agentsession_provider_deepseek
+ [X] 0008_ragdocument_ragchunk
+ [X] 0009_coordination_labels
+ [X] 0010_alter_agentsession_provider
+ [X] 0011_organisation_tools_scope_config
+ [X] 0012_neuronnedailyreport
+ [X] 0013_alter_agentscopeconfig_scope_and_more
+ [X] 0007_alter_agentartifact_artifact_type
+ [X] 0014_merge_20261209
+messaging
+ [X] 0001_initial
+ [X] 0002_add_subject_status
+ [X] 0003_communiqueenvoi
+ [X] 0004_communiquesequence_communiqueofficiel
+ [X] 0005_communiqueofficiel_fichier_pdf
+ [X] 0006_institutional_dispatch
+ [X] 0007_dispatch_email_delivery
+ [X] 0008_official_communique_archive
+ [X] 0009_all_users_broadcast
+ [X] 0010_communicationcampaign_communicationevent_and_more
+ [X] 0011_seed_communication_templates
+public
+ [X] 0001_initial
+ [X] 0002_publicamendement_proposed_by_province
+simulation
+ [X] 0001_initial

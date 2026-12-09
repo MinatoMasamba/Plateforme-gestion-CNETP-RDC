@@ -1,0 +1,17 @@
+WARNING 2026-11-01 00:09:03,542 connection 8214 136270297124992 No hostname was supplied. Reverting to default 'localhost'
+INFO 2026-11-01 00:09:03,600 trace 8214 136270297124992 Task apps.ia_agent.tasks.reindex_norme[031c170d-b8d0-4b86-8a8d-38ebf84457da] succeeded in 0.05447597400052473s: {'source_id': 90, 'status': 'INDEXED'}
+INFO 2026-11-01 00:09:03,621 trace 8214 136270297124992 Task apps.ia_agent.tasks.reindex_norme[113872e1-b7cb-463d-b6c1-a5d3e6c348f6] succeeded in 0.011358931000359007s: {'source_id': 91, 'status': 'INDEXED'}
+INFO 2026-11-01 00:09:03,643 trace 8214 136270297124992 Task apps.ia_agent.tasks.reindex_norme[8963bd13-bf83-4585-9ede-539cf6ee15f3] succeeded in 0.011588088998905732s: {'source_id': 92, 'status': 'INDEXED'}
+WARNING 2026-11-01 00:09:28,305 tasks 8214 136270042883776 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 00:09:28,488 trace 8214 136270042883776 Task apps.mobileapp.tasks.dispatch_notification[edfe061b-92e2-4011-b12d-8220e5cdff4a] succeeded in 0.22403346300052362s: True
+INFO 2026-11-01 00:09:28,488 signals 8214 136270042883776 Created notification 2f95031f-ba23-4961-80e7-1a3ed3476eba for user sender@example.invalid
+desktop PASS réception + accusé + registre
+WARNING 2026-11-01 00:10:17,212 tasks 8214 136270042883776 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 00:10:17,272 trace 8214 136270042883776 Task apps.mobileapp.tasks.dispatch_notification[3843fa24-bfca-4b26-9187-416f8157f33e] succeeded in 0.06954998199944384s: True
+INFO 2026-11-01 00:10:17,272 signals 8214 136270042883776 Created notification f41d6db7-179d-496f-887b-b0b0a422a732 for user sender@example.invalid
+tablet PASS réception + accusé + registre
+WARNING 2026-11-01 00:10:41,413 tasks 8214 136269686363840 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 00:10:41,444 trace 8214 136269686363840 Task apps.mobileapp.tasks.dispatch_notification[3e3fc7f1-a64c-4435-81ac-d9b16d867d70] succeeded in 0.03584821799995552s: True
+INFO 2026-11-01 00:10:41,444 signals 8214 136269686363840 Created notification b399ebad-8643-40a9-90c8-eaedb63f6a3e for user sender@example.invalid
+mobile PASS réception + accusé + registre
+PV versions 2

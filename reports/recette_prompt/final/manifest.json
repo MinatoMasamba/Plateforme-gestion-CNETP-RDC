@@ -1,0 +1,230 @@
+[
+  {
+    "post": "ST-V3-01",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-01",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-02",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-02",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-03",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-03",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-04",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-04",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-05",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-05",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-06",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-06",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-07",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-07",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-08",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-08",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-09",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-09",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-10",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-10",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-11",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-11",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-12",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-12",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-13",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-13",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-14",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-14",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-15",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-15",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-16",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-16",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-17",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-17",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-18",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-18",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-19",
+    "viewport": "pc",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  },
+  {
+    "post": "ST-V3-19",
+    "viewport": "mobile",
+    "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:1114/ctc/\nCall log:\n  - navigating to \"http://127.0.0.1:1114/ctc/\", waiting until \"domcontentloaded\"\n",
+    "visual_ok": false
+  }
+]

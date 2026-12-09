@@ -1,0 +1,77 @@
+WARNING 2026-11-01 09:53:07,484 connection 67003 137133362794624 No hostname was supplied. Reverting to default 'localhost'
+INFO 2026-11-01 09:53:07,670 trace 67003 137133362794624 Task apps.ia_agent.tasks.reindex_norme[ad1ff003-0b09-4850-afc2-23ac3d097759] succeeded in 0.17574455999420024s: {'source_id': 90, 'status': 'INDEXED'}
+WARNING 2026-11-01 09:53:08,517 tasks 67003 137133362794624 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:53:08,518 trace 67003 137133362794624 Task apps.mobileapp.tasks.dispatch_notification[cf9ded3d-13cd-472c-bba2-2b29b93db641] succeeded in 0.00819511000008788s: True
+INFO 2026-11-01 09:53:08,519 signals 67003 137133362794624 Created notification 35d08c1b-2969-437a-8484-01b4a22d6d9b for user ged-sender@example.invalid
+INFO 2026-11-01 09:53:08,545 trace 67003 137133362794624 Task apps.ia_agent.tasks.reindex_norme[9f79801a-7ce1-4f27-abf3-7f3404671d45] succeeded in 0.014701428000989836s: {'source_id': 91, 'status': 'INDEXED'}
+WARNING 2026-11-01 09:53:08,893 tasks 67003 137133362794624 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:53:08,893 trace 67003 137133362794624 Task apps.mobileapp.tasks.dispatch_notification[20c40b22-0c05-4895-b0ad-8b098b2d3045] succeeded in 0.0054558319970965385s: True
+INFO 2026-11-01 09:53:08,894 signals 67003 137133362794624 Created notification 1172cf7d-f85c-4978-8f84-5bbced82109e for user ged-sender@example.invalid
+INFO 2026-11-01 09:53:08,921 trace 67003 137133362794624 Task apps.ia_agent.tasks.reindex_norme[a4fadb0a-87a6-4007-9d3a-231e5f91b7e7] succeeded in 0.022163302994158585s: {'source_id': 92, 'status': 'INDEXED'}
+WARNING 2026-11-01 09:53:09,208 tasks 67003 137133362794624 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:53:09,209 trace 67003 137133362794624 Task apps.mobileapp.tasks.dispatch_notification[a28f8a00-a661-4600-a7a3-80f9e52116ca] succeeded in 0.008300127999973483s: True
+INFO 2026-11-01 09:53:09,210 signals 67003 137133362794624 Created notification 8236614c-79f6-47f8-8783-6e58223992ec for user ged-sender@example.invalid
+INFO 2026-11-01 09:53:09,224 trace 67003 137133362794624 Task apps.ia_agent.tasks.reindex_norme[3fb0a32b-4c7a-478f-a05d-5d37ff73823c] succeeded in 0.009619676995498594s: {'source_id': 93, 'status': 'INDEXED'}
+WARNING 2026-11-01 09:53:09,806 tasks 67003 137133362794624 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:53:09,807 trace 67003 137133362794624 Task apps.mobileapp.tasks.dispatch_notification[963f8169-f718-49f9-a7fe-7832ea06f49f] succeeded in 0.005496712001331616s: True
+INFO 2026-11-01 09:53:09,807 signals 67003 137133362794624 Created notification 39612cc8-ca7c-4625-b837-8b2d3541b725 for user ged-sender@example.invalid
+INFO 2026-11-01 09:54:05,166 trace 67003 137133062874816 Task apps.ia_agent.tasks.reindex_norme_version[3eabddf4-ff3f-483a-ae28-37aed67bdfa4] succeeded in 0.267979825999646s: {'source_id': 94, 'status': 'INDEXED'}
+WARNING 2026-11-01 09:54:05,197 tasks 67003 137133062874816 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:54:05,198 trace 67003 137133062874816 Task apps.mobileapp.tasks.dispatch_notification[f49181ec-3b4c-4d7b-8e21-be3be3906069] succeeded in 0.012427852001565043s: True
+INFO 2026-11-01 09:54:05,198 signals 67003 137133062874816 Created notification 173abed2-32fb-4c65-950d-edb7b166d4af for user ged10@example.invalid
+INFO 2026-11-01 09:54:18,476 trace 67003 137133062874816 Task apps.ia_agent.tasks.reindex_norme_version[dd115dea-2fd2-438e-bb88-411998e82813] succeeded in 0.15537616700021317s: {'source_id': 95, 'status': 'INDEXED'}
+WARNING 2026-11-01 09:54:18,505 tasks 67003 137133062874816 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:54:18,506 trace 67003 137133062874816 Task apps.mobileapp.tasks.dispatch_notification[df0cb356-19b0-458a-9e18-892737e60fe3] succeeded in 0.02306583899917314s: True
+INFO 2026-11-01 09:54:18,507 signals 67003 137133062874816 Created notification 9df08e86-220a-4613-941b-13f961c69767 for user ged10@example.invalid
+INFO 2026-11-01 09:54:22,536 trace 67003 137133062874816 Task apps.ia_agent.tasks.reindex_norme_version[53421190-eb2f-4314-8a15-5eb073262b7b] succeeded in 0.15424093400361016s: {'source_id': 96, 'status': 'INDEXED'}
+WARNING 2026-11-01 09:54:22,570 tasks 67003 137133062874816 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:54:22,571 trace 67003 137133062874816 Task apps.mobileapp.tasks.dispatch_notification[7e7fbe1f-a49b-49d4-8bef-195f8d138cc3] succeeded in 0.02987793699867325s: True
+INFO 2026-11-01 09:54:22,575 signals 67003 137133062874816 Created notification f57bf157-c09a-4297-81e9-45cd5c797888 for user ged10@example.invalid
+WARNING 2026-11-01 09:54:25,408 tasks 67003 137133062874816 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:54:25,599 trace 67003 137133062874816 Task apps.mobileapp.tasks.dispatch_notification[af973823-46d3-4ef3-96aa-a9f40f63d043] succeeded in 0.2008972219991847s: True
+INFO 2026-11-01 09:54:25,599 signals 67003 137133062874816 Created notification ba113c28-3518-4b90-b9c7-2949117a98db for user ged-sender@example.invalid
+WARNING 2026-11-01 09:54:25,633 tasks 67003 137133062874816 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:54:25,634 trace 67003 137133062874816 Task apps.mobileapp.tasks.dispatch_notification[7014827c-303c-4581-b2f9-7aa7ae5803dd] succeeded in 0.026024872000562027s: True
+INFO 2026-11-01 09:54:25,636 signals 67003 137133062874816 Created notification 5bd103c2-60dc-41e8-8dc9-bc9ed4bb8deb for user ged6@example.invalid
+WARNING 2026-11-01 09:54:25,679 tasks 67003 137133062874816 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:54:25,680 trace 67003 137133062874816 Task apps.mobileapp.tasks.dispatch_notification[87c82fcf-6c36-412c-ab93-0da3da68e863] succeeded in 0.03300377399864374s: True
+INFO 2026-11-01 09:54:25,684 signals 67003 137133062874816 Created notification 714f82f8-c4dc-408e-bf5f-64aa1cabb90a for user ged10@example.invalid
+WARNING 2026-11-01 09:54:29,190 tasks 67003 137133062874816 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:54:29,362 trace 67003 137133062874816 Task apps.mobileapp.tasks.dispatch_notification[6b514d21-1a56-41da-8e86-ccd55ccbf8c9] succeeded in 0.1855542319972301s: True
+INFO 2026-11-01 09:54:29,362 signals 67003 137133062874816 Created notification 5cef3136-ae7a-431e-bd27-098cfa9dceea for user ged-sender@example.invalid
+WARNING 2026-11-01 09:54:29,391 tasks 67003 137133062874816 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:54:29,395 trace 67003 137133062874816 Task apps.mobileapp.tasks.dispatch_notification[483af246-713e-4eeb-9fdf-f316dd930fb1] succeeded in 0.02538796800217824s: True
+INFO 2026-11-01 09:54:29,395 signals 67003 137133062874816 Created notification 8d5e61c7-ca27-42ea-96f6-eee053d4ec5b for user ged6@example.invalid
+WARNING 2026-11-01 09:54:29,423 tasks 67003 137133062874816 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:54:29,426 trace 67003 137133062874816 Task apps.mobileapp.tasks.dispatch_notification[5edf7419-3be4-4ddf-a7c9-7d832a1a9c96] succeeded in 0.024811643997963984s: True
+INFO 2026-11-01 09:54:29,428 signals 67003 137133062874816 Created notification aed86438-487a-4f41-9392-5aad12e2a208 for user ged10@example.invalid
+desktop PASS indexation + fichier privé + historique + statistiques
+INFO 2026-11-01 09:54:48,759 trace 67003 137133062874816 Task apps.ia_agent.tasks.reindex_norme_version[51ae7f62-1bb3-4563-af4e-f87ca2e85ec7] succeeded in 0.07582687400281429s: {'source_id': 97, 'status': 'INDEXED'}
+WARNING 2026-11-01 09:54:48,782 tasks 67003 137133062874816 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:54:48,782 trace 67003 137133062874816 Task apps.mobileapp.tasks.dispatch_notification[2b2b3517-a169-4e44-a877-92018a791a02] succeeded in 0.00931698000204051s: True
+INFO 2026-11-01 09:54:48,783 signals 67003 137133062874816 Created notification 041c0927-99cd-4657-bf47-73d2c19b2b64 for user ged10@example.invalid
+tablet PASS indexation + fichier privé + historique + statistiques
+INFO 2026-11-01 09:55:17,029 trace 67003 137133020911296 Task apps.ia_agent.tasks.reindex_norme_version[8f180766-b09f-465a-9f42-ac8fff246932] succeeded in 0.07393686800060095s: {'source_id': 98, 'status': 'INDEXED'}
+WARNING 2026-11-01 09:55:17,052 tasks 67003 137133020911296 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:55:17,053 trace 67003 137133020911296 Task apps.mobileapp.tasks.dispatch_notification[4cb2d48c-6f80-4ddb-b7c6-676e19723caa] succeeded in 0.008159723001881503s: True
+INFO 2026-11-01 09:55:17,054 signals 67003 137133020911296 Created notification ab4728aa-addc-4f5d-8f3c-1e01e3c920e9 for user ged10@example.invalid
+mobile PASS indexation + fichier privé + historique + statistiques
+WARNING 2026-11-01 09:55:30,863 tasks 67003 137133029304000 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:55:30,910 trace 67003 137133029304000 Task apps.mobileapp.tasks.dispatch_notification[a576e5d1-e54a-4841-98f9-baf138f19db0] succeeded in 0.05380822200095281s: True
+INFO 2026-11-01 09:55:30,911 signals 67003 137133029304000 Created notification 9bcfd50b-dc0b-4605-b250-7e2ff38dd384 for user ged1@example.invalid
+WARNING 2026-11-01 09:55:30,919 tasks 67003 137133029304000 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:55:30,920 trace 67003 137133029304000 Task apps.mobileapp.tasks.dispatch_notification[9eb3bc68-0e43-452a-a217-49df825bc5e6] succeeded in 0.006324413996480871s: True
+INFO 2026-11-01 09:55:30,920 signals 67003 137133029304000 Created notification 204d9e82-321e-49cf-9756-8b3a01f8ca6f for user sourceacademique@gmail.com
+WARNING 2026-11-01 09:55:33,016 tasks 67003 137133362794624 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:55:33,017 trace 67003 137133362794624 Task apps.mobileapp.tasks.dispatch_notification[ec91f5fa-3a52-44f7-ade3-e91faa418d83] succeeded in 0.005594957001449075s: True
+INFO 2026-11-01 09:55:33,017 signals 67003 137133362794624 Created notification c27f2242-b4e3-4138-955e-307d2842adc4 for user alphamemidra@yahoo.fr
+WARNING 2026-11-01 09:55:33,054 tasks 67003 137133362794624 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:55:33,055 trace 67003 137133362794624 Task apps.mobileapp.tasks.dispatch_notification[50bda9dd-3f2b-4ff8-82a2-59f27b9021c1] succeeded in 0.006146863997855689s: True
+INFO 2026-11-01 09:55:33,055 signals 67003 137133362794624 Created notification 4a829ee4-81ac-4d50-b518-2a7f0d9d360c for user oliverutche@gmail.com
+WARNING 2026-11-01 09:55:33,098 tasks 67003 137133362794624 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:55:33,099 trace 67003 137133362794624 Task apps.mobileapp.tasks.dispatch_notification[cf4dd675-ff38-417f-92f5-d23a99b336f2] succeeded in 0.004241257003741339s: True
+INFO 2026-11-01 09:55:33,099 signals 67003 137133362794624 Created notification 0632bb6c-2305-4f9c-a279-a21fa12f78ce for user sanganaenock@gmail.com
+WARNING 2026-11-01 09:55:33,105 tasks 67003 137133362794624 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 09:55:33,105 trace 67003 137133362794624 Task apps.mobileapp.tasks.dispatch_notification[078703ff-2bf1-47d9-b43b-20325e144673] succeeded in 0.004758814997330774s: True
+INFO 2026-11-01 09:55:33,106 signals 67003 137133362794624 Created notification 199cea80-8747-49f9-898d-a9a073c5ba14 for user atayeye@gmx.com
+PASS confirmation documentaire chef P2 distincte de la validation d’entrée par la coordination.

@@ -1,0 +1,8 @@
+WARNING 2026-10-31 09:49:09,363 log 124329 125035337883776 Bad Request: /ctc/approuver-demande/1/
+WARNING 2026-10-31 09:49:09,526 connection 124329 125035337883776 No hostname was supplied. Reverting to default 'localhost'
+WARNING 2026-10-31 09:49:09,551 tasks 124329 125035337883776 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-10-31 09:49:09,586 tasks 124329 125035337883776 Email sent to capture.st.19@cnetp.local for notification 0a2f247c-8081-4f63-b1bc-51e59471e521
+INFO 2026-10-31 09:49:09,673 trace 124329 125035337883776 Task apps.mobileapp.tasks.dispatch_notification[f586ce34-342a-43b6-b8f8-5b9a0ca88a26] succeeded in 0.12959943199894042s: True
+INFO 2026-10-31 09:49:09,673 signals 124329 125035337883776 Created notification 0a2f247c-8081-4f63-b1bc-51e59471e521 for user capture.st.19@cnetp.local
+WARNING 2026-10-31 09:49:09,791 log 124329 125035337883776 Forbidden: /api/v1/reunions/
+{"demande": {"sans_commentaire": 400, "avec_commentaire": 200, "etat_db": "APPROVED", "notification_interne_delta": 1, "permission_directe_inchangee": true, "audit": 1}, "reunion": {"http": 403, "body": {"detail": "Vous n'avez pas la permission d'effectuer cette action."}}, "finance_13": {"creation_http": 201, "confirmation_http": 200, "confirmation_db": true, "montant_db": "125.50"}, "finance_14": {"creation_http": 201, "confirmation_http": 200, "confirmation_db": true, "montant_db": "125.50"}}

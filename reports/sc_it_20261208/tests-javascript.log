@@ -1,0 +1,11 @@
+✔ tests/js/app-service-worker.test.cjs (924.755897ms)
+✔ tests/js/conference-camera.test.cjs (502.768635ms)
+✔ tests/js/sc-it-meeting-ui.test.cjs (1344.087741ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2843.727585

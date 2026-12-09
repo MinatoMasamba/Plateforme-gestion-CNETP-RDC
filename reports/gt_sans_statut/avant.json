@@ -1,0 +1,355 @@
+{
+  "groups": [
+    [
+      1,
+      22,
+      "SC-SOCLE-GT1",
+      "Terminologie, symboles et métrologie normative",
+      "Unifier le vocabulaire technique du BTP et les unités de mesure.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 0, GT 1",
+      "VALIDATED"
+    ],
+    [
+      2,
+      22,
+      "SC-SOCLE-GT2",
+      "Caractérisation physique et mécanique des matériaux",
+      "Définir les protocoles d'essai des sols, roches, granulats et bois.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 0, GT 2",
+      "VALIDATED"
+    ],
+    [
+      3,
+      22,
+      "SC-SOCLE-GT3",
+      "Liants hydrauliques, bétons et produits manufacturés",
+      "Normaliser les ciments, adjuvants, bétons et blocs manufacturés.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 0, GT 3",
+      "VALIDATED"
+    ],
+    [
+      4,
+      22,
+      "SC-SOCLE-GT4",
+      "Évaluation de la conformité et assurance qualité des laboratoires",
+      "Garantir la compétence des laboratoires d'essais et de contrôle.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 0, GT 4",
+      "VALIDATED"
+    ],
+    [
+      5,
+      22,
+      "SC-SOCLE-GT5",
+      "Valorisation des matériaux locaux et éco-matériaux",
+      "Promouvoir les matériaux alternatifs écologiques et économiques.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 0, GT 5",
+      "VALIDATED"
+    ],
+    [
+      6,
+      23,
+      "SC-IT-GT1",
+      "Routes, Conception géométrique & dimensionnement",
+      "Fixer les règles de tracé routier et de dimensionnement des structures de chaussées (souples, rigides).",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 1, GT 1",
+      "VALIDATED"
+    ],
+    [
+      7,
+      23,
+      "SC-IT-GT2",
+      "Ponts et ouvrages d'art",
+      "Réglementer le calcul, l'inspection et la maintenance des ponts et portiques.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 1, GT 2",
+      "VALIDATED"
+    ],
+    [
+      8,
+      23,
+      "SC-IT-GT3",
+      "Infrastructures ferroviaires",
+      "Normaliser la voie ferrée, les gabarits, la signalisation et les équipements de ligne.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 1, GT 3",
+      "VALIDATED"
+    ],
+    [
+      9,
+      23,
+      "SC-IT-GT4",
+      "Infrastructures aéroportuaires",
+      "Définir les normes techniques des pistes, aires de trafic et balisages aéroportuaires.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 1, GT 4",
+      "VALIDATED"
+    ],
+    [
+      10,
+      23,
+      "SC-IT-GT5",
+      "Infrastructures portuaires et fluviales",
+      "Normaliser les ouvrages d'accostage, quais, digues et signalisation navigable.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 1, GT 5",
+      "VALIDATED"
+    ],
+    [
+      11,
+      24,
+      "SC-GF-GT1",
+      "Reconnaissance des sols et investigations in situ",
+      "Fixer les règles de sondage, d'essais in situ et de cartographie géotechnique.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 2, GT 1",
+      "VALIDATED"
+    ],
+    [
+      12,
+      24,
+      "SC-GF-GT2",
+      "Mécanique des roches et risques naturels",
+      "Traiter de la stabilité des talus, des versants et de la lutte anti-érosive.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 2, GT 2",
+      "VALIDATED"
+    ],
+    [
+      13,
+      24,
+      "SC-GF-GT3",
+      "Fondations superficielles et profondes",
+      "Définir les méthodes de calcul et d'exécution des semelles, radiers et pieux.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 2, GT 3",
+      "VALIDATED"
+    ],
+    [
+      14,
+      24,
+      "SC-GF-GT4",
+      "Ouvrages de soutènement et amélioration des sols",
+      "Normaliser les murs de soutènement, terres armées, parois et techniques d'amélioration des sols.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 2, GT 4",
+      "VALIDATED"
+    ],
+    [
+      15,
+      24,
+      "SC-GF-GT5",
+      "Auscultation, diagnostic et pathologie géotechnique",
+      "Assurer le suivi instrumenté des ouvrages et le diagnostic des désordres de sol.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 2, GT 5",
+      "VALIDATED"
+    ],
+    [
+      16,
+      25,
+      "SC-OH-GT1",
+      "Hydrologie et modélisation des bassins versants",
+      "Encadrer l'estimation des débits de crue, la pluviométrie et l'analyse statistique hydrologique.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 3, GT 1",
+      "VALIDATED"
+    ],
+    [
+      17,
+      25,
+      "SC-OH-GT2",
+      "Barrages, digues et réservoirs",
+      "Garantir la sécurité, la conception et l'exploitation des barrages et retenues d'eau.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 3, GT 2",
+      "VALIDATED"
+    ],
+    [
+      18,
+      25,
+      "SC-OH-GT3",
+      "Drainage et assainissement routier/urbain",
+      "Normaliser le dimensionnement des caniveaux, ouvrages de traversée, bassins de rétention et réseaux d'eau pluviale.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 3, GT 3",
+      "VALIDATED"
+    ],
+    [
+      19,
+      25,
+      "SC-OH-GT4",
+      "Aménagements hydro-agricoles et irrigation",
+      "Définir les normes des canaux d'irrigation, de drainage agricole et de maîtrise de l'eau dans l'agriculture.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 3, GT 4",
+      "VALIDATED"
+    ],
+    [
+      20,
+      25,
+      "SC-OH-GT5",
+      "Adduction d'eau potable et ouvrages de captage",
+      "Normaliser les réseaux de distribution d'eau, stations de pompage, réservoirs et captages d'eau souterraine.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 3, GT 5",
+      "VALIDATED"
+    ],
+    [
+      21,
+      26,
+      "SC-VRD-GT1",
+      "Voiries et Réseaux Divers (VRD) et assainissement secondaire",
+      "Organiser l'espace de la rue, l'alignement des réseaux et l'assainissement parcellaires.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 4, GT 1",
+      "PROPOSED"
+    ],
+    [
+      22,
+      26,
+      "SC-VRD-GT2",
+      "Installations électriques, courants forts et éclairage public",
+      "Normaliser le câblage basse tension, les tableaux, la protection contre la foudre et l'éclairage.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 4, GT 2",
+      "PROPOSED"
+    ],
+    [
+      23,
+      26,
+      "SC-VRD-GT3",
+      "Courants faibles, sécurité électronique et automatismes",
+      "Encadrer les réseaux de communication, la sécurité incendie active, le contrôle d'accès et la gestion technique.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 4, GT 3",
+      "PROPOSED"
+    ],
+    [
+      24,
+      26,
+      "SC-VRD-GT4",
+      "Chauffage, Ventilation, Climatisation (CVC) et traitement d'air",
+      "Normaliser les systèmes de conditionnement d'air, de ventilation et d'efficacité énergétique thermique.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 4, GT 4",
+      "PROPOSED"
+    ],
+    [
+      25,
+      26,
+      "SC-VRD-GT5",
+      "Plomberie, sanitaires, gaz et fluides spéciaux",
+      "Réglementer les installations intérieures d'eau, d'évacuation, de gaz et de fluides médicaux.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 4, GT 5",
+      "PROPOSED"
+    ],
+    [
+      26,
+      27,
+      "SC-ENV-GT1",
+      "Évaluations environnementales et sociales (EES)",
+      "Définir les directives d'intégration des études d'impacts environnementaux dans les projets d'infrastructure.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 5, GT 1",
+      "VALIDATED"
+    ],
+    [
+      27,
+      27,
+      "SC-ENV-GT2",
+      "Gestion et valorisation des déchets de construction",
+      "Normaliser le tri, le transport, le recyclage et l'élimination des déblais, gravats et déchets du BTP.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 5, GT 2",
+      "VALIDATED"
+    ],
+    [
+      28,
+      27,
+      "SC-ENV-GT3",
+      "Hygiène, santé et sécurité au travail (SST)",
+      "Fixer les règles de prévention des risques professionnels sur les chantiers de construction.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 5, GT 3",
+      "VALIDATED"
+    ],
+    [
+      29,
+      27,
+      "SC-ENV-GT4",
+      "Protection des ressources en eau et prévention des pollutions",
+      "Encadrer la lutte contre les pollutions de chantier (eaux boueuses, rejets d'hydrocarbures, nuisances sonores).",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 5, GT 4",
+      "VALIDATED"
+    ],
+    [
+      30,
+      27,
+      "SC-ENV-GT5",
+      "Résilience climatique et développement durable",
+      "Intégrer l'adaptation au changement climatique dans l'élaboration des normes d'infrastructure.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 5, GT 5",
+      "VALIDATED"
+    ],
+    [
+      31,
+      28,
+      "SC-BAT-GT1",
+      "Conception architecturale et structurelle",
+      "Encadrer les règles de calcul des structures de bâtiments (béton armé, charpente métallique, maçonnerie porteuse).",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 6, GT 1",
+      "VALIDATED"
+    ],
+    [
+      32,
+      28,
+      "SC-BAT-GT2",
+      "Sécurité incendie et accessibilité",
+      "Normaliser la résistance au feu des matériaux, les issues de secours et l'accessibilité des personnes à mobilité réduite (PMR).",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 6, GT 2",
+      "VALIDATED"
+    ],
+    [
+      33,
+      28,
+      "SC-BAT-GT3",
+      "Efficacité énergétique, thermique et acoustique",
+      "Réglementer l'isolation thermique, la ventilation naturelle, l'éclairage et le confort acoustique des bâtiments.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 6, GT 3",
+      "VALIDATED"
+    ],
+    [
+      34,
+      28,
+      "SC-BAT-GT4",
+      "Urbanisme et aménagement urbain",
+      "Encadrer les règles d'urbanisme, les plans d'occupation des sols et l'intégration paysagère.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 6, GT 4",
+      "VALIDATED"
+    ],
+    [
+      35,
+      28,
+      "SC-BAT-GT5",
+      "Transition numérique et BIM (Building Information Modeling)",
+      "Normaliser les processus de numérisation, la maquette numérique et le management de l'information pour la construction.",
+      "PRODUCTION",
+      "Rapport adopté du 15 octobre 2026, tome 6, GT 5",
+      "VALIDATED"
+    ]
+  ],
+  "mandates": 17
+}

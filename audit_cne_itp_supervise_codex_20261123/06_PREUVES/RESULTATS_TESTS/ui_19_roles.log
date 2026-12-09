@@ -1,0 +1,27 @@
+UI 1 coordonnateur_principal /ctc/
+UI 2 coordonnateur_adjoint /ctc/
+UI 3 assistant_executif /ctc/
+UI 4 veille_acgt /ctc/
+UI 5 veille_sg /ctc/
+UI 6 expert_juridique /ctc/
+UI 7 sauvegardes_ci /ctc/
+UI 8 planification_recons /ctc/
+UI 9 economiste_foner /ctc/
+UI 10 scientifique_inbtp /ctc/
+UI 11 gaf /ctc/
+UI 12 responsable_enquetes /ctc/
+UI 13 liaison_fec /ctc/
+UI 14 communicateur /ctc/
+UI 15 sig_beau /ctc/
+UI 16 sig_ovd /ctc/
+UI 17 operateur_saisie /ctc/
+UI 18 it_btc /ctc/
+UI 19 it_sg_itp /ctc/
+.
+=============================== warnings summary ===============================
+::test_nineteen_legacy_browser_roles
+  /home/minato/project/mon_env/lib/python3.12/site-packages/reportlab/lib/rl_safe_eval.py:12: DeprecationWarning: ast.NameConstant is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    haveNameConstant = hasattr(ast,'NameConstant')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 343.08s (0:05:43)

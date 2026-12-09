@@ -1,0 +1,16 @@
+{
+  "app": {
+    "path": "/app/",
+    "duration_ms": 7233,
+    "progress": 100,
+    "state": "finished"
+  },
+  "ctc": {
+    "path": "/ctc/",
+    "duration_ms": 7416,
+    "progress": 100,
+    "state": "finished"
+  },
+  "behavior": "7000 ms minimum of visible animation, full bar painted before 250 ms hold and fade",
+  "tests": "4 Node tests passed"
+}

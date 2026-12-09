@@ -1,0 +1,2048 @@
+{
+  "database": "/tmp/ctc_functional_audit.sqlite3",
+  "posts": {
+    "ST-V3-01": {
+      "name": "Firmin KIALA KI-N'SOKI",
+      "menu": [
+        {
+          "view": "coordination",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "dossiers",
+          "label": "Circuit des normes",
+          "icon": "folders"
+        },
+        {
+          "view": "ctc_requests",
+          "label": "Demandes à traiter",
+          "icon": "send"
+        },
+        {
+          "view": "delays",
+          "label": "Arbitrage des retards",
+          "icon": "alarm-clock"
+        },
+        {
+          "view": "reunions",
+          "label": "Réunions et convocations",
+          "icon": "calendar-days"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 403,
+      "work_db": false,
+      "audit_delta": 0,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-02": {
+      "name": "Georges KOSHI YUMA",
+      "menu": [
+        {
+          "view": "coordination",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "dossiers",
+          "label": "Circuit des normes",
+          "icon": "folders"
+        },
+        {
+          "view": "ctc_requests",
+          "label": "Demandes à traiter",
+          "icon": "send"
+        },
+        {
+          "view": "delays",
+          "label": "Arbitrage des retards",
+          "icon": "alarm-clock"
+        },
+        {
+          "view": "reunions",
+          "label": "Réunions et convocations",
+          "icon": "calendar-days"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 403,
+      "work_db": false,
+      "audit_delta": 0,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-03": {
+      "name": "Donatien SONGHU KAYUMBA",
+      "menu": [
+        {
+          "view": "coordination",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "dossiers",
+          "label": "Circuit des normes",
+          "icon": "folders"
+        },
+        {
+          "view": "ctc_requests",
+          "label": "Demandes à traiter",
+          "icon": "send"
+        },
+        {
+          "view": "delays",
+          "label": "Arbitrage des retards",
+          "icon": "alarm-clock"
+        },
+        {
+          "view": "reunions",
+          "label": "Réunions et convocations",
+          "icon": "calendar-days"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 403,
+      "work_db": false,
+      "audit_delta": 0,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-04": {
+      "name": "Papy LABILA NKALIM",
+      "menu": [
+        {
+          "view": "coordination",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "dossiers",
+          "label": "Circuit des normes",
+          "icon": "folders"
+        },
+        {
+          "view": "ctc_requests",
+          "label": "Demandes à traiter",
+          "icon": "send"
+        },
+        {
+          "view": "delays",
+          "label": "Arbitrage des retards",
+          "icon": "alarm-clock"
+        },
+        {
+          "view": "reunions",
+          "label": "Réunions et convocations",
+          "icon": "calendar-days"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 403,
+      "work_db": false,
+      "audit_delta": 0,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-05": {
+      "name": "Alexi BONDELI",
+      "menu": [
+        {
+          "view": "coordination",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "dossiers",
+          "label": "Circuit des normes",
+          "icon": "folders"
+        },
+        {
+          "view": "ctc_requests",
+          "label": "Demandes à traiter",
+          "icon": "send"
+        },
+        {
+          "view": "delays",
+          "label": "Arbitrage des retards",
+          "icon": "alarm-clock"
+        },
+        {
+          "view": "reunions",
+          "label": "Réunions et convocations",
+          "icon": "calendar-days"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 403,
+      "work_db": false,
+      "audit_delta": 0,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-06": {
+      "name": "Pius NGOIE ONOMBA",
+      "menu": [
+        {
+          "view": "coordination",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "assistant_executif",
+          "label": "Réceptions et demandes",
+          "icon": "inbox"
+        },
+        {
+          "view": "ctc_requests",
+          "label": "Demandes à traiter",
+          "icon": "send"
+        },
+        {
+          "view": "reunions",
+          "label": "Réunions et procès-verbaux",
+          "icon": "calendar-days"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 403,
+      "work_db": false,
+      "audit_delta": 0,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-07": {
+      "name": "Emany LUWENGA MUANA",
+      "menu": [
+        {
+          "view": "coordination",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "reunions",
+          "label": "Réunions et convocations",
+          "icon": "calendar-days"
+        },
+        {
+          "view": "experts",
+          "label": "Annuaire",
+          "icon": "users"
+        },
+        {
+          "view": "dossiers",
+          "label": "Dossiers normatifs",
+          "icon": "folders"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 403,
+      "work_db": false,
+      "audit_delta": 0,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-08": {
+      "name": "Reagan NDOY PUKUTA",
+      "menu": [
+        {
+          "view": "espace_p1",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "planning",
+          "label": "Plan de travail",
+          "icon": "calendar-check"
+        },
+        {
+          "view": "deliverables",
+          "label": "Suivi des livrables",
+          "icon": "package-check"
+        },
+        {
+          "view": "statistiques",
+          "label": "Indicateurs",
+          "icon": "chart-no-axes-combined"
+        },
+        {
+          "view": "exams",
+          "label": "Pilotage des examens",
+          "icon": "file-search"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 201,
+      "work_db": true,
+      "audit_delta": 1,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-09": {
+      "name": "Flavien YANGOTIKALA",
+      "menu": [
+        {
+          "view": "espace_p1",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "deliverables",
+          "label": "Suivi des livrables",
+          "icon": "package-check"
+        },
+        {
+          "view": "alerts",
+          "label": "Alertes et relances",
+          "icon": "alarm-clock"
+        },
+        {
+          "view": "statistiques",
+          "label": "Mes indicateurs",
+          "icon": "chart-no-axes-combined"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 201,
+      "work_db": true,
+      "audit_delta": 1,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-10": {
+      "name": "Modeste KALISIKI",
+      "menu": [
+        {
+          "view": "espace_p2",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "indexation",
+          "label": "Dossiers à indexer",
+          "icon": "files"
+        },
+        {
+          "view": "ged",
+          "label": "Bibliothèque (GED)",
+          "icon": "library"
+        },
+        {
+          "view": "ptn",
+          "label": "Registre des PTN",
+          "icon": "list-tree"
+        },
+        {
+          "view": "consolidation",
+          "label": "Consolidation des avis",
+          "icon": "combine"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 201,
+      "work_db": true,
+      "audit_delta": 1,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-11": {
+      "name": "Rosine NGALULA",
+      "menu": [
+        {
+          "view": "espace_p2",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "indexation",
+          "label": "Dossiers à indexer",
+          "icon": "files"
+        },
+        {
+          "view": "ged",
+          "label": "Bibliothèque (GED)",
+          "icon": "library"
+        },
+        {
+          "view": "versions",
+          "label": "Versions et historique",
+          "icon": "history"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 201,
+      "work_db": true,
+      "audit_delta": 1,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-12": {
+      "name": "Agnès KITSONI-TSHONI",
+      "menu": [
+        {
+          "view": "espace_p2",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "ptn",
+          "label": "Registre des PTN",
+          "icon": "list-tree"
+        },
+        {
+          "view": "ged",
+          "label": "Bibliothèque (GED)",
+          "icon": "library"
+        },
+        {
+          "view": "reunions",
+          "label": "Mes réunions",
+          "icon": "calendar-days"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 201,
+      "work_db": true,
+      "audit_delta": 1,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-13": {
+      "name": "Thyty MAWETE MA LONGIDIKA",
+      "menu": [
+        {
+          "view": "espace_p3",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "legal",
+          "label": "Avis juridiques",
+          "icon": "scale"
+        },
+        {
+          "view": "financial",
+          "label": "Budget et comptabilité",
+          "icon": "banknote"
+        },
+        {
+          "view": "contributions",
+          "label": "Cotisations et jetons",
+          "icon": "receipt"
+        },
+        {
+          "view": "statements",
+          "label": "États à confirmer",
+          "icon": "clipboard-check"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 201,
+      "work_db": true,
+      "audit_delta": 1,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-14": {
+      "name": "Medi PINDI",
+      "menu": [
+        {
+          "view": "espace_p3",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "legal",
+          "label": "Avis juridiques",
+          "icon": "scale"
+        },
+        {
+          "view": "financial",
+          "label": "Budget et comptabilité",
+          "icon": "banknote"
+        },
+        {
+          "view": "contributions",
+          "label": "Cotisations et jetons",
+          "icon": "receipt"
+        },
+        {
+          "view": "statements",
+          "label": "États à confirmer",
+          "icon": "clipboard-check"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 201,
+      "work_db": true,
+      "audit_delta": 1,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-15": {
+      "name": "Alain MUKANGU NADIA",
+      "menu": [
+        {
+          "view": "espace_p3",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "financial",
+          "label": "Budget et comptabilité",
+          "icon": "banknote"
+        },
+        {
+          "view": "contributions",
+          "label": "Cotisations et jetons",
+          "icon": "receipt"
+        },
+        {
+          "view": "expenses",
+          "label": "Engagements et dépenses",
+          "icon": "receipt-text"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 201,
+      "work_db": true,
+      "audit_delta": 1,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-16": {
+      "name": "Sympho KAYEMBE MPOY",
+      "menu": [
+        {
+          "view": "espace_p3",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "financial",
+          "label": "Budget et comptabilité",
+          "icon": "banknote"
+        },
+        {
+          "view": "contributions",
+          "label": "Cotisations et jetons",
+          "icon": "receipt"
+        },
+        {
+          "view": "expenses",
+          "label": "Engagements et dépenses",
+          "icon": "receipt-text"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 201,
+      "work_db": true,
+      "audit_delta": 1,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-17": {
+      "name": "François ERHAZIKA MIRINDI",
+      "menu": [
+        {
+          "view": "espace_p4",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "accounts",
+          "label": "Comptes et accès",
+          "icon": "user-cog"
+        },
+        {
+          "view": "backups",
+          "label": "Sauvegardes et incidents",
+          "icon": "database-backup"
+        },
+        {
+          "view": "training",
+          "label": "Formation",
+          "icon": "graduation-cap"
+        },
+        {
+          "view": "communication",
+          "label": "Communication",
+          "icon": "megaphone"
+        },
+        {
+          "view": "usagers",
+          "label": "Relations usagers",
+          "icon": "messages-square"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 201,
+      "work_db": true,
+      "audit_delta": 1,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-18": {
+      "name": "Hochéa Josué PONGO-PONGO KALANG",
+      "menu": [
+        {
+          "view": "espace_p4",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "accounts",
+          "label": "Comptes et accès",
+          "icon": "user-cog"
+        },
+        {
+          "view": "backups",
+          "label": "Sauvegardes et incidents",
+          "icon": "database-backup"
+        },
+        {
+          "view": "travaux",
+          "label": "Travaux enregistrés",
+          "icon": "clipboard-list"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 201,
+      "work_db": true,
+      "audit_delta": 1,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    },
+    "ST-V3-19": {
+      "name": "Patrick KAKU MAKAMBO",
+      "menu": [
+        {
+          "view": "espace_p4",
+          "label": "Tableau de bord",
+          "icon": "layout-dashboard"
+        },
+        {
+          "view": "communication",
+          "label": "Communication",
+          "icon": "megaphone"
+        },
+        {
+          "view": "usagers",
+          "label": "Relations usagers",
+          "icon": "messages-square"
+        },
+        {
+          "view": "reunions",
+          "label": "Mes réunions",
+          "icon": "calendar-days"
+        },
+        {
+          "view": "matrice_st",
+          "label": "Organisation du ST",
+          "icon": "network"
+        }
+      ],
+      "work_create_http": 201,
+      "work_db": true,
+      "audit_delta": 1,
+      "report_create_http": 201,
+      "report_db": true,
+      "export_pdf_http": 200,
+      "export_pdf_magic": true
+    }
+  },
+  "circuit": {
+    "6-receive-0": {
+      "http": 200,
+      "body": {
+        "ok": true,
+        "message": "Dossier enregistré et réceptionné.",
+        "current_stage": "RECEPTION",
+        "current_stage_display": "Étape 1 — Réception, Numérisation & Cadrage",
+        "received_at": "2026-10-31T08:43:21.612840+00:00",
+        "indexed_at": null,
+        "intake_validated_at": null
+      }
+    },
+    "11-index-1": {
+      "http": 400,
+      "body": {
+        "ok": false,
+        "error": "Le rapport de revue de la sous-commission doit être déposé avant l’indexation et les examens."
+      }
+    },
+    "6-record_sc_report-2": {
+      "http": 200,
+      "body": {
+        "ok": true,
+        "message": "Référence du rapport de SC enregistrée."
+      }
+    },
+    "11-index-3": {
+      "http": 200,
+      "body": {
+        "ok": true,
+        "message": "Mise en page et indexation finalisées.",
+        "current_stage": "RECEPTION",
+        "current_stage_display": "Étape 1 — Réception, Numérisation & Cadrage",
+        "received_at": "2026-10-31T08:43:21.612840+00:00",
+        "indexed_at": "2026-10-31T08:43:22.111806+00:00",
+        "intake_validated_at": null
+      }
+    },
+    "1-validate_intake-4": {
+      "http": 200,
+      "body": {
+        "ok": true,
+        "message": "Dossier validé — transmis à l'étape « Étape 3 — Toilettage Multi-Critères (examens parallèles) ».",
+        "current_stage": "MULTI_REVIEW",
+        "current_stage_display": "Étape 3 — Toilettage Multi-Critères (examens parallèles)",
+        "received_at": "2026-10-31T08:43:21.612840+00:00",
+        "indexed_at": "2026-10-31T08:43:22.111806+00:00",
+        "intake_validated_at": "2026-10-31T08:43:22.397206+00:00"
+      }
+    },
+    "consolidation_without_reviews": {
+      "http": 400,
+      "body": {
+        "ok": false,
+        "error": "Les examens requis doivent être terminés avant la consolidation."
+      }
+    },
+    "final_without_reviews": {
+      "http": 400,
+      "validated_at": "None",
+      "body": {
+        "ok": false,
+        "error": "Entrée validée, examens terminés et consolidation requis avant la décision finale."
+      }
+    },
+    "audit_events": [
+      {
+        "action": "UPDATE",
+        "changes": {
+          "scope": "ctc",
+          "action": "record_sc_report",
+          "reference": "Rapport synthétique de recette"
+        }
+      }
+    ]
+  },
+  "ui": [
+    {
+      "post": 1,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "coordination",
+          "absent": false
+        },
+        {
+          "view": "dossiers",
+          "absent": false
+        },
+        {
+          "view": "ctc_requests",
+          "absent": false
+        },
+        {
+          "view": "delays",
+          "absent": false
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#coordination",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 1,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "coordination",
+          "absent": false
+        },
+        {
+          "view": "dossiers",
+          "absent": false
+        },
+        {
+          "view": "ctc_requests",
+          "absent": false
+        },
+        {
+          "view": "delays",
+          "absent": false
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#coordination",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 2,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "coordination",
+          "absent": false
+        },
+        {
+          "view": "dossiers",
+          "absent": false
+        },
+        {
+          "view": "ctc_requests",
+          "absent": false
+        },
+        {
+          "view": "delays",
+          "absent": false
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#coordination",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 2,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "coordination",
+          "absent": false
+        },
+        {
+          "view": "dossiers",
+          "absent": false
+        },
+        {
+          "view": "ctc_requests",
+          "absent": false
+        },
+        {
+          "view": "delays",
+          "absent": false
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#coordination",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 3,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "coordination",
+          "absent": false
+        },
+        {
+          "view": "dossiers",
+          "absent": false
+        },
+        {
+          "view": "ctc_requests",
+          "absent": false
+        },
+        {
+          "view": "delays",
+          "absent": false
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#coordination",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 3,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "coordination",
+          "absent": false
+        },
+        {
+          "view": "dossiers",
+          "absent": false
+        },
+        {
+          "view": "ctc_requests",
+          "absent": false
+        },
+        {
+          "view": "delays",
+          "absent": false
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#coordination",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 4,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "coordination",
+          "absent": false
+        },
+        {
+          "view": "dossiers",
+          "absent": false
+        },
+        {
+          "view": "ctc_requests",
+          "absent": false
+        },
+        {
+          "view": "delays",
+          "absent": false
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#coordination",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 4,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "coordination",
+          "absent": false
+        },
+        {
+          "view": "dossiers",
+          "absent": false
+        },
+        {
+          "view": "ctc_requests",
+          "absent": false
+        },
+        {
+          "view": "delays",
+          "absent": false
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#coordination",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 5,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "coordination",
+          "absent": false
+        },
+        {
+          "view": "dossiers",
+          "absent": false
+        },
+        {
+          "view": "ctc_requests",
+          "absent": false
+        },
+        {
+          "view": "delays",
+          "absent": false
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#coordination",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 5,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "coordination",
+          "absent": false
+        },
+        {
+          "view": "dossiers",
+          "absent": false
+        },
+        {
+          "view": "ctc_requests",
+          "absent": false
+        },
+        {
+          "view": "delays",
+          "absent": false
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#coordination",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 6,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "coordination",
+          "absent": false
+        },
+        {
+          "view": "assistant_executif",
+          "absent": false
+        },
+        {
+          "view": "ctc_requests",
+          "absent": false
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#coordination",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 6,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "coordination",
+          "absent": false
+        },
+        {
+          "view": "assistant_executif",
+          "absent": false
+        },
+        {
+          "view": "ctc_requests",
+          "absent": false
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#coordination",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 7,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "coordination",
+          "absent": false
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "experts",
+          "absent": false
+        },
+        {
+          "view": "dossiers",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#coordination",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 7,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "coordination",
+          "absent": false
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "experts",
+          "absent": false
+        },
+        {
+          "view": "dossiers",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#coordination",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 8,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "espace_p1",
+          "absent": false
+        },
+        {
+          "view": "planning",
+          "absent": true
+        },
+        {
+          "view": "deliverables",
+          "absent": true
+        },
+        {
+          "view": "statistiques",
+          "absent": false
+        },
+        {
+          "view": "exams",
+          "absent": true
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p1",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 8,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "espace_p1",
+          "absent": false
+        },
+        {
+          "view": "planning",
+          "absent": true
+        },
+        {
+          "view": "deliverables",
+          "absent": true
+        },
+        {
+          "view": "statistiques",
+          "absent": false
+        },
+        {
+          "view": "exams",
+          "absent": true
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p1",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 9,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "espace_p1",
+          "absent": false
+        },
+        {
+          "view": "deliverables",
+          "absent": true
+        },
+        {
+          "view": "alerts",
+          "absent": true
+        },
+        {
+          "view": "statistiques",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p1",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 9,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "espace_p1",
+          "absent": false
+        },
+        {
+          "view": "deliverables",
+          "absent": true
+        },
+        {
+          "view": "alerts",
+          "absent": true
+        },
+        {
+          "view": "statistiques",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p1",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 10,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "espace_p2",
+          "absent": false
+        },
+        {
+          "view": "indexation",
+          "absent": false
+        },
+        {
+          "view": "ged",
+          "absent": false
+        },
+        {
+          "view": "ptn",
+          "absent": false
+        },
+        {
+          "view": "consolidation",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p2",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 10,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "espace_p2",
+          "absent": false
+        },
+        {
+          "view": "indexation",
+          "absent": false
+        },
+        {
+          "view": "ged",
+          "absent": false
+        },
+        {
+          "view": "ptn",
+          "absent": false
+        },
+        {
+          "view": "consolidation",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p2",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 11,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "espace_p2",
+          "absent": false
+        },
+        {
+          "view": "indexation",
+          "absent": false
+        },
+        {
+          "view": "ged",
+          "absent": false
+        },
+        {
+          "view": "versions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p2",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 11,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "espace_p2",
+          "absent": false
+        },
+        {
+          "view": "indexation",
+          "absent": false
+        },
+        {
+          "view": "ged",
+          "absent": false
+        },
+        {
+          "view": "versions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p2",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 12,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "espace_p2",
+          "absent": false
+        },
+        {
+          "view": "ptn",
+          "absent": false
+        },
+        {
+          "view": "ged",
+          "absent": false
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p2",
+      "ptn_form_http": 201,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 12,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "espace_p2",
+          "absent": false
+        },
+        {
+          "view": "ptn",
+          "absent": false
+        },
+        {
+          "view": "ged",
+          "absent": false
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p2",
+      "ptn_form_http": 201,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 13,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "espace_p3",
+          "absent": false
+        },
+        {
+          "view": "legal",
+          "absent": true
+        },
+        {
+          "view": "financial",
+          "absent": false
+        },
+        {
+          "view": "contributions",
+          "absent": true
+        },
+        {
+          "view": "statements",
+          "absent": true
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p3",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 13,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "espace_p3",
+          "absent": false
+        },
+        {
+          "view": "legal",
+          "absent": true
+        },
+        {
+          "view": "financial",
+          "absent": false
+        },
+        {
+          "view": "contributions",
+          "absent": true
+        },
+        {
+          "view": "statements",
+          "absent": true
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p3",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 14,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "espace_p3",
+          "absent": false
+        },
+        {
+          "view": "legal",
+          "absent": true
+        },
+        {
+          "view": "financial",
+          "absent": false
+        },
+        {
+          "view": "contributions",
+          "absent": true
+        },
+        {
+          "view": "statements",
+          "absent": true
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p3",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 14,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "espace_p3",
+          "absent": false
+        },
+        {
+          "view": "legal",
+          "absent": true
+        },
+        {
+          "view": "financial",
+          "absent": false
+        },
+        {
+          "view": "contributions",
+          "absent": true
+        },
+        {
+          "view": "statements",
+          "absent": true
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p3",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 15,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "espace_p3",
+          "absent": false
+        },
+        {
+          "view": "financial",
+          "absent": false
+        },
+        {
+          "view": "contributions",
+          "absent": true
+        },
+        {
+          "view": "expenses",
+          "absent": true
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p3",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 15,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "espace_p3",
+          "absent": false
+        },
+        {
+          "view": "financial",
+          "absent": false
+        },
+        {
+          "view": "contributions",
+          "absent": true
+        },
+        {
+          "view": "expenses",
+          "absent": true
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p3",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 16,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "espace_p3",
+          "absent": false
+        },
+        {
+          "view": "financial",
+          "absent": false
+        },
+        {
+          "view": "contributions",
+          "absent": true
+        },
+        {
+          "view": "expenses",
+          "absent": true
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p3",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 16,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "espace_p3",
+          "absent": false
+        },
+        {
+          "view": "financial",
+          "absent": false
+        },
+        {
+          "view": "contributions",
+          "absent": true
+        },
+        {
+          "view": "expenses",
+          "absent": true
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p3",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 17,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "espace_p4",
+          "absent": false
+        },
+        {
+          "view": "accounts",
+          "absent": true
+        },
+        {
+          "view": "backups",
+          "absent": true
+        },
+        {
+          "view": "training",
+          "absent": true
+        },
+        {
+          "view": "communication",
+          "absent": true
+        },
+        {
+          "view": "usagers",
+          "absent": true
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p4",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 17,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "espace_p4",
+          "absent": false
+        },
+        {
+          "view": "accounts",
+          "absent": true
+        },
+        {
+          "view": "backups",
+          "absent": true
+        },
+        {
+          "view": "training",
+          "absent": true
+        },
+        {
+          "view": "communication",
+          "absent": true
+        },
+        {
+          "view": "usagers",
+          "absent": true
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p4",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 18,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "espace_p4",
+          "absent": false
+        },
+        {
+          "view": "accounts",
+          "absent": true
+        },
+        {
+          "view": "backups",
+          "absent": true
+        },
+        {
+          "view": "travaux",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p4",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 18,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "espace_p4",
+          "absent": false
+        },
+        {
+          "view": "accounts",
+          "absent": true
+        },
+        {
+          "view": "backups",
+          "absent": true
+        },
+        {
+          "view": "travaux",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p4",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 19,
+      "format": "desktop",
+      "modules": [
+        {
+          "view": "espace_p4",
+          "absent": false
+        },
+        {
+          "view": "communication",
+          "absent": true
+        },
+        {
+          "view": "usagers",
+          "absent": true
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p4",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "post": 19,
+      "format": "mobile",
+      "modules": [
+        {
+          "view": "espace_p4",
+          "absent": false
+        },
+        {
+          "view": "communication",
+          "absent": true
+        },
+        {
+          "view": "usagers",
+          "absent": true
+        },
+        {
+          "view": "reunions",
+          "absent": false
+        },
+        {
+          "view": "matrice_st",
+          "absent": false
+        }
+      ],
+      "url": "http://127.0.0.1:33135/ctc/#espace_p4",
+      "errors": [],
+      "overflow": false
+    }
+  ],
+  "ptn_ui_db": [
+    {
+      "reference": "AUDIT-UI-desktop",
+      "revision": 1
+    },
+    {
+      "reference": "AUDIT-UI-mobile",
+      "revision": 1
+    },
+    {
+      "reference": "AUDIT-UI-CORRIGE-desktop",
+      "revision": 1
+    }
+  ]
+}

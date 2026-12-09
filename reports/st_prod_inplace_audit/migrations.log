@@ -1,0 +1,4 @@
+Operations to perform:
+  Apply all migrations: admin, amendments, auth, contenttypes, core, documents, experts, gemini_drafts, governance, ia_agent, meetings, messaging, mobileapp, norms, payments, public, reporting, sessions, token_blacklist, validation
+Running migrations:
+  No migrations to apply.

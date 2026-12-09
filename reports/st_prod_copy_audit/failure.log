@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/minato/project/scripts/audit_st_prod_copy.py", line 92, in main
+    raise RuntimeError('Un WAL non vide accompagne la source : fournir un export SQLite cohérent avant de poursuivre.')
+RuntimeError: Un WAL non vide accompagne la source : fournir un export SQLite cohérent avant de poursuivre.

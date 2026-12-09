@@ -1,0 +1,39 @@
+WARNING 2026-11-01 03:10:22,613 connection 48970 131373241258112 No hostname was supplied. Reverting to default 'localhost'
+WARNING 2026-11-01 03:10:22,624 tasks 48970 131373241258112 Could not check notification preferences: User has no notification_preferences.
+INFO 2026-11-01 03:10:22,669 trace 48970 131373241258112 Task apps.mobileapp.tasks.dispatch_notification[686b33c7-5f64-4618-ac52-eb0e31c3f971] succeeded in 0.051594709999335464s: True
+INFO 2026-11-01 03:10:22,669 signals 48970 131373241258112 Created notification 5d06f16a-847f-402d-befe-796654dca402 for user legal.sender@example.invalid
+{
+  "desktop_transmit": {
+    "overflow": false,
+    "errors": []
+  },
+  "desktop_create_reference": "AJ-2026-A8A3FB94",
+  "piece_download": 200,
+  "ged_download": 200,
+  "desktop_errors": [],
+  "desktop_confirm": {
+    "status": "Répondue",
+    "overflow": false,
+    "errors": []
+  },
+  "desktop_close": {
+    "status": "Clôturée",
+    "errors": []
+  },
+  "tablette": {
+    "overflow": false,
+    "errors": []
+  },
+  "mobile": {
+    "overflow": false,
+    "errors": []
+  },
+  "database": {
+    "request_reference": "AJ-2026-8B816967",
+    "process": 1,
+    "ged_file": 1,
+    "reception": 1,
+    "chief_a": "legal.recette.13",
+    "chief_b": "legal.recette.14"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "ST-V3-01": {
+    "post_code": "ST-V3-01",
+    "number": 1,
+    "pole": "ST",
+    "title": "Coordonnateur du ST",
+    "head": false,
+    "name": "Firmin KIALA KI-N'SOKI",
+    "email": "capture.st.01@cnetp.local"
+  },
+  "ST-V3-02": {
+    "post_code": "ST-V3-02",
+    "number": 2,
+    "pole": "ST",
+    "title": "Coordonnateur du ST",
+    "head": false,
+    "name": "Georges KOSHI YUMA",
+    "email": "capture.st.02@cnetp.local"
+  },
+  "ST-V3-03": {
+    "post_code": "ST-V3-03",
+    "number": 3,
+    "pole": "ST",
+    "title": "Coordonnateur du ST",
+    "head": false,
+    "name": "Donatien SONGHU KAYUMBA",
+    "email": "capture.st.03@cnetp.local"
+  },
+  "ST-V3-04": {
+    "post_code": "ST-V3-04",
+    "number": 4,
+    "pole": "ST",
+    "title": "Coordonnateur du ST",
+    "head": false,
+    "name": "Papy LABILA NKALIM",
+    "email": "capture.st.04@cnetp.local"
+  },
+  "ST-V3-05": {
+    "post_code": "ST-V3-05",
+    "number": 5,
+    "pole": "ST",
+    "title": "Coordonnateur du ST",
+    "head": false,
+    "name": "Alexi BONDELI",
+    "email": "capture.st.05@cnetp.local"
+  },
+  "ST-V3-06": {
+    "post_code": "ST-V3-06",
+    "number": 6,
+    "pole": "ST",
+    "title": "Assistant de direction et secrétaire de séance",
+    "head": false,
+    "name": "Pius NGOIE ONOMBA",
+    "email": "capture.st.06@cnetp.local"
+  },
+  "ST-V3-07": {
+    "post_code": "ST-V3-07",
+    "number": 7,
+    "pole": "ST",
+    "title": "Chef de pôle Logistique",
+    "head": false,
+    "name": "Emany LUWENGA MUANA",
+    "email": "capture.st.07@cnetp.local"
+  },
+  "ST-V3-08": {
+    "post_code": "ST-V3-08",
+    "number": 8,
+    "pole": "ST-P1",
+    "title": "Chef de pôle Planification et suivi",
+    "head": true,
+    "name": "Reagan NDOY PUKUTA",
+    "email": "capture.st.08@cnetp.local"
+  },
+  "ST-V3-09": {
+    "post_code": "ST-V3-09",
+    "number": 9,
+    "pole": "ST-P1",
+    "title": "Chargé du suivi et des indicateurs",
+    "head": false,
+    "name": "Flavien YANGOTIKALA",
+    "email": "capture.st.09@cnetp.local"
+  },
+  "ST-V3-10": {
+    "post_code": "ST-V3-10",
+    "number": 10,
+    "pole": "ST-P2",
+    "title": "Chef du pôle Documentation, codification et PTN",
+    "head": true,
+    "name": "Modeste KALISIKI",
+    "email": "capture.st.10@cnetp.local"
+  },
+  "ST-V3-11": {
+    "post_code": "ST-V3-11",
+    "number": 11,
+    "pole": "ST-P2",
+    "title": "Gestionnaire GED (documents, codification, versions)",
+    "head": false,
+    "name": "Rosine NGALULA",
+    "email": "capture.st.11@cnetp.local"
+  },
+  "ST-V3-12": {
+    "post_code": "ST-V3-12",
+    "number": 12,
+    "pole": "ST-P2",
+    "title": "Gestionnaire du registre des paramètres techniques nationaux",
+    "head": false,
+    "name": "Agnès KITSONI-TSHONI",
+    "email": "capture.st.12@cnetp.local"
+  },
+  "ST-V3-13": {
+    "post_code": "ST-V3-13",
+    "number": 13,
+    "pole": "ST-P3",
+    "title": "Juriste, chef de pôle Juridique, administratif et financier",
+    "head": true,
+    "name": "Thyty MAWETE MA LONGIDIKA",
+    "email": "capture.st.13@cnetp.local"
+  },
+  "ST-V3-14": {
+    "post_code": "ST-V3-14",
+    "number": 14,
+    "pole": "ST-P3",
+    "title": "Juriste, chef de pôle Juridique, administratif et financier",
+    "head": true,
+    "name": "Medi PINDI",
+    "email": "capture.st.14@cnetp.local"
+  },
+  "ST-V3-15": {
+    "post_code": "ST-V3-15",
+    "number": 15,
+    "pole": "ST-P3",
+    "title": "Chargé administratif et financier",
+    "head": false,
+    "name": "Alain MUKANGU NADIA",
+    "email": "capture.st.15@cnetp.local"
+  },
+  "ST-V3-16": {
+    "post_code": "ST-V3-16",
+    "number": 16,
+    "pole": "ST-P3",
+    "title": "Chargé administratif et financier",
+    "head": false,
+    "name": "Sympho KAYEMBE MPOY",
+    "email": "capture.st.16@cnetp.local"
+  },
+  "ST-V3-17": {
+    "post_code": "ST-V3-17",
+    "number": 17,
+    "pole": "ST-P4",
+    "title": "Chef de pôle Appui techniques et Formation",
+    "head": true,
+    "name": "François ERHAZIKA MIRINDI",
+    "email": "capture.st.17@cnetp.local"
+  },
+  "ST-V3-18": {
+    "post_code": "ST-V3-18",
+    "number": 18,
+    "pole": "ST-P4",
+    "title": "Chargé de l’appui techniques (informatique)",
+    "head": false,
+    "name": "Hochéa Josué PONGO-PONGO KALANG",
+    "email": "capture.st.18@cnetp.local"
+  },
+  "ST-V3-19": {
+    "post_code": "ST-V3-19",
+    "number": 19,
+    "pole": "ST-P4",
+    "title": "Chargé de communication et relations usagers",
+    "head": false,
+    "name": "Patrick KAKU MAKAMBO",
+    "email": "capture.st.19@cnetp.local"
+  }
+}

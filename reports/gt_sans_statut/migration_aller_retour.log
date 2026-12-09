@@ -1,0 +1,2 @@
+PASS migration : champ retiré, 35 GT et leurs données conservés, 35 anciennes valeurs archivées, mandats conservés.
+PASS retour arrière : toutes les anciennes valeurs sont restaurées sans effacer les traces.

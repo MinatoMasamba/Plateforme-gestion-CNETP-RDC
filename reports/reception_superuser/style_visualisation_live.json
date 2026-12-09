@@ -1,0 +1,31 @@
+{
+  "server_url": "http://127.0.0.1:8001",
+  "live_read_only": true,
+  "username": "superuser",
+  "user_id": 162,
+  "role": "assistant_executif",
+  "post": "ST-V3-06",
+  "is_superuser": true,
+  "cases": [
+    {
+      "format": "desktop",
+      "process_id": null,
+      "errors": [],
+      "css_loaded": "24px",
+      "interactive_filters": "PASS",
+      "scroll_to_registry": true,
+      "reduced_motion_respected": true,
+      "overflow": false
+    },
+    {
+      "format": "mobile",
+      "process_id": null,
+      "errors": [],
+      "css_loaded": "18px",
+      "interactive_filters": "PASS",
+      "scroll_to_registry": true,
+      "reduced_motion_respected": true,
+      "overflow": false
+    }
+  ]
+}

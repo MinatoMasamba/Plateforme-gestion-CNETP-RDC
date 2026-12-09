@@ -1,0 +1,3 @@
+Migrations for 'governance':
+  apps/governance/migrations/0044_remove_gt_status.py
+    - Remove field status from groupecible

@@ -1,0 +1,40 @@
+{
+  "username": "superuser",
+  "active_mandates": [
+    "ST-V3-11"
+  ],
+  "kpis": {
+    "ready": 0,
+    "blocked": 0,
+    "indexed": 0,
+    "pending": 0
+  },
+  "documents_in_scope": 0,
+  "scenarios": [
+    {
+      "format": "desktop",
+      "http": 200,
+      "post": "ST-V3-11",
+      "overflow": false
+    },
+    {
+      "format": "tablet",
+      "http": 200,
+      "post": "ST-V3-11",
+      "overflow": false
+    },
+    {
+      "format": "mobile",
+      "http": 200,
+      "post": "ST-V3-11",
+      "overflow": false
+    }
+  ],
+  "javascript_errors": [],
+  "forbidden": {
+    "assistant_executif": 403,
+    "admin_system": 403,
+    "financial": 403
+  },
+  "business_records_created": 0
+}

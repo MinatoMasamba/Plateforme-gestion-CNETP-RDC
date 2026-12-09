@@ -1,0 +1,341 @@
+{
+  "verified_at": "2026-10-31T23:11:13.088142+00:00",
+  "database": "db.sqlite3",
+  "decision_reference": "Instruction explicite utilisateur du 01/11/2026 : « Les 30 GT documentés »",
+  "confirmed": [
+    {
+      "id": 1,
+      "code": "SC-SOCLE-GT1",
+      "name": "Terminologie, symboles et métrologie normative",
+      "sc": "SC-SOCLE",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 62,
+      "audit_id": 49
+    },
+    {
+      "id": 2,
+      "code": "SC-SOCLE-GT2",
+      "name": "Caractérisation physique et mécanique des matériaux",
+      "sc": "SC-SOCLE",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 63,
+      "audit_id": 50
+    },
+    {
+      "id": 3,
+      "code": "SC-SOCLE-GT3",
+      "name": "Liants hydrauliques, bétons et produits manufacturés",
+      "sc": "SC-SOCLE",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 64,
+      "audit_id": 51
+    },
+    {
+      "id": 4,
+      "code": "SC-SOCLE-GT4",
+      "name": "Évaluation de la conformité et assurance qualité des laboratoires",
+      "sc": "SC-SOCLE",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 65,
+      "audit_id": 52
+    },
+    {
+      "id": 5,
+      "code": "SC-SOCLE-GT5",
+      "name": "Valorisation des matériaux locaux et éco-matériaux",
+      "sc": "SC-SOCLE",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 66,
+      "audit_id": 53
+    },
+    {
+      "id": 6,
+      "code": "SC-IT-GT1",
+      "name": "Routes, Conception géométrique & dimensionnement",
+      "sc": "SC-IT",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 67,
+      "audit_id": 54
+    },
+    {
+      "id": 7,
+      "code": "SC-IT-GT2",
+      "name": "Ponts et ouvrages d'art",
+      "sc": "SC-IT",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 68,
+      "audit_id": 55
+    },
+    {
+      "id": 8,
+      "code": "SC-IT-GT3",
+      "name": "Infrastructures ferroviaires",
+      "sc": "SC-IT",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 69,
+      "audit_id": 56
+    },
+    {
+      "id": 9,
+      "code": "SC-IT-GT4",
+      "name": "Infrastructures aéroportuaires",
+      "sc": "SC-IT",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 70,
+      "audit_id": 57
+    },
+    {
+      "id": 10,
+      "code": "SC-IT-GT5",
+      "name": "Infrastructures portuaires et fluviales",
+      "sc": "SC-IT",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 71,
+      "audit_id": 58
+    },
+    {
+      "id": 11,
+      "code": "SC-GF-GT1",
+      "name": "Reconnaissance des sols et investigations in situ",
+      "sc": "SC-GF",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 72,
+      "audit_id": 59
+    },
+    {
+      "id": 12,
+      "code": "SC-GF-GT2",
+      "name": "Mécanique des roches et risques naturels",
+      "sc": "SC-GF",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 73,
+      "audit_id": 60
+    },
+    {
+      "id": 13,
+      "code": "SC-GF-GT3",
+      "name": "Fondations superficielles et profondes",
+      "sc": "SC-GF",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 74,
+      "audit_id": 61
+    },
+    {
+      "id": 14,
+      "code": "SC-GF-GT4",
+      "name": "Ouvrages de soutènement et amélioration des sols",
+      "sc": "SC-GF",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 75,
+      "audit_id": 62
+    },
+    {
+      "id": 15,
+      "code": "SC-GF-GT5",
+      "name": "Auscultation, diagnostic et pathologie géotechnique",
+      "sc": "SC-GF",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 76,
+      "audit_id": 63
+    },
+    {
+      "id": 16,
+      "code": "SC-OH-GT1",
+      "name": "Hydrologie et modélisation des bassins versants",
+      "sc": "SC-OH",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 77,
+      "audit_id": 64
+    },
+    {
+      "id": 17,
+      "code": "SC-OH-GT2",
+      "name": "Barrages, digues et réservoirs",
+      "sc": "SC-OH",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 78,
+      "audit_id": 65
+    },
+    {
+      "id": 18,
+      "code": "SC-OH-GT3",
+      "name": "Drainage et assainissement routier/urbain",
+      "sc": "SC-OH",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 79,
+      "audit_id": 66
+    },
+    {
+      "id": 19,
+      "code": "SC-OH-GT4",
+      "name": "Aménagements hydro-agricoles et irrigation",
+      "sc": "SC-OH",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 80,
+      "audit_id": 67
+    },
+    {
+      "id": 20,
+      "code": "SC-OH-GT5",
+      "name": "Adduction d'eau potable et ouvrages de captage",
+      "sc": "SC-OH",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 81,
+      "audit_id": 68
+    },
+    {
+      "id": 26,
+      "code": "SC-ENV-GT1",
+      "name": "Évaluations environnementales et sociales (EES)",
+      "sc": "SC-ENV",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 82,
+      "audit_id": 69
+    },
+    {
+      "id": 27,
+      "code": "SC-ENV-GT2",
+      "name": "Gestion et valorisation des déchets de construction",
+      "sc": "SC-ENV",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 83,
+      "audit_id": 70
+    },
+    {
+      "id": 28,
+      "code": "SC-ENV-GT3",
+      "name": "Hygiène, santé et sécurité au travail (SST)",
+      "sc": "SC-ENV",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 84,
+      "audit_id": 71
+    },
+    {
+      "id": 29,
+      "code": "SC-ENV-GT4",
+      "name": "Protection des ressources en eau et prévention des pollutions",
+      "sc": "SC-ENV",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 85,
+      "audit_id": 72
+    },
+    {
+      "id": 30,
+      "code": "SC-ENV-GT5",
+      "name": "Résilience climatique et développement durable",
+      "sc": "SC-ENV",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 86,
+      "audit_id": 73
+    },
+    {
+      "id": 31,
+      "code": "SC-BAT-GT1",
+      "name": "Conception architecturale et structurelle",
+      "sc": "SC-BAT",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 87,
+      "audit_id": 74
+    },
+    {
+      "id": 32,
+      "code": "SC-BAT-GT2",
+      "name": "Sécurité incendie et accessibilité",
+      "sc": "SC-BAT",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 88,
+      "audit_id": 75
+    },
+    {
+      "id": 33,
+      "code": "SC-BAT-GT3",
+      "name": "Efficacité énergétique, thermique et acoustique",
+      "sc": "SC-BAT",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 89,
+      "audit_id": 76
+    },
+    {
+      "id": 34,
+      "code": "SC-BAT-GT4",
+      "name": "Urbanisme et aménagement urbain",
+      "sc": "SC-BAT",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 90,
+      "audit_id": 77
+    },
+    {
+      "id": 35,
+      "code": "SC-BAT-GT5",
+      "name": "Transition numérique et BIM (Building Information Modeling)",
+      "sc": "SC-BAT",
+      "before": "PROPOSED",
+      "after": "VALIDATED",
+      "journal_id": 91,
+      "audit_id": 78
+    }
+  ],
+  "excluded_tome4": [
+    {
+      "id": 21,
+      "code": "SC-VRD-GT1",
+      "name": "Voiries et Réseaux Divers (VRD) et assainissement secondaire",
+      "status": "PROPOSED"
+    },
+    {
+      "id": 22,
+      "code": "SC-VRD-GT2",
+      "name": "Installations électriques, courants forts et éclairage public",
+      "status": "PROPOSED"
+    },
+    {
+      "id": 23,
+      "code": "SC-VRD-GT3",
+      "name": "Courants faibles, sécurité électronique et automatismes",
+      "status": "PROPOSED"
+    },
+    {
+      "id": 24,
+      "code": "SC-VRD-GT4",
+      "name": "Chauffage, Ventilation, Climatisation (CVC) et traitement d'air",
+      "status": "PROPOSED"
+    },
+    {
+      "id": 25,
+      "code": "SC-VRD-GT5",
+      "name": "Plomberie, sanitaires, gaz et fluides spéciaux",
+      "status": "PROPOSED"
+    }
+  ],
+  "mandates_unchanged": true,
+  "confirmation_count": 30
+}

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="343.082" timestamp="2026-11-23T15:16:35.204766+01:00"><testcase classname="" name="test_nineteen_legacy_browser_roles" time="342.751" /></testsuite></testsuites>

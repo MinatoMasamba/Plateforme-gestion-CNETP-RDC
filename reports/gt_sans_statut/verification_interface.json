@@ -1,0 +1,36 @@
+{
+  "reception": {
+    "catalogue_http": 200,
+    "gt_count": 35,
+    "no_status": true,
+    "mobile_overflow": false,
+    "sc_it_options": [
+      "Sélectionner…",
+      "SC-IT-GT1 · Routes, Conception géométrique & dimensionnement",
+      "SC-IT-GT2 · Ponts et ouvrages d'art",
+      "SC-IT-GT3 · Infrastructures ferroviaires",
+      "SC-IT-GT4 · Infrastructures aéroportuaires",
+      "SC-IT-GT5 · Infrastructures portuaires et fluviales"
+    ]
+  },
+  "gt_form": {
+    "http": 200,
+    "status_field": false
+  },
+  "gt_edit": {
+    "http": 200,
+    "status_field": false,
+    "status_summary": false,
+    "mobile_overflow": false
+  },
+  "management": {
+    "http": 200,
+    "gt_headers": [
+      "SC",
+      "Groupe",
+      "Activité",
+      "Gestion"
+    ]
+  },
+  "javascript_errors": []
+}

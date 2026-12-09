@@ -1,0 +1,33 @@
+{
+  "title": "Coordination du Secrétariat technique · CNE-ITP",
+  "handlers": {
+    "missing": [],
+    "counts": {
+      "toggleDock": 1,
+      "handleTopbarOpenDirectory": 1,
+      "handleTopbarSetView": 2,
+      "handleTopbarDropdownToggle": 1,
+      "closeCtmWorkingGroupsModal": 15,
+      "handleDossierFilterChange": 1,
+      "handleAssignFilterChange": 1,
+      "createReunion": 1,
+      "closeDirectoryModal": 2,
+      "handleDirectoryFilterChange": 1,
+      "closeCTCPermissionModal": 3,
+      "toggleIaAgentPanel": 2
+    },
+    "deadLinks": [],
+    "disabled": [],
+    "clickableCount": 100
+  },
+  "errors": [],
+  "console": [
+    "error: Failed to load resource: net::ERR_FAILED",
+    "warning: cdn.tailwindcss.com should not be used in production. To use Tailwind CSS in production, install it as a PostCSS plugin or use the Tailwind CLI: https://tailwindcss.com/docs/installation",
+    "error: Failed to load resource: net::ERR_FAILED"
+  ],
+  "failed": [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap net::ERR_FAILED",
+    "https://cdn.jsdelivr.net/npm/marked@12/marked.min.js net::ERR_FAILED"
+  ]
+}

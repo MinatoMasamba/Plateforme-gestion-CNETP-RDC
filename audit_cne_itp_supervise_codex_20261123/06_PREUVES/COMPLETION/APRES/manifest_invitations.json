@@ -1,0 +1,114 @@
+[
+  {
+    "page": "reunion_invitation_preparee",
+    "theme": "light",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/meeting/1/"
+  },
+  {
+    "page": "reunion_invitation_preparee",
+    "theme": "light",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/meeting/1/"
+  },
+  {
+    "page": "reunion_invitation_preparee",
+    "theme": "dark",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/meeting/1/"
+  },
+  {
+    "page": "reunion_invitation_preparee",
+    "theme": "dark",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/meeting/1/"
+  },
+  {
+    "page": "reunion_invitation_enregistree",
+    "theme": "light",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/meeting/1/"
+  },
+  {
+    "page": "reunion_invitation_enregistree",
+    "theme": "light",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/meeting/1/"
+  },
+  {
+    "page": "reunion_invitation_enregistree",
+    "theme": "dark",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/meeting/1/"
+  },
+  {
+    "page": "reunion_invitation_enregistree",
+    "theme": "dark",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/meeting/1/"
+  },
+  {
+    "page": "reunion_invite_acces",
+    "theme": "light",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/app/salle/1/"
+  },
+  {
+    "page": "reunion_invite_acces",
+    "theme": "light",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/app/salle/1/"
+  },
+  {
+    "page": "reunion_invite_acces",
+    "theme": "dark",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/app/salle/1/"
+  },
+  {
+    "page": "reunion_invite_acces",
+    "theme": "dark",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/app/salle/1/"
+  },
+  {
+    "page": "reunion_planifiee_attente",
+    "theme": "light",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/meeting/2/"
+  },
+  {
+    "page": "reunion_planifiee_attente",
+    "theme": "light",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/meeting/2/"
+  },
+  {
+    "page": "reunion_planifiee_attente",
+    "theme": "dark",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/meeting/2/"
+  },
+  {
+    "page": "reunion_planifiee_attente",
+    "theme": "dark",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/meeting/2/"
+  }
+]

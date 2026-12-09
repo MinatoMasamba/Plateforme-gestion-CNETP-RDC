@@ -1,0 +1,104 @@
+[
+  {
+    "post": "ST-V3-10",
+    "pole": "ST-P2",
+    "view": "espace_p2",
+    "viewport": "pc",
+    "path": "10_st-v3-10_chef-du-pôle-documentation,-codification-et-ptn/espace_p2_pc.png",
+    "menu": 7,
+    "blocks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "overflow": false,
+    "errors": [],
+    "ok": true
+  },
+  {
+    "post": "ST-V3-10",
+    "pole": "ST-P2",
+    "view": "espace_p2",
+    "viewport": "mobile",
+    "path": "10_st-v3-10_chef-du-pôle-documentation,-codification-et-ptn/espace_p2_mobile.png",
+    "menu": 7,
+    "blocks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "overflow": false,
+    "errors": [],
+    "ok": true
+  },
+  {
+    "post": "ST-V3-10",
+    "pole": "ST-P2",
+    "view": "ptn",
+    "viewport": "pc",
+    "path": "10_st-v3-10_chef-du-pôle-documentation,-codification-et-ptn/ptn_pc.png",
+    "menu": 7,
+    "blocks": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "overflow": false,
+    "errors": [],
+    "ok": true
+  },
+  {
+    "post": "ST-V3-10",
+    "pole": "ST-P2",
+    "view": "ptn",
+    "viewport": "mobile",
+    "path": "10_st-v3-10_chef-du-pôle-documentation,-codification-et-ptn/ptn_mobile.png",
+    "menu": 7,
+    "blocks": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "overflow": false,
+    "errors": [],
+    "ok": true
+  },
+  {
+    "post": "ST-V3-10",
+    "pole": "ST-P2",
+    "view": "indexation",
+    "viewport": "pc",
+    "path": "10_st-v3-10_chef-du-pôle-documentation,-codification-et-ptn/indexation_pc.png",
+    "menu": 7,
+    "blocks": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "overflow": false,
+    "errors": [],
+    "ok": true
+  },
+  {
+    "post": "ST-V3-10",
+    "pole": "ST-P2",
+    "view": "indexation",
+    "viewport": "mobile",
+    "path": "10_st-v3-10_chef-du-pôle-documentation,-codification-et-ptn/indexation_mobile.png",
+    "menu": 7,
+    "blocks": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "overflow": false,
+    "errors": [],
+    "ok": true
+  }
+]

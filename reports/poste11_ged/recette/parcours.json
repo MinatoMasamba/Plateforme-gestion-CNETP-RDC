@@ -1,0 +1,53 @@
+[
+  {
+    "format": "desktop",
+    "process_id": 2,
+    "index_http": 201,
+    "file_http": 200,
+    "first_version": 1,
+    "dossier_http": 200,
+    "indexed_document_http": 200,
+    "restored_version": 3,
+    "anomaly_resolved": true,
+    "overflow": false,
+    "javascript_errors": [],
+    "stage_after_index": "RECEPTION",
+    "intake_not_validated": true,
+    "head_confirm_http": 201,
+    "coordination_intake_http": 200,
+    "stage_after_coordination": "MULTI_REVIEW",
+    "versions_preserved": 3,
+    "audit_events": 3,
+    "head_notification": true
+  },
+  {
+    "format": "tablet",
+    "process_id": 3,
+    "index_http": 201,
+    "file_http": 200,
+    "first_version": 1,
+    "dossier_http": 200,
+    "indexed_document_http": 200,
+    "overflow": false,
+    "javascript_errors": [],
+    "stage_after_index": "RECEPTION",
+    "intake_not_validated": true,
+    "audit_events": 1,
+    "head_notification": true
+  },
+  {
+    "format": "mobile",
+    "process_id": 4,
+    "index_http": 201,
+    "file_http": 200,
+    "first_version": 1,
+    "dossier_http": 200,
+    "indexed_document_http": 200,
+    "overflow": false,
+    "javascript_errors": [],
+    "stage_after_index": "RECEPTION",
+    "intake_not_validated": true,
+    "audit_events": 1,
+    "head_notification": true
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-09",
+  "branch": "codex/integration-branches-20261209",
+  "local_snapshot_commit": "d53f317d",
+  "backup": "/home/minato/project_backups/git-integration-20261209",
+  "branches": [
+    {
+      "branch": "origin/claude/itp-phoenix-pm-response-iq42rz",
+      "commit": "84be3833e4dac2891d92985bdf6db36b04737559",
+      "integrated": true
+    },
+    {
+      "branch": "origin/claude/serene-sagan-0bqx4s",
+      "commit": "6eb09e038ed9862307b98bd26dbe4a87f7e9651c",
+      "integrated": true
+    },
+    {
+      "branch": "origin/claude/session-description-mEt44",
+      "commit": "355685565e579e64880b54b814871dc359fec4af",
+      "integrated": false
+    },
+    {
+      "branch": "origin/feature/centre-communication-admin-2026-12-06",
+      "commit": "26c38ccfcac9c984ce2e04c86661f340ebbfa3d1",
+      "integrated": true
+    },
+    {
+      "branch": "origin/feature/consolidation-post-atelier-2026-11-30",
+      "commit": "a37d7d2b0cc4d297fef2d43dfcaaed510d1ed40e",
+      "integrated": true
+    },
+    {
+      "branch": "origin/main",
+      "commit": "a387faeb3b2a9f8f3552ad3cd38f54a44fe49961",
+      "integrated": true
+    }
+  ],
+  "historical_branch_note": "origin/claude/session-description-mEt44 fetched and retained; 21 commits patch-equivalent in main, five unique older commits. Two concern retired React/deployment; remaining installation help, automatic CTM convocation and role briefs require adaptation. Existing modern PWA installer and explicit workflow retained. No old automatic rights/notifications or old React restored.",
+  "migration_merges": [
+    "documents.0005_merge_20261209",
+    "meetings.0010_merge_20261209",
+    "ia_agent.0014_merge_20261209"
+  ],
+  "excluded_from_commits": [
+    "mon_env",
+    "databases",
+    "private local files",
+    "reports and screenshots",
+    "prompt"
+  ],
+  "published": false,
+  "main": "a387faeb3b2a9f8f3552ad3cd38f54a44fe49961",
+  "integration_head": "6618d86fff1afccc4748bab0494e4a622a31218c",
+  "backup_archive_members": 2829,
+  "local_migrations": "applied and verified via showmigrations",
+  "validation": {
+    "django_check": "passed",
+    "migration_drift": "No changes detected",
+    "ruff": "passed",
+    "javascript_test_files": 4,
+    "permissions_ged_workflow_backup_tests": 84,
+    "python_features": 91,
+    "flutter_analysis": "No issues found",
+    "flutter_tests": 19,
+    "full_history_test_run": "interrupted after 605s in Django model-state preparation; functional run restarted with --nomigrations; actual DB migration separately passed",
+    "python_total": 175,
+    "python_mode": "--nomigrations for functional tests; actual migrations applied and showmigrations verified separately",
+    "source_diff_check": "passed"
+  },
+  "main_divergence": "0/0 with origin/main",
+  "server": "http://127.0.0.1:1140/ restarted with integrated code; protected workspace returns 302 to login",
+  "limitations": [
+    "historical React branch preserved but not merged wholesale",
+    "targeted tests, not exhaustive functional or physical audio/video validation",
+    "no remote deployment or Git push"
+  ]
+}

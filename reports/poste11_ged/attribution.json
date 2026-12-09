@@ -1,0 +1,15 @@
+{
+  "username": "superuser",
+  "old_mandate": 17,
+  "old_status": "ENDED",
+  "new": {
+    "post_code": "ST-V3-11",
+    "expert_id": 156,
+    "name": "Eddy Masamba  mpaka-yoka",
+    "mandate_id": 18,
+    "applied": true,
+    "start_date": "2026-11-01",
+    "effective_now": true
+  },
+  "email_delivery": "locmem uniquement, aucun courriel externe"
+}

@@ -1,0 +1,13 @@
+{
+  "campaign": "expert-apk-1.0.0-beta.1+3",
+  "total_accounts": 153,
+  "statuses": {
+    "EMAIL_ACCEPTED": 152,
+    "WHATSAPP_FAILED": 1
+  },
+  "updated_at": "2026-11-21T05:29:47.441554+00:00",
+  "unique_emails_accepted": 150,
+  "gmail_messages_accepted": 4,
+  "download_url": "https://workalldomain.pythonanywhere.com/app-store/telecharger/2/",
+  "apk_megabytes": "17,7"
+}

@@ -1,0 +1,126 @@
+[
+  {
+    "post": "ST-V3-12",
+    "viewport": "pc",
+    "http": 200,
+    "home": {
+      "hash": "espace_p2",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "accounts",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "ptn",
+        "hash": "ptn",
+        "id": "view-ptn",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ged",
+        "hash": "ged",
+        "id": "view-ged",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  },
+  {
+    "post": "ST-V3-12",
+    "viewport": "mobile",
+    "http": 200,
+    "home": {
+      "hash": "espace_p2",
+      "menu": 5,
+      "blocks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "rail": true,
+      "footer": true,
+      "workday_visible": true,
+      "overflow": false,
+      "styled": true
+    },
+    "forbidden": [
+      {
+        "view": "accounts",
+        "http": 403,
+        "html_absent": true,
+        "hash_redirect": true
+      }
+    ],
+    "views": [
+      {
+        "view": "ptn",
+        "hash": "ptn",
+        "id": "view-ptn",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "ged",
+        "hash": "ged",
+        "id": "view-ged",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "reunions",
+        "hash": "reunions",
+        "id": "view-reunions",
+        "overflow": false,
+        "placeholder": false
+      },
+      {
+        "view": "matrice_st",
+        "hash": "matrice_st",
+        "id": "view-matrice_st",
+        "overflow": false,
+        "placeholder": false
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "visual_ok": true,
+    "business_incomplete": []
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "demande": {
+    "sans_commentaire": 400,
+    "avec_commentaire": 200,
+    "etat_db": "APPROVED",
+    "notification_interne_delta": 1,
+    "permission_directe_inchangee": true,
+    "audit": 1
+  },
+  "reunion": {
+    "http": 403,
+    "body": {
+      "detail": "Vous n'avez pas la permission d'effectuer cette action."
+    }
+  },
+  "finance_13": {
+    "creation_http": 201,
+    "confirmation_http": 200,
+    "confirmation_db": true,
+    "montant_db": "125.50"
+  },
+  "finance_14": {
+    "creation_http": 201,
+    "confirmation_http": 200,
+    "confirmation_db": true,
+    "montant_db": "125.50"
+  }
+}

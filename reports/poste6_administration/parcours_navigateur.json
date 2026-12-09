@@ -1,0 +1,39 @@
+[
+  {
+    "format": "desktop",
+    "reception_id": 1,
+    "reference": "REC-0EB9A8BB1A42",
+    "registered_http": 200,
+    "pdf_http": 200,
+    "errors": [],
+    "overflow": false,
+    "pv_state": "A_VALIDER",
+    "audit_events": 5,
+    "report_absent": true,
+    "notification_sender": true
+  },
+  {
+    "format": "tablet",
+    "reception_id": 2,
+    "reference": "REC-13605F14E05D",
+    "registered_http": 200,
+    "pdf_http": 200,
+    "errors": [],
+    "overflow": false,
+    "audit_events": 5,
+    "report_absent": true,
+    "notification_sender": true
+  },
+  {
+    "format": "mobile",
+    "reception_id": 3,
+    "reference": "REC-1FA48645BE63",
+    "registered_http": 200,
+    "pdf_http": 200,
+    "errors": [],
+    "overflow": false,
+    "audit_events": 5,
+    "report_absent": true,
+    "notification_sender": true
+  }
+]

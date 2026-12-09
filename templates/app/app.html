@@ -210,42 +210,60 @@
                 left: 0;
                 bottom: 0;
                 z-index: 40;
-                width: min(88vw, 360px) !important;
-                min-width: min(88vw, 360px) !important;
-                max-width: min(88vw, 360px) !important;
+                width: min(92vw, 390px) !important;
+                min-width: min(92vw, 390px) !important;
+                max-width: min(92vw, 390px) !important;
                 transform: translateX(-100%);
-                transition: transform 0.3s ease;
-                box-shadow: 0 24px 80px rgba(0,0,0,0.45);
+                transition: transform 0.24s ease;
+                box-shadow: 0 24px 80px rgba(0,0,0,0.48);
+                background: #fff !important;
             }
+            html.dark #sidebar-container { background: #080c14 !important; }
             #sidebar-resize-handle { display: none; }
-            #sidebar-container.mobile-sidebar-open {
-                transform: translateX(0);
-            }
-            #mobile-sidebar-overlay {
-                display: none;
-                position: fixed;
-                inset: 0;
-                z-index: 39;
-                background: rgba(0,0,0,0.5);
-            }
+            #sidebar-container.mobile-sidebar-open { transform: translateX(0); }
+            #mobile-sidebar-overlay { display: none; position: fixed; inset: 0; z-index: 39; background: rgba(2,6,23,.62); }
             #mobile-sidebar-overlay.active { display: block; }
+            #expert-web-nav { display: block; padding: 12px 14px 8px; border-bottom: 1px solid rgba(148,163,184,.18); }
+            #expert-web-nav .expert-nav-heading { display: block; margin: 12px 4px 7px; padding: 0; font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #64748b; text-transform: uppercase; }
+            #expert-web-nav .expert-nav-heading:first-child { margin-top: 0; }
+            #expert-web-nav .expert-nav-button { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 12px; margin-bottom: 3px; border-radius: 12px; font-size: 13px; font-weight: 600; text-align: left; color: #cbd5e1; }
+            #expert-web-nav .expert-nav-button svg { width: 20px; height: 20px; flex: none; color: #94a3b8; }
+            #expert-web-nav .expert-nav-button.is-active { color: #fff; background: #16263f; box-shadow: inset 3px 0 0 #0095c9; }
+            #expert-web-nav .expert-nav-button.is-active svg { color: #38bdf8; }
+            html:not(.dark) #expert-web-nav .expert-nav-button { color: #334155; }
+            html:not(.dark) #expert-web-nav .expert-nav-button.is-active { color: #fff; background: #1e293b; }
+            #expert-web-nav .expert-nav-label { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+            #sidebar-container .expert-brand-header { min-height: 72px; padding: 14px; }
+            #sidebar-container .expert-brand-logo { width: 40px; height: 40px; }
+            #expert-sidebar-scroll { padding-bottom: env(safe-area-inset-bottom); }
+            #sidebar-container .expert-sidebar-footer { padding: 10px 14px; }
+            #sidebar-container .expert-sidebar-footer > * { display: none; }
+            #sidebar-container .expert-sidebar-footer > :nth-child(2) { display: flex; }
+            #sidebar-container #sidebar-bottom-section { display: none; }
+            #sidebar-container .min-w-0.p-4.space-y-6 { padding: 12px 14px 16px; }
             #workspace-viewport { padding-bottom: 84px; }
             #messaging-widget-container, #pending-experts-btn-container { bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
+            body.mobile-sidebar-visible #ia-agent-toggle-btn,
+            body.mobile-sidebar-visible #ia-agent-panel,
+            body.mobile-sidebar-visible #messaging-widget-container,
+            body.mobile-sidebar-visible #pending-experts-btn-container,
+            body.mobile-sidebar-visible #ed-vote-floating-btn,
+            body.mobile-sidebar-visible #ed-nav-floating-btn { display: none !important; }
+            #sidebar-container #sidebar-top-section [class~="md:hidden"] { display: none !important; }
+            #sidebar-container #sidebar-top-section [class~="grid-cols-2"] { display: none !important; }
+            .bottom-tab { min-height: 62px; -webkit-tap-highlight-color: transparent !important; outline: none !important; border: none; transition: background-color .15s ease; }
             .bottom-tab.active { color: var(--blue-primary); }
-            .bottom-tab { -webkit-tap-highlight-color: transparent !important; outline: none !important; border: none; transition: background-color .15s ease, box-shadow .15s ease; }
-            .bottom-tab:focus, .bottom-tab:focus-visible, .bottom-tab.active:focus, .bottom-tab.active:focus-visible { outline: none !important; box-shadow: none !important; }
-            .bottom-tab:active { background-color: rgba(0,0,0,0.05); box-shadow: inset 0 1px 4px rgba(0,0,0,0.08); }
-            html.dark .bottom-tab:active { background-color: rgba(255,255,255,0.07); box-shadow: inset 0 1px 4px rgba(0,0,0,0.3); }
-            @media (hover: hover) {
-                .bottom-tab:hover { background-color: rgba(0,0,0,0.035); }
-                html.dark .bottom-tab:hover { background-color: rgba(255,255,255,0.05); }
-            }
+            .bottom-tab:focus-visible { box-shadow: inset 0 3px 0 #0095c9 !important; }
             body.app-float-hidden #ia-agent-toggle-btn,
             body.app-float-hidden #ia-agent-panel,
             body.app-float-hidden #messaging-widget-container,
-            body.app-float-hidden #pending-experts-btn-container {
-                display: none !important;
-            }
+            body.app-float-hidden #pending-experts-btn-container { display: none !important; }
+        }
+        @media (min-width: 768px) {
+            #expert-web-nav { padding: 14px 10px 10px; }
+            .expert-nav-button { min-height: 40px; margin-bottom: 2px; }
+            .expert-nav-heading { margin-top: 13px; }
+            #sidebar-container .expert-sidebar-footer { padding-top: 12px; padding-bottom: 12px; }
         }
 
         /* =========================
@@ -395,10 +413,10 @@
         <span id="toast-msg" class="text-xs font-semibold text-slate-200">Action réussie !</span>
     </div>
 
-    <div id="mobile-sidebar-overlay" onclick="toggleMobileSidebar(false)"></div>
+    <div id="mobile-sidebar-overlay" onclick="toggleMobileSidebar(false)" aria-hidden="true"></div>
 
-    <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 flex items-stretch border-t border-slate-200 dark:border-white/10 bg-white/95 dark:bg-[#06060c]/95 backdrop-blur-md" style="padding-bottom:env(safe-area-inset-bottom)">
-        <button onclick="toggleMobileSidebar(true); loadModule('editor');" data-bottom-tab="editor" class="bottom-tab flex-1 flex flex-col items-center justify-center gap-1 py-2.5 text-slate-400">
+    <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 flex items-stretch border-t border-slate-200 dark:border-white/10 bg-white/95 dark:bg-[#06060c]/95 backdrop-blur-md" style="padding-bottom:env(safe-area-inset-bottom)" aria-label="Navigation principale mobile">
+        <button onclick="loadModule('editor')" data-bottom-tab="editor" class="bottom-tab flex-1 flex flex-col items-center justify-center gap-1 py-2.5 text-slate-400">
             <i data-lucide="file-text" class="h-5 w-5"></i>
             <span class="text-[9.5px] font-bold uppercase tracking-wide">Normes</span>
         </button>
@@ -412,15 +430,15 @@
         </button>
         <button onclick="loadModule('meetings')" data-bottom-tab="meetings" class="bottom-tab flex-1 flex flex-col items-center justify-center gap-1 py-2.5 text-slate-400">
             <i data-lucide="video" class="h-5 w-5"></i>
-            <span class="text-[9.5px] font-bold uppercase tracking-wide">Réunion web</span>
+            <span class="text-[9.5px] font-bold uppercase tracking-wide">Réunions</span>
         </button>
-        <button onclick="loadModule('profil')" data-bottom-tab="profil" class="bottom-tab flex-1 flex flex-col items-center justify-center gap-1 py-2.5 text-slate-400">
-            <i data-lucide="user" class="h-5 w-5"></i>
-            <span class="text-[9.5px] font-bold uppercase tracking-wide">Profil</span>
+        <button onclick="toggleMobileSidebar(true, true)" data-bottom-tab="menu" class="bottom-tab flex-1 flex flex-col items-center justify-center gap-1 py-2.5 text-slate-400" aria-controls="sidebar-container" aria-expanded="false">
+            <i data-lucide="menu" class="h-5 w-5"></i>
+            <span class="text-[9.5px] font-bold uppercase tracking-wide">Menu</span>
         </button>
     </nav>
 
-    <aside id="sidebar-container" class="relative h-full flex flex-col border-r border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#06060c]/90 backdrop-blur-md z-20 shrink-0 transition-colors duration-250 text-slate-800 dark:text-slate-300">
+    <aside id="sidebar-container" class="relative h-full flex flex-col border-r border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#06060c]/90 backdrop-blur-md z-20 shrink-0 transition-colors duration-250 text-slate-800 dark:text-slate-300" aria-label="Menu de l’espace de travail">
         <div id="sidebar-resize-handle" role="separator" aria-orientation="vertical" aria-label="Redimensionner la barre latérale" title="Glisser pour redimensionner. Double-clic pour réinitialiser."></div>
 
         <div class="expert-brand-header flex items-center gap-3 border-b border-slate-200 dark:border-white/10 bg-white dark:bg-black/15">
@@ -440,7 +458,11 @@
             </div>
             <button id="expert-sidebar-toggle" type="button" class="hidden md:inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white" title="Réduire le menu" aria-label="Réduire ou ouvrir le menu" aria-expanded="true">
                 <i data-lucide="panel-left-close" class="h-4 w-4"></i>
-            </button>        </div>
+            </button>
+            <button type="button" class="md:hidden ml-auto h-11 w-11 inline-flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-white/10" onclick="toggleMobileSidebar(false)" aria-label="Fermer le menu">
+                <i data-lucide="x" class="h-5 w-5"></i>
+            </button>
+        </div>
 
         <div id="expert-sidebar-scroll" tabindex="0" role="region" aria-label="Menu et documents de l’espace Expert">
         <nav id="expert-web-nav" class="hidden md:block shrink-0" aria-label="Navigation de l’espace Expert">
@@ -7475,6 +7497,11 @@
             let topHtml = '';
             if (sidebarState.activeTab === 'editor') {
                 topHtml = `
+                    <div class="flex items-center justify-between mb-3 px-2">
+                        <h2 class="text-xs font-semibold text-slate-500 tracking-wider uppercase flex items-center gap-1.5"><i data-lucide="file-text" class="h-3.5 w-3.5"></i> ${isMobile ? 'Normes récentes' : 'Documents'}</h2>
+                        <button onclick="if(window.openCreateNormModal) window.openCreateNormModal(); else console.error('Modal function not found');" class="text-[10px] font-bold px-3 py-2 rounded-lg transition-all border text-blue-600 bg-blue-50 border-blue-200 hover:bg-blue-100 dark:text-blue-400 dark:bg-blue-500/10 dark:border-blue-500/20 cursor-pointer"><i data-lucide="plus" class="h-3 w-3 inline"></i> Nouveau</button>
+                    </div>
+                    <div class="space-y-1">
                     <div class="md:hidden px-2 mb-3">
                         <div class="grid grid-cols-2 gap-2">
                             <button onclick="loadModule('editor')" class="rounded-xl border px-3 py-2 text-left ${sidebarState.activeTab === 'editor' ? 'bg-blue-50 border-blue-200 text-blue-800 dark:bg-blue-500/10 dark:border-blue-500/20 dark:text-blue-300' : 'bg-white/5 border-white/10 text-slate-300'}">
@@ -7594,15 +7621,36 @@
             return window.matchMedia('(max-width: 767px)').matches;
         }
 
-        function toggleMobileSidebar(forceOpen) {
+        function toggleMobileSidebar(forceOpen, explicitOpen = false) {
             const sidebar = document.getElementById('sidebar-container');
             const overlay = document.getElementById('mobile-sidebar-overlay');
+            const menuButton = document.querySelector('[data-bottom-tab="menu"]');
             if (!sidebar) return;
+            if (isMobileViewport() && forceOpen === true && !explicitOpen) return;
 
             const open = typeof forceOpen === 'boolean' ? forceOpen : !sidebar.classList.contains('mobile-sidebar-open');
             sidebar.classList.toggle('mobile-sidebar-open', open);
-            if (overlay) overlay.classList.toggle('active', open);
+            sidebar.setAttribute('aria-hidden', String(isMobileViewport() && !open));
+            if (overlay) {
+                overlay.classList.toggle('active', open);
+                overlay.setAttribute('aria-hidden', String(!open));
+            }
+            document.body.classList.toggle('mobile-sidebar-visible', open);
+            if (menuButton) {
+                menuButton.setAttribute('aria-expanded', String(open));
+                menuButton.classList.toggle('active', open);
+            }
+            if (open) {
+                sidebar.scrollTop = 0;
+                requestAnimationFrame(() => sidebar.querySelector('button')?.focus());
+            } else if (isMobileViewport()) {
+                menuButton?.focus();
+            }
         }
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && document.body.classList.contains('mobile-sidebar-visible')) toggleMobileSidebar(false);
+        });
 
         function toggleDock(forceOpen) {
             const dock = document.getElementById('mobile-dock');

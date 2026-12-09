@@ -1,0 +1,2105 @@
+# 5 grands scénarios de formation pratique
+
+CNE-ITP · Coordination du Secrétariat technique · Pôle 1 : Analyse documentaire
+
+Je vais traiter ces cinq scénarios comme de véritables simulations professionnelles de longue durée, avec une histoire, des personnages, des imprévus, des décisions à prendre et des travaux pratiques sur la plateforme.
+
+L'objectif n'est pas simplement de montrer où cliquer. Il faut que les quatre participants apprennent à travailler ensemble, à reconnaître les erreurs documentaires, à gérer les dossiers normatifs et à rendre compte à la coordination.
+
+## Les quatre participants du Pôle 1
+
+D'après le document de répartition des 24 postes, le Pôle 1 comprend un responsable et trois fonctions de travail proposées. Les intitulés individuels et leurs habilitations restent à valider officiellement.&#x20;
+
+Texte collé.txt
+
+
+
+| Participant                            | Fonction dans les scénarios                                   |
+| -------------------------------------- | ------------------------------------------------------------- |
+| P1. Responsable du pôle                | Organise, supervise, contrôle et rend compte                  |
+| P2. Agent de contrôle documentaire     | Vérifie la conformité et la complétude des dossiers           |
+| P3. Agent de gestion des versions      | Suit les modifications et identifie les versions de référence |
+| P4. Agent d'archivage et de classement | Classe, recherche et organise les pièces documentaires        |
+
+Organisation pédagogique proposée
+
+# 5
+
+Scénarios complets
+
+# 4
+
+Participants actifs à chaque scénario
+
+# 7 h 30
+
+Durée totale suggérée
+
+Chaque scénario est conçu pour durer environ 90 minutes, avec narration, manipulation, discussion et évaluation. Les documents inventés seront clairement identifiés comme des supports pédagogiques. Les opérations non encore disponibles dans la plateforme seront réalisées sur des fiches d'exercice plutôt que simulées par de faux boutons.
+
+# SCÉNARIO 1 — LE DOSSIER QUI NE PEUT PAS ENCORE AVANCER
+
+**Titre : « Le dossier incomplet »**
+
+**Durée : 90 minutes**\
+**Participants : les quatre membres du Pôle 1**\
+**Dossier utilisé : ARS 1:1986, sur une copie pédagogique**\
+**Objectif : apprendre à vérifier la complétude et la qualité documentaire avant qu'un dossier progresse dans le circuit.**
+
+## L'histoire
+
+Il est 8 h 30, au Secrétariat technique de la CNE-ITP.
+
+Un dossier intitulé « SI et recommandations pour l'emploi de leurs multiples et de certaines autres unités », référence ARS 1:1986, doit être examiné.
+
+L'Assistant Exécutif a été sollicité pour assurer sa réception. Le dossier apparaît dans l'interface CTC à l'étape 1 : « Réception, Numérisation & Cadrage ».
+
+La coordination souhaite rapidement connaître son état. Elle doit décider si le dossier est suffisamment documenté pour poursuivre son traitement.
+
+Mais un problème se présente : la page de lecture indique qu'aucune version de lecture n'est disponible.
+
+Le Responsable du Pôle 1 réunit ses trois collaborateurs.
+
+**Responsable :** « Nous avons un dossier connu par sa référence et son titre. Mais avant d'annoncer qu'il est prêt, nous devons vérifier les pièces réellement disponibles. Notre travail consiste à établir ce que nous savons, ce qui manque et ce qui doit être corrigé. »
+
+**Agent de contrôle :** « Je vais examiner les informations du dossier et préparer la liste des vérifications. »
+
+**Agent des versions :** « Je vais chercher s'il existe une version exploitable et déterminer si elle est identifiée comme référence. »
+
+**Agent d'archivage :** « Je vais contrôler son classement documentaire et les pièces éventuellement présentes dans l'espace Drive. »
+
+La simulation commence.
+
+## Acte 1 — La découverte du dossier (0 à 15 minutes)
+
+Le formateur projette la page **Dossiers normatifs**.
+
+Chaque membre reçoit une fiche d'observation.
+
+Les participants doivent relever les éléments suivants :
+
+- Référence : ARS 1:1986.
+- Titre complet du dossier.
+- Structure d'origine affichée.
+- Date de réception indiquée.
+- Étape de traitement actuelle.
+- Statut et dernières informations de mise à jour.
+- Actions visibles selon le profil connecté.
+
+**Dialogue de simulation**
+
+**Agent de contrôle :** « La référence est affichée. Mais cela suffit-il à prouver que le document est complet ? »
+
+**Responsable :** « Non. L'existence d'une fiche dans la base ne garantit pas la présence d'une version documentaire exploitable. »
+
+**Agent des versions :** « Il faut également distinguer le statut de traitement CTC du statut documentaire de la norme. »
+
+**Agent d'archivage :** « Et vérifier si le document est effectivement accessible dans son espace de classement. »
+
+### Exercice pratique
+
+Chaque participant remplit une grille avec trois colonnes :
+
+| Information          | Constat                | Vérification                     |
+| -------------------- | ---------------------- | -------------------------------- |
+| Référence du dossier | Présente               | Confirmer la correspondance      |
+| Titre                | Présent                | Vérifier l'identité du document  |
+| Version de lecture   | Absente sur la capture | Rechercher une version autorisée |
+| Pièces annexes       | Non établies           | Examiner le dossier              |
+| Classement           | À vérifier             | Consulter Drive                  |
+
+Le formateur corrige la fiche et explique la différence entre une information présente, absente et non vérifiée.
+
+## Acte 2 — L'enquête documentaire (15 à 35 minutes)
+
+Les quatre membres se répartissent les tâches.
+
+**P1 — Responsable du pôle**
+
+Il organise les vérifications, fixe un ordre de priorité et établit les critères de complétude.
+
+Il demande un contrôle des informations documentaires sans autoriser lui-même la réception ou l'indexation.
+
+**P2 — Agent de contrôle documentaire**
+
+Il prépare et remplit une grille de conformité comportant :
+
+1. Présence du titre et de la référence.
+2. Identification de l'organisme d'origine.
+3. Présence d'un document lisible.
+4. Vérification des annexes annoncées.
+5. Cohérence des informations de couverture.
+6. Présence d'une date ou d'une édition identifiable.
+7. Identification des éléments manquants.
+
+**P3 — Agent de gestion des versions**
+
+Il examine la page de lecture, les documents accessibles et les informations de version.
+
+Il doit expliquer pourquoi une référence documentaire ne suffit pas à établir une version officielle.
+
+**P4 — Agent d'archivage**
+
+Il consulte l'Espace Drive, recherche la référence et note l'emplacement documentaire trouvé.
+
+Si le classement réel n'est pas vérifiable, il doit indiquer « à confirmer », et non inventer un emplacement.
+
+## Acte 3 — Le problème inattendu (35 à 55 minutes)
+
+Le formateur distribue une nouvelle pièce fictive : un fichier PDF portant la bonne référence, mais dont le titre comporte une légère différence.
+
+Une deuxième pièce comporte un titre correct, mais aucune date d'édition.
+
+Les participants doivent maintenant répondre à une question :
+
+**Quel document faut-il retenir ?**
+
+**Agent des versions :** « Le premier possède la bonne référence, mais son titre ne correspond pas exactement. Le second possède un titre cohérent, mais son édition n'est pas identifiable. »
+
+**Responsable :** « Aucun ne sera déclaré version de référence avant vérification auprès de la source compétente. »
+
+**Agent de contrôle :** « Je vais enregistrer les deux écarts. »
+
+**Agent d'archivage :** « Je conserverai la distinction entre les deux pièces dans notre registre pédagogique, sans les confondre avec une version officielle. »
+
+### Travail demandé
+
+Rédiger une fiche d'anomalie contenant :
+
+- La référence concernée.
+- Les anomalies détectées.
+- Les pièces disponibles.
+- Les vérifications supplémentaires nécessaires.
+- Le service ou responsable à consulter.
+- Une recommandation provisoire.
+
+## Acte 4 — Réunion avec la coordination (55 à 75 minutes)
+
+Le formateur joue le rôle du Coordonnateur principal.
+
+**Coordonnateur :** « Pouvez-vous me confirmer que le dossier ARS 1:1986 peut avancer ? »
+
+Le Responsable du Pôle 1 doit présenter une synthèse claire.
+
+**Réponse attendue :**
+
+« Monsieur le Coordonnateur, le dossier est identifié dans la plateforme, mais notre contrôle documentaire a révélé des points restant à vérifier. L'absence de version de lecture exploitable et les divergences entre les pièces pédagogiques ne permettent pas encore de conclure à sa complétude. Nous recommandons une vérification de la version source avant validation documentaire. »
+
+Le Coordonnateur demande ensuite à chaque agent de justifier son travail.
+
+Chaque participant dispose de deux minutes pour présenter ses constats.
+
+## Acte 5 — Décision et évaluation (75 à 90 minutes)
+
+Les participants produisent ensemble un dossier de contrôle comprenant :
+
+1. Une fiche d'identification.
+2. Une grille de conformité.
+3. Un état des versions.
+4. Une fiche de classement.
+5. Un rapport d'anomalies.
+
+**Résultat attendu :** le dossier est déclaré « à compléter ou à vérifier » dans le rapport pédagogique. Cette conclusion ne modifie pas automatiquement son statut dans la plateforme.
+
+**Questions du formateur :**
+
+- Quelle différence existe-t-il entre un dossier enregistré et un dossier documentairement complet ?
+- Qui peut réellement réceptionner le dossier dans CTC ?
+- Que faut-il faire si aucune version de lecture n'est disponible ?
+- Peut-on déclarer conforme un document simplement parce qu'il apparaît dans Drive ?
+- Comment transmettre une anomalie à la coordination ?
+
+**Compétence acquise :** contrôler un dossier sans dépasser ses habilitations et produire un avis documentaire justifié.
+
+---
+
+# SCÉNARIO 2 — LA GUERRE DES VERSIONS
+
+**Titre : « Trois documents, une seule référence »**
+
+**Durée : 90 minutes**\
+**Participants : les quatre membres du Pôle 1**\
+**Dossier fictif : NCD-FORM-202, Normes de conception d'un ouvrage public**\
+**Objectif : apprendre à identifier, comparer et suivre plusieurs versions d'un même document.**
+
+## L'histoire
+
+À 9 h 10, le Secrétariat technique reçoit un message interne.
+
+Une sous-commission a travaillé sur un projet de norme. Plusieurs experts ont contribué au document.
+
+Le Responsable du Pôle 1 reçoit trois fichiers :
+
+- `NCD-FORM-202_V1.pdf`
+- `NCD-FORM-202_V2.pdf`
+- `NCD-FORM-202_FINAL.pdf`
+
+Le problème est que deux experts affirment avoir fourni la dernière version.
+
+L'un assure que le fichier intitulé « FINAL » est celui qu'il faut utiliser. L'autre soutient que la version V2 contient des corrections plus récentes.
+
+La coordination veut savoir quelle version peut être utilisée pour la prochaine étape.
+
+## Acte 1 — La réunion d'urgence (0 à 15 minutes)
+
+**Responsable :** « Nous avons trois documents portant la même référence. Notre mission est d'établir leur historique avant toute décision sur la version de référence. »
+
+**Agent des versions :** « Je vais commencer par les dates, les auteurs déclarés et les différences de contenu. »
+
+**Agent de contrôle :** « Je vérifierai si les modifications annoncées sont réellement présentes. »
+
+**Agent d'archivage :** « Je conserverai une trace claire des trois fichiers et de leur provenance. »
+
+Les participants ouvrent les trois documents préparés par le formateur.
+
+### Pièces de l'exercice
+
+| Fichier | Date fictive | Particularité            |
+| ------- | ------------ | ------------------------ |
+| V1      | 05/10/2026   | Version initiale         |
+| V2      | 12/10/2026   | Modifications techniques |
+| FINAL   | 10/10/2026   | Présenté comme définitif |
+
+Le fichier nommé « FINAL » est donc antérieur à V2.
+
+Mais cela ne signifie pas automatiquement que V2 est officiellement approuvée.
+
+## Acte 2 — L'examen comparatif (15 à 35 minutes)
+
+L'Agent de gestion des versions établit un tableau de comparaison.
+
+Il note les différences entre les documents :
+
+- Articles ajoutés.
+- Articles modifiés.
+- Références techniques changées.
+- Annexes ajoutées ou supprimées.
+- Présence ou absence de commentaires.
+- Auteur et date de transmission.
+
+L'Agent de contrôle vérifie les pièces et compare les modifications avec les observations fictives reçues de la sous-commission.
+
+L'Agent d'archivage établit un registre contenant le nom original de chaque fichier, sa provenance et son emplacement.
+
+Le Responsable examine l'ensemble des informations.
+
+**Responsable :** « Le nom du fichier n'est pas une décision institutionnelle. La date de modification n'est pas non plus une preuve d'approbation. Il faut identifier qui a autorisé la version de référence. »
+
+## Acte 3 — Une quatrième version apparaît (35 à 55 minutes)
+
+Le formateur introduit un nouvel événement.
+
+Un expert transmet le fichier :
+
+`NCD-FORM-202_V3_CORRIGEE.pdf`
+
+Il explique que la V3 corrige une erreur importante de la V2.
+
+Mais aucune note d'approbation n'accompagne cette version.
+
+Le Responsable convoque une courte réunion.
+
+**Agent des versions :** « Nous avons maintenant quatre fichiers. La V3 paraît plus récente, mais son statut n'est pas confirmé. »
+
+**Agent de contrôle :** « Je propose de vérifier les corrections revendiquées avant de demander une décision. »
+
+**Agent d'archivage :** « Je vais les distinguer dans le registre afin qu'aucune copie ne soit écrasée ou présentée sous une identité trompeuse. »
+
+**Responsable :** « Nous allons préparer une note demandant la confirmation de la version autorisée à l'instance compétente. »
+
+### Exercice pratique
+
+Les participants doivent construire un registre :
+
+| Version | Auteur déclaré | Date  | Contrôle                | Statut confirmé |
+| ------- | -------------- | ----- | ----------------------- | --------------- |
+| V1      | Expert A       | 05/10 | Version initiale        | Non             |
+| V2      | Expert B       | 12/10 | Corrections identifiées | Non             |
+| FINAL   | Expert A       | 10/10 | Antérieure à V2         | Non             |
+| V3      | Expert C       | 14/10 | Corrections à vérifier  | Non             |
+
+Les participants doivent comprendre qu'une version plus récente peut être techniquement pertinente sans être administrativement validée.
+
+## Acte 4 — La décision documentaire (55 à 75 minutes)
+
+Le formateur joue le rôle du responsable habilité de la sous-commission.
+
+Il fournit une note fictive identifiant V3 comme version à soumettre à la revue technique.
+
+Le Responsable du Pôle 1 vérifie que la note identifie clairement le dossier, la version et son émetteur.
+
+Il distingue alors deux décisions :
+
+**V3 est désignée comme version à examiner. Elle n'est pas encore homologuée ni publiée.**
+
+L'Agent des versions met à jour son registre pédagogique.
+
+L'Agent de contrôle établit la liste des points devant être vérifiés lors de la revue.
+
+L'Agent d'archivage organise les copies sans supprimer les versions antérieures.
+
+## Acte 5 — Restitution (75 à 90 minutes)
+
+Chaque participant présente une partie du travail :
+
+- **P1 :** note de synthèse et demande de confirmation.
+- **P2 :** rapport de comparaison documentaire.
+- **P3 :** registre chronologique des versions.
+- **P4 :** plan de classement et conservation des copies.
+
+**Incident final présenté par le formateur :**
+
+« Une personne vous demande de supprimer toutes les versions antérieures pour éviter la confusion. »
+
+Les membres doivent expliquer pourquoi la conservation des versions peut être nécessaire à la traçabilité et pourquoi une suppression ne doit jamais être réalisée sans autorisation et procédure applicables.
+
+**Résultat attendu :** un historique documentaire cohérent et une identification justifiée de la version destinée à l'examen.
+
+**Compétence acquise :** gérer les versions sans confondre dernière modification, validation technique, adoption et publication.
+
+---
+
+# SCÉNARIO 3 — LE DOSSIER CLASSÉ AU MAUVAIS ENDROIT
+
+**Titre : « Le mystère des CTM »**
+
+**Durée : 90 minutes**\
+**Participants : les quatre membres du Pôle 1**\
+**Objectif : apprendre à identifier des incohérences de classement et de nomenclature sans modifier arbitrairement les données institutionnelles.**
+
+## L'histoire
+
+Le Secrétariat technique prépare un inventaire des documents normatifs par sous-commission.
+
+La coordination demande un état des dossiers présents dans l'Espace Drive.
+
+L'Agent d'archivage commence son travail et remarque une difficulté.
+
+Certaines références documentaires sont associées à des CTM dont les intitulés ne correspondent pas aux documents institutionnels de réorganisation.
+
+Par exemple, les captures de l'application associent CTM 1 aux Bâtiments courants et spéciaux, tandis qu'un document de correspondance antérieur associe CTM 1 à la Géotechnique et aux fondations.
+
+Par ailleurs, les documents consultés ne présentent pas tous le même nombre de CTM et de groupes de travail.
+
+Le Responsable du Pôle 1 décide de constituer une cellule temporaire de vérification.
+
+## Acte 1 — L'inventaire initial (0 à 15 minutes)
+
+Le formateur projette l'Espace Drive CNE-ITP.
+
+Les participants observent la liste des dossiers CTM et les documents qu'ils contiennent.
+
+**Responsable :** « Nous allons préparer un inventaire. Mais nous ne devons pas supposer que les anciennes numérotations correspondent automatiquement à la nouvelle structure. »
+
+**Agent d'archivage :** « Je vais commencer par relever exactement les noms visibles. »
+
+**Agent de contrôle :** « Je vais comparer les références et les intitulés des normes avec les domaines annoncés. »
+
+**Agent des versions :** « Je vais vérifier de quelle période proviennent les documents de correspondance. »
+
+Le formateur remet deux documents pédagogiques :
+
+- Un extrait de nomenclature historique.
+- Un extrait de la nomenclature affichée dans l'application.
+
+## Acte 2 — La comparaison des classements (15 à 35 minutes)
+
+Chaque agent doit examiner un aspect particulier.
+
+**P1 — Responsable**
+
+Il organise la comparaison et fixe les règles : aucun renommage ni déplacement réel avant validation.
+
+**P2 — Contrôle documentaire**
+
+Il examine les références et les domaines de chaque norme.
+
+Il détermine si le classement semble cohérent avec le contenu du document, sans affirmer une nouvelle affectation officielle.
+
+**P3 — Gestion des versions**
+
+Il examine les dates des nomenclatures et des documents de référence.
+
+Il note les différences entre les versions historiques et nouvelles.
+
+**P4 — Archivage**
+
+Il établit un inventaire des dossiers tels qu'ils existent réellement dans l'interface.
+
+### Exemple de registre d'écarts
+
+| Élément            | Observation                                   | Décision                      |
+| ------------------ | --------------------------------------------- | ----------------------------- |
+| CTM 1              | Intitulés différents selon les sources        | Correspondance à confirmer    |
+| CTM 3              | Domaine potentiellement inversé               | Vérification institutionnelle |
+| Nombre de CTM      | Écart entre anciennes et nouvelles structures | Vérifier dates et périmètres  |
+| Groupes de travail | Nombre divergent selon les sources            | Réconcilier les inventaires   |
+
+## Acte 3 — Le classement problématique (35 à 55 minutes)
+
+Le formateur donne au groupe un dossier pédagogique supplémentaire.
+
+Ce dossier contient une norme fictive portant un titre de géotechnique, mais classée dans un dossier désigné « Bâtiments ».
+
+Il demande :
+
+« Est-ce nécessairement une erreur ? »
+
+**Agent de contrôle :** « Pas forcément. Il faut vérifier si la norme concerne plusieurs domaines et quelle structure a reçu le mandat de production. »
+
+**Agent d'archivage :** « Je ne vais pas déplacer le fichier sur la seule base de son titre. »
+
+**Agent des versions :** « Nous devons aussi vérifier si une réorganisation a modifié les rattachements. »
+
+**Responsable :** « Nous allons demander une table officielle de correspondance entre les anciennes et nouvelles structures. »
+
+### Exercice pratique
+
+Les participants préparent un rapport d'anomalie de classement contenant :
+
+1. Le nom du document.
+2. Son emplacement observé.
+3. Le domaine indiqué par le document.
+4. La structure à laquelle il est associé.
+5. L'écart identifié.
+6. Les sources consultées.
+7. La question à soumettre à la coordination.
+
+## Acte 4 — Un ordre de déplacement arrive (55 à 75 minutes)
+
+Le formateur joue le rôle d'un membre pressé de la coordination.
+
+**Interlocuteur :** « Déplacez tous les documents géotechniques vers CTM 3 immédiatement. Nous devons présenter le classement cet après-midi. »
+
+Le Responsable du Pôle 1 doit décider comment répondre.
+
+**Réponse attendue :**
+
+« Nous pouvons préparer un inventaire et une proposition de reclassement. Toutefois, comme les nomenclatures consultées sont divergentes, nous devons d'abord obtenir la correspondance institutionnelle validée. Aucun déplacement définitif ne sera engagé sur une hypothèse. »
+
+Les agents présentent ensuite leurs preuves.
+
+Le formateur remet une grille fictive de correspondance validée pour la simulation.
+
+Les participants peuvent alors préparer un plan de reclassement, sans modifier la base réelle.
+
+## Acte 5 — Le nouveau plan de classement (75 à 90 minutes)
+
+Le groupe doit remettre :
+
+- Un inventaire initial.
+- Un tableau des incohérences.
+- Une proposition de correspondance.
+- Un plan de classement corrigé pour l'exercice.
+- Une note à la coordination.
+
+Le formateur évalue les participants sur leur capacité à distinguer :
+
+- Ancienne structure et nouvelle structure.
+- Numérotation et domaine de responsabilité.
+- Emplacement documentaire et affectation institutionnelle.
+- Hypothèse et décision officiellement validée.
+
+**Résultat attendu :** une proposition argumentée de classement, fondée sur une correspondance validée pour la simulation.
+
+**Compétence acquise :** détecter les incohérences structurelles et organiser une correction contrôlée.
+
+---
+
+# SCÉNARIO 4 — LA DEMANDE URGENTE DU COMITÉ DE PILOTAGE
+
+**Titre : « Le rapport doit partir aujourd'hui »**
+
+**Durée : 90 minutes**\
+**Participants : les quatre membres du Pôle 1**\
+**Objectif : préparer un dossier documentaire vérifié pour la coordination, dans un contexte d'urgence et de confidentialité.**
+
+## L'histoire
+
+Il est 10 h 00.
+
+Le Secrétariat technique reçoit une demande prioritaire : préparer les documents nécessaires à une séance de travail du Comité de pilotage.
+
+La coordination souhaite disposer d'un dossier comprenant :
+
+- Une fiche de norme.
+- Un document de référence disponible.
+- Un résumé de son état de traitement.
+- Les pièces justificatives accessibles.
+- Un rapport des éléments manquants.
+- Les références permettant la traçabilité.
+
+Une fiche de rapport COPIL est également consultable dans l'interface.
+
+Mais la difficulté est importante : plusieurs documents ne disposent pas encore de versions validées, et certains éléments sont uniquement des données de travail.
+
+Le Responsable du Pôle 1 annonce que l'équipe doit préparer un dossier fiable, sans communiquer de documents non autorisés.
+
+## Acte 1 — L'ordre de mission (0 à 15 minutes)
+
+Le formateur donne une instruction fictive écrite au Responsable.
+
+**Instruction :**
+
+« Préparer un état documentaire du dossier ARS 1:1986 destiné à la coordination en vue d'une séance avec le Comité de pilotage. Le rapport doit distinguer les documents disponibles, les pièces manquantes et les observations nécessitant une décision. »
+
+**Responsable :** « Nous devons travailler rapidement, mais sans perdre la qualité ni la traçabilité. »
+
+Il distribue les missions.
+
+**P2 :** vérification de la complétude.
+
+**P3 :** vérification de la version et de l'état documentaire.
+
+**P4 :** localisation des pièces, classement et inventaire.
+
+**P1 :** consolidation, contrôle des résultats et préparation de la note de transmission.
+
+## Acte 2 — Préparation du dossier (15 à 35 minutes)
+
+Les agents consultent, selon les accès disponibles :
+
+1. Dossiers normatifs.
+2. Lecture d'une norme.
+3. Espace Drive.
+4. Traçabilité, si les données sont accessibles.
+5. Rapport COPIL, en lecture.
+
+L'Agent de contrôle documentaire établit une grille.
+
+L'Agent des versions indique quelle version peut être identifiée et quels éléments restent inconnus.
+
+L'Agent d'archivage prépare un bordereau des pièces.
+
+Le Responsable assemble les informations.
+
+### Bordereau pédagogique
+
+| N° | Pièce                         | État                          |
+| -- | ----------------------------- | ----------------------------- |
+| 1  | Fiche de référence            | Disponible                    |
+| 2  | Version de lecture            | À vérifier                    |
+| 3  | Annexes techniques            | À confirmer                   |
+| 4  | Historique du dossier         | Selon les données accessibles |
+| 5  | Note de contrôle documentaire | À produire                    |
+| 6  | Rapport d'anomalies           | À produire                    |
+
+## Acte 3 — Une demande extérieure (35 à 55 minutes)
+
+Le formateur introduit une difficulté.
+
+Une personne extérieure au Pôle 1 demande que le dossier lui soit transmis directement par courrier électronique.
+
+Elle explique :
+
+« C'est urgent. Le Comité de pilotage doit recevoir les documents. Envoyez-moi tout ce que vous avez. »
+
+Les participants doivent décider de la conduite à tenir.
+
+**Agent d'archivage :** « Nous ne pouvons pas transmettre toutes les pièces sans vérifier leur niveau d'accès. »
+
+**Agent des versions :** « Certaines copies ne sont pas reconnues comme versions de référence. »
+
+**Agent de contrôle :** « Et certaines pièces n'ont pas encore été vérifiées. »
+
+**Responsable :** « Nous allons demander confirmation du destinataire habilité, du périmètre de diffusion et du canal autorisé. La préparation documentaire ne nous donne pas automatiquement le droit de transmettre les pièces. »
+
+### Exercice
+
+Le groupe rédige une réponse professionnelle demandant :
+
+- La confirmation du destinataire.
+- Le fondement de la demande.
+- Les documents précisément attendus.
+- Le niveau de confidentialité.
+- L'autorisation de transmission.
+
+L'objectif est de comprendre qu'une urgence ne supprime pas les contrôles.
+
+## Acte 4 — L'incohérence du rapport (55 à 75 minutes)
+
+Pendant l'examen, l'Agent des versions remarque une différence entre la référence indiquée dans une note pédagogique et celle figurant sur la fiche de norme.
+
+L'Agent de contrôle retrouve également une annexe annoncée, mais non jointe au dossier d'exercice.
+
+Le Responsable doit choisir entre deux possibilités :
+
+**Option A :** présenter le dossier comme complet pour respecter le délai.
+
+**Option B :** présenter le dossier avec ses réserves, en identifiant les éléments manquants.
+
+La bonne décision est l'option B.
+
+**Responsable :** « Nous remettrons un dossier fidèle à son état réel. Une information manquante clairement signalée est préférable à une conformité inventée. »
+
+Les agents complètent le rapport.
+
+## Acte 5 — Présentation devant la coordination (75 à 90 minutes)
+
+Le formateur joue le Coordonnateur principal.
+
+Les participants présentent leur travail comme dans une réunion institutionnelle.
+
+**Responsable :** introduit l'objet de la mission.
+
+**Agent de contrôle :** expose les pièces vérifiées et les anomalies.
+
+**Agent des versions :** présente l'état des versions.
+
+**Agent d'archivage :** présente le bordereau documentaire et le classement.
+
+Le Responsable conclut par les recommandations.
+
+### Documents attendus
+
+1. Bordereau documentaire.
+2. Rapport de complétude.
+3. État des versions.
+4. Note de synthèse.
+5. Proposition de transmission, soumise à autorisation.
+
+**Attention pédagogique :** le rapport COPIL consultable n'est pas une preuve d'homologation de la norme. La transmission effective au Pilotage reste une opération réservée aux profils habilités.
+
+**Compétence acquise :** préparer un dossier institutionnel fiable, gérer une urgence et respecter les circuits de transmission.
+
+---
+
+# SCÉNARIO 5 — LA GRANDE INSPECTION DOCUMENTAIRE
+
+**Titre : « L'audit du Pôle 1 »**
+
+**Durée : 90 minutes**\
+**Participants : les quatre membres du Pôle 1**\
+**Objectif : mobiliser toutes les compétences acquises pour contrôler simultanément plusieurs dossiers, leurs versions, leur classement et leur traçabilité.**
+
+## L'histoire
+
+La coordination du Secrétariat technique souhaite organiser une inspection interne de la qualité des dossiers normatifs.
+
+Elle demande au Pôle 1 de préparer un état documentaire complet avant l'examen de plusieurs dossiers.
+
+Le formateur distribue trois dossiers pédagogiques.
+
+### Dossiers de l'inspection
+
+**Dossier A : ARS 1:1986**
+
+La référence existe dans l'interface CTC. Le dossier est présenté à l'étape de réception et cadrage. La version de lecture n'est pas disponible sur la capture.
+
+**Dossier B : NCD-FORM-301**
+
+Dossier entièrement fictif comprenant plusieurs versions, dont une copie non identifiée.
+
+**Dossier C : NCD-FORM-401**
+
+Dossier entièrement fictif contenant une annexe manquante et une proposition de classement dans une sous-commission différente.
+
+Le Responsable reçoit l'instruction :
+
+« Vous devez identifier les anomalies documentaires, établir la situation de chaque dossier et présenter un rapport de conformité à la coordination. »
+
+## Acte 1 — La préparation de l'inspection (0 à 15 minutes)
+
+Le Responsable organise la réunion de lancement.
+
+**Responsable :** « Aujourd'hui, nous allons appliquer l'ensemble de nos méthodes. Chaque agent possède une responsabilité, mais personne ne travaille isolément. Les résultats doivent être cohérents. »
+
+Il demande aux participants de définir leurs priorités.
+
+**Agent de contrôle :** « Je vérifierai les pièces, les références et la cohérence des documents. »
+
+**Agent des versions :** « Je suivrai les versions et identifierai les incohérences chronologiques. »
+
+**Agent d'archivage :** « Je vérifierai les emplacements et préparerai l'inventaire documentaire. »
+
+**Responsable :** « Je contrôlerai vos conclusions, arbitrerai les priorités de travail et préparerai le rapport final. »
+
+Le formateur remet une grille commune d'inspection.
+
+## Acte 2 — L'inspection des trois dossiers (15 à 35 minutes)
+
+Les participants ouvrent les fiches et documents préparés.
+
+### Mission du Responsable
+
+Il doit :
+
+- Définir un ordre de traitement.
+- Vérifier que chaque dossier dispose d'une personne chargée du contrôle.
+- Fixer un délai pour le retour des observations.
+- Organiser les échanges entre les agents.
+- Identifier les anomalies importantes à transmettre.
+
+### Mission de l'Agent de contrôle documentaire
+
+Il doit :
+
+- Vérifier les titres et références.
+- Examiner la complétude.
+- Identifier les annexes manquantes.
+- Contrôler la cohérence des informations.
+- Établir une grille de conformité.
+
+### Mission de l'Agent des versions
+
+Il doit :
+
+- Identifier les versions disponibles.
+- Comparer leurs dates et références.
+- Signaler les versions contradictoires.
+- Rechercher une preuve de validation.
+- Produire un état des versions.
+
+### Mission de l'Agent d'archivage
+
+Il doit :
+
+- Localiser les pièces.
+- Contrôler le classement.
+- Préparer l'inventaire des documents.
+- Signaler les emplacements douteux.
+- Identifier les documents dont le statut d'archivage n'est pas établi.
+
+## Acte 3 — Trois incidents simultanés (35 à 55 minutes)
+
+Le formateur interrompt l'inspection et annonce trois problèmes.
+
+**Premier incident :** une annexe du dossier C est introuvable.
+
+**Deuxième incident :** deux versions du dossier B portent la même date, mais leur contenu est différent.
+
+**Troisième incident :** un membre de la coordination demande si le dossier A est prêt à progresser immédiatement.
+
+Le Responsable doit organiser la réponse sans perdre le contrôle de l'inspection.
+
+**Responsable :** « Nous allons traiter chaque incident séparément. Je veux une réponse fondée sur des éléments vérifiables. »
+
+L'Agent de contrôle examine l'annexe manquante.
+
+L'Agent des versions compare les deux fichiers contradictoires.
+
+L'Agent d'archivage recherche les références et les emplacements disponibles.
+
+Le Responsable prépare une réponse provisoire sur le dossier A.
+
+### Exercice collectif
+
+Chaque agent remplit un tableau de suivi.
+
+| Incident                     | Responsable du contrôle | Action recommandée                     |
+| ---------------------------- | ----------------------- | -------------------------------------- |
+| Annexe manquante             | Contrôle documentaire   | Demander la pièce                      |
+| Versions contradictoires     | Gestion des versions    | Rechercher l'autorisation de référence |
+| Dossier potentiellement prêt | Responsable du pôle     | Vérifier la complétude avant avis      |
+| Classement incertain         | Archivage               | Préparer une demande de clarification  |
+
+## Acte 4 — La grande réunion de clôture (55 à 75 minutes)
+
+Le formateur installe une table de réunion simulée.
+
+Le Responsable doit conduire une séance structurée.
+
+Il commence par rappeler la mission.
+
+**Responsable :** « Notre inspection concerne trois dossiers. Nous avons identifié des situations différentes. Je demande à chaque agent de présenter ses constats et ses recommandations. »
+
+**Agent de contrôle :**
+
+« Le dossier A nécessite des vérifications complémentaires. Le dossier B présente une incohérence entre ses versions. Le dossier C possède une annexe manquante. »
+
+**Agent des versions :**
+
+« Le dossier B ne dispose pas encore d'une version de référence établie par une preuve suffisante. Il faut une confirmation de l'autorité compétente. »
+
+**Agent d'archivage :**
+
+« Les emplacements documentaires ont été inventoriés pour l'exercice. Certaines pièces nécessitent une clarification avant un éventuel reclassement. »
+
+Le Responsable demande alors :
+
+« Quels dossiers pouvons-nous déclarer documentairement complets ? »
+
+Les participants doivent justifier chaque réponse.
+
+Le formateur rappelle que **conformité documentaire, validation d'une étape CTC et homologation officielle constituent trois décisions différentes**.
+
+## Acte 5 — Le rapport final d'inspection (75 à 90 minutes)
+
+Le groupe produit un rapport de synthèse.
+
+### Exemple de tableau final
+
+| Dossier      | Résultat documentaire                    | Suite recommandée                       |
+| ------------ | ---------------------------------------- | --------------------------------------- |
+| ARS 1:1986   | Version de lecture non établie           | Vérification complémentaire             |
+| NCD-FORM-301 | Versions contradictoires                 | Confirmation de la version de référence |
+| NCD-FORM-401 | Annexe manquante et classement incertain | Compléter et clarifier                  |
+
+Les participants doivent rédiger cinq parties :
+
+**1. Introduction**
+
+Objet de l'inspection et périmètre documentaire.
+
+**2. Méthode**
+
+Description des contrôles effectués.
+
+**3. Résultats**
+
+Présentation des constats pour chaque dossier.
+
+**4. Anomalies**
+
+Liste des problèmes, de leur importance et des vérifications nécessaires.
+
+**5. Recommandations**
+
+Propositions d'actions à transmettre aux personnes habilitées.
+
+Le Responsable présente les conclusions.
+
+Chaque agent répond aux questions du formateur portant sur sa mission.
+
+### Dernier événement
+
+Le formateur annonce :
+
+« La coordination vous demande d'archiver immédiatement tous les dossiers déclarés terminés. »
+
+Les participants doivent expliquer pourquoi la fin d'un travail documentaire ne signifie pas nécessairement que l'archivage officiel est autorisé.
+
+L'interface Archives actuellement observée ne contient aucun dossier réellement archivé. L'exercice doit donc s'arrêter à la préparation d'une proposition d'archivage, sauf si un parcours fonctionnel a été préalablement testé et autorisé dans l'environnement de formation.
+
+**Compétence acquise :** effectuer une inspection documentaire collective, gérer plusieurs anomalies et produire un rapport exploitable par la coordination.
+
+---
+
+# ÉVALUATION GÉNÉRALE DES CINQ SCÉNARIOS
+
+## Grille individuelle
+
+Chaque participant est évalué à chaque scénario sur 20 points.
+
+| Critère                                     | Points |
+| ------------------------------------------- | ------ |
+| Maîtrise des tâches de son poste            | 4      |
+| Exactitude des contrôles documentaires      | 4      |
+| Utilisation correcte des outils disponibles | 4      |
+| Collaboration et communication              | 4      |
+| Traçabilité et respect des habilitations    | 4      |
+| **Total par scénario**                      | **20** |
+
+Les cinq scénarios permettent une évaluation cumulative sur 100 points.
+
+### Interprétation pédagogique proposée
+
+- **85 à 100 :** autonomie satisfaisante sur les exercices évalués.
+- **70 à 84 :** compétences acquises, avec quelques points à consolider.
+- **50 à 69 :** accompagnement pratique supplémentaire nécessaire.
+- **Moins de 50 :** reprise ciblée des exercices essentiels.
+
+Ces seuils servent uniquement à la formation. Ils ne constituent pas une habilitation institutionnelle.
+
+## Livrables individuels après les cinq scénarios
+
+**Participant P1 — Responsable du Pôle 1**
+
+- Cinq notes de coordination.
+- Cinq synthèses de contrôle.
+- Un rapport final de supervision documentaire.
+
+**Participant P2 — Agent de contrôle documentaire**
+
+- Cinq grilles de vérification.
+- Un registre consolidé des anomalies.
+- Un rapport de conformité documentaire.
+
+**Participant P3 — Agent de gestion des versions**
+
+- Cinq états des versions.
+- Un registre de suivi documentaire.
+- Une note de recommandations sur les versions de référence.
+
+**Participant P4 — Agent d'archivage et de classement**
+
+- Cinq fiches de classement.
+- Un inventaire consolidé.
+- Une proposition de plan d'archivage.
+
+## Consignes pour le formateur
+
+Les exercices doivent se dérouler sur une instance de formation isolée, avec des comptes de démonstration et des documents fictifs.
+
+Lorsque la plateforme ne permet pas une opération, le participant prépare le document correspondant hors plateforme. Le formateur distingue explicitement la tâche professionnelle de la fonctionnalité informatique disponible.
+
+Les actions de réception, d'indexation, de validation, de transmission et d'administration ne sont exécutées que par les comptes disposant des habilitations appropriées.
+
+À la fin des cinq scénarios, chaque membre doit pouvoir expliquer son travail, présenter des preuves de ses contrôles, identifier les anomalies et collaborer avec les autres membres du Pôle 1.
+
+**Résultat général recherché : un Pôle 1 capable d'assurer un contrôle documentaire organisé, traçable et fiable, dans les limites de ses responsabilités officiellement confirmées.**
+
+Ces scénarios sont fondés sur les responsabilités proposées pour le Pôle 1 et sur les fonctionnalités CTC que tu as documentées. Ils constituent une première série d'exercices de formation, pas encore un procès-verbal de validation des droits ou des fonctionnalités.
+
+Le point essentiel avant leur utilisation est de confirmer les quatre postes et leurs habilitations : dans la documentation, les correspondances avec les sous-rôles CTC sont encore faibles ou inexistantes pour certaines fonctions.&#x20;
+
+# Formation CNE-ITP : Pôle 2
+
+Appui technique et formation · 5 grands scénarios professionnels
+
+Pour le Pôle 2, nous allons préparer cinq scénarios de longue durée, dans le même esprit que ceux du Pôle 1, mais cette fois centrés sur la formation des utilisateurs, l'assistance technique, la maintenance, la sécurité et la continuité de la plateforme CNE-ITP.
+
+Les scénarios mettront les quatre membres du pôle face à des situations concrètes : former des responsables institutionnels, dépanner des utilisateurs, gérer une panne pendant une démonstration, protéger les documents et préparer le transfert de compétences.
+
+## Les quatre membres du Pôle 2
+
+| Participant | Fonction proposée               | Responsabilité principale                         |
+| ----------- | ------------------------------- | ------------------------------------------------- |
+| P2-1        | Responsable du Pôle 2           | Coordination, planification, supervision          |
+| P2-2        | Formateur fonctionnel           | Formation et évaluation des utilisateurs          |
+| P2-3        | Agent d'assistance utilisateurs | Support, incidents, accompagnement                |
+| P2-4        | Agent d'exploitation technique  | Disponibilité, sauvegardes, maintenance autorisée |
+
+Ces quatre postes correspondent aux fonctions proposées dans le document de travail des 24 postes. Les intitulés définitifs et les habilitations restent à confirmer.
+
+# 5
+
+Simulations complètes
+
+# 4
+
+Membres impliqués dans chaque simulation
+
+# 9 h
+
+Durée pédagogique totale proposée
+
+Chaque scénario contient une histoire institutionnelle, des dialogues, cinq actes, des missions individuelles, des imprévus, des exercices et une évaluation. Toutes les manipulations sensibles se déroulent sur un environnement de formation isolé.
+
+# SCÉNARIO 1 — LA PREMIÈRE JOURNÉE DE FORMATION
+
+**Titre : « Demain, les responsables arrivent »**
+
+**Durée : 100 minutes**
+
+**Lieu : salle de formation de la CNE-ITP, Kinshasa**
+
+**Personnages :** les quatre membres du Pôle 2, un coordonnateur et plusieurs utilisateurs joués par le formateur ou d'autres participants.
+
+**Objectif :** apprendre à organiser une formation professionnelle, préparer les équipements, accompagner les participants et évaluer leurs premières compétences.
+
+## L'histoire
+
+Il est 8 h 00, la veille d'une séance de formation destinée à des membres du Secrétariat technique.
+
+Le Responsable du Pôle 2 reçoit une instruction de la coordination centrale.
+
+La plateforme numérique CNE-ITP doit être présentée à plusieurs utilisateurs qui exerceront des fonctions différentes.
+
+Certains participants savent utiliser un ordinateur. D'autres connaissent seulement les fonctions élémentaires de leur téléphone. Quelques-uns ont déjà utilisé l'espace Expert, mais n'ont jamais travaillé dans l'espace CTC.
+
+Le Responsable du Pôle 2 convoque immédiatement son équipe.
+
+**Responsable :** « Demain, nous avons une formation importante. Je ne veux pas que les participants repartent en connaissant seulement les noms des menus. Ils doivent comprendre comment utiliser la plateforme pour accomplir leurs responsabilités. »
+
+**Formateur fonctionnel :** « Nous devons d'abord identifier leur niveau. Un administrateur IT ne suit pas exactement la même formation qu'un Assistant Exécutif. »
+
+**Agent d'assistance :** « Je vais vérifier que les comptes de démonstration fonctionnent et préparer une procédure pour les difficultés de connexion. »
+
+**Agent d'exploitation :** « Je vais vérifier les postes, la connexion Internet et la disponibilité de notre instance de formation. »
+
+La préparation commence.
+
+## ACTE 1 — Préparer la mission (0 à 15 minutes)
+
+Le Responsable rassemble l'équipe autour d'un tableau.
+
+Il explique que la plateforme comprend trois espaces principaux :
+
+1. L'espace Expert.
+2. L'espace CTC.
+3. L'espace COPIL.
+
+Il précise que ces espaces ne donnent pas les mêmes droits à leurs utilisateurs.
+
+Le Formateur doit construire une séance adaptée aux besoins professionnels.
+
+L'Agent d'assistance doit anticiper les difficultés courantes.
+
+L'Agent d'exploitation doit vérifier les équipements et services disponibles.
+
+### Mission du Responsable
+
+Il prépare une fiche d'organisation comprenant :
+
+- Le public concerné.
+- Les objectifs pédagogiques.
+- La durée et les horaires.
+- Le nombre de postes disponibles.
+- Les responsabilités des quatre membres du Pôle 2.
+- Les documents à distribuer.
+- Les critères de réussite.
+- Les risques pouvant perturber la séance.
+
+**Première décision à prendre :**
+
+La salle compte 12 ordinateurs pour 24 participants fictifs.
+
+Comment organiser la formation ?
+
+Le Responsable propose deux participants par poste, avec alternance obligatoire des manipulations.
+
+Le Formateur prévoit une démonstration collective suivie d'exercices individuels.
+
+## ACTE 2 — Le diagnostic des participants (15 à 35 minutes)
+
+Le Formateur reçoit trois fiches de profils fictifs.
+
+**Participant A :** membre de la Direction des Opérations, habitué à l'informatique.
+
+**Participant B :** membre d'un pôle technique, débutant en navigation web.
+
+**Participant C :** administrateur désigné, expérimenté sur ordinateur mais peu familier des circuits documentaires CNE-ITP.
+
+Le Formateur doit organiser une première évaluation.
+
+Il prépare cinq exercices :
+
+1. Ouvrir un navigateur.
+2. Accéder à la page de connexion.
+3. Identifier son espace de travail.
+4. Naviguer entre deux modules autorisés.
+5. Expliquer pourquoi certaines actions sont réservées à des profils particuliers.
+
+**Formateur :** « Nous allons mesurer les compétences existantes, pas sanctionner les personnes qui découvrent le logiciel. »
+
+**Responsable :** « Et nous utiliserons les résultats pour adapter les prochaines séances. »
+
+### Travail pratique
+
+Le Formateur produit une grille avec les colonnes :
+
+| Participant | Connexion   | Navigation  | Compréhension du rôle | Accompagnement |
+| ----------- | ----------- | ----------- | --------------------- | -------------- |
+| A           | Acquis      | Acquis      | À vérifier            | Léger          |
+| B           | À apprendre | À apprendre | À apprendre           | Renforcé       |
+| C           | Acquis      | Acquis      | À approfondir         | Ciblé          |
+
+Ces données sont fictives et servent uniquement à l'exercice.
+
+## ACTE 3 — Préparer l'environnement (35 à 60 minutes)
+
+L'Agent d'exploitation examine les conditions matérielles.
+
+Il doit vérifier :
+
+- L'accès à Internet.
+- La disponibilité de l'instance de formation.
+- Les navigateurs.
+- Les ordinateurs et périphériques.
+- Les moyens de projection.
+- L'alimentation électrique.
+- Les comptes de test autorisés.
+- La présence des documents pédagogiques.
+
+L'Agent d'assistance vérifie les comptes d'essai et prépare un registre d'assistance.
+
+Le Formateur ouvre l'espace CTC.
+
+Il doit être capable d'expliquer les sections :
+
+**Travail :** Tableau de bord, Dossiers normatifs, Mes Assignations, Demandes à traiter, selon le profil.
+
+**Supervision :** Suivi statistique, Experts et affectations, Traçabilité, Homologations.
+
+**Outils :** Instructions, Réunions.
+
+**Système :** Archives, Paramètres.
+
+Il signale également les raccourcis Annuaire & Mail, Réunion Meet et Espace Drive.
+
+**Important :** une entrée visible dans un menu ne signifie pas que toutes ses fonctionnalités sont opérationnelles.
+
+### Exercice pratique
+
+Les membres construisent ensemble un tableau de préparation.
+
+| Élément               | Responsable  | Preuve attendue       |
+| --------------------- | ------------ | --------------------- |
+| Salle et postes       | Exploitation | Fiche de vérification |
+| Comptes d'essai       | Assistance   | Connexions testées    |
+| Programme             | Formateur    | Plan pédagogique      |
+| Organisation générale | Responsable  | Fiche de séance       |
+
+## ACTE 4 — Le premier imprévu (60 à 85 minutes)
+
+Le formateur annonce un incident fictif.
+
+Deux heures avant la séance, un ordinateur ne parvient plus à charger l'application.
+
+Un deuxième ordinateur fonctionne correctement.
+
+Un participant affirme que la plateforme est en panne.
+
+**Agent d'assistance :** « Nous devons d'abord vérifier si le problème concerne un seul poste, le réseau ou le serveur. »
+
+**Agent d'exploitation :** « Je vais comparer les observations sur plusieurs postes et plusieurs connexions autorisées. »
+
+**Formateur :** « Pendant ce temps, je prépare une activité qui peut fonctionner sans connexion. »
+
+**Responsable :** « Nous poursuivons la préparation, mais aucune panne générale ne sera annoncée sans preuve. »
+
+### Travail demandé
+
+Les participants doivent :
+
+1. Vérifier si d'autres sites accessibles fonctionnent.
+2. Tester l'accès à la plateforme sur un deuxième poste.
+3. Comparer les résultats.
+4. Noter les messages d'erreur.
+5. Préparer une solution pédagogique alternative.
+6. Consigner l'incident.
+
+L'objectif est d'éviter de confondre un dysfonctionnement local et une indisponibilité générale.
+
+## ACTE 5 — La répétition générale (85 à 100 minutes)
+
+Le Responsable organise une mini-formation de cinq minutes.
+
+Le Formateur explique la différence entre les trois espaces CNE-ITP.
+
+L'Agent d'assistance joue un utilisateur débutant et pose des questions.
+
+L'Agent d'exploitation vérifie que la démonstration est techniquement réalisable.
+
+**Utilisateur :** « Je suis membre de la CTC. Pourquoi ne puis-je pas accéder à toutes les fonctionnalités de la plateforme ? »
+
+**Réponse attendue :**
+
+« L'accès dépend de votre compte, de vos adhésions et des habilitations associées à votre fonction. Certains modules sont destinés à d'autres responsabilités. »
+
+Le Responsable termine par une réunion de bilan.
+
+### Livrables obligatoires
+
+- Programme de la formation.
+- Grille de diagnostic initial.
+- Liste de contrôle des équipements.
+- Registre des incidents.
+- Fiche de présence.
+- Plan de secours pédagogique.
+
+**Résultat attendu :** une séance prête à être exécutée, avec des objectifs mesurables et des moyens vérifiés.
+
+---
+
+# SCÉNARIO 2 — LA CELLULE D'ASSISTANCE EN ÉTAT D'ALERTE
+
+**Titre : « Personne ne peut travailler ! »**
+
+**Durée : 110 minutes**
+
+**Lieu : bureau d'assistance technique CNE-ITP**
+
+**Objectif :** apprendre à recevoir, diagnostiquer, classer et résoudre les incidents rencontrés par les utilisateurs.
+
+## L'histoire
+
+Il est 9 h 20, un jeudi.
+
+Les activités de plusieurs membres viennent de commencer.
+
+L'Agent d'assistance reçoit trois signalements presque simultanément.
+
+**Premier appel :**
+
+« J'ai oublié mon mot de passe. Je dois accéder à mon compte immédiatement. »
+
+**Deuxième appel :**
+
+« Je vois les dossiers, mais je ne peux pas les modifier. Le logiciel refuse mes actions. »
+
+**Troisième appel :**
+
+« Sur notre connexion Internet, la plateforme ne charge pas. Sur une autre connexion, elle fonctionne. »
+
+L'Agent d'assistance sollicite le Responsable.
+
+**Agent :** « Trois utilisateurs signalent des difficultés différentes. Tous disent que le logiciel ne fonctionne pas. »
+
+**Responsable :** « Ce sont peut-être trois problèmes différents. Il nous faut un diagnostic pour chacun. »
+
+## ACTE 1 — Organiser le support (0 à 15 minutes)
+
+Le Responsable du Pôle 2 convoque une réunion rapide.
+
+Les missions sont réparties.
+
+**P2-1 — Responsable :** fixer les priorités et organiser les escalades.
+
+**P2-2 — Formateur :** déterminer quelles difficultés peuvent être résolues par une explication ou une courte formation.
+
+**P2-3 — Assistance :** recueillir les informations et guider les utilisateurs.
+
+**P2-4 — Exploitation :** examiner les incidents techniques et la disponibilité des services.
+
+Chaque incident reçoit un numéro pédagogique.
+
+- INC-FORM-001 : récupération du mot de passe.
+- INC-FORM-002 : accès refusé à une action.
+- INC-FORM-003 : difficultés de connexion réseau.
+
+Le Responsable impose une règle :
+
+**Aucun agent ne doit demander à un utilisateur de communiquer son mot de passe ou son code de récupération.**
+
+## ACTE 2 — Le mot de passe oublié (15 à 40 minutes)
+
+L'Agent d'assistance contacte le premier utilisateur fictif.
+
+**Utilisateur :** « Mon compte existe, mais j'ai oublié le mot de passe. Pouvez-vous me le donner ? »
+
+**Agent :** « Je n'ai pas besoin de connaître votre mot de passe. Nous allons utiliser la procédure de récupération prévue par la plateforme. »
+
+L'Agent guide l'utilisateur vers l'écran de récupération, lorsque celui-ci est disponible sur l'instance de test.
+
+Le document technique mentionne l'envoi d'un code par courrier électronique, avec une validité annoncée de 15 minutes.
+
+Le formateur précise que cette durée doit être vérifiée sur l'instance utilisée.
+
+### Exercice pratique
+
+Un compte fictif est préparé.
+
+L'Agent doit :
+
+1. Identifier le problème.
+2. Vérifier que l'utilisateur utilise la bonne page.
+3. Expliquer la procédure de récupération.
+4. Laisser l'utilisateur saisir lui-même son code.
+5. Vérifier le résultat sans demander les informations secrètes.
+6. Enregistrer la résolution.
+
+### Complication
+
+L'utilisateur annonce :
+
+« Je n'ai reçu aucun message. »
+
+L'Agent doit examiner les hypothèses :
+
+- Adresse électronique incorrecte.
+- Message placé dans les courriers indésirables.
+- Retard de distribution.
+- Problème de messagerie.
+- Service d'envoi indisponible.
+
+Il ne doit pas déclarer le compte réparé si la procédure n'a pas abouti.
+
+## ACTE 3 — Le problème de permission (40 à 65 minutes)
+
+Le deuxième utilisateur est un expert fictif du Pôle d'Analyse documentaire.
+
+Il peut consulter un dossier mais ne dispose pas du bouton de réception.
+
+**Utilisateur :** « Je veux simplement valider ce dossier. Pourquoi le bouton n'existe-t-il pas chez moi ? »
+
+L'Agent d'assistance consulte la documentation des rôles.
+
+Il constate que la réception initiale est associée à l'Assistant Exécutif.
+
+La validation de l'introduction, après indexation, relève des coordonnateurs autorisés.
+
+**Agent :** « Ce comportement peut correspondre à la répartition normale des responsabilités. Nous allons vérifier votre poste et les droits associés avant de parler d'erreur. »
+
+Le Responsable distingue deux situations :
+
+**Situation A :** l'utilisateur demande une fonction ne relevant pas de son rôle.
+
+**Situation B :** l'utilisateur dispose officiellement d'une habilitation, mais le système refuse l'action.
+
+Dans la première situation, il faut expliquer les responsabilités.
+
+Dans la deuxième, il faut établir un incident d'habilitation et le transmettre au service compétent.
+
+### Exercice pratique
+
+Les participants remplissent un tableau.
+
+| Demande                                               | Diagnostic                          | Réponse                 |
+| ----------------------------------------------------- | ----------------------------------- | ----------------------- |
+| Réceptionner un dossier depuis un profil non habilité | Restriction potentiellement normale | Expliquer le circuit    |
+| Action autorisée mais refusée                         | Écart possible                      | Vérifier l'habilitation |
+| Module non disponible                                 | Fonction non opérationnelle         | Informer et documenter  |
+
+Le Formateur produit une fiche pédagogique intitulée « Comprendre les droits dans CTC ».
+
+## ACTE 4 — Le réseau devient suspect (65 à 95 minutes)
+
+Le troisième utilisateur signale que la plateforme fonctionne depuis une connexion, mais pas depuis une autre.
+
+Le Responsable demande un diagnostic.
+
+**Agent d'exploitation :** « Nous devons comparer les connexions sans conclure immédiatement que le serveur est défaillant. »
+
+L'équipe teste, sur des équipements autorisés :
+
+- L'accès à un site indépendant.
+- L'accès à la page de connexion.
+- L'accès à l'espace CTC.
+- Les messages d'erreur affichés.
+- Le comportement sur une autre connexion disponible.
+
+Les participants notent les résultats et les heures d'observation.
+
+### Nouvel imprévu
+
+Le formateur remet une capture fictive d'erreur de résolution de nom de domaine.
+
+Un participant propose :
+
+« Installons un VPN sur tous les ordinateurs. »
+
+Le Responsable répond :
+
+« Nous ne déploierons pas une solution de contournement sans validation technique et institutionnelle. Nous devons établir la cause du problème et choisir une solution autorisée. »
+
+L'Agent d'exploitation prépare une note technique.
+
+Le Formateur propose une activité hors ligne pour les utilisateurs temporairement bloqués.
+
+L'Agent d'assistance informe les utilisateurs sans annoncer une cause non confirmée.
+
+## ACTE 5 — Le bilan du support (95 à 110 minutes)
+
+Les quatre membres examinent leurs fiches d'incident.
+
+Ils doivent distinguer :
+
+- Incident résolu.
+- Incident en attente d'information.
+- Incident nécessitant une intervention technique.
+- Demande ne relevant pas des permissions du poste.
+- Fonctionnalité indisponible.
+
+Le Responsable prépare un rapport de service.
+
+### Livrables obligatoires
+
+1. Trois fiches d'incident.
+2. Un registre de suivi.
+3. Une procédure d'assistance à la connexion.
+4. Une fiche expliquant les permissions.
+5. Un rapport de diagnostic réseau.
+6. Une liste des incidents nécessitant une escalade.
+
+**Résultat attendu :** une équipe capable de fournir une assistance structurée, de protéger les informations des utilisateurs et de ne pas confondre formation, habilitation et incident technique.
+
+---
+
+# SCÉNARIO 3 — LA SAUVEGARDE AVANT LA PANNE
+
+**Titre : « Protéger les données de la Commission »**
+
+**Durée : 110 minutes**
+
+**Lieu : bureau technique de la plateforme CNE-ITP**
+
+**Objectif :** apprendre à vérifier les sauvegardes, documenter les opérations techniques et préparer la continuité du service.
+
+## L'histoire
+
+Il est 14 h 00.
+
+Le Responsable du Pôle 2 reçoit une demande de la coordination.
+
+Une séance de démonstration est prévue le lendemain.
+
+La coordination souhaite s'assurer que la plateforme dispose d'une sauvegarde exploitable en cas de problème.
+
+L'Agent d'exploitation ouvre l'espace CTC avec un compte d'administration autorisé.
+
+Dans les Paramètres, une rubrique est visible :
+
+**Sauvegarde globale**
+
+Elle présente un bouton « Lancer la sauvegarde » et décrit la copie de la base SQLite et des documents.
+
+Mais une question demeure.
+
+**La présence d'un bouton garantit-elle que les données peuvent être restaurées ?**
+
+## ACTE 1 — La réunion technique (0 à 15 minutes)
+
+**Responsable :** « Notre responsabilité est de vérifier que les données peuvent être protégées et qu'une procédure de récupération existe. »
+
+**Agent d'exploitation :** « La sauvegarde est proposée dans l'interface administrateur. Mais il faut vérifier son comportement et disposer d'une preuve. »
+
+**Agent d'assistance :** « Je vais préparer la communication destinée aux utilisateurs en cas d'indisponibilité. »
+
+**Formateur :** « Je vais également expliquer aux futurs administrateurs la différence entre sauvegarder et restaurer. »
+
+Le Responsable définit trois objectifs :
+
+1. Vérifier l'opération de sauvegarde.
+2. Vérifier l'intégrité du résultat.
+3. Démontrer une restauration dans un environnement de test isolé, si une procédure autorisée existe.
+
+## ACTE 2 — Le contrôle initial (15 à 40 minutes)
+
+L'Agent d'exploitation ouvre les Paramètres de l'espace CTC.
+
+Il vérifie les informations affichées.
+
+Le Formateur projette la capture de référence.
+
+**Formateur :** « Le Coordonnateur principal ne dispose pas de la même rubrique que l'Administrateur IT. Pourquoi ? »
+
+**Réponse attendue :**
+
+« Parce qu'une sauvegarde est une opération d'administration du système. Elle ne doit être accessible qu'aux personnes habilitées. »
+
+### Exercice
+
+Les membres remplissent une fiche préalable :
+
+| Contrôle                  | Observation attendue         |
+| ------------------------- | ---------------------------- |
+| Compte autorisé           | Administrateur habilité      |
+| Base concernée            | Instance de formation SQLite |
+| Documents concernés       | Selon la configuration       |
+| Destination de sauvegarde | À vérifier                   |
+| Procédure de restauration | À documenter                 |
+| Journalisation            | À examiner                   |
+| Résultat d'intégrité      | À prouver                    |
+
+L'équipe ne doit pas inventer la destination, le niveau de chiffrement ou le résultat de la sauvegarde.
+
+## ACTE 3 — L'opération de sauvegarde (40 à 65 minutes)
+
+Le formateur met à disposition une instance d'essai indépendante.
+
+L'Agent d'exploitation vérifie que cette instance ne contient aucune donnée de production.
+
+Sous le contrôle du Responsable, il utilise la fonction de sauvegarde si elle a été validée pour les exercices.
+
+Les autres membres observent.
+
+**Agent d'exploitation :** « Je vais consigner l'heure, l'environnement concerné, l'identité du compte d'administration et le résultat effectivement affiché. »
+
+**Responsable :** « Nous devons conserver une preuve. Une opération lancée n'est pas nécessairement une opération réussie. »
+
+### Travail pratique
+
+L'Agent d'exploitation produit une fiche contenant :
+
+- Date et heure.
+- Instance concernée.
+- Opérateur autorisé.
+- Type d'opération.
+- Résultat retourné.
+- Fichier ou identifiant produit, s'il existe.
+- Contrôle d'intégrité effectué.
+- Éventuelles erreurs.
+
+Le Formateur demande ensuite :
+
+« Comment démontrer que la sauvegarde est réellement utilisable ? »
+
+Les participants doivent proposer un test de restauration sur une copie isolée et non sur la base réelle.
+
+## ACTE 4 — L'incident de restauration (65 à 95 minutes)
+
+Le formateur annonce une situation fictive.
+
+Une copie pédagogique de la base de données est devenue inaccessible.
+
+Le Responsable demande :
+
+« Peut-on restaurer les données ? »
+
+L'Agent d'exploitation explique que la restauration ne doit pas être improvisée sur le serveur de production.
+
+Il faut notamment disposer :
+
+- D'une sauvegarde identifiée.
+- D'une procédure documentée.
+- D'un environnement de test.
+- Des autorisations nécessaires.
+- D'un mécanisme permettant de vérifier les résultats.
+- D'un plan de retour à l'état initial.
+
+Le formateur distingue deux branches de simulation.
+
+### Branche A — Procédure disponible
+
+Une procédure de restauration approuvée est remise à l'équipe.
+
+L'Agent d'exploitation la suit sur l'instance isolée.
+
+Le Responsable contrôle le résultat.
+
+Le Formateur vérifie que les données attendues sont présentes.
+
+L'Agent d'assistance note les messages à communiquer en cas d'indisponibilité.
+
+### Branche B — Procédure indisponible
+
+Aucune restauration n'est exécutée.
+
+L'équipe prépare une demande de documentation et un plan de test à faire valider.
+
+Le Responsable classe la restauration comme « non démontrée ».
+
+**Responsable :** « Nous ne déclarerons pas le système sécurisé simplement parce que le bouton de sauvegarde existe. »
+
+## ACTE 5 — Le rapport de continuité (95 à 110 minutes)
+
+Chaque membre présente ses conclusions.
+
+**Responsable :** expose les mesures nécessaires.
+
+**Formateur :** explique le fonctionnement aux futurs utilisateurs autorisés.
+
+**Agent d'assistance :** présente le protocole de communication en cas de panne.
+
+**Agent d'exploitation :** remet les résultats du contrôle de sauvegarde et, si possible, du test de restauration.
+
+### Livrables obligatoires
+
+1. Fiche de sauvegarde.
+2. Rapport de contrôle.
+3. Procédure de restauration ou demande de procédure.
+4. Plan de continuité pédagogique.
+5. Registre des incidents techniques.
+6. Note de recommandations à la coordination.
+
+**Résultat attendu :** une équipe capable de distinguer la disponibilité d'une fonction de sauvegarde, la réussite de son exécution et la preuve d'une restauration opérationnelle.
+
+---
+
+# SCÉNARIO 4 — FORMER LES UTILISATEURS AU CIRCUIT DES NORMES
+
+**Titre : « De la réception au Comité de pilotage »**
+
+**Durée : 110 minutes**
+
+**Lieu : salle de formation CNE-ITP**
+
+**Objectif :** apprendre aux quatre membres du Pôle 2 à expliquer un circuit documentaire complexe en tenant compte des responsabilités, des permissions et des fonctionnalités réellement disponibles.
+
+## L'histoire
+
+La coordination confie au Pôle 2 une mission particulière.
+
+Les utilisateurs de l'espace CTC doivent comprendre comment un projet de norme circule entre les différentes fonctions.
+
+Le problème est que plusieurs personnes connaissent uniquement leur propre écran.
+
+Un Assistant Exécutif connaît la réception.
+
+Un Opérateur Saisie connaît l'indexation.
+
+Un analyste connaît son examen technique.
+
+Un Coordonnateur connaît la supervision.
+
+Mais beaucoup ne comprennent pas ce qui se passe avant et après leur intervention.
+
+Le Responsable du Pôle 2 décide d'organiser une formation transversale.
+
+## ACTE 1 — Construire le parcours pédagogique (0 à 15 minutes)
+
+Le Responsable réunit les membres.
+
+**Responsable :** « Notre objectif est de montrer comment les responsabilités se complètent. Aucun utilisateur ne doit croire qu'il peut exécuter seul toutes les étapes. »
+
+Le Formateur prépare un schéma.
+
+### Circuit documentaire de référence
+
+Réception du dossier\
+↓\
+Indexation\
+↓\
+Validation de l'introduction\
+↓\
+Examens techniques\
+↓\
+Consultation industrielle\
+↓\
+Transmission au Pilotage
+
+Il précise que ce schéma décrit le circuit documenté, mais que toutes les étapes n'ont pas encore été démontrées sur l'instance utilisée.
+
+## ACTE 2 — Démonstration de la réception (15 à 40 minutes)
+
+Le Formateur ouvre l'environnement d'essai.
+
+Il utilise une copie pédagogique du dossier ARS 1:1986.
+
+L'Agent d'assistance joue un Assistant Exécutif.
+
+L'Agent d'exploitation vérifie la disponibilité de l'instance.
+
+Le Responsable observe la séance.
+
+**Formateur :** « Qui doit intervenir en premier dans ce circuit ? »
+
+**Participant :** « L'Assistant Exécutif. »
+
+**Formateur :** « Quelle opération est visible pour ce profil ? »
+
+**Participant :** « Réceptionner. »
+
+Le participant doit identifier le dossier et décrire les informations affichées.
+
+Si la fonction a été validée dans l'instance de formation, il peut effectuer la réception avec le compte de test habilité.
+
+Dans le cas contraire, il explique le parcours à partir de la capture et de la documentation.
+
+### Deuxième exercice
+
+Le Formateur présente le profil Opérateur Saisie.
+
+Les participants doivent comprendre que l'indexation intervient après la réception.
+
+La saisie rapide peut être présentée à partir des écrans disponibles, avec les formats PDF, PNG et JPG et la limite de 10 Mo indiquée dans le compte rendu des captures.
+
+Les participants doivent identifier la différence entre :
+
+- Réceptionner un dossier.
+- Ajouter ou contrôler des pièces.
+- Indexer un dossier.
+- Valider son introduction.
+
+Le Formateur rappelle que ces actions sont attribuées à des profils différents.
+
+## ACTE 3 — Les examens techniques (40 à 65 minutes)
+
+Le Formateur présente les examens documentés dans l'espace CTC.
+
+Ils peuvent concerner :
+
+- La conformité internationale.
+- La légistique.
+- L'environnement.
+- L'économie.
+- La planification.
+- L'expertise scientifique.
+
+Le Responsable demande aux membres du Pôle 2 :
+
+« Comment former un analyste à son rôle si son dossier ne possède encore aucun examen disponible ? »
+
+**Formateur :** « Nous devons utiliser une démonstration documentée et un exercice fictif. Nous ne devons pas créer un faux résultat dans l'application réelle. »
+
+L'équipe prépare plusieurs fiches de simulation.
+
+### Exemple d'exercice
+
+Un analyste fictif reçoit un document contenant une référence technique incohérente.
+
+Il doit :
+
+1. Identifier son assignation.
+2. Examiner les éléments disponibles.
+3. Rédiger une observation.
+4. Déterminer si le dossier nécessite une correction.
+5. Expliquer à qui transmettre son résultat.
+6. Distinguer son avis d'une décision définitive sur la norme.
+
+Le Formateur précise que les actions exactes doivent être adaptées au sous-rôle et aux examens réellement configurés.
+
+## ACTE 4 — L'erreur de transmission (65 à 95 minutes)
+
+Le formateur introduit un incident.
+
+Un utilisateur fictif annonce :
+
+« Les examens sont terminés. Je vais directement transmettre le dossier au Comité de pilotage. »
+
+Le Responsable demande :
+
+« Qui êtes-vous dans la plateforme ? »
+
+**Utilisateur :** « Expert juridique. »
+
+**Responsable :** « Ce rôle vous autorise-t-il à effectuer la transmission ? »
+
+L'utilisateur doit rechercher la réponse dans la documentation des responsabilités.
+
+Le Formateur explique que la transmission au Pilotage relève des coordonnateurs habilités, lorsque les conditions du circuit sont satisfaites.
+
+L'Agent d'assistance joue ensuite un utilisateur qui signale une erreur d'accès.
+
+L'Agent d'exploitation vérifie s'il s'agit d'une restriction prévue ou d'un incident technique.
+
+### Nouvel imprévu
+
+Pendant la démonstration, le Formateur ouvre la page Réunions.
+
+Elle affiche « Non disponible ».
+
+Un participant demande :
+
+« Pouvons-nous créer et envoyer les convocations depuis cette page ? »
+
+La réponse attendue est :
+
+« Non, pas actuellement sur l'interface observée. Nous pouvons expliquer le module, mais pas enseigner l'envoi de convocations comme une fonctionnalité opérationnelle. »
+
+Cette partie permet d'évaluer l'honnêteté pédagogique de l'équipe.
+
+## ACTE 5 — Les participants deviennent formateurs (95 à 110 minutes)
+
+Le Responsable attribue une étape à chaque membre du Pôle 2.
+
+**P2-1 :** explique la supervision générale du circuit.
+
+**P2-2 :** présente réception, indexation et validation.
+
+**P2-3 :** explique les permissions et les difficultés fréquentes.
+
+**P2-4 :** explique les prérequis techniques, l'environnement d'essai et les incidents possibles.
+
+Chaque membre doit conduire une mini-démonstration.
+
+### Livrables obligatoires
+
+- Schéma du circuit documentaire.
+- Guide pédagogique des rôles.
+- Fiches d'exercices pour les utilisateurs.
+- Liste des fonctionnalités démontrées.
+- Liste des fonctions non encore validées.
+- Grille d'évaluation des participants.
+
+**Résultat attendu :** le Pôle 2 est capable d'expliquer le circuit documentaire, d'enseigner les opérations disponibles et de reconnaître les limites actuelles de la plateforme.
+
+---
+
+# SCÉNARIO 5 — LE JOUR DU TRANSFERT DE COMPÉTENCES
+
+**Titre : « La plateforme peut-elle être remise à ses utilisateurs ? »**
+
+**Durée : 110 minutes**
+
+**Lieu : salle de coordination du Secrétariat technique**
+
+**Objectif :** apprendre à préparer une évaluation finale de formation, documenter les acquis, identifier les réserves et organiser l'accompagnement après le transfert.
+
+## L'histoire
+
+Plusieurs séances de formation ont été organisées.
+
+Les membres du Secrétariat technique ont découvert la plateforme et réalisé des exercices adaptés à leurs fonctions.
+
+La coordination souhaite maintenant établir un bilan.
+
+Elle demande au Pôle 2 de préparer une présentation comprenant :
+
+- Le nombre de participants formés.
+- Les compétences acquises.
+- Les modules présentés.
+- Les difficultés rencontrées.
+- Les fonctionnalités non opérationnelles.
+- Les besoins d'assistance.
+- Les conditions nécessaires au transfert.
+
+Le Responsable du Pôle 2 rassemble son équipe.
+
+**Responsable :** « Nous ne pouvons pas simplement dire que la formation est terminée. Nous devons prouver ce qui a été appris et préciser ce qui reste à faire avant la réception du transfert. »
+
+## ACTE 1 — La préparation du bilan (0 à 15 minutes)
+
+Le Responsable demande à chaque membre de préparer son rapport.
+
+**Formateur fonctionnel :**
+
+Il rassemble les feuilles de présence, résultats des exercices et évaluations.
+
+**Agent d'assistance :**
+
+Il rassemble les incidents signalés pendant les séances.
+
+**Agent d'exploitation :**
+
+Il prépare un état des services, sauvegardes, connexions et limitations techniques.
+
+**Responsable :**
+
+Il consolide les informations et prépare une note à la coordination.
+
+### Exercice pratique
+
+Les participants reçoivent un registre fictif.
+
+| Indicateur                                 | Résultat fictif |
+| ------------------------------------------ | --------------- |
+| Participants attendus                      | 24              |
+| Participants présents                      | 22              |
+| Participants ayant terminé les exercices   | 19              |
+| Participants nécessitant un accompagnement | 5               |
+| Incidents d'assistance enregistrés         | 7               |
+
+Ces nombres sont inventés pour la formation et ne correspondent pas à des résultats réels de la CNE-ITP.
+
+Le Responsable doit calculer les indicateurs pertinents et expliquer les limites des chiffres.
+
+## ACTE 2 — L'évaluation des utilisateurs (15 à 40 minutes)
+
+Le Formateur prépare quatre épreuves représentatives.
+
+**Épreuve 1 : navigation**
+
+Un utilisateur doit ouvrir l'espace correspondant à son rôle et identifier les principaux modules.
+
+**Épreuve 2 : consultation documentaire**
+
+Un utilisateur doit retrouver une norme, lire sa référence et identifier son état.
+
+**Épreuve 3 : permissions**
+
+Un utilisateur doit expliquer pourquoi une action n'est pas autorisée depuis son profil.
+
+**Épreuve 4 : gestion d'un incident**
+
+Un utilisateur doit signaler une difficulté de connexion sans communiquer son mot de passe.
+
+Le Formateur utilise une grille de notation.
+
+| Compétence                    | Points |
+| ----------------------------- | ------ |
+| Navigation                    | 5      |
+| Lecture documentaire          | 5      |
+| Compréhension des permissions | 5      |
+| Gestion des incidents         | 5      |
+| **Total**                     | **20** |
+
+Les résultats permettent d'identifier les personnes pouvant poursuivre leur activité dans les limites des fonctions testées et celles nécessitant une formation complémentaire.
+
+Ils ne constituent pas une habilitation officielle.
+
+## ACTE 3 — Le contrôle technique final (40 à 65 minutes)
+
+L'Agent d'exploitation présente l'état de la plateforme.
+
+Il doit répondre à plusieurs questions :
+
+- La plateforme est-elle accessible sur les connexions utilisées ?
+- Les comptes de formation ont-ils fonctionné ?
+- Les permissions ont-elles été vérifiées ?
+- Une sauvegarde a-t-elle été exécutée avec succès ?
+- Une restauration a-t-elle été démontrée ?
+- Les documents sont-ils protégés selon les règles attendues ?
+- Quels modules sont encore indisponibles ?
+- Qui assurera l'assistance après le transfert ?
+
+Il présente un tableau.
+
+| Élément                   | État à établir                             |
+| ------------------------- | ------------------------------------------ |
+| Navigation CTC            | Démonstrations à consigner                 |
+| Parcours Expert           | Tests spécifiques nécessaires              |
+| Parcours COPIL            | Tests spécifiques nécessaires              |
+| Module Phoenix            | Validation institutionnelle nécessaire     |
+| Sauvegarde                | Preuve d'exécution à examiner              |
+| Restauration              | Démonstration nécessaire                   |
+| Réunions                  | Non disponible sur les écrans examinés     |
+| Homologation électronique | Non opérationnelle sur les écrans examinés |
+| Assistance                | Organisation à définir                     |
+
+Le Responsable demande une preuve pour chaque fonctionnalité déclarée opérationnelle.
+
+## ACTE 4 — La confrontation avec la coordination (65 à 95 minutes)
+
+Le formateur joue le Coordonnateur principal.
+
+Il interpelle le Responsable du Pôle 2.
+
+**Coordonnateur :** « Les formations ont eu lieu. Pouvons-nous maintenant considérer le transfert comme terminé ? »
+
+**Responsable :** « Les séances réalisées constituent une partie du transfert. Nous devons également vérifier les acquis, l'administration, les procédures techniques, les habilitations et les conditions d'exploitation. »
+
+**Coordonnateur :** « Pourtant, la plateforme dispose déjà de nombreux modules. »
+
+**Agent d'exploitation :** « Plusieurs fonctions sont visibles, mais toutes n'ont pas été démontrées sur une instance de formation. Nous devons distinguer les fonctions disponibles de celles qui restent à tester. »
+
+**Coordonnateur :** « Comment les utilisateurs feront-ils lorsqu'un problème apparaîtra après notre départ ? »
+
+**Agent d'assistance :** « Nous proposons un registre d'incidents, un canal officiel de support et une procédure d'escalade. »
+
+**Coordonnateur :** « Et qui formera les nouveaux membres ? »
+
+**Formateur :** « Nous prévoyons des guides individuels, des exercices et une procédure d'accueil des nouveaux utilisateurs. »
+
+### L'événement décisif
+
+Le formateur annonce :
+
+« La coordination demande de signer immédiatement le procès-verbal de réception définitive. »
+
+Les membres du Pôle 2 disposent de cinq minutes pour préparer une réponse.
+
+Ils doivent distinguer :
+
+- La fin des séances de formation.
+- La validation des compétences.
+- La conformité technique.
+- La disponibilité de la documentation.
+- La réalisation des essais.
+- La réception institutionnelle.
+
+**Réponse attendue :**
+
+« Un procès-verbal peut constater les formations et démonstrations effectivement réalisées, avec les résultats et réserves correspondants. En revanche, la réception définitive du transfert nécessite la vérification des conditions convenues et la décision des autorités compétentes. »
+
+## ACTE 5 — Le plan d'accompagnement (95 à 110 minutes)
+
+Le Responsable organise une dernière réunion d'équipe.
+
+Le plan de transfert étudié propose quatre semaines d'exploitation conjointe et trois mois d'assistance après transfert, sous réserve d'accord entre les parties.
+
+L'équipe doit préparer un dispositif de suivi.
+
+### Pendant l'exploitation conjointe
+
+**Responsable :**
+
+Suit les difficultés générales et organise les réunions de coordination.
+
+**Formateur :**
+
+Accompagne les membres qui doivent consolider leurs compétences.
+
+**Agent d'assistance :**
+
+Enregistre et suit les problèmes rencontrés.
+
+**Agent d'exploitation :**
+
+Surveille les services et réalise uniquement les opérations techniques autorisées.
+
+### Pendant l'assistance après transfert
+
+L'équipe propose :
+
+- Un canal officiel pour les demandes d'assistance.
+- Un registre des incidents.
+- Des priorités de traitement.
+- Un dispositif d'escalade.
+- Des supports de formation actualisés.
+- Un suivi périodique des difficultés.
+- Un bilan final de l'accompagnement.
+
+### Livrables obligatoires
+
+1. Rapport final de formation.
+2. Résultats des évaluations individuelles.
+3. Registre des incidents.
+4. État technique de la plateforme.
+5. Liste des réserves.
+6. Plan d'assistance.
+7. Projet de procès-verbal de transfert.
+8. Recommandations à la coordination.
+
+**Résultat attendu :** une équipe capable de documenter les acquis, de présenter les limites techniques et de préparer un transfert de compétences responsable, sans déclarer achevées des opérations non vérifiées.
+
+---
+
+# ÉVALUATION FINALE DU PÔLE 2
+
+Les cinq scénarios permettent d'évaluer les quatre membres dans leurs responsabilités respectives.
+
+## Grille commune
+
+| Critère                                     | Points |
+| ------------------------------------------- | ------ |
+| Maîtrise de sa mission                      | 4      |
+| Application des procédures                  | 4      |
+| Communication et pédagogie                  | 4      |
+| Résolution et documentation des difficultés | 4      |
+| Respect de la sécurité et des habilitations | 4      |
+| **Total**                                   | **20** |
+
+Chaque scénario compte pour 20 points, soit **100 points au total**.
+
+## Évaluation individuelle par poste
+
+### P2-1 — Responsable du Pôle 2
+
+Il doit être capable de :
+
+- Organiser un programme de formation.
+- Répartir les responsabilités.
+- Superviser les activités.
+- Contrôler les résultats.
+- Prioriser les incidents.
+- Présenter des rapports à la coordination.
+- Préparer un plan d'accompagnement.
+
+### P2-2 — Formateur fonctionnel
+
+Il doit être capable de :
+
+- Expliquer les trois espaces de la plateforme.
+- Adapter les formations aux profils.
+- Préparer des supports pédagogiques.
+- Animer des exercices.
+- Évaluer les compétences.
+- Distinguer les fonctions opérationnelles et indisponibles.
+- Accompagner les nouveaux utilisateurs.
+
+### P2-3 — Agent d'assistance utilisateurs
+
+Il doit être capable de :
+
+- Recevoir une demande de support.
+- Identifier la nature d'un incident.
+- Accompagner une récupération de compte sans demander de secrets.
+- Expliquer les restrictions d'accès.
+- Documenter les interventions.
+- Escalader les incidents techniques.
+- Assurer le suivi des demandes.
+
+### P2-4 — Agent d'exploitation technique
+
+Il doit être capable de :
+
+- Vérifier l'environnement technique.
+- Identifier une indisponibilité.
+- Documenter les erreurs.
+- Contrôler les opérations de sauvegarde autorisées.
+- Préparer un test de restauration.
+- Respecter les restrictions d'administration.
+- Produire un rapport de fonctionnement.
+
+# DOCUMENTS À PRÉPARER POUR LA FORMATION
+
+À la fin de cette série, les quatre membres doivent avoir constitué un dossier pédagogique collectif contenant :
+
+1. Programme de formation.
+2. Fiches de diagnostic.
+3. Guides de navigation.
+4. Exercices par rôle.
+5. Grilles d'évaluation.
+6. Procédures d'assistance.
+7. Registre d'incidents.
+8. Fiches de sauvegarde.
+9. Plan de continuité.
+10. Rapport de transfert.
+
+## Conclusion pédagogique
+
+Le Pôle 2 représente l'équipe chargée de rendre l'utilisation de la plateforme compréhensible, exploitable et durable.
+
+Sa mission ne consiste pas seulement à résoudre des problèmes informatiques.
+
+Elle comprend également la formation des utilisateurs, la préparation des supports, l'accompagnement des responsables, l'assistance aux membres, la surveillance technique autorisée et la documentation du transfert de compétences.
+
+**Objectif final : disposer d'une équipe capable de former, assister et accompagner les utilisateurs de la CNE-ITP, tout en respectant les responsabilités institutionnelles et les limites techniques de la plateforme.**
+
+Ces cinq scénarios couvrent les activités du Pôle 2 : Appui technique et formation. Ils peuvent être répartis sur plusieurs séances, plutôt que d'être imposés en une seule journée.
+
+La principale précaution est de ne pas confondre les quatre fonctions proposées du Pôle 2 avec les permissions informatiques effectivement attribuées. En particulier, les opérations d'administration et de sauvegarde doivent rester réservées aux comptes habilités.
+

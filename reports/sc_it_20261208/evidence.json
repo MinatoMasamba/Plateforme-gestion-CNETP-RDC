@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-08",
+  "scope": "recette locale sur copie SQLite, comptes fictifs",
+  "pleniere": 4,
+  "wg_planifie": 5,
+  "wg_spontane": 6,
+  "wg": 95,
+  "other_wg": 112,
+  "live_browser": {
+    "home_login": true,
+    "invitation_from_app": true,
+    "plenary_two_sessions": true,
+    "message_both_directions": true,
+    "leave_and_rejoin": true,
+    "remote_video": {
+      "width": 640,
+      "height": 360,
+      "readyState": 4
+    },
+    "audio_playback_command": true,
+    "audio_received_intelligibly": false,
+    "wg_planned_creation_visible_to_member": true,
+    "wg_immediate_creation_visible_to_member": true,
+    "wg_immediate_two_sessions": true,
+    "private_upload_visible_to_colleague": true,
+    "invalid_upload_message": true,
+    "browser_download_completion": "confirmed through browser downloadMedia: downloaded file identical by cmp and SHA-256",
+    "remote_audio": {
+      "readyState": 4,
+      "paused": false,
+      "muted": false
+    },
+    "microphone_remote_state_on_and_off": true,
+    "camera_remote_state_on_and_off": true,
+    "listen_volume_changed_and_restored": true,
+    "browser_download_sha256": "8d7e7008be15180ae60d9468b0151409550f5fa08ac1afcf899f89750b028595",
+    "immediate_create_opens_room_directly": true,
+    "retry_after_observed_disconnection_two_sessions": true,
+    "retry_limit": "Observed disconnected state, retry restored 2 connected participants; cause of interruption unknown, no controlled network cut."
+  },
+  "server_tests": {
+    "historical_with_migrations": 31,
+    "final_nomigrations": 35,
+    "new_scit_cases": 4,
+    "download_byte_identity": true,
+    "other_group_refusal": true
+  },
+  "document_sha256": "8d7e7008be15180ae60d9468b0151409550f5fa08ac1afcf899f89750b028595",
+  "remaining": [
+    "two physical devices and expert network",
+    "intelligible audio on two physical devices",
+    "front/rear mobile camera",
+    "screen sharing",
+    "real network cut and recovery",
+    "Flutter functional parity",
+    "production deployment and historical logs"
+  ],
+  "wg_direct_join": 7
+}

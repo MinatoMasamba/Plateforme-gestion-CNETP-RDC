@@ -1,0 +1,51 @@
+Unhandled exception:
+ClientException with SocketException: Connection failed (OS Error: Operation not permitted, errno = 1), address = 127.0.0.1, port = 8118, uri=https://github.com/livekit/rust-sdks/releases/download/livekit-ffi/v0.15.0/build-x86_64-unknown-linux-gnu.zip
+#0      IOClient.send (package:http/src/io_client.dart:227:7)
+<asynchronous suspension>
+#1      BaseClient._sendUnstreamed (package:http/src/base_client.dart:93:32)
+<asynchronous suspension>
+#2      _withClient (package:http/http.dart:170:12)
+<asynchronous suspension>
+#3      Future.timeout.<anonymous closure> (dart:async/future_impl.dart:1061:7)
+<asynchronous suspension>
+#4      _downloadAndVerify (file:///home/minato/.pub-cache/hosted/pub.dev/livekit_ffi-0.15.0/hook/build.dart:123:19)
+<asynchronous suspension>
+#5      _resolveLibrary (file:///home/minato/.pub-cache/hosted/pub.dev/livekit_ffi-0.15.0/hook/build.dart:93:17)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///home/minato/.pub-cache/hosted/pub.dev/livekit_ffi-0.15.0/hook/build.dart:36:21)
+<asynchronous suspension>
+#7      build (package:hooks/src/api/build_and_link.dart:250:5)
+<asynchronous suspension>
+#8      main (file:///home/minato/.pub-cache/hosted/pub.dev/livekit_ffi-0.15.0/hook/build.dart:30:3)
+<asynchronous suspension>
+
+  Building assets for package:livekit_ffi failed.
+  build.dart returned with exit code: 255.
+  To reproduce run:
+  (cd /home/minato/.pub-cache/hosted/pub.dev/livekit_ffi-0.15.0/; /home/minato/flutter/bin/cache/dart-sdk/bin/dart --packages=/home/minato/project/flutter_app/.dart_tool/package_config.json /home/minato/project/flutter_app/.dart_tool/hooks_runner/livekit_ffi/6b4ebf10e7/hook.dill --config=/home/minato/project/flutter_app/.dart_tool/hooks_runner/livekit_ffi/6b4ebf10e7/input.json )
+  stderr:
+  Unhandled exception:
+ClientException with SocketException: Connection failed (OS Error: Operation not permitted, errno = 1), address = 127.0.0.1, port = 8118, uri=https://github.com/livekit/rust-sdks/releases/download/livekit-ffi/v0.15.0/build-x86_64-unknown-linux-gnu.zip
+#0      IOClient.send (package:http/src/io_client.dart:227:7)
+<asynchronous suspension>
+#1      BaseClient._sendUnstreamed (package:http/src/base_client.dart:93:32)
+<asynchronous suspension>
+#2      _withClient (package:http/http.dart:170:12)
+<asynchronous suspension>
+#3      Future.timeout.<anonymous closure> (dart:async/future_impl.dart:1061:7)
+<asynchronous suspension>
+#4      _downloadAndVerify (file:///home/minato/.pub-cache/hosted/pub.dev/livekit_ffi-0.15.0/hook/build.dart:123:19)
+<asynchronous suspension>
+#5      _resolveLibrary (file:///home/minato/.pub-cache/hosted/pub.dev/livekit_ffi-0.15.0/hook/build.dart:93:17)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///home/minato/.pub-cache/hosted/pub.dev/livekit_ffi-0.15.0/hook/build.dart:36:21)
+<asynchronous suspension>
+#7      build (package:hooks/src/api/build_and_link.dart:250:5)
+<asynchronous suspension>
+#8      main (file:///home/minato/.pub-cache/hosted/pub.dev/livekit_ffi-0.15.0/hook/build.dart:30:3)
+<asynchronous suspension>
+
+  stdout:
+
+
+Building native assets failed. See the logs for more details.

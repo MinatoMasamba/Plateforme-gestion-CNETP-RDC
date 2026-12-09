@@ -1,0 +1,1 @@
+{"id": "da4cf0e3-761e-4634-9d8e-ca9dca98a3c7", "server_time": "2026-11-20T23:51:28.112064+00:00", "user_id": 1, "category": "network", "version": "1.0.0-beta.1+2", "platform": "web", "message": "Requête API échouée (badResponse)", "path": "/api/v1/mobile/notifications/unread_count/", "method": "GET", "route": "direct", "duration_ms": 1024, "status_code": 503}

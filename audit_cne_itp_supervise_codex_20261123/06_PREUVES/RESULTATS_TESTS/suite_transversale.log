@@ -1,0 +1,62 @@
+..............................................F.....FF....               [100%]
+=================================== FAILURES ===================================
+__________________ test_report_templates_versions_and_exports __________________
+tests/test_institutional_dispatch.py:237: in test_report_templates_versions_and_exports
+    assert STReportTemplate.objects.filter(system_code='activity').exists()
+E   AssertionError: assert False
+E    +  where False = exists()
+E    +    where exists = <QuerySet []>.exists
+E    +      where <QuerySet []> = filter(system_code='activity')
+E    +        where filter = <django.db.models.manager.Manager object at 0x7b14d5c31f70>.filter
+E    +          where <django.db.models.manager.Manager object at 0x7b14d5c31f70> = <class 'apps.governance.st_report_models.STReportTemplate'>.objects
+__________ test_official_communique_exact_html_pdf_and_unique_members __________
+tests/test_institutional_dispatch.py:364: in test_official_communique_exact_html_pdf_and_unique_members
+    dispatch, created = archive_official_communique()
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/contextlib.py:81: in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+apps/messaging/official_dispatch.py:40: in archive_official_communique
+    manifest, source, body, html = official_asset()
+                                   ^^^^^^^^^^^^^^^^
+apps/messaging/official_dispatch.py:21: in official_asset
+    manifest = json.loads((folder / 'communique_003_manifest.json').read_text())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1029: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/cne_itp_audit_runtime/communiquer/communique_003_manifest.json'
+__________ test_official_communique_does_not_mail_same_address_twice ___________
+tests/test_institutional_dispatch.py:388: in test_official_communique_does_not_mail_same_address_twice
+    dispatch, _ = archive_official_communique()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/contextlib.py:81: in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+apps/messaging/official_dispatch.py:40: in archive_official_communique
+    manifest, source, body, html = official_asset()
+                                   ^^^^^^^^^^^^^^^^
+apps/messaging/official_dispatch.py:21: in official_asset
+    manifest = json.loads((folder / 'communique_003_manifest.json').read_text())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1029: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/cne_itp_audit_runtime/communiquer/communique_003_manifest.json'
+=============================== warnings summary ===============================
+tests/test_phoenix_operations.py::test_new_dossier_has_real_sc_gt_without_fake_ctm_and_v1_cannot_read_it
+  /home/minato/project/mon_env/lib/python3.12/site-packages/reportlab/lib/rl_safe_eval.py:12: DeprecationWarning: ast.NameConstant is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    haveNameConstant = hasattr(ast,'NameConstant')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_institutional_dispatch.py::test_report_templates_versions_and_exports
+FAILED tests/test_institutional_dispatch.py::test_official_communique_exact_html_pdf_and_unique_members
+FAILED tests/test_institutional_dispatch.py::test_official_communique_does_not_mail_same_address_twice
+3 failed, 55 passed, 1 deselected, 1 warning in 202.98s (0:03:22)

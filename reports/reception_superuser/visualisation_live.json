@@ -1,0 +1,22 @@
+{
+  "live_read_only": true,
+  "username": "superuser",
+  "user_id": 162,
+  "role": "assistant_executif",
+  "post": "ST-V3-06",
+  "is_superuser": true,
+  "cases": [
+    {
+      "format": "desktop",
+      "process_id": null,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "format": "mobile",
+      "process_id": null,
+      "errors": [],
+      "overflow": false
+    }
+  ]
+}

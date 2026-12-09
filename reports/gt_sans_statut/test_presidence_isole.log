@@ -1,0 +1,29 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_president_browser_updates_reader_and_experts _______________
+tests/test_president_sc.py:155: in test_president_browser_updates_reader_and_experts
+    assert page.locator('#reader-title').inner_text() == 'Norme première'
+E   AssertionError: assert '' == 'Norme première'
+E     
+E     - Norme première
+----------------------------- Captured stderr call -----------------------------
+WARNING 2026-11-01 00:25:24,507 connection 11187 124340012228736 No hostname was supplied. Reverting to default 'localhost'
+INFO 2026-11-01 00:25:24,569 trace 11187 124340012228736 Task apps.ia_agent.tasks.reindex_norme[9a497611-bf8b-4368-a743-50c6eaaf2336] succeeded in 0.0581800750005641s: {'source_id': 1, 'status': 'INDEXED'}
+INFO 2026-11-01 00:25:24,591 trace 11187 124340012228736 Task apps.ia_agent.tasks.reindex_norme[8c2816f0-2d61-41c4-bc5a-ffd95258d9f0] succeeded in 0.00882113699844922s: {'source_id': 2, 'status': 'INDEXED'}
+INFO 2026-11-01 00:25:24,642 trace 11187 124340012228736 Task apps.ia_agent.tasks.reindex_norme_version[bc93810c-fc2f-4707-a906-40aad86b15ed] succeeded in 0.015508258999034297s: {'source_id': 3, 'status': 'INDEXED'}
+INFO 2026-11-01 00:25:24,657 trace 11187 124340012228736 Task apps.ia_agent.tasks.reindex_norme_version[25f46746-da14-4c1d-a9ae-ac3b35d8c413] succeeded in 0.012307816999964416s: {'source_id': 4, 'status': 'INDEXED'}
+------------------------------ Captured log call -------------------------------
+WARNING  kombu.connection:connection.py:671 No hostname was supplied. Reverting to default 'localhost'
+INFO     celery.app.trace:trace.py:128 Task apps.ia_agent.tasks.reindex_norme[9a497611-bf8b-4368-a743-50c6eaaf2336] succeeded in 0.0581800750005641s: {'source_id': 1, 'status': 'INDEXED'}
+INFO     celery.app.trace:trace.py:128 Task apps.ia_agent.tasks.reindex_norme[8c2816f0-2d61-41c4-bc5a-ffd95258d9f0] succeeded in 0.00882113699844922s: {'source_id': 2, 'status': 'INDEXED'}
+INFO     celery.app.trace:trace.py:128 Task apps.ia_agent.tasks.reindex_norme_version[bc93810c-fc2f-4707-a906-40aad86b15ed] succeeded in 0.015508258999034297s: {'source_id': 3, 'status': 'INDEXED'}
+INFO     celery.app.trace:trace.py:128 Task apps.ia_agent.tasks.reindex_norme_version[25f46746-da14-4c1d-a9ae-ac3b35d8c413] succeeded in 0.012307816999964416s: {'source_id': 4, 'status': 'INDEXED'}
+=============================== warnings summary ===============================
+tests/test_president_sc.py::test_president_browser_updates_reader_and_experts
+  /home/minato/project/mon_env/lib/python3.12/site-packages/reportlab/lib/rl_safe_eval.py:12: DeprecationWarning: ast.NameConstant is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    haveNameConstant = hasattr(ast,'NameConstant')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_president_sc.py::test_president_browser_updates_reader_and_experts
+1 failed, 1 warning in 35.38s

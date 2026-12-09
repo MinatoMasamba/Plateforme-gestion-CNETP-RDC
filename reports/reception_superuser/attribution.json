@@ -1,0 +1,22 @@
+{
+  "user_id": 162,
+  "username": "superuser",
+  "email": "sourceacademique@gmail.com",
+  "expert_id": 156,
+  "assignment": [
+    {
+      "post_code": "ST-V3-06",
+      "expert_id": 156,
+      "name": "Eddy Masamba  mpaka-yoka",
+      "mandate_id": 17,
+      "applied": true,
+      "start_date": "2026-10-31",
+      "effective_now": true
+    }
+  ],
+  "role": "assistant_executif",
+  "pole": "ST",
+  "post": "ST-V3-06",
+  "superuser_preserved": true,
+  "staff_preserved": true
+}

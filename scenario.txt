@@ -1,0 +1,767 @@
+# CNE-ITP : 5 scénarios réels de travail, de l'agent au Coordonnateur principal
+
+Formation pratique de la Coordination du Secrétariat technique (CTC)
+
+Cette fois, nous allons simuler le travail quotidien de la CTC, et pas simplement apprendre à utiliser le logiciel.
+
+Imaginons que cinq projets de normes arrivent au Secrétariat technique. Les agents doivent les réceptionner, vérifier leurs documents, effectuer les examens relevant de leurs compétences, signaler les anomalies et transmettre les résultats jusqu'au Coordonnateur principal.
+
+Chaque scénario présente une véritable mission collective : un dossier, des agents responsables, des documents à produire, des incidents et une décision finale.
+
+## Notre point de départ : le Bureau d'Appui Technique et Numérique
+
+Je choisis ce bureau parce qu'il intervient dans la numérisation, l'indexation et les opérations géospatiales lorsque celles-ci sont nécessaires.
+
+La réception officielle intervient d'abord auprès de l'Assistant Exécutif. Ensuite, les agents techniques entrent dans le travail, puis les autres pôles contribuent selon leurs compétences.
+
+Circuit de travail à reproduire pendant la formation
+
+1\. Assistant Exécutif
+
+Réception initiale du dossier
+
+2\. Bureau d'Appui Technique et Numérique
+
+Numérisation, contrôle des fichiers, indexation
+
+3\. Coordonnateur ou Adjoint
+
+Validation de l'entrée dans le circuit après indexation
+
+4\. Services spécialisés de la CTC
+
+Contrôles documentaires, géospatiaux si requis, examens juridiques, techniques, économiques et environnementaux
+
+5\. Consultation industrielle et consolidation
+
+Avis des intervenants habilités, corrections et vérification des conditions de sortie
+
+6\. Coordonnateur principal
+
+Examen du dossier consolidé et transmission éventuelle au COPIL
+
+Le Coordonnateur intervient donc à deux moments importants : pour valider l'entrée dans le circuit, puis pour examiner la transmission finale. Le circuit peut être interrompu lorsqu'une condition n'est pas remplie.
+
+Les références ci-dessous proviennent des documents et captures de ta plateforme. ARS 1:1986 est effectivement visible dans les dossiers CTC. Les quatre références NCD sont visibles dans l'Espace Drive, mais leur arrivée dans le circuit CTC sera simulée pour la formation. Les anomalies techniques, conversations et décisions des exercices sont fictives.
+
+## Scénario 1 : ARS 1:1986, le dossier reçu mais inexploitable
+
+90 à 120 minutes
+
+Anomalie documentaire
+
+Norme : SI et recommandations pour l'emploi de leurs multiples et de certaines autres unités.
+
+Mission : vérifier et préparer l'indexation d'un dossier dont la version de lecture est indisponible, puis obtenir une décision du Coordonnateur.
+
+### Acte 1. La demande arrive au Bureau technique
+
+Il est 8 h 30.
+
+L'Assistant Exécutif consulte les dossiers normatifs. Il identifie ARS 1:1986, placé à l'étape « Réception, Numérisation & Cadrage ».
+
+Après avoir effectué la réception sur un compte autorisé, il informe l'équipe chargée de l'indexation.
+
+Assistant Exécutif : « Le dossier ARS 1:1986 doit poursuivre son traitement. Vérifiez la référence, les documents et les informations nécessaires à son indexation. »
+
+L'Opérateur Saisie ouvre le dossier.
+
+Il constate que la fiche existe, mais découvre sur la page de lecture le message :
+
+Aucune version de lecture n'est disponible pour cette norme.
+
+Il ne peut donc pas affirmer que le document source est complet.
+
+Il en informe le personnel concerné.
+
+### Acte 2. Le travail du Bureau technique
+
+L'équipe se répartit les activités.
+
+Opérateur Saisie : il relève la référence, le titre, l'origine, la date affichée et les pièces accessibles. Il vérifie si un document exploitable peut être associé au dossier.
+
+Administrateur IT SG-ITP : il vérifie si l'absence de document provient d'une erreur d'accès, d'une mauvaise association de fichier ou d'une pièce réellement absente. Il ne modifie pas les données de production dans le cadre de cet exercice.
+
+Agent SIG : aucune analyse cartographique n'est nécessaire pour cette norme sur les unités SI. Il est donc exclu de cette tâche particulière.
+
+L'Opérateur rédige un compte rendu :
+
+| Contrôle            | Résultat pédagogique        |
+| ------------------- | --------------------------- |
+| Référence           | ARS 1:1986                  |
+| Titre               | Identifié                   |
+| Fiche du dossier    | Disponible                  |
+| Version de lecture  | Non disponible              |
+| Indexation complète | Non démontrée               |
+| Action proposée     | Vérifier le document source |
+
+Opérateur : « Monsieur, la fiche existe, mais la version documentaire nécessaire à notre vérification n'est pas accessible. Je demande une clarification avant de finaliser l'indexation. »
+
+### Acte 3. La demande remonte à la Direction
+
+L'Assistant Exécutif prend connaissance du signalement.
+
+Il transmet l'information au service compétent, avec les références du dossier.
+
+Le Coordonnateur ou son Adjoint consulte le dossier et la fiche d'anomalie.
+
+Coordonnateur : « Pourquoi ce dossier ne progresse-t-il pas ? »
+
+Opérateur Saisie : « Nous pouvons identifier le dossier, mais nous ne pouvons pas confirmer sa complétude documentaire sans la version source. »
+
+Coordonnateur : « Quelle solution proposez-vous ? »
+
+Opérateur : « Obtenir le document de référence, vérifier son identité et reprendre l'indexation selon la procédure autorisée. »
+
+Le Coordonnateur demande une vérification complémentaire.
+
+### Acte 4. La pièce manquante est retrouvée
+
+Le formateur remet à l'équipe un PDF fictif destiné à l'exercice.
+
+Le fichier porte le titre et la référence du dossier. L'Opérateur doit vérifier qu'il est lisible, complet et cohérent avec les informations disponibles.
+
+L'équipe vérifie :
+
+- Le titre et la référence.
+- La lisibilité des pages.
+- La présence des annexes annoncées.
+- La provenance documentaire.
+- L'identification de l'édition.
+- L'absence de pages manifestement manquantes.
+
+Si le document est jugé exploitable pour l'exercice, l'Opérateur reprend l'indexation depuis son compte autorisé, sur l'instance de formation.
+
+Il ne valide pas lui-même l'introduction du dossier dans le circuit.
+
+### Acte 5. Décision du Coordonnateur
+
+Le Coordonnateur reçoit le dossier indexé.
+
+Il vérifie que les prérequis de l'entrée dans le circuit sont satisfaits.
+
+Coordonnateur : « L'anomalie initiale a-t-elle été traitée ? »
+
+Opérateur : « Le fichier pédagogique a été vérifié et les informations d'indexation ont été complétées. Voici le rapport. »
+
+Le Coordonnateur peut alors effectuer la validation d'introduction si l'état du système et ses habilitations le permettent.
+
+Dans le cas contraire, il motive le maintien du dossier en attente.
+
+### Documents à remettre
+
+1. Fiche d'identification du dossier.
+2. Rapport d'anomalie.
+3. Grille de vérification documentaire.
+4. Fiche d'indexation.
+5. Note de transmission à la Direction.
+6. Décision de validation ou de retour pour correction.
+
+Résultat du scénario : les agents comprennent que le Coordonnateur doit recevoir un dossier vérifiable et non une simple déclaration selon laquelle « le fichier est prêt ».
+
+## Scénario 2 : NCD 101, la norme de dimensionnement des chaussées
+
+120 à 150 minutes
+
+Examen technique complet
+
+Norme : Catalogue national de dimensionnement des structures de chaussées souples et semi-rigides.
+
+Mission : prendre en charge un projet de norme relatif aux chaussées, vérifier ses données techniques, coordonner plusieurs examens et préparer sa transmission à la Direction.
+
+### Acte 1. Un projet prioritaire arrive à la CTC
+
+Il est 9 h 00.
+
+Un projet concernant le dimensionnement des chaussées a été transmis au Secrétariat technique.
+
+Dans notre simulation, le dossier comporte :
+
+- Un projet principal de norme de 86 pages.
+- Une annexe présentant des tableaux de dimensionnement.
+- Un document de références techniques.
+- Un rapport d'expertise.
+- Une note d'accompagnement de la sous-commission d'origine.
+
+Ces pièces sont inventées pour l'exercice. Le formateur doit les préparer.
+
+L'Assistant Exécutif effectue la réception initiale sur l'environnement pédagogique.
+
+L'Opérateur Saisie commence l'indexation.
+
+Opérateur : « J'ai reçu le projet NCD 101. La référence et le titre sont identifiés. Je vais contrôler les pièces et enregistrer les informations nécessaires. »
+
+Mais pendant le contrôle, l'Opérateur remarque que l'annexe technique n'est pas correctement associée au dossier.
+
+Il enregistre l'anomalie et demande la pièce manquante.
+
+### Acte 2. Le Bureau technique prépare le dossier
+
+Après réception de l'annexe pédagogique, l'Opérateur vérifie le fichier et finalise l'indexation, si les conditions du circuit sont remplies.
+
+Le Coordonnateur ou son Adjoint intervient pour valider l'introduction.
+
+Une fois cette étape autorisée, le dossier peut rejoindre les examens spécialisés.
+
+Pour cette simulation, la coordination demande aussi une vérification de cohérence des documents cartographiques associés au projet.
+
+Agent SIG OVD : « Les données de localisation utilisées dans les exemples techniques doivent être identifiables. Nous allons vérifier les annexes cartographiques fournies. »
+
+Agent SIG BEAU : « Nous devons distinguer les cartes de démonstration des données géospatiales qui ont réellement été validées. »
+
+L'équipe SIG prépare une note de contrôle, uniquement si ce traitement est prévu et autorisé pour ce dossier.
+
+### Acte 3. Le Pôle d'Analyse découvre une contradiction
+
+Le dossier est présenté aux experts habilités.
+
+L'Expert de veille internationale vérifie les références et la cohérence des unités utilisées.
+
+Le Scientifique examine les justifications techniques.
+
+L'Expert juridique analyse la clarté des dispositions normatives.
+
+Pendant l'examen, le formateur introduit une anomalie fictive.
+
+Dans une annexe pédagogique, un tableau utilise une valeur exprimée en MPa, tandis que son commentaire fait référence à une unité différente sans expliquer la conversion.
+
+Expert scientifique : « Nous devons vérifier si la valeur et l'unité sont cohérentes. Le tableau ne peut pas être considéré comme suffisamment clair en l'état. »
+
+Expert de veille : « Je vais contrôler la cohérence terminologique et les références utilisées. »
+
+Expert juridique : « Je vais vérifier que les obligations techniques sont rédigées sans ambiguïté. »
+
+Chaque expert formule son observation dans le cadre de sa revue assignée, lorsqu'elle est disponible.
+
+### Acte 4. Les observations remontent
+
+Le Responsable chargé de la coordination des travaux reçoit les avis des examinateurs.
+
+Trois observations ont été produites :
+
+| Intervenant           | Observation pédagogique           | Suite demandée            |
+| --------------------- | --------------------------------- | ------------------------- |
+| Veille internationale | Références et unités à harmoniser | Vérification documentaire |
+| Scientifique          | Tableau technique incohérent      | Correction justifiée      |
+| Juridique             | Formulation ambiguë               | Clarification du texte    |
+
+Le Coordonnateur demande pourquoi la norme ne peut pas encore être présentée comme prête.
+
+Expert scientifique : « L'annexe contient une incohérence susceptible de modifier l'interprétation du dimensionnement. Une correction doit être vérifiée. »
+
+Coordonnateur : « Qu'attendez-vous de la sous-commission ? »
+
+Expert : « Une version corrigée, accompagnée d'une réponse aux observations. »
+
+La coordination renvoie la demande de correction par le circuit approprié.
+
+### Acte 5. La norme revient corrigée
+
+Le formateur remet une nouvelle version fictive de l'annexe, avec une note expliquant la correction.
+
+L'équipe documentaire vérifie la version.
+
+Les experts comparent le document corrigé à leurs observations initiales.
+
+Ils peuvent terminer leurs examens si les conditions sont satisfaites.
+
+Le dossier passe ensuite à la consultation industrielle prévue par le circuit.
+
+Le profil Liaison FEC examine les questions d'applicabilité industrielle qui lui sont assignées.
+
+Il formule son avis.
+
+Lorsque l'ensemble des examens et de la consultation est terminé, le Coordonnateur reçoit le dossier consolidé.
+
+Coordonnateur : « Les observations techniques sont-elles résolues ? »
+
+Scientifique : « Dans notre simulation, la correction a été examinée et l'anomalie a été levée. »
+
+Coordonnateur : « La consultation industrielle est-elle terminée ? »
+
+Liaison FEC : « Le compte rendu d'examen est disponible. »
+
+Le Coordonnateur vérifie les conditions de sortie du circuit et, si elles sont remplies, utilise son action de transmission au Pilotage.
+
+Résultat recherché : un dossier transmis au COPIL avec des examens terminés et des preuves de correction.
+
+### Travaux pratiques attendus
+
+Chaque participant doit produire une pièce de son travail : indexation, contrôle SIG si nécessaire, avis technique, avis juridique, réponse aux observations, rapport de consultation ou bordereau de transmission.
+
+Le formateur évalue surtout la cohérence de la chaîne : chaque intervention doit être réalisée par le bon profil, dans le bon ordre.
+
+## Scénario 3 : NCD 202, la lutte contre l'érosion ravinante
+
+120 à 150 minutes
+
+Incident géospatial
+
+Norme : Manuel technique de prévention et de lutte contre l'érosion ravinante en milieu urbain.
+
+Mission : traiter un dossier comportant des éléments géotechniques et géospatiaux, identifier une incohérence cartographique et organiser son examen jusqu'à la Direction.
+
+### Acte 1. Le dossier d'érosion arrive
+
+La CTC reçoit, dans cette simulation, un projet de manuel technique accompagné d'un dossier d'exemples d'érosion urbaine.
+
+Les fichiers pédagogiques comprennent :
+
+- Le projet de manuel.
+- Une carte fictive des zones étudiées.
+- Des photographies d'exemple.
+- Un tableau de données géotechniques.
+- Une note méthodologique.
+
+L'Assistant Exécutif réceptionne le dossier.
+
+L'Opérateur Saisie enregistre ses références et contrôle la présence des pièces.
+
+Il identifie deux fichiers portant des noms très proches.
+
+Opérateur : « Nous avons deux cartes associées à ce projet. Je ne peux pas déterminer laquelle constitue la référence. »
+
+Il signale le problème.
+
+L'Agent d'exploitation technique vérifie uniquement si les fichiers sont accessibles et lisibles.
+
+La décision sur la validité cartographique ne lui appartient pas.
+
+### Acte 2. Les spécialistes SIG prennent le relais
+
+Après l'indexation et la validation d'introduction par le Coordonnateur habilité, un examen géospatial est organisé dans le cadre de l'exercice.
+
+Le formateur remet aux agents SIG deux cartes fictives représentant la même zone, mais dont les légendes et les références spatiales diffèrent.
+
+Agent SIG OVD : « Les deux documents semblent représenter le même emplacement, mais leur système de référence n'est pas clairement indiqué. »
+
+Agent SIG BEAU : « Il faut identifier les sources, les dates, les échelles et les systèmes de coordonnées avant toute exploitation. »
+
+Les agents doivent préparer une fiche de contrôle.
+
+| Élément à vérifier            | Travail demandé                   |
+| ----------------------------- | --------------------------------- |
+| Source cartographique         | Identifier l'émetteur             |
+| Date                          | Vérifier la période de production |
+| Échelle                       | Contrôler l'usage prévu           |
+| Système de coordonnées        | Vérifier la cohérence             |
+| Correspondance avec le manuel | Identifier les divergences        |
+| Fichier de référence          | Demander confirmation             |
+
+Aucun agent ne doit inventer des coordonnées ou modifier arbitrairement la carte.
+
+### Acte 3. Une erreur de localisation est signalée
+
+Le formateur introduit un problème.
+
+Une carte pédagogique place un exemple de ravinement dans une zone différente de celle décrite dans le texte.
+
+Agent SIG : « Il y a une divergence entre la carte et la description. Nous devons obtenir une confirmation de la source. »
+
+Le Responsable de l'examen scientifique demande une clarification.
+
+Scientifique : « Les données géotechniques associées à cet exemple doivent correspondre au site décrit. Sinon, l'illustration pourrait conduire à une mauvaise interprétation. »
+
+L'Expert environnemental s'intéresse aux effets décrits dans le projet et vérifie la cohérence des informations environnementales disponibles.
+
+Le Planificateur examine la méthodologie de traitement du dossier et les échéances des corrections.
+
+Tous les intervenants produisent des observations relevant de leur compétence.
+
+### Acte 4. La pression monte
+
+Un responsable fictif de la structure d'origine téléphone.
+
+Interlocuteur : « Nous avons déjà travaillé longtemps sur ce document. Pourquoi faut-il encore vérifier les cartes ? »
+
+Le Responsable de la coordination explique :
+
+« L'objectif n'est pas de recommencer le travail de la sous-commission. Nous devons confirmer que les éléments présentés dans le dossier correspondent aux sources et aux exemples retenus. »
+
+L'Agent SIG présente les deux cartes et les anomalies.
+
+Le Scientifique expose les conséquences possibles de cette incohérence sur la compréhension du projet.
+
+Le Planificateur propose une échéance pour recevoir les corrections.
+
+Le Coordonnateur doit décider :
+
+- Soit demander la correction et conserver le dossier en attente de vérification.
+- Soit poursuivre uniquement si les documents corrigés et les revues satisfont aux conditions prévues.
+
+### Acte 5. Remontée finale au Coordonnateur
+
+Le formateur remet une carte corrigée, accompagnée d'une note fictive d'identification.
+
+L'équipe SIG compare les deux versions.
+
+Les experts examinent les corrections qui relèvent de leur mission.
+
+Les examens doivent être terminés avant la suite du circuit.
+
+Le Coordonnateur reçoit un rapport structuré.
+
+Rapport oral de l'Agent SIG :
+
+« Monsieur le Coordonnateur, deux documents cartographiques présentaient une divergence. La source a été clarifiée dans l'exercice et une nouvelle carte a été soumise. Les vérifications correspondantes ont été consignées dans notre fiche de contrôle. »
+
+Le Coordonnateur consulte les avis.
+
+Il demande :
+
+« Tous les contrôles nécessaires sont-ils terminés, y compris ceux des autres intervenants ? »
+
+Le Responsable du suivi confirme les éléments effectivement disponibles et signale ceux qui restent en attente.
+
+Décision pédagogique : le dossier ne peut être présenté comme prêt à transmettre que si la correction a été vérifiée, les examens achevés et la consultation industrielle effectuée lorsqu'elle est requise.
+
+### Documents à produire
+
+1. Fiche d'indexation.
+2. Inventaire des fichiers cartographiques.
+3. Rapport d'incohérence.
+4. Note de vérification SIG.
+5. Avis scientifique.
+6. Avis environnemental.
+7. État des corrections.
+8. Note de synthèse au Coordonnateur.
+
+Résultat recherché : les agents comprennent comment un problème détecté au niveau opérationnel devient une observation technique, puis une décision de coordination.
+
+## Scénario 4 : NCD 602, l'accessibilité des bâtiments publics
+
+120 à 150 minutes
+
+Contrôle juridique et conformité
+
+Norme : Normes d'accessibilité universelle pour les personnes à mobilité réduite (PMR) dans les bâtiments publics.
+
+Mission : contrôler la qualité documentaire et juridique d'un projet de norme, traiter des dispositions ambiguës et organiser sa correction avant présentation au Coordonnateur.
+
+### Acte 1. L'arrivée d'un dossier sensible
+
+La CTC reçoit fictivement le projet NCD 602.
+
+Le dossier pédagogique comprend :
+
+- Un projet de norme.
+- Des schémas d'aménagement.
+- Un lexique technique.
+- Une annexe de références.
+- Une note de présentation.
+
+L'Assistant Exécutif réceptionne le dossier.
+
+L'Opérateur Saisie vérifie les pièces et effectue l'indexation autorisée.
+
+Le Coordonnateur valide ensuite son introduction si les conditions nécessaires sont réunies.
+
+Le dossier peut alors être présenté aux examinateurs.
+
+### Acte 2. Le contrôle international
+
+L'Expert de veille internationale examine les références déclarées dans les documents d'exercice.
+
+Il doit identifier :
+
+- Les références citées.
+- Leur cohérence.
+- Les traductions éventuellement nécessaires.
+- Les termes techniques employés.
+- Les formulations nécessitant une harmonisation.
+
+Le formateur remet une annexe pédagogique contenant deux termes différents pour désigner le même équipement.
+
+Expert de veille : « Nous devons harmoniser la terminologie pour éviter que les utilisateurs interprètent différemment la même exigence. »
+
+Il prépare une note d'harmonisation.
+
+### Acte 3. Le contrôle juridique révèle une ambiguïté
+
+L'Expert juridique reçoit le projet dans son exercice.
+
+Le formateur lui présente deux formulations fictives :
+
+Article A : « Les nouveaux bâtiments publics doivent respecter les prescriptions d'accessibilité définies par la norme applicable. »
+
+Article B : « Les nouveaux bâtiments publics peuvent tenir compte des prescriptions d'accessibilité. »
+
+Ces phrases ont été rédigées pour la simulation et ne sont pas des citations de NCD 602.
+
+Expert juridique : « Les deux formulations n'expriment pas la même portée. Il faut déterminer l'intention normative et le fondement juridique de chaque obligation. »
+
+Le Scientifique vérifie la cohérence des schémas et des justifications techniques.
+
+L'Expert juridique ne décide pas seul de la portée réglementaire de la norme.
+
+Il relève l'ambiguïté et demande une clarification de l'autorité compétente.
+
+### Acte 4. Les observations sont contestées
+
+Le formateur joue un représentant de la structure qui a préparé le projet.
+
+Représentant : « Le texte est suffisamment clair. Pourquoi demander une nouvelle rédaction ? »
+
+Expert juridique : « Parce qu'une disposition normative doit exprimer clairement ce qui est obligatoire et ce qui relève d'une recommandation. »
+
+Expert de veille : « Le lexique doit aussi rester cohérent avec les références utilisées. »
+
+Scientifique : « Les schémas doivent correspondre aux prescriptions effectivement retenues. »
+
+La coordination rassemble les observations.
+
+Le Responsable de suivi constate que plusieurs remarques portent sur une même partie du document.
+
+Il prépare une demande de correction unique pour éviter les transmissions contradictoires.
+
+### Acte 5. Le Coordonnateur tranche sur la suite du traitement
+
+Les conclusions sont présentées au Coordonnateur.
+
+Coordonnateur : « Quels éléments empêchent actuellement la clôture des examens ? »
+
+Expert juridique : « Certaines formulations doivent être clarifiées et leurs fondements vérifiés. »
+
+Expert de veille : « Des termes et références doivent être harmonisés. »
+
+Scientifique : « Les schémas concernés devront être contrôlés après correction. »
+
+Le Coordonnateur constate que les réserves ne sont pas encore levées.
+
+Il demande une nouvelle version à soumettre aux examinateurs compétents.
+
+Dans ce scénario, le dossier n'est pas transmis au COPIL : les examens doivent d'abord être terminés conformément au circuit.
+
+### Travaux pratiques
+
+Les participants rédigent :
+
+1. Une fiche de contrôle des références.
+2. Une note de conformité terminologique.
+3. Une observation juridique motivée.
+4. Une liste des schémas à corriger.
+5. Une demande consolidée de correction.
+6. Un rapport de suivi à la coordination.
+
+Résultat recherché : comprendre qu'un dossier peut être bien présenté et correctement indexé, tout en nécessitant une correction technique ou juridique importante.
+
+## Scénario 5 : NCD 501, le conflit entre environnement, économie et industrie
+
+150 à 180 minutes
+
+Simulation complète jusqu'au COPIL
+
+Norme : Directives nationales pour la réalisation des Études d'Impact Environnemental et Social (EIES).
+
+Mission : coordonner un dossier impliquant plusieurs spécialités, résoudre des observations contradictoires et préparer une transmission complète au Comité de pilotage.
+
+C'est le scénario final. Il permet de réunir un grand nombre de fonctions de la CTC.
+
+### Acte 1. Un dossier prioritaire arrive
+
+Il est 8 h 00.
+
+Un dossier fictif NCD 501 est transmis à la CTC.
+
+Il comprend :
+
+- Un projet principal de directive.
+- Une annexe méthodologique.
+- Un modèle de rapport EIES.
+- Une grille d'évaluation environnementale.
+- Un document d'analyse économique.
+- Une note destinée aux intervenants industriels.
+
+L'Assistant Exécutif réceptionne le dossier.
+
+L'Opérateur Saisie enregistre les références et vérifie les pièces.
+
+Un fichier pédagogique est illisible.
+
+L'Opérateur signale immédiatement le problème.
+
+Opérateur : « Le document principal est disponible, mais une annexe est inexploitable. Je ne peux pas confirmer la complétude du dossier. »
+
+Une copie lisible est fournie dans l'environnement de formation.
+
+Après vérification, l'Opérateur complète l'indexation.
+
+Le Coordonnateur ou son Adjoint valide l'entrée dans le circuit, selon les conditions de l'application.
+
+### Acte 2. Les experts travaillent en parallèle
+
+Le dossier rejoint les examens spécialisés configurés pour l'exercice.
+
+Le Responsable de la coordination demande un état des responsabilités.
+
+Expert environnemental : examine la cohérence de la matrice environnementale et les exigences de suivi proposées.
+
+Économiste : vérifie les éléments d'analyse économique et les hypothèses de coûts.
+
+Expert juridique : contrôle les références juridiques et la clarté des dispositions.
+
+Expert de veille internationale : vérifie les références et la cohérence documentaire.
+
+Planificateur : examine la méthodologie et le calendrier proposé.
+
+Scientifique : vérifie la cohérence technique des méthodes présentées.
+
+Chaque intervenant doit produire un résultat distinct, lié à sa responsabilité réelle.
+
+### Acte 3. Deux avis s'opposent
+
+Le formateur introduit une contradiction dans les documents fictifs.
+
+La grille environnementale propose un dispositif de suivi détaillé.
+
+L'annexe économique présente un budget qui ne semble pas intégrer toutes les activités prévues.
+
+Expert environnemental : « Le dispositif de suivi proposé nécessite plusieurs opérations qui ne sont pas identifiées dans le budget pédagogique. »
+
+Économiste : « Nous devons vérifier les hypothèses financières. Je ne peux pas confirmer le coût total sans connaître les activités réellement retenues. »
+
+Planificateur : « Je vais rapprocher les activités, leurs échéances et les moyens nécessaires. »
+
+Scientifique : « Je vérifierai si les activités proposées sont cohérentes avec la méthode décrite. »
+
+Le Responsable rassemble les observations.
+
+Une réunion technique de simulation est organisée, hors du module Réunions actuellement indisponible.
+
+La discussion aboutit à une demande commune :
+
+Le dossier doit contenir une correspondance claire entre les activités de suivi, leurs échéances et les ressources prévues.
+
+Le formateur remet une annexe corrigée.
+
+Chaque expert concerné vérifie la correction.
+
+### Acte 4. La consultation industrielle
+
+Les examens spécialisés étant terminés dans la simulation, la consultation industrielle peut commencer si le circuit l'autorise.
+
+Le profil Liaison FEC reçoit le dossier pour son intervention.
+
+Il examine les dispositions relevant de son périmètre.
+
+Le formateur introduit une question fictive :
+
+« Certaines procédures proposées demandent des informations que les opérateurs industriels ne produisent pas habituellement. Comment leur application sera-t-elle organisée ? »
+
+La Liaison FEC formule une observation sur la faisabilité et les modalités de mise en œuvre.
+
+Elle ne remplace pas les examens scientifiques ou juridiques déjà réalisés.
+
+Son compte rendu est conservé dans le dossier pédagogique.
+
+Le Responsable de suivi vérifie que tous les avis attendus sont disponibles.
+
+### Acte 5. La grande réunion de coordination
+
+Le dossier est présenté au Coordonnateur principal.
+
+Tous les intervenants concernés participent à une simulation de réunion de clôture.
+
+Coordonnateur : « Présentez-moi la situation du dossier NCD 501. »
+
+Opérateur Saisie : « La réception et l'indexation ont été effectuées dans notre environnement d'exercice. Les pièces nécessaires ont été vérifiées. »
+
+Expert environnemental : « Les incohérences relevées dans la matrice environnementale ont fait l'objet de corrections examinées. »
+
+Économiste : « Les hypothèses économiques ont été rapprochées des activités proposées. »
+
+Expert juridique : « Les observations relevant de la légistique ont été examinées. »
+
+Planificateur : « Le calendrier pédagogique a été vérifié en fonction des activités retenues. »
+
+Scientifique : « Les corrections techniques ont été contrôlées. »
+
+Liaison FEC : « La consultation industrielle a été réalisée dans le cadre de la simulation et son résultat est disponible. »
+
+Le Coordonnateur pose alors la question décisive :
+
+« Les examens attendus sont-ils tous clôturés et existe-t-il encore une réserve empêchant la transmission ? »
+
+Le Responsable de suivi présente le tableau de consolidation.
+
+| Contrôle                  | État attendu pour la simulation |
+| ------------------------- | ------------------------------- |
+| Réception                 | Terminée                        |
+| Indexation                | Terminée                        |
+| Validation d'introduction | Terminée                        |
+| Examens assignés          | Terminés                        |
+| Corrections demandées     | Vérifiées                       |
+| Consultation industrielle | Terminée                        |
+| Transmission antérieure   | Aucune                          |
+| Dossier consolidé         | Disponible                      |
+
+Le Coordonnateur vérifie les informations dans la plateforme.
+
+Si toutes les conditions sont satisfaites, il peut procéder à la transmission au Pilotage depuis son compte habilité.
+
+Le dossier atteint alors la sortie du circuit CTC.
+
+Cette transmission n'est pas une homologation. Elle signifie que le dossier a été acheminé au COPIL pour la suite relevant de ses responsabilités.
+
+### Acte 6. La dernière difficulté
+
+Juste avant la conclusion de l'exercice, le formateur remet au Coordonnateur une observation supplémentaire, fictive, provenant d'un intervenant.
+
+Cette observation demande une modification substantielle d'une annexe.
+
+Le Coordonnateur doit déterminer si le dossier peut encore être transmis ou s'il faut reprendre une partie de l'examen.
+
+Coordonnateur : « Une nouvelle observation vient d'arriver. Est-elle déjà couverte par les examens terminés ? »
+
+Le Responsable de suivi consulte les pièces.
+
+Responsable : « Non, cette observation porte sur un élément qui n'a pas encore fait l'objet d'une réponse documentée. »
+
+Le Coordonnateur suspend la décision pédagogique de transmission et demande une vérification complémentaire selon le circuit applicable.
+
+Les participants doivent comprendre qu'une suite de cases cochées ne remplace pas un contrôle du contenu réel.
+
+Une fois l'observation traitée et les conditions à nouveau réunies, le Coordonnateur peut prendre la décision prévue.
+
+### Livrables obligatoires
+
+1. Fiche de réception.
+2. Rapport d'indexation.
+3. État des examens.
+4. Avis environnemental.
+5. Avis économique.
+6. Observations juridiques.
+7. Note méthodologique.
+8. Avis scientifique.
+9. Compte rendu de consultation industrielle.
+10. Rapport consolidé au Coordonnateur.
+11. Bordereau de transmission au COPIL, si autorisée.
+
+Résultat recherché : démontrer que la transmission d'une norme au Pilotage est le résultat d'un travail collectif contrôlé, et non d'une décision improvisée par un seul utilisateur.
+
+## Synthèse des cinq situations professionnelles
+
+| Scénario      | Problème principal                                           | Dernière décision attendue                     |
+| ------------- | ------------------------------------------------------------ | ---------------------------------------------- |
+| 1. ARS 1:1986 | Version de lecture manquante                                 | Autoriser ou différer l'entrée dans le circuit |
+| 2. NCD 101    | Contradiction dans une annexe technique                      | Transmettre après levée des réserves           |
+| 3. NCD 202    | Incohérence cartographique                                   | Vérifier les corrections avant transmission    |
+| 4. NCD 602    | Ambiguïtés juridiques et techniques                          | Retour pour correction                         |
+| 5. NCD 501    | Observations environnementales, économiques et industrielles | Transmettre au COPIL si le circuit est complet |
+
+## Comment organiser les exercices
+
+Pour chaque scénario, le formateur distribue un dossier pédagogique différent à chaque intervenant. L'Opérateur ne reçoit pas directement les conclusions des experts. Les experts ne reçoivent pas automatiquement les documents de la consultation industrielle. Le Coordonnateur doit attendre les éléments qui lui sont transmis par le circuit.
+
+C'est cette succession de tâches qui doit être évaluée.
+
+Je recommande de noter les quatre points suivants pour chaque participant :
+
+- Travail accompli : a-t-il effectué l'opération relevant de sa fonction ?
+- Qualité : a-t-il produit une observation ou une pièce exploitable ?
+- Transmission : a-t-il fait parvenir son résultat au bon intervenant ?
+- Traçabilité : peut-il expliquer et justifier ses actions ?
+
+Les cinq scénarios représentent environ 10 à 12 h 30 de pratique, à répartir sur plusieurs séances. Les données de test et les états du système devront être préparés avant le début, notamment pour les étapes 2 à 5 qui n'ont pas encore été toutes démontrées à l'écran.
+
+Le principe central de cette formation : chaque agent effectue son vrai travail, chaque responsable contrôle le résultat de ses collaborateurs et le Coordonnateur prend sa décision à partir des travaux effectivement réalisés. C'est ainsi que la formation pourra reproduire le fonctionnement professionnel de la CTC.

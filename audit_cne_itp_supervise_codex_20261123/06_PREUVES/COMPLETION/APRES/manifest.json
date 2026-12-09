@@ -1,0 +1,282 @@
+[
+  {
+    "page": "finance_saisie",
+    "theme": "light",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/ctc/"
+  },
+  {
+    "page": "finance_saisie",
+    "theme": "light",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/ctc/"
+  },
+  {
+    "page": "finance_saisie",
+    "theme": "dark",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/ctc/"
+  },
+  {
+    "page": "finance_saisie",
+    "theme": "dark",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/ctc/"
+  },
+  {
+    "page": "finance_confirmation",
+    "theme": "light",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/ctc/"
+  },
+  {
+    "page": "finance_confirmation",
+    "theme": "light",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/ctc/"
+  },
+  {
+    "page": "finance_confirmation",
+    "theme": "dark",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/ctc/"
+  },
+  {
+    "page": "finance_confirmation",
+    "theme": "dark",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/ctc/"
+  },
+  {
+    "page": "finance_confirmee",
+    "theme": "light",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/ctc/"
+  },
+  {
+    "page": "finance_confirmee",
+    "theme": "light",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/ctc/"
+  },
+  {
+    "page": "finance_confirmee",
+    "theme": "dark",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/ctc/"
+  },
+  {
+    "page": "finance_confirmee",
+    "theme": "dark",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/ctc/"
+  },
+  {
+    "page": "reunions_creation",
+    "theme": "light",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/ctc/"
+  },
+  {
+    "page": "reunions_creation",
+    "theme": "light",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/ctc/"
+  },
+  {
+    "page": "reunions_creation",
+    "theme": "dark",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/ctc/"
+  },
+  {
+    "page": "reunions_creation",
+    "theme": "dark",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/ctc/"
+  },
+  {
+    "page": "reunion_creee",
+    "theme": "light",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/meeting/1/"
+  },
+  {
+    "page": "reunion_creee",
+    "theme": "light",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/meeting/1/"
+  },
+  {
+    "page": "reunion_creee",
+    "theme": "dark",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/meeting/1/"
+  },
+  {
+    "page": "reunion_creee",
+    "theme": "dark",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/meeting/1/"
+  },
+  {
+    "page": "liste_reunions_apres_creation",
+    "theme": "light",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/meeting/"
+  },
+  {
+    "page": "liste_reunions_apres_creation",
+    "theme": "light",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/meeting/"
+  },
+  {
+    "page": "liste_reunions_apres_creation",
+    "theme": "dark",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/meeting/"
+  },
+  {
+    "page": "liste_reunions_apres_creation",
+    "theme": "dark",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/meeting/"
+  },
+  {
+    "page": "liste_reunions_formulaire",
+    "theme": "light",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/meeting/"
+  },
+  {
+    "page": "liste_reunions_formulaire",
+    "theme": "light",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/meeting/"
+  },
+  {
+    "page": "liste_reunions_formulaire",
+    "theme": "dark",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/meeting/"
+  },
+  {
+    "page": "liste_reunions_formulaire",
+    "theme": "dark",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/meeting/"
+  },
+  {
+    "page": "reunion_salle",
+    "theme": "light",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/app/salle/1/"
+  },
+  {
+    "page": "reunion_salle",
+    "theme": "light",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/app/salle/1/"
+  },
+  {
+    "page": "reunion_salle",
+    "theme": "dark",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/app/salle/1/"
+  },
+  {
+    "page": "reunion_salle",
+    "theme": "dark",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/app/salle/1/"
+  },
+  {
+    "page": "examen_iso_avant_decision",
+    "theme": "light",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/ctc/norme/1/lecture/"
+  },
+  {
+    "page": "examen_iso_avant_decision",
+    "theme": "light",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/ctc/norme/1/lecture/"
+  },
+  {
+    "page": "examen_iso_avant_decision",
+    "theme": "dark",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/ctc/norme/1/lecture/"
+  },
+  {
+    "page": "examen_iso_avant_decision",
+    "theme": "dark",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/ctc/norme/1/lecture/"
+  },
+  {
+    "page": "examen_iso_enregistre",
+    "theme": "light",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/ctc/norme/1/lecture/"
+  },
+  {
+    "page": "examen_iso_enregistre",
+    "theme": "light",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/ctc/norme/1/lecture/"
+  },
+  {
+    "page": "examen_iso_enregistre",
+    "theme": "dark",
+    "device": "desktop",
+    "overflow": false,
+    "url": "/ctc/norme/1/lecture/"
+  },
+  {
+    "page": "examen_iso_enregistre",
+    "theme": "dark",
+    "device": "mobile",
+    "overflow": false,
+    "url": "/ctc/norme/1/lecture/"
+  }
+]

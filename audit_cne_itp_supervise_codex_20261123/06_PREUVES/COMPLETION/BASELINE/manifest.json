@@ -1,0 +1,38 @@
+[
+  {
+    "page": "finance",
+    "path": "/ctc/",
+    "http": 200,
+    "mobile_overflow": false
+  },
+  {
+    "page": "ctc_reunions",
+    "path": "/ctc/",
+    "http": 200,
+    "mobile_overflow": false
+  },
+  {
+    "page": "liste_reunions",
+    "path": "/meeting/",
+    "http": 200,
+    "mobile_overflow": false
+  },
+  {
+    "page": "details_reunion",
+    "path": "/meeting/1/",
+    "http": 200,
+    "mobile_overflow": false
+  },
+  {
+    "page": "coordination",
+    "path": "/ctc/",
+    "http": 200,
+    "mobile_overflow": false
+  },
+  {
+    "page": "communication",
+    "path": "/ctc/",
+    "http": 200,
+    "mobile_overflow": false
+  }
+]

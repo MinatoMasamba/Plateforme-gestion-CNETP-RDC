@@ -1,0 +1,1515 @@
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+==================================== ERRORS ====================================
+____ ERROR at setup of test_plenary_invitee_can_return_but_outsider_cannot _____
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+________ ERROR at setup of test_group_schedule_now_and_role_boundaries _________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+___ ERROR at setup of test_group_document_round_trip_and_other_group_denied ____
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of test_upload_failure_is_explained_and_does_not_create_document _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_______ ERROR at setup of test_api_join_availability_and_publish_rights ________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+___________ ERROR at setup of test_web_lists_display_join_and_reason ___________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of test_create_and_join_now_invites_organizer_without_affectation _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of test_planned_meeting_keeps_schedule_and_explains_join_window _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+___________ ERROR at setup of test_non_manager_cannot_create_meeting ___________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of test_officer_cannot_create_pilotage_by_attaching_owned_ctm _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of test_invalid_creation_has_no_partial_meeting[payload0-wg] __
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of test_invalid_creation_has_no_partial_meeting[payload1-ctm] _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of test_invalid_creation_has_no_partial_meeting[payload2-mode] _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of test_invalid_creation_has_no_partial_meeting[payload3-date] _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of test_invalid_creation_has_no_partial_meeting[payload4-lien_reunion_virtuelle] _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+___ ERROR at setup of test_organizer_sees_meeting_without_legacy_invitation ____
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+__ ERROR at setup of test_excluded_or_early_participant_cannot_open_room_page __
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of test_invitation_candidates_are_scoped_and_require_manager __
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of TestReunionAccess.test_creation_reservee_aux_gestionnaires _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of TestReunionAccess.test_ouvrir_salle_reouvre_une_reunion_completee _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of TestReunionAccess.test_rejoindre_exige_invitation_et_fenetre_horaire _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_____ ERROR at setup of TestPresenceEtPV.test_checkin_met_a_jour_marked_at _____
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of TestPresenceEtPV.test_pv_exclut_les_excuses_du_quorum_et_evite_none _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of TestPresenceEtPV.test_jeton_calcule_selon_regle_et_ignore_excuse _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+______ ERROR at setup of TestPresenceEtPV.test_fusion_des_micro_coupures _______
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+___ ERROR at setup of TestLiveKitWebhook.test_webhook_signe_cree_la_session ____
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of TestLiveKitWebhook.test_webhook_signature_invalide_rejetee _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of TestLiveKitWebhook.test_room_finished_ne_cloture_pas_la_reunion _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_____ ERROR at setup of TestMeetingRoomPage.test_page_reservee_aux_invites _____
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of TestMeetingDetailsPage.test_details_accessibles_aux_invites _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of TestMeetingDetailsPage.test_ancien_lien_meetings_fonctionne _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of TestMeetingDetailsPage.test_details_refusees_aux_non_invites _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of TestMeetingDetailsPage.test_liste_redirige_les_visiteurs_vers_connexion _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of TestMeetingDetailsPage.test_liste_des_reunions_de_l_expert _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+___________ ERROR at setup of test_administration_entry_and_creation ___________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+______ ERROR at setup of test_no_cross_conference_access_and_legacy_route ______
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+__ ERROR at setup of test_admission_required_and_observer_server_restrictions __
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_______ ERROR at setup of test_moderation_target_scoped_and_time_window ________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+________ ERROR at setup of test_media_tokens_source_and_observer_grants ________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_______ ERROR at setup of test_source_pairing_authenticated_and_expires ________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_______ ERROR at setup of test_close_vs_leave_and_capture_not_simulated ________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+____________ ERROR at setup of test_chat_real_data_and_xss_escaped _____________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of test_signed_media_event_counts_sources_without_expert_presence _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+________ ERROR at setup of test_recording_private_access_and_traversal _________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+___________ ERROR at setup of test_public_account_login_safe_return ____________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_________ ERROR at setup of test_early_open_preserves_programmed_date __________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+______ ERROR at setup of test_failed_capture_is_not_exposed_as_available _______
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_________ ERROR at setup of test_document_import_and_private_download __________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_________ ERROR at setup of test_document_validation_keeps_form_values _________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+______ ERROR at setup of test_console_access_requires_console_membership _______
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+______________ ERROR at setup of test_create_edit_and_attach_pdf _______________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+________ ERROR at setup of test_official_number_only_for_official_kind _________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+__ ERROR at setup of test_audience_deduplicates_and_reports_invalid_addresses __
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+____ ERROR at setup of test_submit_approve_send_once_and_preserve_snapshot _____
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+____ ERROR at setup of test_provider_failure_then_retry_without_double_send ____
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+__ ERROR at setup of test_test_send_is_restricted_and_does_not_change_status ___
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+__________ ERROR at setup of test_send_requires_explicit_confirmation __________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+___ ERROR at setup of test_archive_search_export_and_attachment_permissions ____
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of test_st19_composes_sc_dispatch_with_actual_target_and_reuses_request_key _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of test_st19_can_retransmit_an_accessible_attachment_without_expanding_scope _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+__ ERROR at setup of test_read_receipt_does_not_claim_external_email_delivery __
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of test_unconfirmed_target_has_no_sendable_option_and_server_refuses_dispatch _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_________ ERROR at setup of test_private_week_agenda_and_participation _________
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of test_reminders_deduplicate_and_follow_current_schedule[1] __
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+_ ERROR at setup of test_reminders_deduplicate_and_follow_current_schedule[24] _
+mon_env/lib/python3.12/site-packages/pytest_django/plugin.py:566: in _django_db_marker
+    request.getfixturevalue("_django_db_helper")
+mon_env/lib/python3.12/site-packages/pytest_django/fixtures.py:186: in django_db_setup
+    db_cfg = setup_databases(
+mon_env/lib/python3.12/site-packages/django/test/utils.py:207: in setup_databases
+    connection.creation.create_test_db(
+mon_env/lib/python3.12/site-packages/django/db/backends/base/creation.py:85: in create_test_db
+    call_command(
+mon_env/lib/python3.12/site-packages/django/core/management/__init__.py:195: in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:464: in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/base.py:111: in wrapper
+    res = handle_func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mon_env/lib/python3.12/site-packages/django/core/management/commands/migrate.py:127: in handle
+    raise CommandError(
+E   django.core.management.base.CommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0007_alter_agentartifact_artifact_type, 0013_alter_agentscopeconfig_scope_and_more in ia_agent).
+E   To fix them run 'python manage.py makemigrations --merge'
+=============================== warnings summary ===============================
+mon_env/lib/python3.12/site-packages/reportlab/lib/rl_safe_eval.py:12
+  /home/minato/project/mon_env/lib/python3.12/site-packages/reportlab/lib/rl_safe_eval.py:12: DeprecationWarning: ast.NameConstant is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    haveNameConstant = hasattr(ast,'NameConstant')
+
+tests/test_expert_meeting_beta.py::test_resources_personal_scope_and_conflict
+  /home/minato/project/mon_env/lib/python3.12/site-packages/_pytest/runner.py:249: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.
+  Plugin: playwright, Hook: pytest_runtest_makereport
+  KeyboardInterrupt: 
+  For more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning
+    report: TestReport = ihook.pytest_runtest_makereport(item=item, call=call)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_sc_it_workflows.py::test_plenary_invitee_can_return_but_outsider_cannot
+ERROR tests/test_sc_it_workflows.py::test_group_schedule_now_and_role_boundaries
+ERROR tests/test_sc_it_workflows.py::test_group_document_round_trip_and_other_group_denied
+ERROR tests/test_sc_it_workflows.py::test_upload_failure_is_explained_and_does_not_create_document
+ERROR tests/test_completion_meeting_join.py::test_api_join_availability_and_publish_rights
+ERROR tests/test_completion_meeting_join.py::test_web_lists_display_join_and_reason
+ERROR tests/test_completion_meetings.py::test_create_and_join_now_invites_organizer_without_affectation
+ERROR tests/test_completion_meetings.py::test_planned_meeting_keeps_schedule_and_explains_join_window
+ERROR tests/test_completion_meetings.py::test_non_manager_cannot_create_meeting
+ERROR tests/test_completion_meetings.py::test_officer_cannot_create_pilotage_by_attaching_owned_ctm
+ERROR tests/test_completion_meetings.py::test_invalid_creation_has_no_partial_meeting[payload0-wg]
+ERROR tests/test_completion_meetings.py::test_invalid_creation_has_no_partial_meeting[payload1-ctm]
+ERROR tests/test_completion_meetings.py::test_invalid_creation_has_no_partial_meeting[payload2-mode]
+ERROR tests/test_completion_meetings.py::test_invalid_creation_has_no_partial_meeting[payload3-date]
+ERROR tests/test_completion_meetings.py::test_invalid_creation_has_no_partial_meeting[payload4-lien_reunion_virtuelle]
+ERROR tests/test_completion_meetings.py::test_organizer_sees_meeting_without_legacy_invitation
+ERROR tests/test_completion_meetings.py::test_excluded_or_early_participant_cannot_open_room_page
+ERROR tests/test_completion_meetings.py::test_invitation_candidates_are_scoped_and_require_manager
+ERROR tests/test_reunions_salle.py::TestReunionAccess::test_creation_reservee_aux_gestionnaires
+ERROR tests/test_reunions_salle.py::TestReunionAccess::test_ouvrir_salle_reouvre_une_reunion_completee
+ERROR tests/test_reunions_salle.py::TestReunionAccess::test_rejoindre_exige_invitation_et_fenetre_horaire
+ERROR tests/test_reunions_salle.py::TestPresenceEtPV::test_checkin_met_a_jour_marked_at
+ERROR tests/test_reunions_salle.py::TestPresenceEtPV::test_pv_exclut_les_excuses_du_quorum_et_evite_none
+ERROR tests/test_reunions_salle.py::TestPresenceEtPV::test_jeton_calcule_selon_regle_et_ignore_excuse
+ERROR tests/test_reunions_salle.py::TestPresenceEtPV::test_fusion_des_micro_coupures
+ERROR tests/test_reunions_salle.py::TestLiveKitWebhook::test_webhook_signe_cree_la_session
+ERROR tests/test_reunions_salle.py::TestLiveKitWebhook::test_webhook_signature_invalide_rejetee
+ERROR tests/test_reunions_salle.py::TestLiveKitWebhook::test_room_finished_ne_cloture_pas_la_reunion
+ERROR tests/test_reunions_salle.py::TestMeetingRoomPage::test_page_reservee_aux_invites
+ERROR tests/test_reunions_salle.py::TestMeetingDetailsPage::test_details_accessibles_aux_invites
+ERROR tests/test_reunions_salle.py::TestMeetingDetailsPage::test_ancien_lien_meetings_fonctionne
+ERROR tests/test_reunions_salle.py::TestMeetingDetailsPage::test_details_refusees_aux_non_invites
+ERROR tests/test_reunions_salle.py::TestMeetingDetailsPage::test_liste_redirige_les_visiteurs_vers_connexion
+ERROR tests/test_reunions_salle.py::TestMeetingDetailsPage::test_liste_des_reunions_de_l_expert
+ERROR tests/test_conference_inter_sc.py::test_administration_entry_and_creation
+ERROR tests/test_conference_inter_sc.py::test_no_cross_conference_access_and_legacy_route
+ERROR tests/test_conference_inter_sc.py::test_admission_required_and_observer_server_restrictions
+ERROR tests/test_conference_inter_sc.py::test_moderation_target_scoped_and_time_window
+ERROR tests/test_conference_inter_sc.py::test_media_tokens_source_and_observer_grants
+ERROR tests/test_conference_inter_sc.py::test_source_pairing_authenticated_and_expires
+ERROR tests/test_conference_inter_sc.py::test_close_vs_leave_and_capture_not_simulated
+ERROR tests/test_conference_inter_sc.py::test_chat_real_data_and_xss_escaped
+ERROR tests/test_conference_inter_sc.py::test_signed_media_event_counts_sources_without_expert_presence
+ERROR tests/test_conference_inter_sc.py::test_recording_private_access_and_traversal
+ERROR tests/test_conference_inter_sc.py::test_public_account_login_safe_return
+ERROR tests/test_conference_inter_sc.py::test_early_open_preserves_programmed_date
+ERROR tests/test_conference_inter_sc.py::test_failed_capture_is_not_exposed_as_available
+ERROR tests/test_conference_inter_sc.py::test_document_import_and_private_download
+ERROR tests/test_conference_inter_sc.py::test_document_validation_keeps_form_values
+ERROR tests/test_communication_center.py::test_console_access_requires_console_membership
+ERROR tests/test_communication_center.py::test_create_edit_and_attach_pdf - d...
+ERROR tests/test_communication_center.py::test_official_number_only_for_official_kind
+ERROR tests/test_communication_center.py::test_audience_deduplicates_and_reports_invalid_addresses
+ERROR tests/test_communication_center.py::test_submit_approve_send_once_and_preserve_snapshot
+ERROR tests/test_communication_center.py::test_provider_failure_then_retry_without_double_send
+ERROR tests/test_communication_center.py::test_test_send_is_restricted_and_does_not_change_status
+ERROR tests/test_communication_center.py::test_send_requires_explicit_confirmation
+ERROR tests/test_communication_center.py::test_archive_search_export_and_attachment_permissions
+ERROR tests/test_completion_communication.py::test_st19_composes_sc_dispatch_with_actual_target_and_reuses_request_key
+ERROR tests/test_completion_communication.py::test_st19_can_retransmit_an_accessible_attachment_without_expanding_scope
+ERROR tests/test_completion_communication.py::test_read_receipt_does_not_claim_external_email_delivery
+ERROR tests/test_completion_communication.py::test_unconfirmed_target_has_no_sendable_option_and_server_refuses_dispatch
+ERROR tests/test_expert_meeting_beta.py::test_private_week_agenda_and_participation
+ERROR tests/test_expert_meeting_beta.py::test_reminders_deduplicate_and_follow_current_schedule[1]
+ERROR tests/test_expert_meeting_beta.py::test_reminders_deduplicate_and_follow_current_schedule[24]
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/usr/lib/python3.12/pathlib.py:404: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+2 warnings, 65 errors in 86.01s (0:01:26)

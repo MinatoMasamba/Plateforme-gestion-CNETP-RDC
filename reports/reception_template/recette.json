@@ -1,0 +1,72 @@
+{
+  "menu": [
+    "Réception norme",
+    "Mes travaux",
+    "Demande et traitement",
+    "Circuit des normes",
+    "Rapport",
+    "Réunions",
+    "Organisation du ST"
+  ],
+  "required_menu": [
+    "Réception norme",
+    "Mes travaux",
+    "Demande et traitement",
+    "Circuit des normes",
+    "Rapport"
+  ],
+  "cases": [
+    {
+      "format": "desktop",
+      "errors": [],
+      "sidebar_labels": [
+        "Réception norme",
+        "Mes travaux",
+        "Demande et traitement",
+        "Circuit des normes",
+        "Rapport",
+        "Réunions",
+        "Organisation du ST"
+      ],
+      "sidebar_navigation": "PASS",
+      "rows": 4,
+      "summary": "4 dossiers affichés sur 4",
+      "start_process": "PASS",
+      "overflow": false
+    },
+    {
+      "format": "tablet",
+      "errors": [],
+      "sidebar_labels": [
+        "Réception norme",
+        "Mes travaux",
+        "Demande et traitement",
+        "Circuit des normes",
+        "Rapport",
+        "Réunions",
+        "Organisation du ST"
+      ],
+      "rows": 4,
+      "summary": "4 dossiers affichés sur 4",
+      "start_process": "PASS",
+      "overflow": false
+    },
+    {
+      "format": "mobile",
+      "errors": [],
+      "sidebar_labels": [
+        "Réception norme",
+        "Mes travaux",
+        "Demande et traitement",
+        "Circuit des normes",
+        "Rapport",
+        "Réunions",
+        "Organisation du ST"
+      ],
+      "rows": 4,
+      "summary": "4 dossiers affichés sur 4",
+      "start_process": "PASS",
+      "overflow": false
+    }
+  ]
+}

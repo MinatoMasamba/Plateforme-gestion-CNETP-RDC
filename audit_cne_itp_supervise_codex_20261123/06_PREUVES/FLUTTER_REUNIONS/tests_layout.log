@@ -1,0 +1,12 @@
+00:00 +0: loading /home/minato/project/flutter_app/test/expert_module_layout_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: history light 800 local layout
+00:14 +1: module light 800 local layout
+00:17 +2: history dark 800 local layout
+00:18 +3: module dark 800 local layout
+00:19 +4: history light 600 local layout
+00:20 +5: module light 600 local layout
+00:21 +6: history dark 600 local layout
+00:23 +7: module dark 600 local layout
+00:24 +8: (tearDownAll)
+00:24 +8: All tests passed!
