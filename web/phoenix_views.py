@@ -308,7 +308,15 @@ class PhoenixMappingDecisionView(PhoenixView):
 
 class PhoenixWorkspaceView(PhoenixView):
     def get(self, request):
-        context = version_context(request)
+        try:
+            context = version_context(request)
+        except Http404:
+            if request.path == '/phoenix/':
+                return HttpResponse(
+                    'Aucune édition d’organisation n’est encore configurée.',
+                    content_type='text/plain; charset=utf-8',
+                )
+            raise
         dossiers = accessible_dossiers(request.user).filter(circuit__version=context['version']).order_by('-updated_at')
         sc = request.GET.get('sc', '')
         if sc.isdecimal():

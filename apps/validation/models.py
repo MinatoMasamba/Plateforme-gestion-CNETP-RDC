@@ -151,6 +151,10 @@ class IndustrialConsultation(BaseModel):
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='PENDING')
     fec_feedback = models.TextField(blank=True, help_text="Retours agrégés des entreprises BTP membres FEC")
     companies_consulted = models.JSONField(default=list, blank=True, help_text="Liste des entreprises consultées")
+    evidence = models.TextField(
+        blank=True,
+        help_text="Référence vérifiable de la preuve de consultation",
+    )
     market_feasible = models.BooleanField(null=True, blank=True, help_text="Norme applicable par le patronat privé")
     review_start_date = models.DateField(null=True, blank=True)
     review_end_date = models.DateField(null=True, blank=True)

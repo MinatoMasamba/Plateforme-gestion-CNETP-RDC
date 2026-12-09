@@ -164,37 +164,8 @@ class ExpertProfileUpdateForm(forms.Form):
         expert.whatsapp_number = data.get('whatsapp_number') or ''
         if data.get('cv'):
             expert.cv = data['cv']
-        ctm = data.get('ctm')
-        wg = data.get('wg')
-        if ctm:
-            expert.ctm = ctm
         expert.save()
-
-        affectation = None
-        if ctm and wg:
-            from django.db import transaction
-
-            from apps.governance.models import Affectation
-
-            with transaction.atomic():
-                affectation = (
-                    expert.governance_affectations
-                    .filter(is_primary_ctm=True)
-                    .order_by('pk')
-                    .first()
-                ) or expert.governance_affectations.order_by('pk').first()
-                if affectation is None:
-                    affectation = Affectation.objects.create(
-                        expert=expert, ctm=ctm, wg=wg,
-                        is_primary_ctm=True, is_primary_wg=True,
-                    )
-                else:
-                    affectation.ctm = ctm
-                    affectation.wg = wg
-                    affectation.is_primary_ctm = True
-                    affectation.is_primary_wg = True
-                    affectation.save()
-        return affectation
+        return expert
 
 
 class ExpertOrganisationChoiceForm(forms.Form):
@@ -224,14 +195,20 @@ class ExpertOrganisationChoiceForm(forms.Form):
             version=version, type=Organe.Type.SC,
         ).exclude(status='ARCHIVED').order_by('code')
         self.fields['source_wg'].queryset = WG.objects.select_related('ctm').order_by('ctm__number', 'number', 'name')
-        self.fields['source_wg'].required = not self.uses_adopted_gt
-        self.fields['groupe'].required = self.uses_adopted_gt
+        self.fields['source_wg'].required = False
+        self.fields['groupe'].required = False
         self.fields['groupe'].queryset = GroupeCible.objects.filter(sc__version=version).order_by('sc__code', 'code')
 
     def clean(self):
         cleaned = super().clean()
+        source_wg = cleaned.get('source_wg')
         sc = cleaned.get('sc')
         groupe = cleaned.get('groupe')
+        if not source_wg and not groupe:
+            self.add_error(
+                'groupe' if self.uses_adopted_gt else 'source_wg',
+                'Sélectionnez un groupe de travail.',
+            )
         if groupe and sc and groupe.sc_id != sc.pk:
             self.add_error('groupe', 'Choisissez un groupe de cette sous-commission.')
         return cleaned

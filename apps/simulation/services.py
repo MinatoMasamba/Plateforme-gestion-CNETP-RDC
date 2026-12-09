@@ -138,7 +138,13 @@ def start_session(session: SimulationSession, user) -> SimulationSession:
 
 
 @transaction.atomic
-def submit_step(session: SimulationSession, user, content: str) -> SimulationSession:
+def submit_step(
+    session: SimulationSession,
+    user,
+    content: str,
+    answer: str | None = None,
+) -> SimulationSession:
+    session = SimulationSession.objects.select_for_update().select_related('scenario').get(pk=session.pk)
     _require_membership(session, user)
     if session.status != SimulationSession.Status.RUNNING:
         raise SimulationError("La session n'est pas en cours.")
@@ -146,10 +152,47 @@ def submit_step(session: SimulationSession, user, content: str) -> SimulationSes
         raise SimulationError("Toutes les étapes sont déjà terminées.")
 
     step_index = session.current_step
-    _log(session, user, 'SUBMIT', step_index=step_index, content=(content or '').strip())
+    step = session.current_step_definition
+    choices = step.get('choices') or []
+    selected = str(answer or '').strip()
+    result = None
+    if choices:
+        valid_answers = {str(choice.get('key', '')) for choice in choices}
+        if selected not in valid_answers:
+            raise SimulationError("Choisissez une réponse avant de poursuivre.")
+        correct = selected == str(step.get('correct_answer', ''))
+        points = int(step.get('points', 1)) if correct else 0
+        result = {
+            'step': step_index,
+            'answer': selected,
+            'correct': correct,
+            'points_earned': points,
+            'max_points': int(step.get('points', 1)),
+            'feedback': str(step.get('explanation', '')),
+        }
+    elif not (content or '').strip():
+        raise SimulationError("Saisissez une contribution avant de poursuivre.")
+
+    payload = {'answer': selected} if result else {}
+    if result:
+        payload.update(result)
+        context = dict(session.context or {})
+        answers = dict(context.get('answers', {}))
+        answers[str(step_index)] = result
+        context['answers'] = answers
+        context['score'] = sum(int(item.get('points_earned', 0)) for item in answers.values())
+        session.context = context
+    _log(
+        session,
+        user,
+        'ANSWER' if choices else 'SUBMIT',
+        step_index=step_index,
+        content=(content or '').strip(),
+        payload=payload,
+    )
 
     session.current_step = step_index + 1
-    update_fields = ['current_step', 'updated_at']
+    update_fields = ['current_step', 'context', 'updated_at']
     if session.current_step >= session.step_count:
         session.status = SimulationSession.Status.COMPLETED
         session.completed_at = timezone.now()

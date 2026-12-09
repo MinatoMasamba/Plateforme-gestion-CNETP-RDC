@@ -21,7 +21,7 @@ from .serializers import (
     LegisticReviewCompleteSerializer,
     LegisticReviewRejectSerializer
 )
-from ..permissions import IsLegist, IsCTCCoordinator
+from ..permissions import IsLegist, IsCTCCoordinator, user_ctm_scope
 
 
 def compute_vote_summary(norme):
@@ -46,20 +46,8 @@ def compute_vote_summary(norme):
 
 
 def promote_norme_to_ctc_if_vote_passes(norme):
-    """
-    Marque la norme comme validée par le CTM lorsque le vote atteint la
-    majorité qualifiée. Le passage vers la CTC reste ensuite une action
-    explicite, conforme au circuit manuel.
-    """
-    if norme.status not in ('DRAFT', 'INTERNAL_REVIEW'):
-        return False
-    if not compute_vote_summary(norme)['passes_threshold']:
-        return False
-    norme.transition_to('CTM_REVIEW')
-    norme.ctm_submission_date = date.today()
-    norme.is_public = False
-    norme.save(update_fields=['ctm_submission_date', 'is_public', 'updated_at'])
-    return True
+    """Un vote ne vaut jamais décision institutionnelle automatique."""
+    return False
 
 
 class ReviewConflict(APIException):
@@ -308,7 +296,12 @@ class LegisticReviewViewSet(viewsets.ModelViewSet):
     def workspace(self, request):
         """Données serveur pour Processus ISO + Portail Public des Normes."""
         promoted = []  # Une consultation ne déclenche pas de transition métier.
-        normes = Norme.objects.select_related('ctm', 'wg', 'ctc_processus').prefetch_related('votes').all()
+        normes = Norme.objects.select_related(
+            'ctm', 'wg', 'ctc_processus',
+        ).prefetch_related('votes')
+        scope = user_ctm_scope(request.user)
+        if scope is not None:
+            normes = normes.filter(ctm_id__in=scope) if scope else normes.none()
         return Response({
             'steps': self.WORKFLOW_STEPS,
             'promoted_norme_ids': promoted,

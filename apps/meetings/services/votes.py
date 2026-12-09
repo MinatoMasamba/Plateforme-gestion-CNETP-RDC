@@ -1,18 +1,12 @@
-"""Synchronisation des votes de réunion vers le cycle de vie des normes.
+"""Conservation factuelle des votes de réunion vers la norme explicitement liée.
 
-Une réunion CTM/GT peut porter sur une norme précise (``Reunion.norme``).
-Lors de la clôture, les votes exprimés sont recopiés en ``NormeVote`` puis la
-règle de majorité existante (plus de 50 % de votes favorables) est appliquée
-pour faire passer la norme en revue CTM.
-
-À défaut de lien explicite, la norme est résolue automatiquement lorsque le
-périmètre de la réunion (GT, sinon CTM) ne contient qu'une seule norme encore
-votable. En cas d'ambiguïté, rien n'est modifié.
+La clôture d'une réunion ne constitue jamais à elle seule une décision
+institutionnelle de transition de cycle de vie.
 """
 
 from django.db import transaction
 
-from apps.norms.models import Norme, NormeVote
+from apps.norms.models import NormeVote
 
 VOTE_MAP = {
     'POUR': 'FOR',
@@ -20,37 +14,19 @@ VOTE_MAP = {
     'ABSTENTION': 'ABSTAIN',
 }
 
-VOTABLE_STATUSES = ('DRAFT', 'INTERNAL_REVIEW')
-AUTO_TYPES = ('CTM', 'WG')
-
-
-def _promote_norme(norme):
-    # Import différé pour éviter que les modèles applicatifs dépendent de l'API.
-    from api.v1.validation.views import promote_norme_to_ctc_if_vote_passes
-
-    return promote_norme_to_ctc_if_vote_passes(norme)
-
-
 def resolve_norme_for_reunion(reunion):
-    """Retourne la norme ciblée par la réunion, ou ``None`` si indéterminée."""
-    if reunion.norme_id:
-        return reunion.norme
-
-    if reunion.type not in AUTO_TYPES:
+    """N'utiliser qu'un rattachement explicite et cohérent."""
+    norme = reunion.norme if reunion.norme_id else None
+    if norme is None:
         return None
-
-    qs = Norme.objects.filter(status__in=VOTABLE_STATUSES)
-    if reunion.wg_id:
-        qs = qs.filter(wg_id=reunion.wg_id)
-    elif reunion.ctm_id:
-        qs = qs.filter(ctm_id=reunion.ctm_id)
-    else:
+    meeting_ctm_id = reunion.ctm_id or (
+        reunion.wg.ctm_id if reunion.wg_id else None
+    )
+    if norme.ctm_id != meeting_ctm_id:
         return None
-
-    candidates = list(qs.order_by('id')[:2])
-    if len(candidates) == 1:
-        return candidates[0]
-    return None
+    if reunion.wg_id and norme.wg_id != reunion.wg_id:
+        return None
+    return norme
 
 
 def apply_reunion_votes_to_norme(reunion):
@@ -76,11 +52,5 @@ def apply_reunion_votes_to_norme(reunion):
                     'justification': reunion_vote.justification or '',
                 },
             )
-
-        if reunion.norme_id != norme.id:
-            reunion.norme = norme
-            reunion.save(update_fields=['norme', 'updated_at'])
-
-        _promote_norme(norme)
 
     return norme

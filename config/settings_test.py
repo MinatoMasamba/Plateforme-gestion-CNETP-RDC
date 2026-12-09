@@ -8,7 +8,20 @@ the parts that must never run during tests:
 * slow password hashing (PBKDF2) -> MD5 hasher
 * external LLM / notification / Celery brokers -> eager / in-memory
 """
+import os
+
 from .settings import *  # noqa: F401,F403
+
+
+# A file-backed test database lets Django's live server and Playwright use
+# independent SQLite connections safely. Shared in-memory SQLite connections
+# can be reused across request threads and fail with InterfaceError on joins.
+DATABASES['default']['TEST'] = {
+    'NAME': os.environ.get(
+        'CNETP_TEST_DB',
+        '/tmp/cnetp_test/test.sqlite3',
+    ),
+}
 
 
 # --- Email: never hit the network during tests -----------------------------

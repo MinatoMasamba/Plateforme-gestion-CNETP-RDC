@@ -112,6 +112,27 @@ class SimulationSession(BaseModel):
             return self.scenario.steps[self.current_step]
         return None
 
+    @property
+    def score(self):
+        return int((self.context or {}).get('score', 0))
+
+    @property
+    def max_score(self):
+        return sum(int(step.get('points', 1)) for step in (self.scenario.steps or []) if step.get('choices'))
+
+    @property
+    def score_percent(self):
+        if not self.max_score:
+            return None
+        return int(self.score * 100 / self.max_score)
+
+    @property
+    def last_feedback(self):
+        answers = (self.context or {}).get('answers', {})
+        if not answers:
+            return None
+        return answers[str(max(int(key) for key in answers))]
+
     def is_member(self, user):
         if not getattr(user, 'is_authenticated', False):
             return False

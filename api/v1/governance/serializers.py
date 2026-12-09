@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from apps.governance.models import CTM, WG, Affectation, ComitePilotage, PilotageMembreship
 from ..experts.serializers import ExpertBasicSerializer
+from apps.governance.assignment_models import ExpertAssignmentChange
 
 
 class CTMBasicSerializer(serializers.ModelSerializer):
@@ -230,3 +231,47 @@ class AffectationBulkSerializer(serializers.Serializer):
             affectation = Affectation.objects.create(**data)
             created.append(affectation)
         return created
+
+
+class ExpertAssignmentChangeSerializer(serializers.ModelSerializer):
+    expert_name = serializers.CharField(source='expert.full_name', read_only=True)
+    requester_name = serializers.CharField(source='requester.get_full_name', read_only=True)
+    decision_actor_name = serializers.CharField(
+        source='decision_actor.get_full_name', read_only=True, default='',
+    )
+
+    class Meta:
+        model = ExpertAssignmentChange
+        fields = [
+            'id', 'circuit', 'status', 'expert', 'expert_name', 'requester',
+            'requester_name', 'reason', 'evidence_reference', 'effective_from',
+            'legacy_ctm', 'legacy_wg', 'phoenix_version', 'phoenix_sc',
+            'phoenix_gt', 'old_ctm', 'old_wg', 'old_sc', 'old_gt',
+            'old_effective_to', 'works', 'decision_actor',
+            'decision_actor_name', 'decision_reason', 'decision_reference',
+            'decided_at', 'application', 'created_at',
+        ]
+        read_only_fields = [
+            'id', 'status', 'expert', 'requester', 'expert_name', 'requester_name',
+            'old_ctm', 'old_wg', 'old_sc', 'old_gt', 'old_effective_to',
+            'decision_actor', 'decision_actor_name', 'decision_reason',
+            'decision_reference', 'decided_at', 'application', 'created_at',
+        ]
+
+
+class ExpertAssignmentChangeRequestSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ExpertAssignmentChange
+        fields = [
+            'circuit', 'reason', 'evidence_reference', 'effective_from',
+            'legacy_ctm', 'legacy_wg', 'phoenix_version', 'phoenix_sc',
+            'phoenix_gt', 'works',
+        ]
+
+
+class ExpertAssignmentDecisionSerializer(serializers.Serializer):
+    approved = serializers.BooleanField()
+    decision_reference = serializers.CharField(
+        required=False, allow_blank=True, max_length=250,
+    )
+    decision_reason = serializers.CharField(required=False, allow_blank=True)

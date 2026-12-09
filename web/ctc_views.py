@@ -1313,17 +1313,55 @@ class CTCIndustrialActionView(View):
             return _workflow_error(exc)
         decision = (request.POST.get('status') or '').strip().upper()
         feedback = (request.POST.get('feedback') or '').strip()
+        evidence = (
+            request.POST.get('evidence')
+            or request.POST.get('evidence_reference')
+            or ''
+        ).strip()
+        raw_companies = request.POST.get('companies_consulted', request.POST.get('companies', ''))
+        try:
+            if isinstance(raw_companies, list):
+                companies = raw_companies
+            elif raw_companies.startswith('['):
+                import json
+                companies = json.loads(raw_companies)
+            else:
+                companies = [item.strip() for item in str(raw_companies).split(',') if item.strip()]
+        except (TypeError, ValueError):
+            companies = []
+        companies = list(dict.fromkeys(
+            company.strip()
+            for company in companies
+            if isinstance(company, str) and company.strip()
+        ))
         if decision not in {'APPROVED', 'REJECTED'}:
             return JsonResponse({'ok': False, 'error': 'Décision invalide.'}, status=400)
+        if decision == 'APPROVED' and (not evidence or len(evidence) > 2000):
+            return JsonResponse({'ok': False, 'error': 'Une preuve vérifiable de la consultation est obligatoire (2 000 caractères maximum).'}, status=400)
+        if decision == 'APPROVED' and not companies:
+            return JsonResponse({'ok': False, 'error': 'Au moins une entreprise consultée est obligatoire.'}, status=400)
+        if len(companies) > 200 or any(len(company) > 255 for company in companies):
+            return JsonResponse({'ok': False, 'error': 'Liste des entreprises consultées invalide (200 entreprises maximum, 255 caractères chacune).'}, status=400)
+        if not feedback:
+            return JsonResponse({'ok': False, 'error': 'Le retour consolidé des entreprises est obligatoire.'}, status=400)
 
         if not feedback:
             return JsonResponse({'ok': False, 'error': 'Un avis industriel motivé est obligatoire.'}, status=400)
         review.status = decision
         review.fec_feedback = feedback
+        review.companies_consulted = companies
+        review.evidence = evidence
         review.review_end_date = timezone.now().date()
-        review.save(update_fields=['status', 'fec_feedback', 'review_end_date', 'updated_at'])
-        processus.industrial_completed_at = timezone.now() if decision == 'APPROVED' else None
-        processus.save(update_fields=['industrial_completed_at', 'updated_at'])
+        review.save(update_fields=[
+            'status', 'fec_feedback', 'companies_consulted', 'evidence',
+            'review_end_date', 'updated_at',
+        ])
+        if decision == 'APPROVED':
+            processus.industrial_completed_at = timezone.now()
+            processus.save(update_fields=['industrial_completed_at', 'updated_at'])
+        else:
+            processus.industrial_completed_at = None
+            processus.save(update_fields=['industrial_completed_at', 'updated_at'])
 
         return JsonResponse({
             'ok': True,
@@ -1337,6 +1375,7 @@ class CTCIndustrialActionView(View):
 class CTCTransmitPilotageView(View):
     """Sortie CTC atomique et contrôlée à partir des avis actuels."""
 
+    @transaction.atomic
     def post(self, request, pk):
         from apps.governance.ctc_workflow import transmit_to_pilotage
         expert = Expert.objects.filter(user=request.user).select_related('structure').first()
@@ -1468,6 +1507,68 @@ class CTCReceptionActionView(View):
         })
 
 
+@method_decorator(login_required(login_url='/se-connecter/'), name='dispatch')
+class CTCSigActionView(View):
+    """Autorise la sortie de l'étape SIG uniquement avec une preuve enregistrée."""
+
+    @transaction.atomic
+    def post(self, request, pk):
+        from apps.core.models import AuditLog
+
+        if PlatformFreeze.get_solo().is_locked:
+            return JsonResponse({'ok': False, 'error': 'Plateforme verrouillée : action suspendue.'}, status=423)
+        expert = Expert.objects.filter(user=request.user).select_related('structure').first()
+        if not expert:
+            return JsonResponse({'ok': False, 'error': 'Expert introuvable.'}, status=403)
+        context = get_ctc_context(expert)
+        if not context or context.get('ctc_sub_role') not in {'sig_beau', 'sig_ovd'}:
+            return JsonResponse({'ok': False, 'error': 'Action réservée aux ingénieurs cartographes SIG.'}, status=403)
+
+        processus = get_object_or_404(
+            CTCProcessus.objects.select_for_update().select_related('norme'),
+            pk=pk,
+        )
+        if processus.norme.circuit_version != 'LEGACY':
+            return JsonResponse({'ok': False, 'error': 'Utiliser le circuit Phoenix pour ce dossier.'}, status=400)
+        if processus.current_stage != 'GEOSPATIAL' or not processus.requires_sig:
+            return JsonResponse({'ok': False, 'error': "Le dossier n'est pas en attente de traitement SIG."}, status=400)
+        evidence = (
+            request.POST.get('evidence')
+            or request.POST.get('evidence_reference')
+            or ''
+        ).strip()
+        if not evidence or len(evidence) > 2000:
+            return JsonResponse(
+                {'ok': False, 'error': 'Une preuve vérifiable du traitement SIG est obligatoire (2 000 caractères maximum).'},
+                status=400,
+            )
+        if processus.sig_completed_at:
+            return JsonResponse({'ok': False, 'error': 'Traitement SIG déjà enregistré.'}, status=409)
+        processus.sig_evidence = evidence
+        processus.save(update_fields=['sig_evidence', 'updated_at'])
+        processus.mark_sig_completed(expert)
+        AuditLog.objects.create(
+            user=request.user,
+            action='UPDATE',
+            content_type='CTCProcessus',
+            object_id=processus.pk,
+            object_repr=str(processus.norme.reference_number),
+            changes={
+                'scope': 'ctc',
+                'action': 'complete_sig',
+                'evidence': evidence,
+                'from_stage': 'GEOSPATIAL',
+                'to_stage': processus.current_stage,
+            },
+        )
+        return JsonResponse({
+            'ok': True,
+            'message': 'Traitement SIG enregistré et examens CTC ouverts.',
+            'current_stage': processus.current_stage,
+            'sig_completed_at': processus.sig_completed_at.isoformat(),
+        })
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # DÉCISIONS ST v3 — CONSOLIDATION, VALIDATION, RENVOI
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1497,8 +1598,11 @@ class CTCConsolidationActionView(View):
             return JsonResponse({'ok': False, 'error': 'Consolidation déjà enregistrée.'}, status=409)
         processus.consolidation_completed_by = expert
         processus.consolidation_completed_at = timezone.now()
-        processus.validation_comment = comment
-        processus.save(update_fields=['consolidation_completed_by', 'consolidation_completed_at', 'validation_comment', 'updated_at'])
+        processus.consolidation_comment = comment
+        processus.save(update_fields=[
+            'consolidation_completed_by', 'consolidation_completed_at',
+            'consolidation_comment', 'updated_at',
+        ])
         AuditLog.objects.create(user=request.user, action='UPDATE', content_type='CTCProcessus',
             object_id=processus.pk, object_repr=str(processus.norme.reference_number),
             changes={'scope': 'ctc', 'action': 'consolidate', 'comment': comment})
@@ -1520,13 +1624,43 @@ class CTCValidationActionView(View):
             return JsonResponse({'ok': False, 'error': 'Validation réservée aux coordonnateurs.'}, status=403)
         action = (request.POST.get('action') or '').strip()
         comment = (request.POST.get('comment') or '').strip()
-        if action not in ('validate', 'return') or not comment:
+        if action not in ('validate', 'return', 'resume') or not comment:
             return JsonResponse({'ok': False, 'error': 'Action et commentaire obligatoires.'}, status=400)
         processus = get_object_or_404(CTCProcessus.objects.select_for_update().select_related('norme'), pk=pk)
         if processus.norme.circuit_version != 'LEGACY':
             return JsonResponse({'ok': False, 'error': 'Utiliser le circuit Phoenix pour ce dossier.'}, status=400)
-        if processus.validated_at or processus.returned_to_sc_at:
-            return JsonResponse({'ok': False, 'error': 'Une décision existe déjà. Une reprise explicite du dossier est requise.'}, status=409)
+        if action == 'resume':
+            reference = (request.POST.get('correction_reference') or request.POST.get('reference') or '').strip()
+            if not processus.returned_to_sc_at or (
+                processus.resumed_from_sc_at
+                and processus.resumed_from_sc_at >= processus.returned_to_sc_at
+            ):
+                return JsonResponse({'ok': False, 'error': 'Aucun dossier renvoyé n’attend actuellement de reprise.'}, status=409)
+            if not reference or len(reference) > 500:
+                return JsonResponse({'ok': False, 'error': 'La référence du dossier corrigé est obligatoire (500 caractères maximum).'}, status=400)
+            processus.resumed_from_sc_by = expert
+            processus.resumed_from_sc_at = timezone.now()
+            processus.correction_reference = reference
+            processus.correction_comment = comment
+            processus.save(update_fields=[
+                'resumed_from_sc_by', 'resumed_from_sc_at',
+                'correction_reference', 'correction_comment', 'updated_at',
+            ])
+            message = 'Dossier corrigé repris sans supprimer les décisions, examens ni versions antérieurs.'
+        else:
+            if processus.validated_at:
+                return JsonResponse({'ok': False, 'error': 'Le dossier a déjà été validé.'}, status=409)
+            if (
+                action != 'return'
+                and processus.returned_to_sc_at
+                and (not processus.resumed_from_sc_at or processus.resumed_from_sc_at < processus.returned_to_sc_at)
+            ):
+                return JsonResponse({'ok': False, 'error': 'Une décision existe déjà. Une reprise explicite du dossier est requise.'}, status=409)
+            if action == 'return' and processus.returned_to_sc_at and (
+                not processus.resumed_from_sc_at
+                or processus.resumed_from_sc_at < processus.returned_to_sc_at
+            ):
+                return JsonResponse({'ok': False, 'error': 'Le dossier est déjà renvoyé à la sous-commission.'}, status=409)
         if action == 'validate':
             if not processus.received_at or not processus.indexed_at or not processus.sc_report_received_at:
                 return JsonResponse({'ok': False, 'error': 'Réception, rapport de SC et indexation requis avant validation.'}, status=400)
@@ -1542,11 +1676,14 @@ class CTCValidationActionView(View):
             else:
                 if not processus.intake_validated_at or not processus.all_reviews_completed or not processus.consolidation_completed_at:
                     return JsonResponse({'ok': False, 'error': 'Entrée validée, examens terminés et consolidation requis avant la décision finale.'}, status=400)
-                # Le commentaire du pôle 1 n'a pas encore de circuit persistant.
-                # Ne pas présenter une validation incomplète comme conforme.
-                return JsonResponse({'ok': False, 'error': 'Le circuit de commentaire du chef du pôle 1 doit être raccordé avant la validation finale.'}, status=409)
+                processus.validated_by = expert
+                processus.validated_at = timezone.now()
+                processus.validation_comment = comment
+                processus.save(update_fields=[
+                    'validated_by', 'validated_at', 'validation_comment', 'updated_at',
+                ])
             message = 'Dossier validé.'
-        else:
+        elif action == 'return':
             processus.returned_to_sc_by = expert
             processus.returned_to_sc_at = timezone.now()
             processus.validated_at = None
@@ -1557,7 +1694,8 @@ class CTCValidationActionView(View):
             message = 'Dossier renvoyé à la sous-commission.'
         AuditLog.objects.create(user=request.user, action='UPDATE', content_type='CTCProcessus',
             object_id=processus.pk, object_repr=str(processus.norme.reference_number),
-            changes={'scope': 'ctc', 'action': action, 'comment': comment})
+            changes={'scope': 'ctc', 'action': action, 'comment': comment,
+                     'correction_reference': processus.correction_reference})
         return JsonResponse({'ok': True, 'message': message})
 
 

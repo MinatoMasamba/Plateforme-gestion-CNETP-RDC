@@ -94,20 +94,50 @@ class WG(BaseModel):
         return f'T{entry[1]}-GT{self.number}' if entry else f'WG {self.ctm.number}.{self.number}'
 
 
+class ActiveAffectationManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(status=Affectation.Status.ACTIVE)
+
+
 class Affectation(BaseModel):
     """Affectation expert à CTM/WG - Complète le modèle dans experts"""
+    class Status(models.TextChoices):
+        ACTIVE = 'ACTIVE', 'En cours'
+        ENDED = 'ENDED', 'Terminée'
+
     expert = models.ForeignKey(Expert, on_delete=models.CASCADE, related_name='governance_affectations')
     ctm = models.ForeignKey(CTM, on_delete=models.CASCADE, related_name='affectations')
     wg = models.ForeignKey(WG, on_delete=models.CASCADE, related_name='affectations', null=True, blank=True)
     
     is_primary_ctm = models.BooleanField(default=True)
     is_primary_wg = models.BooleanField(default=True)
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.ACTIVE)
+    effective_from = models.DateField(null=True, blank=True)
+    effective_to = models.DateField(null=True, blank=True)
+    objects = ActiveAffectationManager()
+    all_objects = models.Manager()
     
     class Meta:
         verbose_name = "Affectation Gouvernance"
         verbose_name_plural = "Affectations Gouvernance"
-        unique_together = ('expert', 'ctm', 'wg')
         ordering = ['ctm', 'wg', 'expert']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['expert', 'ctm', 'wg'],
+                condition=models.Q(status='ACTIVE'),
+                name='unique_active_legacy_assignment',
+            ),
+            models.UniqueConstraint(
+                fields=['expert', 'ctm'],
+                condition=models.Q(status='ACTIVE', wg__isnull=True),
+                name='unique_active_legacy_ctm_assignment',
+            ),
+            models.CheckConstraint(
+                condition=models.Q(effective_to__isnull=True)
+                | models.Q(effective_from__isnull=False, effective_to__gte=models.F('effective_from')),
+                name='legacy_assignment_dates',
+            ),
+        ]
     
     def __str__(self):
         return f"{self.expert.full_name} → {self.ctm} / {self.wg}"
@@ -777,6 +807,10 @@ class CTCProcessus(BaseModel):
         help_text="Ingénieur Cartographe SIG"
     )
     sig_completed_at = models.DateTimeField(null=True, blank=True)
+    sig_evidence = models.TextField(
+        blank=True,
+        help_text="Référence ou description de la preuve du traitement SIG",
+    )
     it_stored_at = models.DateTimeField(
         null=True, blank=True,
         help_text="Date de dépôt en base sécurisée par les Techniciens IT"
@@ -826,6 +860,7 @@ class CTCProcessus(BaseModel):
         help_text="Chef du pôle 2 ayant consolidé les avis"
     )
     consolidation_completed_at = models.DateTimeField(null=True, blank=True)
+    consolidation_comment = models.TextField(blank=True)
     validated_by = models.ForeignKey(
         Expert, on_delete=models.SET_NULL, null=True, blank=True,
         related_name='validated_norms',
@@ -839,6 +874,14 @@ class CTCProcessus(BaseModel):
     )
     returned_to_sc_at = models.DateTimeField(null=True, blank=True)
     validation_comment = models.TextField(blank=True)
+    resumed_from_sc_by = models.ForeignKey(
+        Expert, on_delete=models.SET_NULL, null=True, blank=True,
+        related_name='resumed_norms',
+        help_text="Coordonnateur ayant réintroduit le dossier corrigé par la sous-commission",
+    )
+    resumed_from_sc_at = models.DateTimeField(null=True, blank=True)
+    correction_reference = models.CharField(max_length=500, blank=True)
+    correction_comment = models.TextField(blank=True)
 
     # ── Helpers ──────────────────────────────────────────────────────────────
     def advance_to(self, stage):
@@ -1379,6 +1422,8 @@ from .phoenix_models import (  # noqa: E402,F401
     CircuitOrganisation, DossierPhoenix, PiecePhoenix, DecisionPhoenix, EnquetePhoenix,
     ReunionPhoenix, ParticipationPhoenix,
 )
+
+from .assignment_models import ExpertAssignmentChange  # noqa: E402,F401
 
 from .activity_models import (  # noqa: E402,F401
     ActivitySession, ActivityPulse, WorkExpectation, OffPlatformWork,

@@ -1,6 +1,7 @@
 """Parcours autonome de mise à jour du profil expert (style candidature)."""
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.db.models import Q
 from django.http import JsonResponse
@@ -104,6 +105,28 @@ class ExpertProfileUpdateView(LoginRequiredMixin, View):
         if form.is_valid():
             with transaction.atomic():
                 form.save()
+                from apps.governance.assignment_service import request_assignment_change
+                expert = context['expert']
+                target_ctm = form.cleaned_data.get('ctm')
+                target_wg = form.cleaned_data.get('wg')
+                current = (
+                    expert.governance_affectations
+                    .filter(status='ACTIVE', is_primary_ctm=True)
+                    .order_by('-is_primary_wg', '-pk').first()
+                )
+                target_changed = target_ctm and (
+                    not current
+                    or current.ctm_id != target_ctm.pk
+                    or current.wg_id != getattr(target_wg, 'pk', None)
+                )
+                if target_changed:
+                    request_assignment_change(
+                        expert=expert, requester=request.user, circuit='LEGACY',
+                        ctm=target_ctm, wg=target_wg,
+                        effective_from=timezone.localdate(),
+                        reason='Demande de rattachement transmise avec le profil expert.',
+                        evidence_reference=f'Profil expert #{expert.pk}',
+                    )
                 state = getattr(context['expert'], 'profile_update', None)
                 if state is None or state.status == 'NOT_STARTED':
                     transition(context['expert'], 'IN_PROGRESS', request.user, version=context['version'])
@@ -172,17 +195,31 @@ class ExpertAffectationUpdateView(LoginRequiredMixin, View):
                 status=400,
             )
 
-        with transaction.atomic():
-            Affectation.objects.filter(expert=expert).delete()
-            Affectation.objects.bulk_create([
-                Affectation(
-                    expert=expert, ctm=ctm, wg=wg,
-                    is_primary_ctm=True, is_primary_wg=True,
-                )
-                for wg in (wgs or [None])
-            ])
-            if expert.ctm_id != ctm.pk:
-                expert.ctm = ctm
-                expert.save(update_fields=['ctm'])
-
-        return JsonResponse({'ok': True, 'ctm': ctm.pk, 'wgs': [wg.pk for wg in wgs]})
+        if len(wgs) > 1:
+            return JsonResponse(
+                {'ok': False, 'error': "Un transfert porte sur un seul groupe de travail."},
+                status=400,
+            )
+        from apps.governance.assignment_service import request_assignment_change
+        try:
+            change = request_assignment_change(
+                expert=expert, requester=request.user, circuit='LEGACY',
+                ctm=ctm, wg=wgs[0] if wgs else None,
+                effective_from=timezone.localdate(),
+                reason=request.POST.get('reason') or "Demande de rattachement depuis le profil expert.",
+                evidence_reference=(
+                    request.POST.get('evidence_reference')
+                    or f'Déclaration experte dans le profil #{expert.pk}'
+                ),
+            )
+        except (DjangoValidationError, ValueError) as exc:
+            messages = getattr(exc, 'message_dict', None) or getattr(exc, 'messages', None)
+            return JsonResponse(
+                {'ok': False, 'error': '; '.join(messages or [str(exc)])},
+                status=400,
+            )
+        return JsonResponse(
+            {'ok': True, 'status': change.status, 'request_id': change.pk,
+             'ctm': ctm.pk, 'wgs': [wg.pk for wg in wgs]},
+            status=202,
+        )

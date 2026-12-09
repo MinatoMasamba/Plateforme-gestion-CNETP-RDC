@@ -47,7 +47,14 @@ def complete_reviews(process, team):
         'planner_status':'APPROVED', 'scientist_status':'APPROVED'})
     process.check_all_reviews()
     IndustrialConsultation.objects.update_or_create(norme=process.norme, defaults={'expert':team['INDUSTRIAL'],'status':'APPROVED'})
-    process.industrial_completed_at=timezone.now();process.save()
+    process.industrial_completed_at = timezone.now()
+    process.consolidation_completed_at = timezone.now()
+    process.validated_at = timezone.now()
+    process.validated_by = team['COORDINATOR']
+    process.save(update_fields=[
+        'industrial_completed_at', 'consolidation_completed_at',
+        'validated_at', 'validated_by', 'updated_at',
+    ])
 
 
 @pytest.mark.parametrize('route', ['reception', 'validation'])
@@ -97,6 +104,9 @@ def test_rejected_current_review_cannot_be_hidden_by_cached_complete_flag(team,n
 
 def test_returned_dossier_is_blocked_on_every_transition(client,team,norme_factory):
     p=validate_intake(intake(norme_factory(status='LEGISTIC_REVIEW')),team['COORDINATOR']);complete_reviews(p,team)
+    p.validated_at = None
+    p.validated_by = None
+    p.save(update_fields=['validated_at', 'validated_by'])
     client.force_login(team['COORDINATOR'].user)
     assert client.post(f'/ctc/dossiers/{p.pk}/validation/',{'action':'return','comment':'Pièce SC à reprendre'}).status_code==200
     assert client.post(f'/ctc/dossiers/{p.pk}/transmettre-pilotage/').status_code==409

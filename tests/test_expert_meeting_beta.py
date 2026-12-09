@@ -5,6 +5,7 @@ from django.utils import timezone
 from rest_framework.test import APIClient
 
 from apps.experts.models import Structure
+from apps.governance.models import Affectation
 from apps.meetings.models import Presence, ReunionParticipant
 from apps.meetings.tasks import send_meeting_reminders
 from apps.mobileapp.models import Notification
@@ -16,6 +17,7 @@ def test_private_week_agenda_and_participation(user_factory, ctm_factory, wg_fac
     structure = Structure.objects.create(name='Beta test', acronym='BETA', category='ADMIN')
     manager, _, wg = _manager(user_factory, ctm_factory, wg_factory, structure)
     invited = _expert(user_factory, 'beta_invited', structure)
+    Affectation.objects.create(expert=invited, ctm=wg.ctm, wg=wg)
     outside = _expert(user_factory, 'beta_outside', structure)
     meeting = _reunion(wg, manager, mode='EXTERNE', lien_reunion_virtuelle='https://meet.google.com/abc-defg-hij')
     ReunionParticipant.objects.create(reunion=meeting, expert=invited)

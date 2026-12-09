@@ -55,7 +55,11 @@ def process_status(processus):
         return status_meta('BLOQUEE', task.titre or task.description or 'Motif à préciser')
     returned_at = getattr(processus, 'returned_to_sc_at', None)
     validated_at = getattr(processus, 'validated_at', None)
-    if returned_at and (not validated_at or returned_at > validated_at):
+    resumed_at = getattr(processus, 'resumed_from_sc_at', None)
+    if returned_at and (
+        (not resumed_at or resumed_at < returned_at)
+        and (not validated_at or returned_at > validated_at)
+    ):
         return status_meta('RENVOYEE')
     if validated_at:
         return status_meta('VALIDEE')

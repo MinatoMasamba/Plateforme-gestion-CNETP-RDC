@@ -15,6 +15,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.exceptions import APIException, PermissionDenied
+from django.http import FileResponse, Http404
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter, OrderingFilter
 
@@ -28,9 +29,11 @@ from .serializers import (
     NormeFullHistorySerializer, ChangementVersionSerializer, NormeVoteSerializer,
     NormeCommentSerializer
 )
-from ..permissions import IsCTCCoordinator, IsExpert, IsExpertOrCTC, IsExpertOfCTM, user_ctm_scope
+from ..permissions import (
+    IsCTCCoordinator, IsExpert, IsExpertOrCTC, IsExpertOfCTM,
+    has_active_assignment, user_ctm_scope,
+)
 from ..pdf_utils import generate_norm_pdf
-from ..validation.views import promote_norme_to_ctc_if_vote_passes
 
 
 class NormeLocked(APIException):
@@ -55,6 +58,24 @@ class NormeViewSet(viewsets.ModelViewSet):
     WORD_XML_NS = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
     LOCK_DURATION_MINUTES = 30
 
+    @action(detail=True, methods=['get'], url_path='jo-file')
+    def jo_file(self, request, pk=None):
+        norme = self.get_object()
+        if not norme.jo_file:
+            raise Http404('Aucun fichier du Journal Officiel.')
+        try:
+            stream = norme.jo_file.open('rb')
+        except (FileNotFoundError, OSError):
+            raise Http404('Le fichier du Journal Officiel est introuvable.')
+        response = FileResponse(
+            stream,
+            as_attachment=True,
+            filename=norme.jo_file.name.rsplit('/', 1)[-1],
+        )
+        response['Cache-Control'] = 'private, no-store'
+        response['X-Content-Type-Options'] = 'nosniff'
+        return response
+
     def get_queryset(self):
         """Restreindre les normes au périmètre CTM/SC de l'expert connecté.
 
@@ -63,7 +84,7 @@ class NormeViewSet(viewsets.ModelViewSet):
         une vue transverse (``user_ctm_scope`` renvoie ``None``).
         """
         qs = super().get_queryset()
-        if self.action == 'publish_to_jo' and self.request.user.is_minister:
+        if self.action in ('publish_to_jo', 'publication_status') and self.request.user.is_minister:
             return qs
         scope = user_ctm_scope(self.request.user)
         if scope is None:
@@ -172,7 +193,9 @@ class NormeViewSet(viewsets.ModelViewSet):
 
     def get_permissions(self):
         """Permissions granulaires"""
-        if self.action in ['create', 'update', 'partial_update', 'destroy']:
+        if self.action in [
+            'create', 'update', 'partial_update', 'destroy', 'rollback_version',
+        ]:
             return [IsExpertOrCTC(), IsExpertOfCTM()]
         elif self.action in ['update_status']:
             return [IsCTCCoordinator()]
@@ -486,9 +509,9 @@ class NormeViewSet(viewsets.ModelViewSet):
         expert = Expert.objects.filter(user=request.user).first()
         if not expert:
             return Response({'detail': 'Seul un expert peut voter.'}, status=status.HTTP_403_FORBIDDEN)
-        if expert.ctm_id != norme.ctm_id:
+        if not has_active_assignment(expert, norme.ctm_id, norme.wg_id):
             return Response(
-                {'detail': "Seuls les experts du CTM concerné peuvent voter sur cette norme."},
+                {'detail': "Une affectation officielle active au périmètre de la norme est requise."},
                 status=status.HTTP_403_FORBIDDEN
             )
 
@@ -505,13 +528,12 @@ class NormeViewSet(viewsets.ModelViewSet):
             }
         )
 
-        promoted_to_ctm = promote_norme_to_ctc_if_vote_passes(norme)
-
         return Response(
             {
                 **NormeVoteSerializer(vote).data,
                 'norme_status': norme.status,
-                'promoted_to_ctm': promoted_to_ctm,
+                'promoted_to_ctm': False,
+                'institutional_decision_required': True,
             },
             status=status.HTTP_201_CREATED if created else status.HTTP_200_OK
         )
@@ -600,6 +622,7 @@ class NormeViewSet(viewsets.ModelViewSet):
     def rollback_version(self, request, pk=None):
         """Restaure une version précédente en créant une nouvelle version."""
         norme = self.get_object()
+        self._check_edit_lock(norme, request.user)
         version_number_to_restore = request.data.get('version_number')
 
         if not version_number_to_restore:
@@ -733,6 +756,24 @@ class NormeVersionViewSet(viewsets.ReadOnlyModelViewSet):
     filterset_fields = ['norme__id', 'is_draft']
     ordering_fields = ['version_number', 'created_at']
     ordering = ['-version_number']
+
+    @action(detail=True, methods=['get'], url_path='download')
+    def download(self, request, pk=None):
+        version = self.get_object()
+        if not version.document:
+            raise Http404('Aucun document attaché à cette version.')
+        try:
+            stream = version.document.open('rb')
+        except (FileNotFoundError, OSError):
+            raise Http404('Le document de version est introuvable.')
+        response = FileResponse(
+            stream,
+            as_attachment=True,
+            filename=version.document.name.rsplit('/', 1)[-1],
+        )
+        response['Cache-Control'] = 'private, no-store'
+        response['X-Content-Type-Options'] = 'nosniff'
+        return response
 
     def get_queryset(self):
         qs = super().get_queryset()

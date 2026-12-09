@@ -62,10 +62,10 @@ def _reunion(ctm, wg, manager, norme=None, type_='WG', status='COMPLETED'):
 
 
 @pytest.mark.django_db
-def test_vote_reunion_promeut_la_norme_unique_du_gt(contexte):
+def test_vote_reunion_est_conserve_sans_decision_institutionnelle(contexte):
     _structure, ctm, wg, manager, voter = contexte
     norme = _norme(ctm, wg, 'REF-VOTE-1')
-    reunion = _reunion(ctm, wg, manager)
+    reunion = _reunion(ctm, wg, manager, norme=norme)
     ReunionVote.objects.create(reunion=reunion, expert=voter, choix='POUR')
 
     applied = apply_reunion_votes_to_norme(reunion)
@@ -74,7 +74,7 @@ def test_vote_reunion_promeut_la_norme_unique_du_gt(contexte):
     reunion.refresh_from_db()
     assert applied == norme
     assert reunion.norme_id == norme.id
-    assert norme.status == 'CTM_REVIEW'
+    assert norme.status == 'DRAFT'
     assert NormeVote.objects.get(norme=norme, voter=voter).vote == 'FOR'
 
 
@@ -90,7 +90,7 @@ def test_norme_explicite_prime_sur_la_resolution_automatique(contexte):
 
     autre.refresh_from_db()
     cible.refresh_from_db()
-    assert cible.status == 'CTM_REVIEW'
+    assert cible.status == 'DRAFT'
     assert autre.status == 'DRAFT'
 
 
@@ -118,7 +118,7 @@ def test_ambiguite_ne_modifie_aucune_norme(contexte):
 def test_cloture_api_applique_les_votes_a_la_norme(contexte):
     _structure, ctm, wg, manager, voter = contexte
     norme = _norme(ctm, wg, 'REF-VOTE-5')
-    reunion = _reunion(ctm, wg, manager, status='IN_PROGRESS')
+    reunion = _reunion(ctm, wg, manager, norme=norme, status='IN_PROGRESS')
     ReunionVote.objects.create(reunion=reunion, expert=voter, choix='POUR')
     client = APIClient()
     client.force_authenticate(manager.user)
@@ -130,14 +130,15 @@ def test_cloture_api_applique_les_votes_a_la_norme(contexte):
     reunion.refresh_from_db()
     assert reunion.status == 'COMPLETED'
     assert reunion.norme_id == norme.id
-    assert norme.status == 'CTM_REVIEW'
+    assert norme.status == 'DRAFT'
+    assert NormeVote.objects.get(norme=norme, voter=voter).vote == 'FOR'
 
 
 @pytest.mark.django_db
 def test_majorite_contre_ne_promeut_pas(contexte):
     _structure, ctm, wg, manager, voter = contexte
     norme = _norme(ctm, wg, 'REF-VOTE-4')
-    reunion = _reunion(ctm, wg, manager)
+    reunion = _reunion(ctm, wg, manager, norme=norme)
     ReunionVote.objects.create(reunion=reunion, expert=voter, choix='CONTRE')
 
     apply_reunion_votes_to_norme(reunion)

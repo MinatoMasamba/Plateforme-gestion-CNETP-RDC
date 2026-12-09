@@ -237,6 +237,10 @@ class AffectationSousCommission(PhoenixValidatedModel, BaseModel):
     version = models.ForeignKey(OrganisationVersion, on_delete=models.PROTECT, related_name='expert_assignments')
     expert = models.ForeignKey(Expert, on_delete=models.PROTECT, related_name='subcommission_assignments')
     sc = models.ForeignKey(Organe, on_delete=models.PROTECT, null=True, blank=True, related_name='expert_assignments')
+    gt = models.ForeignKey(
+        GroupeCible, on_delete=models.PROTECT, null=True, blank=True,
+        related_name='expert_assignments',
+    )
     source_affectation = models.ForeignKey(
         'governance.Affectation', on_delete=models.PROTECT, null=True, blank=True,
         related_name='phoenix_assignments',
@@ -268,6 +272,7 @@ class AffectationSousCommission(PhoenixValidatedModel, BaseModel):
             ('NO_SOURCE', 'Aucune affectation source'),
             ('REPORT_PROPOSAL', 'Proposition du rapport adopté'),
             ('NEURONNE_ASSIGNMENT', 'Ajout administratif Neuronne'),
+            ('ASSIGNMENT_CHANGE', "Changement d'affectation approuvé"),
         ],
     )
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.REVIEW)
@@ -300,10 +305,14 @@ class AffectationSousCommission(PhoenixValidatedModel, BaseModel):
     def clean(self):
         if self.sc_id and (self.sc.version_id != self.version_id or self.sc.type != Organe.Type.SC):
             raise ValidationError('La cible doit être une sous-commission de cette organisation.')
+        if self.gt_id and (not self.sc_id or self.gt.sc_id != self.sc_id):
+            raise ValidationError('Le GT doit appartenir à la sous-commission cible.')
         if self.status == self.Status.MIGRATED:
             if not self.sc_id or not self.effective_from or not self.migration_reference.strip():
                 raise ValidationError('Une affectation exige une SC, une date et une référence.')
-            if not self.source_ctm_id and self.source_kind not in ('REPORT_PROPOSAL', 'NEURONNE_ASSIGNMENT'):
+            if not self.source_ctm_id and self.source_kind not in (
+                'REPORT_PROPOSAL', 'NEURONNE_ASSIGNMENT', 'ASSIGNMENT_CHANGE',
+            ):
                 raise ValidationError('Une affectation migrée exige une provenance CTM vérifiable.')
         if self.source_wg_id and self.source_ctm_id != self.source_wg.ctm_id:
             raise ValidationError('Le WG source doit appartenir au CTM source.')

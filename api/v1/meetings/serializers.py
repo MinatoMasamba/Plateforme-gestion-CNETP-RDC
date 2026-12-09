@@ -217,6 +217,22 @@ class ReunionCreateUpdateSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError({'wg': 'Le groupe doit appartenir au comité choisi.'})
         if attrs.get('mode', getattr(self.instance, 'mode', None)) == 'EXTERNE' and not attrs.get('lien_reunion_virtuelle', getattr(self.instance, 'lien_reunion_virtuelle', None)):
             raise serializers.ValidationError({'lien_reunion_virtuelle': 'Indiquez le lien de visioconférence externe.'})
+        norme = attrs.get('norme', getattr(self.instance, 'norme', None))
+        if norme:
+            expected_ctm_id = norme.ctm_id
+            expected_wg_id = norme.wg_id
+            actual_ctm_id = ctm.pk if ctm else (group.ctm_id if group else None)
+            actual_wg_id = group.pk if group else None
+            if (
+                expected_ctm_id != actual_ctm_id
+                or expected_wg_id and expected_wg_id != actual_wg_id
+            ):
+                raise serializers.ValidationError({
+                    'norme': (
+                        "La norme doit appartenir à la même sous-commission "
+                        "et au même groupe que la réunion."
+                    ),
+                })
         return attrs
 
 

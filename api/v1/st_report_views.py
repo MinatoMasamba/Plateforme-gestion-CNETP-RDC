@@ -77,6 +77,30 @@ class STReportViewSet(viewsets.ViewSet):
     @action(detail=False, methods=['get', 'post'])
     def templates(self, request):
         actor_mandate(request.user)
+        builtins = (
+            ('activity', 'Rapport d’activité', [
+                'Objet du rapport', 'Activités réalisées', 'Résultats et livrables',
+                'Difficultés rencontrées', 'Recommandations et prochaines étapes',
+            ]),
+            ('meeting', 'Compte rendu de séance', [
+                'Objet de la séance', 'Participants', 'Points examinés',
+                'Décisions et actions à suivre',
+            ]),
+            ('followup', 'Note de suivi', [
+                'Objet du suivi', 'État d’avancement', 'Écarts et retards',
+                'Actions proposées',
+            ]),
+        )
+        for code, name, sections in builtins:
+            STReportTemplate.objects.get_or_create(
+                system_code=code,
+                defaults={
+                    'name': name,
+                    'sections': [
+                        {'title': title, 'content': ''} for title in sections
+                    ],
+                },
+            )
         if request.method == 'POST':
             class Input(serializers.Serializer):
                 name = serializers.CharField(max_length=200)

@@ -2,13 +2,14 @@ import pytest
 from rest_framework.test import APIClient
 
 from apps.governance.models import Affectation
+from apps.governance.assignment_models import ExpertAssignmentChange
 
 
 URL = '/api/v1/experts/my-affiliation/'
 pytestmark = pytest.mark.django_db
 
 
-def test_selection_replaces_affiliation_and_updates_norm_scope(
+def test_selection_creates_request_without_changing_affiliation_or_scope(
     expert_factory, ctm_factory, wg_factory, user_factory,
 ):
     from api.v1.permissions import user_ctm_scope
@@ -26,14 +27,17 @@ def test_selection_replaces_affiliation_and_updates_norm_scope(
     assert options.status_code == 200
     assert target.pk in [item['id'] for item in options.data['ctms']]
     response = client.patch(URL, {'ctm': target.pk, 'wgs': [wg.pk]}, format='json')
-    assert response.status_code == 200
+    assert response.status_code == 202
     expert.refresh_from_db()
     other.refresh_from_db()
-    assert expert.ctm_id == target.pk
+    assert expert.ctm_id == old.pk
     assert other.ctm_id == old.pk
-    assert list(expert.governance_affectations.values_list('ctm_id', 'wg_id')) == [(target.pk, wg.pk)]
-    assert user_ctm_scope(expert.user) == {target.pk}
-    assert client.get(URL).data['wgs'] == [wg.pk]
+    assert list(expert.governance_affectations.values_list('ctm_id', 'wg_id')) == [(old.pk, None)]
+    assert ExpertAssignmentChange.objects.filter(
+        expert=expert, circuit='LEGACY', status='PENDING',
+    ).exists()
+    assert user_ctm_scope(expert.user) == {old.pk}
+    assert client.get(URL).data['wgs'] == []
 
 
 @pytest.mark.parametrize('selection', ['foreign', 'missing', 'multiple'])
@@ -65,8 +69,8 @@ def test_bureau_member_can_select_multiple_workgroups(expert_factory, ctm_factor
     client = APIClient()
     client.force_authenticate(expert.user)
     response = client.patch(URL, {'ctm': ctm.pk, 'wgs': [first.pk, second.pk]}, format='json')
-    assert response.status_code == 200
-    assert set(response.data['wgs']) == {first.pk, second.pk}
+    assert response.status_code == 400
+    assert not expert.governance_affectations.exists()
 
 
 def test_anonymous_cannot_change_affiliation():

@@ -2,6 +2,7 @@ import json
 import re
 import unicodedata
 
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
 
@@ -16,6 +17,14 @@ from .rich_text import (
     parse_blocks,
     to_plain,
 )
+
+
+class ImmutableCodingEventQuerySet(models.QuerySet):
+    def delete(self):
+        raise ValidationError('L’historique de codification est immuable.')
+
+    def update(self, **kwargs):
+        raise ValidationError('L’historique de codification est immuable.')
 
 
 class ExpertResource(models.Model):
@@ -261,6 +270,109 @@ class NormeVersion(BaseModel):
     @property
     def content_plain(self):
         return to_plain(self.content, self.content_format)
+
+
+class NormativeCodingRule(models.Model):
+    """Règle de codification explicitement validée par une autorité."""
+
+    class Status(models.TextChoices):
+        DRAFT = 'DRAFT', 'Brouillon'
+        VALIDATED = 'VALIDATED', 'Validée'
+        SUSPENDED = 'SUSPENDED', 'Suspendue'
+
+    name = models.CharField(max_length=120, unique=True)
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.DRAFT)
+    enabled = models.BooleanField(default=False)
+    provisional_pattern = models.CharField(max_length=120)
+    official_pattern = models.CharField(max_length=120)
+    validation_reference = models.CharField(max_length=250)
+    authority_reference = models.CharField(max_length=250)
+    authority_post_codes = models.JSONField(default=list, blank=True)
+    last_sequence = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['name']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['enabled'],
+                condition=models.Q(enabled=True),
+                name='one_enabled_normative_coding_rule',
+            ),
+        ]
+
+    def __str__(self):
+        return self.name
+
+    def clean(self):
+        from .codification import validate_rule
+        validate_rule(self)
+
+
+class NormeCoding(models.Model):
+    """État courant d'une codification ; l'historique est conservé séparément."""
+
+    class State(models.TextChoices):
+        BLOCKED = 'BLOCKED', 'Bloquée — décision institutionnelle requise'
+        PROVISIONAL = 'PROVISIONAL', 'Provisoire'
+        OFFICIAL = 'OFFICIAL', 'Officielle'
+
+    norme = models.OneToOneField(Norme, on_delete=models.PROTECT, related_name='coding')
+    rule = models.ForeignKey(NormativeCodingRule, on_delete=models.PROTECT, null=True, blank=True, related_name='codings')
+    original_norme = models.ForeignKey(
+        Norme,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name='derived_codings',
+    )
+    state = models.CharField(max_length=12, choices=State.choices, default=State.BLOCKED)
+    sequence = models.PositiveIntegerField(null=True, blank=True)
+    provisional_code = models.CharField(max_length=120, blank=True)
+    official_code = models.CharField(max_length=120, blank=True)
+    code_key = models.CharField(max_length=120, blank=True, null=True, unique=True)
+    block_reason = models.CharField(max_length=500, blank=True)
+    authority_reference = models.CharField(max_length=250, blank=True)
+    confirmed_by = models.ForeignKey(User, on_delete=models.PROTECT, null=True, blank=True, related_name='+')
+    confirmed_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        if self.original_norme_id == self.norme_id:
+            raise ValidationError('Le dossier original doit être différent du dossier courant.')
+
+
+class NormeCodingEvent(models.Model):
+    """Entrée append-only des réservations, blocages et confirmations."""
+
+    coding = models.ForeignKey(NormeCoding, on_delete=models.PROTECT, related_name='events')
+    action = models.CharField(max_length=30)
+    state = models.CharField(max_length=12, choices=NormeCoding.State.choices)
+    code = models.CharField(max_length=120, blank=True)
+    rule = models.ForeignKey(NormativeCodingRule, on_delete=models.PROTECT, null=True, blank=True, related_name='events')
+    actor = models.ForeignKey(User, on_delete=models.PROTECT, null=True, blank=True, related_name='+')
+    authority_reference = models.CharField(max_length=250, blank=True)
+    source_reference = models.CharField(max_length=500, blank=True)
+    metadata = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    objects = ImmutableCodingEventQuerySet.as_manager()
+
+    class Meta:
+        ordering = ['created_at', 'pk']
+
+    def save(self, *args, **kwargs):
+        if self.pk:
+            raise ValidationError('L’historique de codification est immuable.')
+        return super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValidationError('L’historique de codification est immuable.')
 
 
 class NormeComment(BaseModel):

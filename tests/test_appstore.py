@@ -243,7 +243,6 @@ def test_admin_download_counters_include_history_and_distinct_accounts(user_fact
             response = client.get(reverse('web:appstore_download', args=[file.pk]))
             assert response.status_code == 200
             b''.join(response.streaming_content)
-            response.close()
 
         # Refused requests and catalogue visits never increase the counters.
         client.logout()

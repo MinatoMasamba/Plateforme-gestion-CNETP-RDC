@@ -9,20 +9,25 @@ ST_ORGANE_TYPES = (Organe.Type.ST, Organe.Type.ST_POLE)
 
 
 def current_organisation_version():
-    """Retourne la version active, sinon la plus récente proposée ou validée.
+    """Retourne l'édition institutionnelle courante.
 
-    Aucun code de version n'est figé : le référentiel est toujours lu en base.
+    Une version simplement proposée ou créée ne remplace jamais
+    silencieusement une autre édition déjà sélectionnée pour la préparation.
     """
-    return (
+    active = (
         OrganisationVersion.objects.filter(
             status=OrganisationVersion.Status.ACTIVE,
         ).order_by('-created_at', '-id').first()
-        or OrganisationVersion.objects.filter(
+    )
+    if active:
+        return active
+    return (
+        OrganisationVersion.objects.filter(
             status__in=[
                 OrganisationVersion.Status.PROPOSED,
                 OrganisationVersion.Status.VALIDATED,
             ],
-        ).order_by('-created_at', '-id').first()
+        ).order_by('created_at', 'id').first()
     )
 
 

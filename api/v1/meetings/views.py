@@ -33,6 +33,7 @@ from apps.meetings.services.votes import apply_reunion_votes_to_norme
 from ..permissions import (
     IsExpert, IsCTCCoordinator, IsMeetingOrganizerOrCTC,
     IsReunionManager, IsInvitedToReunion, IsReunionParticipantOrManager,
+    has_active_assignment, is_ctc_coordinator,
 )
 from ..throttles import MeetingJoinThrottle
 from .serializers import (
@@ -90,18 +91,26 @@ class ReunionViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         qs = super().get_queryset()
-        if not (self.request.user.is_staff or self.request.user.is_superuser or
-                getattr(self.request.user, 'is_ctc_staff', False)):
+        expert = Expert.objects.filter(user=self.request.user).first()
+        if getattr(self, 'action', None) == 'invitation_candidates':
+            return qs
+        if not (
+            self.request.user.is_staff
+            or self.request.user.is_superuser
+            or is_ctc_coordinator(self.request.user)
+        ):
+            assigned_meetings = Q()
+            if expert and expert.status == 'ACTIVE':
+                assigned_meetings = Q(participants__expert=expert)
             from apps.meetings.services.planning import planning_scope
-            scope = planning_scope(Expert.objects.filter(user=self.request.user).select_related('user').first())
+            scope = planning_scope(expert)
             qs = qs.filter(
                 Q(type__in=scope['global_types']) |
-                Q(participants__expert__user=self.request.user) |
+                assigned_meetings |
                 Q(organisateur__user=self.request.user) |
                 Q(ctm__in=scope['ctms']) |
                 Q(wg__in=scope['groups'])
             ).distinct()
-        expert = Expert.objects.filter(user=self.request.user).first()
         if expert:
             from apps.governance.phoenix_runtime import active_st_mandate
             mandate = active_st_mandate(expert)
@@ -281,6 +290,8 @@ class ReunionViewSet(viewsets.ModelViewSet):
             raise PermissionDenied("Action réservée aux invités.")
         if reunion.status not in ('PLANNED', 'IN_PROGRESS'):
             return Response({'detail': 'La réunion est close.'}, status=400)
+        if reunion.organisateur_id == participant.expert_id:
+            raise PermissionDenied("Le gestionnaire ne peut pas établir sa propre présence.")
         presence, _ = Presence.objects.update_or_create(
             reunion=reunion, expert=participant.expert,
             defaults={'status': 'EXCUSED', 'marked_by': participant.expert},
@@ -360,6 +371,13 @@ class ReunionViewSet(viewsets.ModelViewSet):
                 {'detail': 'L\'utilisateur n\'est pas un expert.'},
                 status=status.HTTP_403_FORBIDDEN
             )
+        if reunion.organisateur_id == expert.pk:
+            raise PermissionDenied("Le gestionnaire ne peut pas établir sa propre présence.")
+        ctm_id = reunion.ctm_id or (reunion.wg.ctm_id if reunion.wg_id else None)
+        if not has_active_assignment(expert, ctm_id, reunion.wg_id):
+            raise PermissionDenied(
+                "Une affectation officielle active au périmètre de la réunion est requise.",
+            )
 
         # Vérifier que la réunion est en cours ou planifiée
         if reunion.status not in ['PLANNED', 'IN_PROGRESS']:
@@ -400,6 +418,13 @@ class ReunionViewSet(viewsets.ModelViewSet):
         expert = Expert.objects.filter(user=request.user).first()
         if not expert:
             return Response({'detail': "L'utilisateur n'est pas un expert."}, status=status.HTTP_403_FORBIDDEN)
+        if reunion.organisateur_id == expert.pk:
+            raise PermissionDenied("Le gestionnaire ne peut pas voter pour lui-même.")
+        ctm_id = reunion.ctm_id or (reunion.wg.ctm_id if reunion.wg_id else None)
+        if not has_active_assignment(expert, ctm_id, reunion.wg_id):
+            raise PermissionDenied(
+                "Une affectation officielle active au périmètre de la réunion est requise.",
+            )
 
         if not reunion.presences.filter(expert=expert, status='PRESENT').exists():
             return Response({'detail': "Une présence émargée est requise pour voter."}, status=status.HTTP_400_BAD_REQUEST)
@@ -844,6 +869,9 @@ class PresenceViewSet(MeetingScopedRecords, viewsets.ModelViewSet):
         if not IsReunionManager().has_object_permission(self.request, self, reunion):
             raise PermissionDenied("Action réservée aux gestionnaires de la réunion.")
         expert = Expert.objects.filter(user=self.request.user).first()
+        target = serializer.validated_data.get('expert')
+        if getattr(target, 'pk', None) == getattr(expert, 'pk', None):
+            raise PermissionDenied("Le gestionnaire ne peut pas établir sa propre présence.")
         serializer.save(marked_by=expert)
 
     def perform_update(self, serializer):
@@ -851,6 +879,8 @@ class PresenceViewSet(MeetingScopedRecords, viewsets.ModelViewSet):
         if 'reunion' in serializer.validated_data and serializer.validated_data['reunion'] != serializer.instance.reunion:
             raise PermissionDenied("Une présence ne peut pas changer de réunion.")
         expert = Expert.objects.filter(user=self.request.user).first()
+        if serializer.instance.expert_id == getattr(expert, 'pk', None):
+            raise PermissionDenied("Le gestionnaire ne peut pas modifier sa propre présence.")
         serializer.save(marked_by=expert)
 
 

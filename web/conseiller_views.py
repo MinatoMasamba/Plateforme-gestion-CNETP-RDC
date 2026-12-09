@@ -15,7 +15,7 @@ from apps.experts.models import Expert
 from apps.governance.activity_supervision import calculate_scope_metrics
 from apps.governance.models import (
     ActivityPulse, CTCProcessus, ConsultationConseiller, DemandeAnalyse, GroupeCible, OffPlatformWork,
-    Organe, OrganisationVersion, PilotageMembreship, Tache,
+    Organe, OrganisationVersion, PermissionRequest, PilotageMembreship, Tache,
 )
 from apps.norms.models import Norme, NormeComment, NormeVersion
 from apps.validation.models import EconomicReview, EcologicalReview, ISOReview, LegisticReview
@@ -141,6 +141,10 @@ def conseiller_dashboard(request):
     versions = list(NormeVersion.all_objects.filter(norme_id__in=norm_ids, created_at__date__range=(start, end)).select_related('norme').order_by('-created_at'))
     comments = list(NormeComment.objects.filter(norme_id__in=norm_ids, created_at__date__range=(start, end)).order_by('-created_at'))
     analyses = list(DemandeAnalyse.objects.filter(Q(emetteur=expert) | Q(destinataire=expert), created_at__date__lte=end).select_related('emetteur__user', 'destinataire__user').order_by('-created_at'))
+    permission_requests = list(
+        PermissionRequest.objects.filter(requester=expert)
+        .select_related('reviewed_by__user').order_by('-created_at')[:20]
+    )
 
     completed = Counter(_bucket(task.completed_at, weeks) for task in tasks if task.status == 'COMPLETED' and task.completed_at and start <= task.completed_at.date() <= end)
     task_states = Counter(task.get_status_display() for task in tasks)
@@ -239,7 +243,22 @@ def conseiller_dashboard(request):
         ], 'records': [_record(a.objet, a.get_statut_display(), reverse('web:conseiller_analysis_detail', args=[a.pk]), a.created_at) for a in analyses[:20]], 'link': analysis_url, 'link_label': 'Ouvrir les demandes'},
         {'key': 'profil', 'title': 'Profil', 'lead': 'Mandat et activité personnelle du conseiller.', 'charts': [
             _week_chart('profil-demandes', 'Activité de conseil par semaine', weeks, [('Émises', sent_weeks), ('Reçues', received_weeks), ('Traitées', treated_weeks)], 'Demandes créées et réponses enregistrées pour ce conseiller.', len(analyses)),
-        ], 'records': [_record(a.objet, a.get_statut_display(), reverse('web:conseiller_analysis_detail', args=[a.pk]), a.created_at) for a in analyses[:15]], 'link': reverse('web:expert_profile'), 'link_label': 'Ouvrir mon profil complet'},
+        ], 'records': (
+            [_record(a.objet, a.get_statut_display(), reverse('web:conseiller_analysis_detail', args=[a.pk]), a.created_at) for a in analyses[:15]]
+            + [
+                _record(
+                    permission.restricted_resource,
+                    (
+                        f"{permission.get_status_display()} — {permission.reason}"
+                        f" — {permission.review_comment or ''}"
+                        f" — {permission.reviewed_by.full_name if permission.reviewed_by else ''}"
+                    ),
+                    reverse('web:expert_profile'),
+                    permission.reviewed_at or permission.created_at,
+                )
+                for permission in permission_requests
+            ]
+        ), 'link': reverse('web:expert_profile'), 'link_label': 'Ouvrir mon profil complet'},
     ]
     # Les indicateurs de performance existants restent calculés séparément.
     metrics = calculate_scope_metrics(start=start, end=end, target_group=group, norme=norm, expert=person) if (group or norm or person) else None

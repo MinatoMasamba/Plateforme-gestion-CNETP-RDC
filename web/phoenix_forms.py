@@ -4,7 +4,10 @@ import json
 from django.db.models import Q
 from apps.experts.models import Expert
 from apps.norms.models import Norme
-from apps.governance.models import Organe, PosteOrganisation, GroupeCible, MandatOrganisation, HabilitationAction, CircuitOrganisation
+from apps.governance.models import (
+    Organe, PosteOrganisation, GroupeCible, MandatOrganisation,
+    HabilitationAction, CircuitOrganisation, DossierPhoenix,
+)
 from apps.governance.phoenix_operations import CONFIG_MODELS, CONFIG_FIELDS
 from apps.governance.phoenix_rules import ACTIONS, proposed_circuit
 
@@ -134,6 +137,11 @@ class DossierCreateForm(forms.Form):
     title = forms.CharField(max_length=500, label='Titre')
     description = forms.CharField(required=False, widget=forms.Textarea(attrs={'rows': 3}), label='Description')
     content = forms.CharField(widget=forms.Textarea(attrs={'rows': 12}), label='Première version')
+    original_dossier = forms.ModelChoiceField(
+        queryset=DossierPhoenix.objects.none(),
+        required=False,
+        label='Dossier original auquel ce dossier se rattache',
+    )
 
     def __init__(self, *args, user, version, **kwargs):
         from apps.governance.phoenix_services import has_organisation_action
@@ -145,6 +153,9 @@ class DossierCreateForm(forms.Form):
         self.fields['mandate'].queryset = mandates
         self.fields['gt'].queryset = GroupeCible.objects.filter(pk__in=identifiers)
         self.fields['circuit'].queryset = version.circuits.filter(status='VALIDATED', decision_reference=version.circuit_reference)
+        self.fields['original_dossier'].queryset = DossierPhoenix.objects.filter(
+            circuit__version=version,
+        ).select_related('norme').order_by('norme__reference_number')
         self.fields['mandate'].empty_label = 'Sélectionner un mandat'
         self.fields['gt'].empty_label = 'Sélectionner un groupe de travail'
         self.fields['circuit'].empty_label = 'Sélectionner un circuit approuvé'

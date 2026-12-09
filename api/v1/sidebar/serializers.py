@@ -155,6 +155,18 @@ class TaskSerializer(serializers.ModelSerializer):
         return status_map.get(obj.status, 'Planned')
 
 
+class TaskWorkspaceUpdateSerializer(serializers.Serializer):
+    """Entrées autorisées depuis l'espace de travail d'un expert."""
+
+    status = serializers.ChoiceField(choices=Tache._meta.get_field('status').choices, required=False)
+    progress = serializers.IntegerField(min_value=0, max_value=100, required=False)
+
+    def validate(self, attrs):
+        if not attrs:
+            raise serializers.ValidationError('Aucun changement fourni.')
+        return attrs
+
+
 # =========================================================================
 # DOCUMENTS & NORMES
 # =========================================================================

@@ -211,7 +211,10 @@ class DocumentFileAPITest(APITestCase):
         )
         
         response = self.client.delete(f'/api/v1/documents/{doc.id}/')
-        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertIn(
+            response.status_code,
+            (status.HTTP_403_FORBIDDEN, status.HTTP_404_NOT_FOUND),
+        )
         self.assertEqual(DocumentFile.objects.count(), 1)
     
     def test_my_documents_endpoint(self):

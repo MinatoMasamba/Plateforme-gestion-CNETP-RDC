@@ -2,7 +2,7 @@ from datetime import date
 from decimal import Decimal
 
 from django.db.models import Sum, DecimalField
-from django.http import HttpResponse
+from django.http import FileResponse, Http404, HttpResponse
 from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import viewsets, status
@@ -144,6 +144,24 @@ class PaiementViewSet(viewsets.ModelViewSet):
     search_fields = ['numero_transaction', 'numero_recu']
     ordering_fields = ['payment_date', 'created_at']
     ordering = ['-payment_date']
+
+    @action(detail=True, methods=['get'], url_path='proof')
+    def proof(self, request, pk=None):
+        payment = self.get_object()
+        if not payment.proof_file:
+            raise Http404('Aucune preuve de paiement.')
+        try:
+            stream = payment.proof_file.open('rb')
+        except (FileNotFoundError, OSError):
+            raise Http404('La preuve de paiement est introuvable.')
+        response = FileResponse(
+            stream,
+            as_attachment=True,
+            filename=payment.proof_file.name.rsplit('/', 1)[-1],
+        )
+        response['Cache-Control'] = 'private, no-store'
+        response['X-Content-Type-Options'] = 'nosniff'
+        return response
 
     def get_queryset(self):
         qs = super().get_queryset()

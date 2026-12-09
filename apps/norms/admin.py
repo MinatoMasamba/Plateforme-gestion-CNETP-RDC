@@ -2,7 +2,10 @@ from django.contrib import admin
 from django.apps import apps
 from django.db import models as django_models
 
-from .models import Norme, NormeVersion, ChangementVersion, NormeContentBlock, NormeDocumentImport
+from .models import (
+    NormativeCodingRule, Norme, NormeVersion, ChangementVersion,
+    NormeContentBlock, NormeDocumentImport, NormeCoding, NormeCodingEvent,
+)
 
 
 class NormsModelAdmin(admin.ModelAdmin):
@@ -146,18 +149,48 @@ class NormeDocumentImportAdmin(NormsModelAdmin):
     list_filter = ("document_type",)
 
 
+class NormeCodingAdmin(NormsModelAdmin):
+    list_display = ("norme", "state", "provisional_code", "official_code", "original_norme")
+    readonly_fields = (
+        "norme", "rule", "original_norme", "state", "sequence",
+        "provisional_code", "official_code", "code_key", "block_reason",
+        "authority_reference", "confirmed_by", "confirmed_at", "created_at",
+        "updated_at",
+    )
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+class NormeCodingEventAdmin(NormeCodingAdmin):
+    list_display = ("coding", "action", "state", "code", "actor", "created_at")
+    readonly_fields = [field.name for field in NormeCodingEvent._meta.fields]
+
+
 admin.site.register(Norme, NormeAdmin)
 admin.site.register(NormeVersion, NormeVersionAdmin)
 admin.site.register(ChangementVersion, ChangementVersionAdmin)
 admin.site.register(NormeContentBlock, NormeContentBlockAdmin)
 admin.site.register(NormeDocumentImport, NormeDocumentImportAdmin)
+admin.site.register(NormativeCodingRule, NormsModelAdmin)
+admin.site.register(NormeCoding, NormeCodingAdmin)
+admin.site.register(NormeCodingEvent, NormeCodingEventAdmin)
 
 from django.apps import apps as django_apps
 
 app_config = django_apps.get_app_config("norms")
 for model in app_config.get_models():
     try:
-        if model in {Norme, NormeVersion, ChangementVersion, NormeContentBlock, NormeDocumentImport}:
+        if model in {
+            Norme, NormeVersion, ChangementVersion, NormeContentBlock,
+            NormeDocumentImport, NormativeCodingRule, NormeCoding, NormeCodingEvent,
+        }:
             continue
         admin.site.register(model, NormsModelAdmin)
     except admin.sites.AlreadyRegistered:

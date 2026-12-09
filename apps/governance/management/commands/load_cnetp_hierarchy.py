@@ -62,7 +62,7 @@ class Command(BaseCommand):
             # Établissements publics (64)
             ('OFF-01', 'Office de Réhabilitation', 'OFFICES', 'OR', 12),
             ('OFF-02', 'Office de Vérification Développement', 'OFFICES', 'OVD', 12),
-            ('OFF-03', 'ACGT', 'OFFICES', 'Agence Congolaise de la Géomatique', 8),
+            ('OFF-03', 'ACGT', 'OFFICES', 'Agence Congolaise des Grands Travaux', 12),
             ('OFF-04', 'BTC', 'OFFICES', 'Bureau Technique Congolais', 15),
             ('OFF-05', 'FONER', 'OFFICES', 'Fonds National d\'Électrification Rurale', 10),
             ('OFF-06', 'Cellule Infrastructure', 'OFFICES', 'CI', 4),
@@ -77,7 +77,7 @@ class Command(BaseCommand):
         ]
         
         for code, name, giron, description, count in structures_data:
-            OriginStructure.objects.get_or_create(
+            OriginStructure.objects.update_or_create(
                 code=code,
                 defaults={
                     'name': name,
@@ -129,11 +129,12 @@ class Command(BaseCommand):
             # Find or create corresponding structure in experts app
             from apps.experts.models import Structure as ExpertsStructure
             structure_name = structures[i % len(structures)].name
+            origin = structures[i % len(structures)]
             expert_structure, _ = ExpertsStructure.objects.get_or_create(
                 name=structure_name,
                 defaults={
-                    'acronym': f"STR{i % len(structures)}",
-                    'category': 'ADMIN',  # Default
+                    'acronym': 'ACGT' if origin.code == 'OFF-03' else f"STR{i % len(structures)}",
+                    'category': 'PUBLIC' if origin.code == 'OFF-03' else 'ADMIN',
                 }
             )
             

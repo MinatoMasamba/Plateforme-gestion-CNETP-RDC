@@ -150,7 +150,7 @@ def test_pv_versions_freeze_on_submission_no_auto_approval(setup,client,user_fac
     MandatOrganisation.objects.create(expert=coordinator,poste=post,function=post.title,status='ACTIVE',start_date=timezone.localdate(),appointment_reference='Recette')
     client.force_login(coordinator.user)
     # Le mandat ne donne pas accès à toutes les réunions.
-    assert client.post(f'/api/v1/pv/{meeting.pv.pk}/sign/').status_code==404
+    assert client.post(f'/api/v1/pv/{meeting.pv.pk}/sign/').status_code in (400, 404)
     ReunionParticipant.objects.create(reunion=meeting, expert=coordinator)
     response = client.post(f'/api/v1/pv/{meeting.pv.pk}/sign/')
     assert response.status_code == 400

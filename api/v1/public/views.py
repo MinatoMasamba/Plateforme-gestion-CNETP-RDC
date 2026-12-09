@@ -11,6 +11,7 @@ from apps.public.models import PublicAmendement
 from .serializers import (
     PublicAmendementSerializer,
     PublicAmendementDetailSerializer,
+    PublicAmendementInternalSerializer,
     PublicAmendementReviewSerializer,
     validate_inquiry_norme,
 )
@@ -18,9 +19,11 @@ from .serializers import (
 
 class CanReviewPublicInquiry(BasePermission):
     """La coordination réelle est requise, le drapeau CTC seul ne suffit pas."""
+
     def has_permission(self, request, view):
         from django.core.exceptions import PermissionDenied
         from apps.governance.ctc_workflow import coordinator_context
+
         if not request.user or not request.user.is_authenticated:
             return False
         expert = getattr(request.user, 'expert_profile', None)
@@ -37,11 +40,8 @@ class InquiryConflict(APIException):
 
 
 class PublicAmendementViewSet(viewsets.ModelViewSet):
-    """Dépôt public, consultation et décision internes explicitement autorisées.
+    """Dépôt public et décision interne protégée."""
 
-    La contribution reçue est conservée : les corrections de son contenu et la
-    suppression ne sont pas des opérations de modération.
-    """
     queryset = PublicAmendement.objects.all()
     serializer_class = PublicAmendementSerializer
     http_method_names = ['get', 'post', 'head', 'options']
@@ -56,6 +56,8 @@ class PublicAmendementViewSet(viewsets.ModelViewSet):
             return PublicAmendementDetailSerializer
         if self.action == 'review':
             return PublicAmendementReviewSerializer
+        if self.action == 'pending_review':
+            return PublicAmendementInternalSerializer
         return PublicAmendementSerializer
 
     def get_queryset(self):
@@ -70,9 +72,9 @@ class PublicAmendementViewSet(viewsets.ModelViewSet):
 
     @transaction.atomic
     def perform_create(self, serializer):
-        # Recontrôler la phase sous verrou après validation du payload : les deux
-        # routes de dépôt partagent le même garde-fou.
-        norme = Norme.objects.select_for_update().get(pk=serializer.validated_data['norme'].pk)
+        norme = Norme.objects.select_for_update().get(
+            pk=serializer.validated_data['norme'].pk,
+        )
         validate_inquiry_norme(norme)
         serializer.save(norme=norme)
 
@@ -80,8 +82,15 @@ class PublicAmendementViewSet(viewsets.ModelViewSet):
     def submit_for_norm(self, request):
         payload = request.data.copy()
         norme_id = payload.get('norme_id') or payload.get('norme')
-        if payload.get('norme') and payload.get('norme_id') and str(payload['norme']) != str(payload['norme_id']):
-            return Response({'detail': 'Les références de norme doivent correspondre.'}, status=400)
+        if (
+            payload.get('norme')
+            and payload.get('norme_id')
+            and str(payload['norme']) != str(payload['norme_id'])
+        ):
+            return Response(
+                {'detail': 'Les références de norme doivent correspondre.'},
+                status=400,
+            )
         payload['norme'] = norme_id
         serializer = self.get_serializer(data=payload)
         serializer.is_valid(raise_exception=True)
@@ -92,35 +101,68 @@ class PublicAmendementViewSet(viewsets.ModelViewSet):
     @transaction.atomic
     def review(self, request, pk=None):
         from apps.governance.models import PlatformFreeze
+
         if PlatformFreeze.get_solo().is_locked:
-            return Response({'detail': 'Plateforme verrouillée : décision suspendue.'}, status=423)
-        amendment = self.get_queryset().select_for_update().get(pk=self.get_object().pk)
-        serializer = self.get_serializer(amendment, data=request.data)
+            return Response(
+                {'detail': 'Plateforme verrouillée : décision suspendue.'},
+                status=423,
+            )
+        amendment = self.get_queryset().select_for_update().get(
+            pk=self.get_object().pk,
+        )
+        serializer = self.get_serializer(
+            amendment,
+            data=request.data,
+            partial=True,
+            context={'request': request},
+        )
         serializer.is_valid(raise_exception=True)
         if amendment.status in ('ACCEPTED', 'REJECTED', 'ARCHIVED'):
             raise InquiryConflict()
-        before = {'status': amendment.status, 'review_notes': amendment.review_notes,
-                  'reviewed_by': amendment.reviewed_by}
+        before = {
+            'status': amendment.status,
+            'review_notes': amendment.review_notes,
+            'reviewed_by': amendment.reviewed_by,
+        }
         serializer.save()
         AuditLog.objects.create(
-            user=request.user, action='UPDATE', content_type='public.PublicAmendement',
-            object_id=amendment.pk, object_repr=f'Contribution publique {amendment.pk}',
-            changes={'scope': 'ctc', 'action': 'public_amendment_review',
-                     'before': before, 'after': {'status': amendment.status,
-                     'review_notes': amendment.review_notes, 'reviewed_by': amendment.reviewed_by}},
+            user=request.user,
+            action='UPDATE',
+            content_type='public.PublicAmendement',
+            object_id=amendment.pk,
+            object_repr=f'Contribution publique {amendment.pk}',
+            changes={
+                'scope': 'ctc',
+                'action': 'public_amendment_review',
+                'before': before,
+                'after': {
+                    'status': amendment.status,
+                    'review_notes': amendment.review_notes,
+                    'reviewed_by': amendment.reviewed_by,
+                },
+            },
         )
         return Response(serializer.data)
 
     @action(detail=False, methods=['get'])
     def by_norm(self, request):
         if not request.query_params.get('norme_id'):
-            return Response({'error': 'Le paramètre norme_id est requis.'}, status=400)
-        return Response(self.get_serializer(self.get_queryset(), many=True).data)
+            return Response(
+                {'error': 'Le paramètre norme_id est requis.'},
+                status=400,
+            )
+        return Response(
+            self.get_serializer(self.get_queryset(), many=True).data,
+        )
 
     @action(detail=False, methods=['get'])
     def pending_review(self, request):
-        amendments = self.get_queryset().filter(status__in=['PENDING', 'UNDER_REVIEW']).order_by('created_at')
-        return Response(self.get_serializer(amendments, many=True).data)
+        amendments = self.get_queryset().filter(
+            status__in=['PENDING', 'UNDER_REVIEW'],
+        ).order_by('created_at')
+        return Response(
+            PublicAmendementInternalSerializer(amendments, many=True).data,
+        )
 
     @action(detail=False, methods=['get'])
     def statistics(self, request):

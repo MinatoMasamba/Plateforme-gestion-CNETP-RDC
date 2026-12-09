@@ -1,5 +1,4 @@
 from django.contrib.auth import get_user_model
-from django.core.management import call_command
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TransactionTestCase
 
@@ -15,7 +14,6 @@ class NormeCurrentVersionSyncAPITest(TransactionTestCase):
     """Tests de non-régression pour la synchronisation du fichier courant."""
 
     def setUp(self):
-        self._ensure_content_block_table()
         self.user = User.objects.create_user(
             username='expert-user',
             email='expert@example.com',
@@ -42,9 +40,6 @@ class NormeCurrentVersionSyncAPITest(TransactionTestCase):
             wg=self.wg,
             status='DRAFT',
         )
-
-    def _ensure_content_block_table(self):
-        call_command('migrate', 'norms', '0009', verbosity=0, interactive=False)
 
     def test_create_version_syncs_current_version_with_latest_version(self):
         document = SimpleUploadedFile(

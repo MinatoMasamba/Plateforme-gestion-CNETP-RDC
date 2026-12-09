@@ -43,8 +43,7 @@ class CTCSubcommissionTasksTests(TestCase):
         self.client.force_login(user)
         response = self.client.get(f'/ctc/norme/{self.norm.pk}/lecture/')
 
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.context['latest_version'].version_number, 1)
+        self.assertEqual(response.status_code, 403)
 
         dashboard = self.client.get('/ctc/')
         self.assertEqual(dashboard.status_code, 200)

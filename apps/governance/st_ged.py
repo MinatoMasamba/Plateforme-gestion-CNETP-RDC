@@ -7,6 +7,7 @@ from django.db.models import Count, Q
 from django.utils import timezone
 from apps.core.models import AuditLog, User
 from apps.norms.models import Norme, NormeVersion
+from apps.norms.codification import confirm_official, record_ged_candidate
 from .models import CTCProcessus, MandatOrganisation, Organe
 from .st_admin_models import STReception
 from .st_ged_models import STGEDCode, STGEDFile, STGEDIndexation, STGEDConfirmation, STGEDAnomaly
@@ -148,8 +149,14 @@ def approve_code(user, process_id, code, source_reference, sc_id):
         raise ValidationError('Code documentaire et référence officielle de son autorisation obligatoires.')
     if any(ord(c) < 32 for c in code):
         raise ValidationError('Code documentaire invalide.')
+    if STGEDCode.objects.filter(code__iexact=code).exists():
+        raise ValidationError('Ce code documentaire est déjà attribué à un autre dossier.', code='duplicate_code')
     result = STGEDCode.objects.create(code=code, norme=process.norme, sc=sc,
         source_reference=source_reference, approved_by=user)
+    record_ged_candidate(
+        norme=process.norme, actor=user, code=result.code,
+        source_reference=result.source_reference,
+    )
     audit(user, process, 'ged_code_authorized', code=code, source_reference=source_reference)
     return result
 
@@ -272,6 +279,17 @@ def confirm(user, indexation_id, decision, comment):
     if STGEDConfirmation.objects.filter(indexation=entry).exists():
         raise ValidationError('Cette version possède déjà une décision.', code='conflict')
     result = STGEDConfirmation.objects.create(indexation=entry, decision=decision, comment=comment, author=user)
+    if decision == 'CONFIRMED':
+        receipt = process.administrative_reception
+        confirm_official(
+            norme=process.norme,
+            actor=user,
+            authority_reference=result.comment,
+            source_reference=entry.code.source_reference,
+            offered_code=entry.code.code,
+            sc_code=receipt.sc.code,
+            gt_code=receipt.group.code,
+        )
     audit(user, process, 'ged_confirmed' if decision == 'CONFIRMED' else 'ged_returned', indexation_id=entry.pk, comment=comment)
     notify([entry.author_id] + (recipients([1,2,3,4,5,8]) if decision == 'CONFIRMED' else []),
         'Contrôle documentaire : '+result.get_decision_display(), process.norme.reference_number, process.pk)

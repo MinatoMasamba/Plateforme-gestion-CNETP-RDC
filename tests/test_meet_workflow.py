@@ -7,6 +7,7 @@ from rest_framework.test import APIClient
 from apps.core.models import AuditLog
 from apps.experts.models import Structure
 from apps.meetings.models import Presence, ProcessusVerbaux, ReunionParticipant
+from apps.governance.models import Affectation
 from tests.test_reunions_salle import _expert, _manager, _reunion
 
 
@@ -15,6 +16,7 @@ def test_meet_preparation_participation_and_pv_validation(user_factory, ctm_fact
     structure = Structure.objects.create(name='Meet recette', acronym='MET', category='ADMIN')
     manager, ctm, wg = _manager(user_factory, ctm_factory, wg_factory, structure)
     invited = _expert(user_factory, 'meet_member', structure)
+    Affectation.objects.create(expert=invited, ctm=ctm, wg=wg)
     validator = _expert(user_factory, 'meet_validator', structure)
     validator.user.is_ctc_staff = True
     validator.user.save()

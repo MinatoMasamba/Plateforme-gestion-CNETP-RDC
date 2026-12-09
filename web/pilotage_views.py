@@ -1699,8 +1699,39 @@ class PilotageCTMDetailView(View):
             )
             return redirect('web:pilotage_dashboard')
 
-        # Les anciennes URL aboutissent à la structure institutionnelle active.
-        return redirect('/pilotage/organisation/#sc')
+        ctm = get_object_or_404(CTM, number=number)
+        wgs_with_stats = [
+            {'wg': wg, 'member_count': wg.affectations.count()}
+            for wg in ctm.working_groups.select_related(
+                'president__user', 'rapporteur__user', 'secretary__user',
+            ).order_by('number')
+        ]
+        affectations = (
+            ctm.affectations
+            .select_related('expert__user', 'expert__structure', 'wg')
+            .order_by('wg__number', 'expert__user__last_name')
+        )
+        normes_en_cours = (
+            ctm.normes.exclude(status='PUBLISHED')
+            .select_related('wg')
+            .prefetch_related('comments__author__user')
+            .order_by('wg__number', '-created_at')
+        )
+        normes_publiees = (
+            ctm.normes.filter(status='PUBLISHED')
+            .select_related('wg')
+            .order_by('-publication_date')
+        )
+        context = {
+            'ctm': ctm,
+            'wgs_with_stats': wgs_with_stats,
+            'affectations': affectations,
+            'normes_en_cours': normes_en_cours,
+            'normes_publiees': normes_publiees,
+            **build_ctc_supervision(request, ctm),
+            **priv,
+        }
+        return render(request, self.template_name, context)
 
 
 @method_decorator(login_required(login_url='/se-connecter/'), name='dispatch')

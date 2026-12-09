@@ -41,6 +41,7 @@
     <button type="button" class="sidebar-nav-btn" data-sidebar-view="versions" title="Historique des versions"><i data-lucide="list-tree" class="h-4 w-4 shrink-0"></i><span>Historique des versions</span></button>
     <h2 class="cnetp-sidebar__heading mt-3">Sorties</h2>
     <button type="button" class="sidebar-nav-btn" data-sidebar-view="rapports" title="Rapports et exports"><i data-lucide="file-chart-column" class="h-4 w-4 shrink-0"></i><span>Rapports et exports</span></button>
+    <a href="{% url 'simulation:home' %}" class="sidebar-nav-btn" title="Simulation pédagogique"><i data-lucide="gamepad-2" class="h-4 w-4 shrink-0"></i><span>Simulation &amp; entraînement</span></a>
   </nav>
   <div class="px-3 pb-2 space-y-1">
     <button type="button" class="sidebar-nav-btn text-xs" data-sidebar-view="aide" title="Aide et mode d’emploi"><i data-lucide="circle-help" class="h-4 w-4 shrink-0"></i><span>Aide et mode d’emploi</span></button>
@@ -51,9 +52,13 @@
     <h2 class="cnetp-sidebar__heading">Travail</h2><div id="sidebar-nav-principal" class="space-y-1"></div>
     <h2 id="sidebar-heading-supervision" class="cnetp-sidebar__heading mt-3">Supervision</h2><div id="sidebar-nav-supervision" class="space-y-1"></div>
     <h2 id="sidebar-heading-outils" class="cnetp-sidebar__heading mt-3">Outils</h2><div id="sidebar-nav-outils" class="space-y-1"></div>
+    <a href="{% url 'simulation:home' %}" class="sidebar-nav-btn" title="Simulation pédagogique"><i data-lucide="gamepad-2" class="h-4 w-4 shrink-0"></i><span>Simulation &amp; entraînement</span></a>
     <h2 id="sidebar-heading-systeme" class="cnetp-sidebar__heading mt-3">Système</h2><div id="sidebar-nav-systeme" class="space-y-1"></div>
   </nav>
   {% endif %}
+  <div class="mx-4 mb-3 rounded-lg border border-[color:var(--ui-border)] px-3 py-2 text-[11px] text-slate-500">
+    Mon rôle et mes droits
+  </div>
   <a href="{% url 'web:expert_profile' %}" class="flex items-center gap-3 border-t border-[color:var(--ui-border)] p-4 text-sm font-semibold text-slate-600 hover:bg-white/60 dark:text-slate-300 dark:hover:bg-white/5 transition-colors" title="{{ expert.user.get_full_name|default:expert.user.username }}">
     <span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold uppercase shrink-0">
       {{ expert.user.first_name|first|upper }}{{ expert.user.last_name|first|upper }}

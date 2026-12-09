@@ -7,6 +7,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter, OrderingFilter
 from django.db import transaction
 from django.core.exceptions import ValidationError as DjangoValidationError
+from django.http import FileResponse, Http404
 from rest_framework.exceptions import ValidationError
 from django.utils import timezone
 
@@ -16,7 +17,9 @@ from .serializers import (
     ExpertDetailSerializer, ExpertBasicSerializer, ExpertCreateUpdateSerializer,
     ExpertInscriptionSerializer, ExpertListSerializer, StructureSerializer
 )
-from ..permissions import IsCTCCoordinator, IsOwnerOrCTC
+from ..permissions import (
+    IsCTCCoordinator, IsOwnerOrCTC, is_ctc_coordinator,
+)
 from ..filters import ExpertFilter, StructureFilter
 
 
@@ -51,6 +54,31 @@ class ExpertViewSet(viewsets.ModelViewSet):
     search_fields = ['user__username', 'user__email', 'user__first_name', 'user__last_name']
     ordering_fields = ['inscription_date', 'status', 'user__last_name']
     ordering = ['-inscription_date']
+
+    @action(detail=True, methods=['get'], url_path='cv')
+    def cv(self, request, pk=None):
+        expert = self.get_object()
+        if not (
+            request.user.is_superuser
+            or request.user.is_staff
+            or is_ctc_coordinator(request.user)
+            or expert.user_id == request.user.pk
+        ):
+            raise PermissionDenied('Accès au CV non autorisé.')
+        if not expert.cv:
+            raise Http404('Aucun CV enregistré.')
+        try:
+            stream = expert.cv.open('rb')
+        except (FileNotFoundError, OSError):
+            raise Http404('Le fichier CV est introuvable.')
+        response = FileResponse(
+            stream,
+            as_attachment=True,
+            filename=expert.cv.name.rsplit('/', 1)[-1],
+        )
+        response['Cache-Control'] = 'private, no-store'
+        response['X-Content-Type-Options'] = 'nosniff'
+        return response
 
     @action(detail=True, methods=['get', 'post'], url_path='profile-update')
     def profile_update(self, request, pk=None):
@@ -331,7 +359,8 @@ class ExpertViewSet(viewsets.ModelViewSet):
     def my_affiliation(self, request):
         """Choix autonome de la sous-commission et des WG du profil connecté."""
         from rest_framework import serializers
-        from apps.governance.models import Affectation, CTM, WG
+        from apps.governance.models import CTM, WG
+        from apps.governance.assignment_service import request_assignment_change
         from web.profile_update_views import ctm_bureau_ids
 
         expert = Expert.objects.filter(user=request.user).first()
@@ -355,15 +384,37 @@ class ExpertViewSet(viewsets.ModelViewSet):
                 raise ValidationError({'wgs': 'Sélectionnez au moins un groupe de travail.'})
             if len(wgs) > 1 and ctm.pk not in bureau_ids:
                 raise ValidationError({'wgs': 'Un seul groupe de travail est autorisé pour ce profil.'})
-            with transaction.atomic():
-                Affectation.objects.filter(expert=expert).delete()
-                Affectation.objects.bulk_create([
-                    Affectation(expert=expert, ctm=ctm, wg=wg,
-                                is_primary_ctm=True, is_primary_wg=True)
-                    for wg in (wgs or [None])
-                ])
-                expert.ctm = ctm
-                expert.save(update_fields=['ctm'])
+            if len(wgs) > 1:
+                raise ValidationError({
+                    'wgs': "Un transfert porte sur un seul WG ; créez une demande par périmètre.",
+                })
+            try:
+                change = request_assignment_change(
+                    expert=expert,
+                    requester=request.user,
+                    circuit='LEGACY',
+                    ctm=ctm,
+                    wg=wgs[0] if wgs else None,
+                    effective_from=request.data.get('effective_from') or timezone.localdate(),
+                    reason=request.data.get(
+                        'reason',
+                        "Demande d'affectation saisie par l'expert.",
+                    ),
+                    evidence_reference=request.data.get(
+                        'evidence_reference',
+                        f'Déclaration experte dans le profil #{expert.pk}',
+                    ),
+                )
+            except DjangoValidationError as exc:
+                raise ValidationError(getattr(exc, 'message_dict', None) or exc.messages) from exc
+            return Response({
+                'detail': "Demande d'affectation enregistrée pour instruction.",
+                'request_id': change.pk,
+                'status': change.status,
+                'ctm': ctm.pk,
+                'wgs': [wg.pk for wg in wgs],
+                'created': True,
+            }, status=status.HTTP_202_ACCEPTED)
         return Response({
             'ctm': expert.ctm_id,
             'wgs': list(expert.governance_affectations.filter(

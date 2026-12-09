@@ -94,7 +94,14 @@ def test_engagement_counts_only_validated_work_and_prorates_absence(expert_facto
     OffPlatformWork.objects.create(expert=expert, work_date=monday, minutes=100, reason='Réunion', status='APPROVED')
     OffPlatformWork.objects.create(expert=expert, work_date=monday, minutes=999, reason='En attente', status='PENDING')
     now = timezone.now()
-    ActivitySession.objects.create(user=expert.user, device_id='d', started_at=now, last_seen_at=now, active_seconds=6000)
+    session_end = timezone.make_aware(datetime.combine(friday, datetime.max.time()))
+    session = ActivitySession.objects.create(
+        user=expert.user, device_id='d', started_at=session_end - timedelta(seconds=6000),
+        last_seen_at=session_end, active_seconds=6000,
+    )
+    ActivitySession.objects.filter(pk=session.pk).update(
+        started_at=session_end - timedelta(seconds=6000),
+    )
     metrics = calculate_scope_metrics(start=monday, end=friday, expert=expert)
     assert metrics['engagement']['objective_minutes'] == 400
     assert metrics['engagement']['declared_minutes'] == 100

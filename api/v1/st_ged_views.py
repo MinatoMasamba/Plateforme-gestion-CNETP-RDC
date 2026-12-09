@@ -21,6 +21,7 @@ from apps.governance.phoenix_models import GroupeCible
 from apps.governance.st_ged_models import STGEDAnomaly, STGEDCode, STGEDFile, STGEDIndexation
 from apps.norms.diff_utils import build_inline_diff_segments
 from apps.norms.models import NormeVersion
+from apps.norms.codification import payload as coding_payload
 from .norms.serializers import NormeVersionSerializer
 from .st_admin_views import AdminBase
 
@@ -147,6 +148,7 @@ def process_data(process,user,readable_ids=None):
         'eligible':not reasons,
         'indexed':bool(latest),
         'report_status':('available' if report else ('awaited' if process.received_at else '')),
+        'codification':coding_payload(process.norme),
         'anomalies':[{'id':a.pk,'comment':a.comment,'author':a.author.get_full_name() or a.author.username,
             'kind':a.kind,'kind_label':a.get_kind_display(),'status':a.status,'status_label':a.status_label,
             'recipient':(a.recipient.get_full_name() or a.recipient.username) if a.recipient_id else '',

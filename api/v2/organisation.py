@@ -19,6 +19,7 @@ from apps.governance.phoenix_runtime import current_organisation_version
 from apps.governance.phoenix_workflow import (accessible_dossiers, mandates_for, permitted_transitions, selected_mandate,
     create_dossier, save_version, attach_piece, decide, save_inquiry, set_document_lock, plan_meeting, record_presence, PhoenixConflict)
 from apps.norms.models import NormeVersion
+from apps.norms.codification import payload as coding_payload
 from web.phoenix_forms import configuration_form, DossierCreateForm, ActivationForm
 from web.organisation_views import preparation_context
 
@@ -39,7 +40,8 @@ def dossier_payload(dossier):
     return {'id': dossier.pk, 'norme_id': dossier.norme_id, 'reference': dossier.norme.reference_number,
             'title': dossier.norme.title, 'sc': dossier.gt.sc.code, 'gt': dossier.gt.code,
             'circuit': dossier.circuit.code, 'state': dossier.state, 'revision': dossier.revision,
-            'version_id': dossier.document_version_id, 'url': reverse('web:phoenix_dossier', args=[dossier.pk])}
+            'version_id': dossier.document_version_id, 'url': reverse('web:phoenix_dossier', args=[dossier.pk]),
+            'codification': coding_payload(dossier.norme)}
 
 
 class PhoenixAPIView(APIView):

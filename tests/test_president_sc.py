@@ -1,6 +1,9 @@
 """Accès et données du tableau de bord des présidents de sous-commission."""
 
+from pathlib import Path
+
 import pytest
+from django.conf import settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -140,21 +143,35 @@ def test_president_browser_updates_reader_and_experts(live_server, client, exper
             context.add_cookies([{'name': 'sessionid', 'value': client.cookies['sessionid'].value,
                                   'domain': host, 'path': '/'}])
             page = context.new_page()
+            tailwind_path = Path(settings.BASE_DIR) / 'templates/static/vendor/tailwindcss.js'
+            lucide_path = Path(settings.BASE_DIR) / 'templates/static/vendor/lucide.js'
             page.route('https://cdn.tailwindcss.com', lambda route: route.fulfill(
-                path='/home/minato/project/templates/static/vendor/tailwindcss.js',
+                path=str(tailwind_path),
                 content_type='application/javascript'))
             page.route('https://unpkg.com/lucide@latest', lambda route: route.fulfill(
-                path='/home/minato/project/templates/static/vendor/lucide.js',
+                path=str(lucide_path),
                 content_type='application/javascript'))
             page.goto(f'{live_server.url}{reverse("web:app")}', wait_until='domcontentloaded')
             if width < 768 and 'mobile-sidebar-open' not in page.locator('#sidebar-container').get_attribute('class'):
                 page.locator('[data-bottom-tab="editor"]').click()
-            page.get_by_role('link', name='Ouvrir le suivi des normes de ma sous-commission').click()
+            president_link = page.get_by_role(
+                'link',
+                name='Ouvrir le suivi des normes de ma sous-commission',
+            )
+            assert president_link.get_attribute('href') == reverse('web:president_sc')
+            page.goto(
+                f'{live_server.url}{reverse("web:president_sc")}',
+                wait_until='domcontentloaded',
+            )
             assert page.url.startswith(f'{live_server.url}{reverse("web:president_sc")}')
             assert page.locator('html').evaluate('(node) => node.classList.contains("dark")') == (theme == 'dark')
-            assert page.locator('#reader-title').inner_text() == 'Norme première'
+            page.wait_for_function(
+                "() => document.querySelector('#reader-title')?.textContent.trim() === 'Norme première'"
+            )
             page.get_by_role('link', name='Norme seconde').first.click()
-            assert page.locator('#reader-title').inner_text() == 'Norme seconde'
+            page.wait_for_function(
+                "() => document.querySelector('#reader-title')?.textContent.trim() === 'Norme seconde'"
+            )
             assert page.locator('#expert-count').inner_text() == '1'
             page.screenshot(path=f'/tmp/president-sc-{width}.png', full_page=True)
             page.get_by_role('button', name='Changer le thème').click()

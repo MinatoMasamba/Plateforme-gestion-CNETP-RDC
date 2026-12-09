@@ -123,6 +123,7 @@ def play(request, pk):
             'actions': session.actions.select_related('user').order_by('created_at'),
             'participants': session.participants.select_related('user'),
             'is_facilitator': session.is_facilitator(request.user),
+            'last_feedback': session.last_feedback,
         },
     )
 
@@ -143,11 +144,23 @@ def start(request, pk):
 def submit_step(request, pk):
     session = _get_session_or_403(request, pk)
     try:
-        services.submit_step(session, request.user, request.POST.get('content', ''))
+        services.submit_step(
+            session,
+            request.user,
+            request.POST.get('content', ''),
+            request.POST.get('answer'),
+        )
     except SimulationError as exc:
         messages.error(request, str(exc))
     else:
-        messages.success(request, 'Étape enregistrée.')
+        action = session.actions.filter(action__in=['ANSWER', 'SUBMIT']).last()
+        if action and action.action == 'ANSWER':
+            messages.success(
+                request,
+                'Bonne réponse.' if action.payload.get('correct') else 'Réponse enregistrée. Consultez le retour pédagogique.',
+            )
+        else:
+            messages.success(request, 'Étape enregistrée.')
     return redirect('simulation:play', pk=session.pk)
 
 

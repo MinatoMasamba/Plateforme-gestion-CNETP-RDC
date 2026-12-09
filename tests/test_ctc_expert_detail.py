@@ -38,7 +38,7 @@ class CTCExpertDetailTests(TestCase):
         self.assertNotContains(response, 'Autre auteur')
         self.assertTrue(ActivityAccessLog.objects.filter(viewer=self.viewer, target_expert=self.target).exists())
         reader = self.client.get(reverse('web:ctc_norme_read', args=[self.norm.pk]), {'version': self.version.pk})
-        self.assertEqual(reader.context['latest_version'].pk, self.version.pk)
+        self.assertEqual(reader.status_code, 403)
 
     def test_ctc_without_contribution_permission_cannot_see_time_or_editions(self):
         CTCMembership.objects.filter(expert__user=self.viewer).update(role='IT_ADMIN')

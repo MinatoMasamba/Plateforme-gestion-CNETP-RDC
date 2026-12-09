@@ -476,6 +476,9 @@
             <button class="expert-nav-button" data-expert-nav="validation" title="Processus ISO" onclick="loadModule('validation')"><i data-lucide="badge-check"></i><span class="expert-nav-label">Processus ISO</span></button>
             <button class="expert-nav-button" data-expert-nav="legistique" title="Bureau Légistique" onclick="loadModule('legistique')"><i data-lucide="briefcase-business"></i><span class="expert-nav-label">Bureau Légistique</span></button>
             <div class="expert-nav-heading">Système</div>
+            <a class="expert-nav-button" href="{% url 'simulation:home' %}" title="Simulation pédagogique">
+                <i data-lucide="gamepad-2"></i><span class="expert-nav-label">Simulation &amp; entraînement</span>
+            </a>
             <button class="expert-nav-button" data-expert-nav="notifications" title="Notifications" onclick="loadModule('notifications')"><i data-lucide="bell"></i><span class="expert-nav-label">Notifications</span></button>
             <button class="expert-nav-button" data-expert-nav="profil" title="Mon profil" onclick="loadModule('profil')"><i data-lucide="user"></i><span class="expert-nav-label">Mon profil</span></button>
         </nav>
@@ -2629,8 +2632,7 @@
         // Load and render norms for this WG
         loadAndRenderWGNorms(wg.id);
 
-        // Render Tasks checklist - Placeholder for now, needs API
-        document.getElementById('wg-tasks-list').innerHTML = `<p class="text-xs text-slate-500 italic py-4 text-center">Aucun livrable planifié pour la sélection.</p>`;
+        loadExpertWorkspaceTasks();
 
         // Render WG members
         const wgMembers = wg.expert_list || [];
@@ -2653,6 +2655,62 @@
         `;
         }).join('');
 
+    }
+
+    function workspaceText(value) {
+        return String(value ?? '').replace(/[&<>"']/g, char => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+        })[char]);
+    }
+
+    async function loadExpertWorkspaceTasks() {
+        const container = document.getElementById('wg-tasks-list');
+        container.innerHTML = `<p class="text-xs text-slate-500 italic py-4 text-center">Chargement de vos affectations officielles…</p>`;
+        try {
+            const payload = await apiFetch('/api/v1/tasks/workspace/');
+            const tasks = payload.tasks || [];
+            if (!tasks.length) {
+                container.innerHTML = `<p class="text-xs text-slate-500 italic py-4 text-center">Aucune tâche ne vous est officiellement affectée.</p>`;
+                return;
+            }
+            container.innerHTML = tasks.map(item => {
+                const task = item.assigned_task;
+                const norm = item.norme;
+                const version = item.exact_version;
+                const recipient = item.recipient;
+                const next = item.next_stage?.next;
+                const nextLabel = Array.isArray(next)
+                    ? next.map(stage => workspaceText(stage.label)).join(' ou ')
+                    : workspaceText(next?.label || 'Aucune étape suivante');
+                const history = (item.history || []).slice(0, 4).map(event =>
+                    `<li><span class="font-semibold">${workspaceText(event.title)}</span> — ${workspaceText(event.detail || '')}</li>`
+                ).join('');
+                return `
+                    <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-black/30">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">${workspaceText(norm?.reference_number || 'Tâche affectée')}</p>
+                                <h5 class="mt-1 text-sm font-extrabold text-slate-800 dark:text-white">${workspaceText(task.title)}</h5>
+                                <p class="mt-1 text-[11px] text-slate-500">${workspaceText(item.required_output.description || 'Livrable à confirmer par la coordination.')}</p>
+                            </div>
+                            <span class="shrink-0 rounded-full bg-slate-100 px-2 py-1 text-[9px] font-bold text-slate-600 dark:bg-white/10 dark:text-slate-300">${workspaceText(task.status_label)}</span>
+                        </div>
+                        <div class="mt-3 grid grid-cols-2 gap-2 text-[10px]">
+                            <div class="rounded-lg bg-slate-50 p-2 dark:bg-white/5"><span class="block text-slate-400">Version exacte</span><strong class="text-slate-700 dark:text-slate-200">${version ? `v${workspaceText(version.number)} — ${workspaceText(version.title)}` : 'Non créée'}</strong></div>
+                            <div class="rounded-lg bg-slate-50 p-2 dark:bg-white/5"><span class="block text-slate-400">Livrable requis</span><strong class="text-slate-700 dark:text-slate-200">${workspaceText(item.required_output.reference || task.title)}</strong></div>
+                            <div class="rounded-lg bg-slate-50 p-2 dark:bg-white/5"><span class="block text-slate-400">Destinataire</span><strong class="text-slate-700 dark:text-slate-200">${workspaceText(recipient?.code || recipient?.name || 'À confirmer')}</strong></div>
+                            <div class="rounded-lg bg-slate-50 p-2 dark:bg-white/5"><span class="block text-slate-400">Prochaine étape</span><strong class="text-slate-700 dark:text-slate-200">${nextLabel}</strong></div>
+                        </div>
+                        <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10"><div class="h-full rounded-full bg-blue-500" style="width:${Math.max(0, Math.min(100, Number(task.progress) || 0))}%"></div></div>
+                        ${history ? `<details class="mt-3 text-[10px] text-slate-500"><summary class="cursor-pointer font-bold">Historique (${(item.history || []).length})</summary><ul class="mt-2 space-y-1">${history}</ul></details>` : ''}
+                        ${item.notifications?.length ? `<p class="mt-2 text-[10px] font-semibold text-amber-600">${item.notifications.length} notification(s) liée(s)</p>` : ''}
+                    </article>
+                `;
+            }).join('');
+            if (window.lucide) lucide.createIcons();
+        } catch (error) {
+            container.innerHTML = `<p class="text-xs text-red-600 py-4 text-center">Impossible de charger votre espace expert.</p>`;
+        }
     }
 
     // =========================================================================

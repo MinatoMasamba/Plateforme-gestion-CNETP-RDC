@@ -24,16 +24,21 @@ class PublicAmendementSerializer(serializers.ModelSerializer):
     class Meta:
         model = PublicAmendement
         fields = [
-            'id', 'norme', 'proposed_by_name', 'proposed_by_email',
-            'proposed_by_organization', 'proposed_by_province', 'title', 'description',
+            'id', 'norme', 'title', 'description',
             'justification', 'status', 'status_display',
-            'review_notes', 'reviewed_by', 'reviewed_at',
+            'proposed_by_name', 'proposed_by_email', 'proposed_by_organization',
+            'proposed_by_province',
             'created_at', 'updated_at'
         ]
         read_only_fields = [
-            'id', 'status', 'review_notes', 'reviewed_by',
-            'reviewed_at', 'created_at', 'updated_at'
+            'id', 'status', 'created_at', 'updated_at'
         ]
+        extra_kwargs = {
+            'proposed_by_name': {'write_only': True},
+            'proposed_by_email': {'write_only': True},
+            'proposed_by_organization': {'write_only': True},
+            'proposed_by_province': {'write_only': True},
+        }
 
     def validate_norme(self, value):
         return validate_inquiry_norme(value)
@@ -54,16 +59,30 @@ class PublicAmendementDetailSerializer(serializers.ModelSerializer):
         model = PublicAmendement
         fields = [
             'id', 'norme', 'norme_title', 'norme_reference',
-            'proposed_by_name', 'proposed_by_email', 'proposed_by_organization',
-            'proposed_by_province',
             'title', 'description', 'justification',
-            'status', 'status_display', 'review_notes', 'reviewed_by', 'reviewed_at',
+            'status', 'status_display',
             'created_at', 'updated_at'
         ]
         read_only_fields = [
-            'id', 'status', 'review_notes', 'reviewed_by',
-            'reviewed_at', 'created_at', 'updated_at', 'norme_title', 'norme_reference'
+            'id', 'status', 'created_at', 'updated_at',
+            'norme_title', 'norme_reference',
         ]
+
+
+class PublicAmendementInternalSerializer(serializers.ModelSerializer):
+    """Vue réservée au secrétariat chargé de l'instruction."""
+
+    status_display = serializers.CharField(source='get_status_display_fr', read_only=True)
+
+    class Meta:
+        model = PublicAmendement
+        fields = [
+            'id', 'norme', 'proposed_by_name', 'proposed_by_email',
+            'proposed_by_organization', 'title', 'description', 'justification',
+            'status', 'status_display', 'review_notes', 'reviewed_by',
+            'reviewed_at', 'created_at', 'updated_at',
+        ]
+        read_only_fields = fields
 
 
 class PublicAmendementReviewSerializer(serializers.ModelSerializer):

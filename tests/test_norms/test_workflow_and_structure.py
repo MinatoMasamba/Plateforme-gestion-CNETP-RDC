@@ -1,5 +1,4 @@
 from django.contrib.auth import get_user_model
-from django.core.management import call_command
 from django.test import TransactionTestCase
 
 from apps.experts.models import Expert, Structure
@@ -38,7 +37,6 @@ class NormeStructureParsingTest(TransactionTestCase):
 
 class NormeContentBlockPersistenceTest(TransactionTestCase):
     def setUp(self):
-        self._ensure_content_block_table()
         self.ctm = CTM.objects.create(number=79, name='CTM 79', description='Test')
         self.wg = WG.objects.create(ctm=self.ctm, number=79, name='WG 79')
         self.norme = Norme.objects.create(
@@ -48,9 +46,6 @@ class NormeContentBlockPersistenceTest(TransactionTestCase):
             ctm=self.ctm,
             wg=self.wg,
         )
-
-    def _ensure_content_block_table(self):
-        call_command('migrate', 'norms', '0009', verbosity=0, interactive=False)
 
     def test_blocks_are_persisted_from_version_content(self):
         from api.v1.norms.serializers import NormeVersionCreateSerializer
@@ -123,6 +118,6 @@ class NormeVoteProgressionTest(TransactionTestCase):
         summary = compute_vote_summary(self.norme)
         self.assertTrue(summary['passes_threshold'])
         promoted = promote_norme_to_ctc_if_vote_passes(self.norme)
-        self.assertTrue(promoted)
+        self.assertFalse(promoted)
         self.norme.refresh_from_db()
-        self.assertEqual(self.norme.status, 'CTM_REVIEW')
+        self.assertEqual(self.norme.status, 'DRAFT')

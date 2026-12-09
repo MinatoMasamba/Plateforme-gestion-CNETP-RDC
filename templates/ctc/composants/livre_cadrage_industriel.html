@@ -9,6 +9,12 @@
             <form class="ctc-industrial-form p-3.5 rounded-xl border border-slate-100 dark:border-white/5" data-review-id="{{ review.pk }}">
                 <p class="text-[9px] font-bold uppercase tracking-wider text-purple-400 font-mono">{{ review.norme.reference_number }}</p>
                 <h4 class="text-xs font-extrabold text-slate-700 dark:text-slate-300 mt-1">{{ review.norme.title }}</h4>
+                <label class="block mt-3 text-[10px] font-semibold text-slate-500">Entreprises consultées <span aria-hidden="true">*</span>
+                    <input name="companies" required maxlength="2000" placeholder="Entreprise A, Entreprise B" class="w-full mt-1 text-xs rounded-xl border px-3 py-2 border-slate-200 dark:border-white/10 bg-transparent text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-1 focus:ring-purple-400">
+                </label>
+                <label class="block mt-2 text-[10px] font-semibold text-slate-500">Référence de la preuve <span aria-hidden="true">*</span>
+                    <input name="evidence" required maxlength="2000" placeholder="PV, courrier ou référence documentaire vérifiable" class="w-full mt-1 text-xs rounded-xl border px-3 py-2 border-slate-200 dark:border-white/10 bg-transparent text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-1 focus:ring-purple-400">
+                </label>
                 <textarea name="feedback" rows="3" placeholder="Avis économique ou industriel…" class="w-full mt-3 text-xs rounded-xl border px-3 py-2 resize-none border-slate-200 dark:border-white/10 bg-transparent text-slate-700 dark:text-slate-300 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-purple-400"></textarea>
                 <div class="flex gap-2 mt-2">
                     <button type="submit" value="APPROVED" class="flex-1 py-2 rounded-xl text-[10px] font-extrabold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20">Accepter</button>
@@ -24,7 +30,7 @@
     <div class="space-y-4">
         <div class="rounded-2xl border border-purple-400/20 bg-purple-400/5 p-5">
             <h4 class="text-xs font-extrabold uppercase tracking-widest text-purple-400 mb-3">Rôle FEC</h4>
-            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">L'avis FEC clôt la consultation industrielle. Une acceptation permet ensuite au Coordonnateur de transmettre le dossier au Comité de Pilotage.</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">L'avis FEC clôt la consultation industrielle. Les entreprises, la preuve et le retour consolidé sont conservés ; la transmission exige aussi consolidation et validation.</p>
         </div>
         <div class="rounded-xl border border-red-400/15 bg-red-400/5 p-4">
             <div class="flex items-center gap-2 mb-2"><i data-lucide="shield-off" class="w-3.5 h-3.5 text-red-400"></i><h4 class="text-[10px] font-extrabold uppercase tracking-widest text-red-400">Hors périmètre</h4></div>
@@ -40,11 +46,13 @@ document.querySelectorAll('.ctc-industrial-form').forEach(function(form) {
             event.preventDefault();
             const msg = form.querySelector('.ctc-industrial-msg');
             const feedback = form.querySelector('[name="feedback"]').value.trim();
+            const companies = form.querySelector('[name="companies"]').value.trim();
+            const evidence = form.querySelector('[name="evidence"]').value.trim();
             window.withButtonLoading(button, function() {
                 return window.fetchWithTimeout(`/ctc/consultation-industrielle/${form.dataset.reviewId}/`, {
                     method: 'POST',
                     headers: {'Content-Type': 'application/x-www-form-urlencoded', 'X-CSRFToken': getCookie('csrftoken')},
-                    body: new URLSearchParams({status: button.value, feedback})
+                    body: new URLSearchParams({status: button.value, feedback, companies, evidence})
                 }).then(function(response) {
                     return response.json().then(function(data) {
                         if (!response.ok || !data.ok) throw new Error(data.error || 'Décision impossible.');

@@ -4,15 +4,25 @@ from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter, OrderingFilter
+from rest_framework.exceptions import PermissionDenied, ValidationError
+from django.core.exceptions import (
+    PermissionDenied as DjangoPermissionDenied,
+    ValidationError as DjangoValidationError,
+)
 
 from apps.governance.models import CTM, WG, Affectation, ComitePilotage, PilotageMembreship
+from apps.experts.models import Expert
 from .serializers import (
     CTMBasicSerializer, CTMDetailSerializer, CTMCreateUpdateSerializer,
     WGBasicSerializer, WGDetailSerializer, WGCreateUpdateSerializer,
     AffectationSerializer, AffectationCreateSerializer, AffectationBulkSerializer,
-    ComitePilotageSerializer, RoleCTMSerializer
+    ComitePilotageSerializer, RoleCTMSerializer,
+    ExpertAssignmentChangeSerializer, ExpertAssignmentChangeRequestSerializer,
+    ExpertAssignmentDecisionSerializer,
 )
-from ..permissions import IsCTCCoordinator, IsExpertOfCTM
+from ..permissions import (
+    IsCTCCoordinator, IsExpertOfCTM, IsPilotageMembershipManager,
+)
 from ..filters import CTMFilter, WGFilter
 
 
@@ -166,7 +176,6 @@ class AffectationViewSet(viewsets.ModelViewSet):
                 {'detail': 'ctm_id est requis'},
                 status=status.HTTP_400_BAD_REQUEST
             )
-
         affectations = self.get_queryset().filter(ctm_id=ctm_id)
         serializer = AffectationSerializer(affectations, many=True)
         return Response(serializer.data)
@@ -180,14 +189,149 @@ class AffectationViewSet(viewsets.ModelViewSet):
                 {'detail': 'wg_id est requis'},
                 status=status.HTTP_400_BAD_REQUEST
             )
-
         affectations = self.get_queryset().filter(wg_id=wg_id)
         serializer = AffectationSerializer(affectations, many=True)
         return Response(serializer.data)
 
 
+class ExpertAssignmentChangeViewSet(viewsets.ModelViewSet):
+    """Circuit commun de demande et décision d'affectation."""
 
-class RoleCTMViewSet(viewsets.ModelViewSet):
+    permission_classes = [IsAuthenticated]
+    http_method_names = ['get', 'post', 'head', 'options']
+    queryset = ExpertAssignmentChangeSerializer.Meta.model.objects.select_related(
+        'expert__user', 'requester', 'decision_actor',
+        'legacy_ctm', 'legacy_wg', 'phoenix_sc', 'phoenix_gt',
+    ).prefetch_related('works')
+    serializer_class = ExpertAssignmentChangeSerializer
+
+    def get_queryset(self):
+        from apps.governance.assignment_service import can_decide_assignment
+        qs = self.queryset
+        if self.request.user.is_superuser:
+            return qs
+        expert = Expert.objects.filter(user=self.request.user).first()
+        allowed = ['LEGACY'] if can_decide_assignment(
+            self.request.user, 'LEGACY',
+        ) else []
+        if can_decide_assignment(self.request.user, 'PHOENIX'):
+            allowed.append('PHOENIX')
+        from django.db.models import Q
+        return qs.filter(
+            Q(requester=self.request.user)
+            | Q(circuit__in=allowed)
+            | Q(expert=expert)
+        ).distinct()
+
+    def get_serializer_class(self):
+        if self.action == 'create':
+            return ExpertAssignmentChangeRequestSerializer
+        if self.action == 'decide':
+            return ExpertAssignmentDecisionSerializer
+        return ExpertAssignmentChangeSerializer
+
+    def create(self, request, *args, **kwargs):
+        from apps.experts.models import Expert
+        from apps.governance.assignment_service import request_assignment_change
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        expert = Expert.objects.filter(user=request.user).first()
+        if not expert:
+            raise PermissionDenied("Profil expert requis pour demander une affectation.")
+        data = dict(serializer.validated_data)
+        try:
+            change = request_assignment_change(
+                expert=expert,
+                requester=request.user,
+                works=data.pop('works', ()),
+                **data,
+            )
+        except DjangoPermissionDenied as exc:
+            raise PermissionDenied(str(exc)) from exc
+        except DjangoValidationError as exc:
+            raise ValidationError(
+                getattr(exc, 'message_dict', None) or exc.messages
+            ) from exc
+        return Response(
+            ExpertAssignmentChangeSerializer(change).data,
+            status=status.HTTP_202_ACCEPTED,
+        )
+
+    @action(detail=True, methods=['post'])
+    def decide(self, request, pk=None):
+        from apps.governance.assignment_service import decide_assignment_change
+        change = self.get_object()
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            change = decide_assignment_change(
+                change=change, actor=request.user, **serializer.validated_data,
+            )
+        except DjangoPermissionDenied as exc:
+            raise PermissionDenied(str(exc)) from exc
+        except DjangoValidationError as exc:
+            raise ValidationError(
+                getattr(exc, 'message_dict', None) or exc.messages
+            ) from exc
+        return Response(ExpertAssignmentChangeSerializer(change).data)
+
+class PilotageMembershipAuditMixin:
+    def _audit_membership(self, action, membership, changes):
+        from apps.core.models import AuditLog
+        AuditLog.objects.create(
+            user=self.request.user,
+            action=action,
+            content_type='governance.PilotageMembreship',
+            object_id=membership.pk,
+            object_repr=str(membership),
+            changes=changes,
+        )
+
+    def perform_create(self, serializer):
+        membership = serializer.save()
+        self._audit_membership('CREATE', membership, {
+            'comite': membership.comite_id,
+            'expert': membership.expert_id,
+            'role': membership.role,
+        })
+
+    def perform_update(self, serializer):
+        old = {
+            'comite': serializer.instance.comite_id,
+            'expert': serializer.instance.expert_id,
+            'role': serializer.instance.role,
+        }
+        membership = serializer.save()
+        self._audit_membership('UPDATE', membership, {
+            'before': old,
+            'after': {
+                'comite': membership.comite_id,
+                'expert': membership.expert_id,
+                'role': membership.role,
+            },
+        })
+
+    def perform_destroy(self, instance):
+        snapshot = {
+            'comite': instance.comite_id,
+            'expert': instance.expert_id,
+            'role': instance.role,
+        }
+        pk = instance.pk
+        instance_repr = str(instance)
+        instance.delete()
+        from apps.core.models import AuditLog
+        AuditLog.objects.create(
+            user=self.request.user,
+            action='DELETE',
+            content_type='governance.PilotageMembreship',
+            object_id=pk,
+            object_repr=instance_repr,
+            changes=snapshot,
+        )
+
+
+class RoleCTMViewSet(PilotageMembershipAuditMixin, viewsets.ModelViewSet):
     """ViewSet pour les rôles dans les CTM (PilotageMembreship)"""
     queryset = PilotageMembreship.objects.select_related('comite', 'expert__user')
     permission_classes = [IsAuthenticated]
@@ -200,11 +344,11 @@ class RoleCTMViewSet(viewsets.ModelViewSet):
     def get_permissions(self):
         """Permissions granulaires"""
         if self.action in ['create', 'update', 'partial_update', 'destroy']:
-            return [IsCTCCoordinator()]
+            return [IsPilotageMembershipManager()]
         return [IsAuthenticated()]
 
 
-class ComitePilotageViewSet(viewsets.ModelViewSet):
+class ComitePilotageViewSet(PilotageMembershipAuditMixin, viewsets.ModelViewSet):
     """ViewSet pour le comité de pilotage"""
     queryset = PilotageMembreship.objects.select_related(
         'expert__user', 'expert__structure', 'comite'
@@ -219,7 +363,7 @@ class ComitePilotageViewSet(viewsets.ModelViewSet):
     def get_permissions(self):
         """Permissions granulaires"""
         if self.action in ['create', 'update', 'partial_update', 'destroy']:
-            return [IsCTCCoordinator()]
+            return [IsPilotageMembershipManager()]
         return [IsAuthenticated()]
 
     @action(detail=False, methods=['get'])

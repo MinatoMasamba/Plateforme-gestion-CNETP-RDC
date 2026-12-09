@@ -121,6 +121,7 @@ class TestReunionAccess:
         invite = _expert(user_factory, 'invite', structure)
         outsider = _expert(user_factory, 'outsider2', structure)
         reunion = _reunion(wg, manager)
+        Affectation.objects.create(expert=invite, ctm=wg.ctm, wg=wg)
         ReunionParticipant.objects.create(reunion=reunion, expert=invite)
 
         monkeypatch.setattr(
@@ -164,14 +165,16 @@ class TestPresenceEtPV:
         )
         manager, _, wg = _manager(user_factory, ctm_factory, wg_factory, structure)
         reunion = _reunion(wg, manager)
-        ReunionParticipant.objects.create(reunion=reunion, expert=manager)
-        presence = Presence.objects.create(reunion=reunion, expert=manager, status='ABSENT')
+        invited = _expert(user_factory, 'checkin_invited', structure)
+        Affectation.objects.create(expert=invited, ctm=wg.ctm, wg=wg)
+        ReunionParticipant.objects.create(reunion=reunion, expert=invited)
+        presence = Presence.objects.create(reunion=reunion, expert=invited, status='ABSENT')
         old = timezone.now() - timedelta(hours=2)
         Presence.objects.filter(pk=presence.pk).update(marked_at=old)
         presence.refresh_from_db()
 
         client = APIClient()
-        client.force_authenticate(manager.user)
+        client.force_authenticate(invited.user)
         response = client.post(f'/api/v1/reunions/{reunion.pk}/checkin_presence/')
         assert response.status_code == 200
         presence.refresh_from_db()

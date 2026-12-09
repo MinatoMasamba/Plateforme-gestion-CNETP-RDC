@@ -5,7 +5,10 @@ from .auth.views import AuthViewSet, UserListViewSet
 from .experts.views import ExpertViewSet, StructureViewSet
 from .documents.bridge_views import DocumentsAPIView, CollaboratorsAPIView
 from .experts.registration_views import ExpertPublicRegistrationViewSet
-from .governance.views import CTMViewSet, WGViewSet, AffectationViewSet, RoleCTMViewSet, ComitePilotageViewSet
+from .governance.views import (
+    CTMViewSet, WGViewSet, AffectationViewSet, RoleCTMViewSet,
+    ComitePilotageViewSet, ExpertAssignmentChangeViewSet,
+)
 from .hierarchy.views import (
     ExecutiveLevelViewSet, SteeringCommitteeViewSet, TechnicalCellViewSet,
     OriginStructureViewSet, HierarchyViewSet
@@ -65,6 +68,10 @@ router.register(r'expert-registration', ExpertPublicRegistrationViewSet, basenam
 router.register(r'ctm', CTMViewSet, basename='ctm')
 router.register(r'wg', WGViewSet, basename='wg')
 router.register(r'affectations', AffectationViewSet, basename='affectations')
+router.register(
+    r'assignment-changes', ExpertAssignmentChangeViewSet,
+    basename='assignment-changes',
+)
 router.register(r'roles-ctm', RoleCTMViewSet, basename='roles-ctm')
 router.register(r'comite-pilotage', ComitePilotageViewSet, basename='comite-pilotage')
 

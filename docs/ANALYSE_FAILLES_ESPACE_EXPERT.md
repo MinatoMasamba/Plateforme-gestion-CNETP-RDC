@@ -95,3 +95,29 @@ Nouveau endpoint `GET /api/v1/activity/my-counter/`
 
 Un widget est affiché dans le pied du sidebar de l'espace expert et rafraîchi
 toutes les 60 secondes, en cohérence avec le heartbeat existant.
+
+## 5. Contrat P2 — espace expert cohérent
+
+`GET /api/v1/tasks/workspace/` est le contrat serveur unique de l'expert actif.
+Il filtre `Tache.assigned_to` (affectation officielle), refuse un profil expert
+inactif et renvoie :
+
+- `summary` et `expert` ;
+- `tasks[]`, avec `assigned_task`, `norme`, `exact_version`, `required_output`,
+  `recipient`, `next_stage`, `history` et les notifications liées ;
+- `notifications[]`, limité aux notifications du compte connecté.
+
+`exact_version` désigne la plus haute `NormeVersion.version_number` de la
+norme, jamais une version reconstruite côté client. `history` agrège les
+événements de tâche, versions, commentaires et réunions. Aucun fichier n'est
+exposé directement : les versions documentaires restent servies par
+`/api/v1/norm-versions/{id}/download/`, soumis aux permissions normes.
+
+`PATCH /api/v1/tasks/tasks/{id}/` accepte uniquement `status` et `progress`
+validés. Un expert ne peut modifier que la tâche dont il est le responsable
+`assigned_to`; les rôles CTC/staff conservent leur capacité institutionnelle.
+
+Le panneau « Livrables techniques » de `/app/` consomme ce même payload. Aucun
+client Flutter n'est ajouté dans ce lot : le contrat ci-dessus constitue le
+point d'intégration lorsque le scope mobile sera aligné, sans dupliquer la
+logique métier ni créer de page supplémentaire.

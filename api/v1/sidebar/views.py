@@ -15,8 +15,10 @@ from django.utils import timezone
 from apps.experts.models import Expert
 from apps.governance.models import CTM, WG, Affectation, Tache
 from apps.governance.activity_models import ActivityPulse, ActivitySession
-from apps.norms.models import Norme, NormeVersion
+from apps.governance.activity_supervision import transition_task
+from apps.norms.models import Norme, NormeVersion, NormeComment
 from apps.meetings.models import Reunion
+from apps.mobileapp.models import Notification
 from apps.payments.models import Cotisation
 from apps.amendments.models import Amendement
 
@@ -24,6 +26,7 @@ from ..experts.serializers import ExpertBasicSerializer
 from ..permissions import user_ctm_scope
 from .serializers import (
     WorkingGroupSidebarSerializer, ExpertSidebarSerializer, TaskSerializer,
+    TaskWorkspaceUpdateSerializer,
     DocumentSidebarSerializer, MeetingSidebarSerializer, BudgetSidebarSerializer
 )
 
@@ -189,12 +192,267 @@ class TaskDetailViewSet(viewsets.ViewSet):
     """
     permission_classes = [IsAuthenticated]
 
+    @staticmethod
+    def _current_expert(request):
+        expert = getattr(request.user, 'expert_profile', None)
+        if expert is None or expert.status != 'ACTIVE':
+            raise PermissionError('Un expert actif est requis.')
+        return expert
+
+    @staticmethod
+    def _recipient(task):
+        if task.target_group_id:
+            group = task.target_group
+            sc = group.sc
+            return {
+                'type': 'GT',
+                'id': group.pk,
+                'code': group.code,
+                'name': group.name,
+                'sc': {'id': sc.pk, 'code': sc.code, 'name': sc.name},
+            }
+        if task.target_sc_id:
+            sc = task.target_sc
+            return {'type': 'SC', 'id': sc.pk, 'code': sc.code, 'name': sc.name}
+        if task.working_group_id:
+            wg = task.working_group
+            return {
+                'type': 'WG',
+                'id': wg.pk,
+                'code': f'WG {wg.ctm.number}.{wg.number}' if wg.ctm_id else str(wg.number),
+                'name': wg.name,
+                'ctm': {'id': wg.ctm_id, 'name': wg.ctm.name} if wg.ctm_id else None,
+            }
+        return None
+
+    @staticmethod
+    def _next_stage(norme):
+        if norme is None:
+            return None
+        process = getattr(norme, 'ctc_processus', None)
+        if process is not None:
+            ordered = list(process.STAGE_CHOICES)
+            index = next((i for i, (code, _) in enumerate(ordered) if code == process.current_stage), -1)
+            next_item = ordered[index + 1] if 0 <= index < len(ordered) - 1 else None
+            return {
+                'type': 'CTC_PROCESS',
+                'current': {
+                    'code': process.current_stage,
+                    'label': process.get_current_stage_display(),
+                },
+                'next': {
+                    'code': next_item[0],
+                    'label': next_item[1],
+                } if next_item else None,
+            }
+        transitions = norme.workflow_transitions().get(norme.status, [])
+        labels = dict(norme.STATUS_CHOICES)
+        return {
+            'type': 'NORME_WORKFLOW',
+            'current': {'code': norme.status, 'label': norme.get_status_display()},
+            'next': [{'code': code, 'label': labels[code]} for code in transitions],
+        }
+
+    @staticmethod
+    def _notification_row(notification):
+        return {
+            'id': str(notification.pk),
+            'title': notification.title,
+            'body': notification.body,
+            'type': notification.notification_type,
+            'priority': notification.priority,
+            'is_read': notification.is_read,
+            'created_at': notification.created_at,
+            'data': notification.data,
+        }
+
+    @action(detail=False, methods=['get'], url_path='workspace')
+    def workspace(self, request):
+        """Vue cohérente des tâches officiellement confiées à l'expert."""
+        try:
+            expert = self._current_expert(request)
+        except PermissionError as exc:
+            return Response({'detail': str(exc)}, status=status.HTTP_403_FORBIDDEN)
+
+        tasks = list(
+            Tache.objects.filter(assigned_to=expert)
+            .select_related(
+                'working_group__ctm',
+                'target_group__sc',
+                'target_sc',
+                'norme__ctm',
+                'norme__wg__ctm',
+                'norme__ctc_processus',
+                'reviewed_by__user',
+            )
+            .order_by('due_date', '-priority', '-updated_at')
+        )
+        norm_ids = {task.norme_id for task in tasks if task.norme_id}
+        versions_by_norm = {}
+        for version in NormeVersion.all_objects.filter(
+            norme_id__in=norm_ids,
+        ).select_related('version_author').order_by('norme_id', '-version_number'):
+            versions_by_norm.setdefault(version.norme_id, []).append(version)
+
+        comments_by_norm = {}
+        for comment in NormeComment.objects.filter(
+            norme_id__in=norm_ids,
+        ).select_related('author__user').order_by('norme_id', '-created_at'):
+            comments_by_norm.setdefault(comment.norme_id, []).append(comment)
+
+        meetings_by_norm = {}
+        for meeting in Reunion.objects.filter(
+            norme_id__in=norm_ids,
+        ).select_related('organisateur__user').order_by('norme_id', '-date'):
+            meetings_by_norm.setdefault(meeting.norme_id, []).append(meeting)
+
+        user_notifications = Notification.objects.filter(user=request.user)
+        unread_notifications = user_notifications.filter(is_read=False).count()
+        notifications = list(user_notifications.order_by('-created_at')[:100])
+
+        rows = []
+        for task in tasks:
+            norme = task.norme
+            versions = versions_by_norm.get(task.norme_id, []) if norme else []
+            latest = versions[0] if versions else None
+            comments = comments_by_norm.get(task.norme_id, []) if norme else []
+            meetings = meetings_by_norm.get(task.norme_id, []) if norme else []
+
+            history = [
+                {
+                    'type': 'TASK',
+                    'at': task.updated_at,
+                    'title': task.titre,
+                    'detail': task.get_status_display(),
+                }
+            ]
+            history.extend({
+                'type': 'VERSION',
+                'at': version.created_at,
+                'title': f'Version {version.version_number}',
+                'detail': version.summary,
+                'author': version.version_author.get_full_name() if version.version_author else None,
+            } for version in versions)
+            history.extend({
+                'type': 'COMMENT',
+                'at': comment.created_at,
+                'title': comment.author.full_name if comment.author else 'Commentaire',
+                'detail': comment.body,
+            } for comment in comments)
+            history.extend({
+                'type': 'MEETING',
+                'at': meeting.date,
+                'title': meeting.titre,
+                'detail': meeting.get_status_display(),
+            } for meeting in meetings)
+            history.sort(key=lambda item: item['at'], reverse=True)
+
+            related_notifications = []
+            for notification in notifications:
+                data = notification.data if isinstance(notification.data, dict) else {}
+                references = {
+                    str(data.get(key))
+                    for key in ('task_id', 'tache_id', 'norme_id', 'norm_id')
+                    if data.get(key) is not None
+                }
+                if str(task.pk) in references or (
+                    task.norme_id is not None and str(task.norme_id) in references
+                ):
+                    related_notifications.append(self._notification_row(notification))
+
+            rows.append({
+                'id': task.pk,
+                'assigned_task': {
+                    'id': task.pk,
+                    'title': task.titre,
+                    'description': task.description,
+                    'status': task.status,
+                    'status_label': task.get_status_display(),
+                    'progress': task.progress,
+                    'priority': task.priority,
+                    'priority_label': task.get_priority_display(),
+                    'due_date': task.due_date,
+                    'assignment_source': 'TACHE_ASSIGNED_TO',
+                    'backup': bool(task.backup_assignee_id),
+                },
+                'norme': {
+                    'id': norme.pk,
+                    'reference_number': norme.reference_number,
+                    'title': norme.title,
+                    'status': norme.status,
+                    'status_label': norme.get_status_display(),
+                    'ctm_id': norme.ctm_id,
+                    'wg_id': norme.wg_id,
+                } if norme else None,
+                'exact_version': {
+                    'number': latest.version_number,
+                    'title': latest.title,
+                    'summary': latest.summary,
+                    'is_draft': latest.is_draft,
+                    'author': latest.version_author.get_full_name() if latest.version_author else None,
+                    'created_at': latest.created_at,
+                    'download_url': (
+                        f'/api/v1/norm-versions/{latest.pk}/download/'
+                        if latest.document else None
+                    ),
+                } if latest else None,
+                'required_output': {
+                    'title': task.titre,
+                    'description': task.description,
+                    'reference': task.deliverable_reference,
+                    'expected_minutes': task.expected_minutes,
+                    'due_date': task.due_date,
+                    'review_status': task.review_status,
+                    'review_status_label': task.get_review_status_display(),
+                },
+                'recipient': self._recipient(task),
+                'next_stage': self._next_stage(norme),
+                'history': history,
+                'notifications': related_notifications,
+            })
+
+        return Response({
+            'expert': {
+                'id': expert.pk,
+                'name': expert.full_name,
+                'email': request.user.email,
+            },
+            'summary': {
+                'assigned_tasks': len(rows),
+                'unread_notifications': unread_notifications,
+                'generated_at': timezone.now(),
+            },
+            'tasks': rows,
+            'notifications': [self._notification_row(item) for item in notifications[:20]],
+        })
+
     @action(detail=False, methods=['get'], url_path='working-groups/(?P<wg_id>[^/.]+)/tasks')
     def wg_tasks(self, request, wg_id=None):
         """Récupérer les tâches d'un WG"""
         try:
             wg = WG.objects.get(id=wg_id)
             tasks = Tache.objects.filter(working_group=wg).select_related('norme')
+            staff = (
+                request.user.is_superuser
+                or request.user.is_staff
+                or request.user.is_ctc_staff
+            )
+            if not staff:
+                try:
+                    expert = self._current_expert(request)
+                except PermissionError as exc:
+                    return Response(
+                        {'detail': str(exc)},
+                        status=status.HTTP_403_FORBIDDEN,
+                    )
+                if not expert.governance_affectations.filter(
+                    status='ACTIVE', wg=wg,
+                ).exists():
+                    return Response(
+                        {'detail': 'Ce groupe ne relève pas de votre affectation active.'},
+                        status=status.HTTP_403_FORBIDDEN,
+                    )
+                tasks = tasks.filter(assigned_to=expert)
 
             serializer = TaskSerializer(tasks, many=True)
             return Response(serializer.data)
@@ -208,19 +466,43 @@ class TaskDetailViewSet(viewsets.ViewSet):
     def update_task(self, request, task_id=None):
         """PATCH /api/v1/tasks/{id}/ - Mettre à jour le statut d'une tâche"""
         try:
-            task = Tache.objects.select_related('working_group').get(id=task_id)
-            scope = user_ctm_scope(request.user)
-            if scope is not None:
-                task_ctm_id = task.working_group.ctm_id if task.working_group_id else None
-                if task_ctm_id not in scope:
-                    return Response(
-                        {"detail": "Cette tâche n'est pas dans votre sous-commission."},
-                        status=status.HTTP_403_FORBIDDEN
+            task = Tache.objects.select_related('working_group', 'assigned_to').get(id=task_id)
+            staff = (
+                request.user.is_superuser
+                or request.user.is_staff
+                or request.user.is_ctc_staff
+            )
+            expert = getattr(request.user, 'expert_profile', None)
+            if not staff and (
+                expert is None
+                or expert.status != 'ACTIVE'
+                or task.assigned_to_id != expert.pk
+            ):
+                return Response(
+                    {"detail": "Seul le responsable officiellement désigné peut agir sur cette tâche."},
+                    status=status.HTTP_403_FORBIDDEN,
+                )
+            serializer = TaskWorkspaceUpdateSerializer(data=request.data)
+            serializer.is_valid(raise_exception=True)
+            values = serializer.validated_data
+            if 'status' in values and values['status'] != task.status:
+                try:
+                    transition_task(
+                        task=task,
+                        new_status=values['status'],
+                        actor=request.user,
+                        request=request,
                     )
-            if 'status' in request.data:
-                task.status = request.data['status']
-                task.progress = request.data.get('progress', task.progress)
-                task.save()
+                except ValueError as exc:
+                    return Response({'detail': str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+                task.refresh_from_db()
+            update_fields = []
+            if 'progress' in values:
+                task.progress = values['progress']
+                update_fields.append('progress')
+            if update_fields:
+                task.updated_by = request.user
+                task.save(update_fields=[*update_fields, 'updated_by', 'updated_at'])
 
             serializer = TaskSerializer(task)
             return Response(serializer.data)

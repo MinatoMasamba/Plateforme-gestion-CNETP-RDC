@@ -1,6 +1,25 @@
 from rest_framework import permissions
 
 
+def is_ctc_coordinator(user):
+    """Resolve CTC coordination from the current mandate when Phoenix is enabled."""
+    if not (user and user.is_authenticated and user.is_active):
+        return False
+    from apps.governance.st_operations_models import STAccessPolicy
+    if STAccessPolicy.objects.filter(enabled=True).exists():
+        expert = getattr(user, 'expert_profile', None)
+        if expert is None or expert.status != 'ACTIVE':
+            return False
+        from apps.governance.phoenix_runtime import active_st_mandate
+        mandate = active_st_mandate(expert)
+        return bool(
+            mandate
+            and mandate.poste.st_sub_role
+            in ('coordonnateur_principal', 'coordonnateur_adjoint')
+        )
+    return bool(getattr(user, 'is_ctc_staff', False))
+
+
 class IsExpert(permissions.BasePermission):
     """Permission : Utilisateur est un expert inscrit"""
     
@@ -22,16 +41,30 @@ class IsExpert(permissions.BasePermission):
 class IsCTCCoordinator(permissions.BasePermission):
     """Le titre de coordination vient du mandat courant après la bascule ST."""
     def has_permission(self, request, view):
+        return is_ctc_coordinator(request.user)
+
+
+class IsPilotageMembershipManager(permissions.BasePermission):
+    """Habilitation explicite pour créer ou modifier un rôle institutionnel."""
+
+    action_permissions = {
+        'create': 'governance.add_pilotagemembreship',
+        'update': 'governance.change_pilotagemembreship',
+        'partial_update': 'governance.change_pilotagemembreship',
+        'destroy': 'governance.delete_pilotagemembreship',
+    }
+
+    def has_permission(self, request, view):
         user = request.user
-        if not user or not user.is_authenticated:
+        if not (user and user.is_authenticated and user.is_active):
             return False
-        from apps.governance.st_operations_models import STAccessPolicy
-        from apps.governance.phoenix_runtime import active_st_mandate
-        if STAccessPolicy.objects.filter(enabled=True).exists():
-            expert = getattr(user, 'expert_profile', None)
-            mandate = active_st_mandate(expert) if expert else None
-            return bool(mandate and mandate.poste.st_sub_role in ('coordonnateur_principal', 'coordonnateur_adjoint'))
-        return user.is_ctc_staff
+        if user.is_superuser:
+            return True
+        action_permission = self.action_permissions.get(getattr(view, 'action', None))
+        if action_permission and user.has_perm(action_permission):
+            return True
+        from apps.governance.organisation_permissions import is_organisation_president
+        return bool(is_organisation_president(user))
 
 
 class IsSTFinance(permissions.BasePermission):
@@ -72,7 +105,7 @@ class IsExpertOrCTC(permissions.BasePermission):
         return (
             request.user and
             request.user.is_authenticated and
-            (request.user.is_expert or request.user.is_ctc_staff)
+            (request.user.is_expert or is_ctc_coordinator(request.user))
         )
 
 
@@ -81,7 +114,11 @@ class IsOwnerOrCTC(permissions.BasePermission):
     
     def has_object_permission(self, request, view, obj):
         # Les coordinateurs CTC / staff peuvent tout modifier
-        if getattr(request.user, 'is_superuser', False) or getattr(request.user, 'is_staff', False) or getattr(request.user, 'is_ctc_staff', False):
+        if (
+            getattr(request.user, 'is_superuser', False)
+            or getattr(request.user, 'is_staff', False)
+            or is_ctc_coordinator(request.user)
+        ):
             return True
 
         # L'utilisateur ne peut modifier ses propres données
@@ -98,7 +135,7 @@ class IsMeetingOrganizerOrCTC(permissions.BasePermission):
     """Permission : Organisateur de la réunion (gestion de l'émargement) OU Coordinateur CTC/Admin."""
 
     def has_object_permission(self, request, view, obj):
-        if request.user.is_ctc_staff or request.user.is_superuser:
+        if is_ctc_coordinator(request.user) or request.user.is_superuser:
             return True
         expert = getattr(request.user, 'expert_profile', None)
         if not expert:
@@ -109,32 +146,58 @@ class IsMeetingOrganizerOrCTC(permissions.BasePermission):
 def user_ctm_scope(user):
     """Périmètre CTM/SC (sous-commissions) visible par l'utilisateur.
 
-    Retourne ``None`` lorsque l'accès n'est pas restreint (superuser, staff,
-    coordinateur CTC, ou membre de la direction/pilotage), sinon un ``set``
-    d'IDs de CTM auxquels l'expert est rattaché.
+    Retourne ``None`` uniquement pour une habilitation transverse explicite.
+    Les autres utilisateurs authentifiés sans expertise validée restent sans
+    périmètre, plutôt que d'hériter d'un accès global.
     """
     if not (user and user.is_authenticated):
         return set()
-    if getattr(user, 'is_superuser', False) or getattr(user, 'is_staff', False) or getattr(user, 'is_ctc_staff', False):
-        return None
-    if not getattr(user, 'is_expert', False):
+    if (
+        getattr(user, 'is_superuser', False)
+        or getattr(user, 'is_staff', False)
+        or is_ctc_coordinator(user)
+    ):
         return None
     expert = getattr(user, 'expert_profile', None)
-    if expert is None:
-        return None
+    if expert is None or expert.status != 'ACTIVE':
+        return set()
     # La direction / le pilotage garde une vue transverse.
     try:
         from apps.governance.models import PilotageMembreship
-        if PilotageMembreship.objects.filter(expert=expert).exists():
+        if PilotageMembreship.objects.filter(
+            expert=expert, expert__status='ACTIVE',
+        ).exists():
             return None
     except Exception:
         pass
-    scope = set()
-    if expert.ctm_id:
-        scope.add(expert.ctm_id)
-    scope.update(expert.governance_affectations.values_list('ctm_id', flat=True))
+    scope = set(expert.governance_affectations.filter(
+        status='ACTIVE',
+    ).values_list('ctm_id', flat=True))
     scope.discard(None)
     return scope
+
+
+def has_active_assignment(expert, ctm_id, wg_id=None):
+    """Confirmer qu'un expert actif possède une affectation officielle."""
+    if expert is None or expert.status != 'ACTIVE' or not ctm_id:
+        return False
+    assignments = expert.governance_affectations.filter(
+        ctm_id=ctm_id, status='ACTIVE',
+    )
+    if wg_id:
+        assignments = assignments.filter(wg_id=wg_id)
+    return assignments.exists()
+
+
+def is_active_meeting_participant(expert, reunion):
+    """Require a live invitation and an active expert account."""
+    if expert is None or expert.status != 'ACTIVE' or reunion is None:
+        return False
+    from apps.meetings.models import ReunionParticipant
+
+    if not ReunionParticipant.objects.filter(reunion=reunion, expert=expert).exists():
+        return False
+    return True
 
 
 class IsExpertOfCTM(permissions.BasePermission):
@@ -147,7 +210,11 @@ class IsExpertOfCTM(permissions.BasePermission):
         return bool(request.user and request.user.is_authenticated)
 
     def has_object_permission(self, request, view, obj):
-        if getattr(request.user, 'is_superuser', False) or getattr(request.user, 'is_ctc_staff', False) or getattr(request.user, 'is_staff', False):
+        if (
+            getattr(request.user, 'is_superuser', False)
+            or is_ctc_coordinator(request.user)
+            or getattr(request.user, 'is_staff', False)
+        ):
             return True
         scope = user_ctm_scope(request.user)
         if scope is None:
@@ -237,14 +304,14 @@ def _is_staff_like(user):
         and (
             getattr(user, 'is_superuser', False)
             or getattr(user, 'is_staff', False)
-            or getattr(user, 'is_ctc_staff', False)
+            or is_ctc_coordinator(user)
         )
     )
 
 
 def _is_reunion_officer(expert, reunion):
     """Bureau désigné du CTM/WG de la réunion."""
-    if expert is None or reunion is None:
+    if expert is None or expert.status != 'ACTIVE' or reunion is None:
         return False
     if reunion.ctm_id and reunion.ctm is not None:
         if expert.pk in (reunion.ctm.scientific_president_id, reunion.ctm.secretary_id, reunion.ctm.rapporteur_id):
@@ -293,12 +360,8 @@ class IsInvitedToReunion(permissions.BasePermission):
 
     def has_object_permission(self, request, view, obj):
         expert = _get_expert(request.user)
-        if expert is None:
-            return False
         reunion = getattr(obj, 'reunion', obj)
-        from apps.meetings.models import ReunionParticipant
-
-        return ReunionParticipant.objects.filter(reunion=reunion, expert=expert).exists()
+        return is_active_meeting_participant(expert, reunion)
 
 
 class IsReunionParticipantOrManager(permissions.BasePermission):
@@ -311,9 +374,5 @@ class IsReunionParticipantOrManager(permissions.BasePermission):
         if IsReunionManager().has_object_permission(request, view, obj):
             return True
         expert = _get_expert(request.user)
-        if expert is None:
-            return False
         reunion = getattr(obj, 'reunion', obj)
-        from apps.meetings.models import ReunionParticipant
-
-        return ReunionParticipant.objects.filter(reunion=reunion, expert=expert).exists()
+        return is_active_meeting_participant(expert, reunion)

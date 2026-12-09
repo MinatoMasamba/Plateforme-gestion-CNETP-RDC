@@ -64,14 +64,26 @@ class Command(BaseCommand):
         existing_count = 0
 
         for name, acronym, category, description in self.STRUCTURES:
-            structure, created = Structure.objects.get_or_create(
-                name=name,
-                defaults={
-                    'acronym': acronym,
-                    'category': category,
-                    'description': description,
-                }
-            )
+            structure = Structure.objects.filter(name=name).first() or Structure.objects.filter(acronym=acronym).first()
+            created = structure is None
+            if structure is None:
+                structure = Structure.objects.create(
+                    name=name,
+                    acronym=acronym,
+                    category=category,
+                    description=description,
+                )
+            elif (
+                structure.name != name
+                or structure.acronym != acronym
+                or structure.category != category
+                or not structure.description
+            ):
+                structure.name = name
+                structure.acronym = acronym
+                structure.category = category
+                structure.description = description
+                structure.save(update_fields=['name', 'acronym', 'category', 'description', 'updated_at'])
             if created:
                 created_count += 1
                 self.stdout.write(f"  ✓ Créée : {structure.name} ({structure.acronym})")

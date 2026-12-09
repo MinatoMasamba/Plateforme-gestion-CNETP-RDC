@@ -176,6 +176,10 @@ def transmit_to_pilotage(processus, expert):
     fec = IndustrialConsultation.objects.select_for_update().filter(norme=process.norme).first()
     if not fec or fec.status != 'APPROVED' or not process.industrial_completed_at:
         raise ValidationError('La consultation industrielle FEC actuelle doit être acceptée.')
+    if not process.consolidation_completed_at:
+        raise ValidationError('La consolidation des examens doit être enregistrée avant la transmission.')
+    if not process.validated_at or not process.validated_by_id:
+        raise ValidationError('La validation finale du coordinateur est requise avant la transmission.')
     norme = Norme.objects.select_for_update().get(pk=process.norme_id)
     if not norme.can_transition_to('PILOTAGE_REVIEW'):
         raise CTCWorkflowConflict('Le statut de la norme ne permet pas sa transmission au Pilotage.')

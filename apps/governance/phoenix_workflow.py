@@ -10,6 +10,7 @@ from django.utils import timezone
 from datetime import timedelta
 
 from apps.norms.models import Norme, NormeVersion
+from apps.norms.codification import register_dossier as register_coding
 from .models import (OrganisationVersion, CircuitOrganisation, DossierPhoenix, PiecePhoenix, DecisionPhoenix,
                      MandatOrganisation, GroupeCible, RattachementDocumentaire, EnquetePhoenix, ReunionPhoenix, ParticipationPhoenix)
 from .phoenix_services import has_organisation_action
@@ -73,7 +74,8 @@ def _lock(dossier, expected_revision):
 
 
 @transaction.atomic
-def create_dossier(user, mandate, circuit, gt, reference_number, title, content, description='', origin=None):
+def create_dossier(user, mandate, circuit, gt, reference_number, title, content,
+                   description='', origin=None, original_dossier=None):
     version = OrganisationVersion.objects.select_for_update().get(pk=circuit.version_id)
     circuit = CircuitOrganisation.objects.get(pk=circuit.pk, version=version, status='VALIDATED')
     gt = GroupeCible.objects.get(pk=gt.pk, sc__version=version)
@@ -86,6 +88,15 @@ def create_dossier(user, mandate, circuit, gt, reference_number, title, content,
         raise ValidationError('La référence, le titre et la première version sont obligatoires.')
     norme = Norme.all_objects.create(reference_number=reference_number.strip(), title=title.strip(), description=description,
                                     circuit_version='PHOENIX', created_by=user, updated_by=user)
+    register_coding(
+        norme=norme,
+        actor=user,
+        original_norme=original_dossier.norme if original_dossier else None,
+        sc_code=gt.sc.code,
+        gt_code=gt.code,
+        requested_code=reference_number,
+        source_reference=origin.get('coding_reference', '') if origin else '',
+    )
     document = NormeVersion.all_objects.create(norme=norme, version_number=1, title=norme.title, content=content,
                                                version_author=user, summary='Première version du dossier Phoenix.')
     RattachementDocumentaire.objects.create(norme=norme, version=version, sc=gt.sc, gt=gt, role='OWNER', status='VALIDATED',

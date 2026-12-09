@@ -3,7 +3,8 @@ import pytest
 from django.urls import reverse
 
 from apps.governance.models import (
-    Affectation, CTCMembership, ComitePilotage, PilotageMembreship, TechnicalCell,
+    Affectation, CTCMembership, ComitePilotage, ExpertAssignmentChange,
+    PilotageMembreship, TechnicalCell,
 )
 
 
@@ -38,11 +39,10 @@ def test_update_persists_and_redirects_to_expert_workspace(
     assert expert.user.first_name == 'Amina'
     assert expert.user.phone == '+243810000000'
     assert expert.specialties == 'Géotechnique'
-    assert expert.ctm_id == ctm2.pk
-    assert list(
-        Affectation.objects.filter(expert=expert, is_primary_ctm=True)
-        .values_list('ctm_id', 'wg_id')
-    ) == [(ctm2.pk, wg2.pk)]
+    assert expert.ctm_id == ctm1.pk
+    assert ExpertAssignmentChange.objects.filter(
+        expert=expert, legacy_ctm=ctm2, legacy_wg=wg2, status='PENDING',
+    ).exists()
 
 
 @pytest.mark.django_db
@@ -112,10 +112,10 @@ def test_changing_ctm_replaces_affectation_instead_of_duplicating(
     })
     assert response.status_code == 302
     expert.refresh_from_db()
-    assert expert.ctm_id == ctm2.pk
-    assert list(
-        Affectation.objects.filter(expert=expert).values_list('ctm_id', 'wg_id')
-    ) == [(ctm2.pk, wg2.pk)]
+    assert expert.ctm_id == ctm1.pk
+    assert ExpertAssignmentChange.objects.filter(
+        expert=expert, legacy_ctm=ctm2, legacy_wg=wg2, status='PENDING',
+    ).exists()
 
 
 @pytest.mark.django_db
@@ -161,7 +161,10 @@ def test_ctm_without_wg_is_accepted(client, expert_factory, ctm_factory):
     })
     assert response.status_code == 302
     expert.refresh_from_db()
-    assert expert.ctm_id == ctm.pk
+    assert expert.ctm_id is None
+    assert ExpertAssignmentChange.objects.filter(
+        expert=expert, legacy_ctm=ctm, legacy_wg__isnull=True, status='PENDING',
+    ).exists()
 
 
 @pytest.mark.django_db
@@ -221,13 +224,13 @@ def test_affectation_endpoint_replaces_ctm_and_single_wg(
         'ctm': ctm2.pk, 'wg': [wg2.pk],
     })
 
-    assert response.status_code == 200
+    assert response.status_code == 202
     assert response.json()['ok'] is True
     expert.refresh_from_db()
-    assert expert.ctm_id == ctm2.pk
+    assert expert.ctm_id == ctm1.pk
     assert list(
         Affectation.objects.filter(expert=expert).values_list('ctm_id', 'wg_id')
-    ) == [(ctm2.pk, wg2.pk)]
+    ) == [(ctm1.pk, wg1.pk)]
 
 
 @pytest.mark.django_db
@@ -264,10 +267,8 @@ def test_affectation_endpoint_allows_multiple_wgs_for_ctm_bureau(
         'ctm': ctm.pk, 'wg': [wg1.pk, wg2.pk],
     })
 
-    assert response.status_code == 200
-    assert set(
-        Affectation.objects.filter(expert=expert).values_list('wg_id', flat=True)
-    ) == {wg1.pk, wg2.pk}
+    assert response.status_code == 400
+    assert not Affectation.objects.filter(expert=expert).exists()
 
 
 @pytest.mark.django_db
@@ -333,9 +334,10 @@ def test_affectation_endpoint_accepts_ctm_without_wg(
 
     response = client.post(reverse('web:expert_profile_affectation_update'), {'ctm': ctm.pk})
 
-    assert response.status_code == 200
+    assert response.status_code == 202
     expert.refresh_from_db()
-    assert expert.ctm_id == ctm.pk
-    assert list(
-        Affectation.objects.filter(expert=expert).values_list('ctm_id', 'wg_id')
-    ) == [(ctm.pk, None)]
+    assert expert.ctm_id is None
+    assert not Affectation.objects.filter(expert=expert).exists()
+    assert ExpertAssignmentChange.objects.filter(
+        expert=expert, legacy_ctm=ctm, legacy_wg__isnull=True, status='PENDING',
+    ).exists()

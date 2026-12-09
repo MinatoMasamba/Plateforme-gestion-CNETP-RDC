@@ -13,12 +13,22 @@
     <strong>{{ session.current_step }}/{{ session.step_count }} étapes</strong>
   </div>
   <div class="progress"><span style="width:{{ session.progress_percent }}%"></span></div>
+  {% if session.max_score %}
+    <p style="margin:8px 0 0;color:#10233b">
+      Score pédagogique : <strong>{{ session.score }}/{{ session.max_score }}</strong>
+      ({{ session.score_percent }} %)
+    </p>
+  {% endif %}
 </div>
 
 {% if session.status == 'COMPLETED' %}
   <div class="card" style="margin-bottom:20px;border-color:#b9e6c9;background:#f2fbf5">
     <h3>Session terminée</h3>
-    <p>Bravo, le parcours est complet. Vous pouvez relancer l'exercice pour vous entraîner à nouveau.</p>
+    <p>
+      Bravo, le parcours est complet.
+      {% if session.max_score %}Votre score final est de {{ session.score }}/{{ session.max_score }}.{% endif %}
+      Vous pouvez relancer l'exercice pour vous entraîner à nouveau.
+    </p>
     {% if is_facilitator %}
       <form method="post" action="{% url 'simulation:reset' session.pk %}">
         {% csrf_token %}
@@ -50,7 +60,23 @@
         <h4 style="margin-top:0">Votre contribution — étape {{ session.current_step|add:1 }}</h4>
         <form method="post" action="{% url 'simulation:submit' session.pk %}">
           {% csrf_token %}
-          <textarea class="input" name="content" placeholder="Décrivez votre analyse, votre décision ou votre proposition…" required></textarea>
+          {% if current_step.choices %}
+            <fieldset style="border:0;padding:0;margin:0">
+              <legend class="muted" style="margin-bottom:8px">Choisissez la meilleure réponse.</legend>
+              {% for choice in current_step.choices %}
+                <label style="display:flex;gap:9px;align-items:flex-start;padding:10px;border:1px solid #dbe4ee;border-radius:9px;margin:8px 0;cursor:pointer">
+                  <input type="radio" name="answer" value="{{ choice.key }}" required>
+                  <span>{{ choice.label }}</span>
+                </label>
+              {% endfor %}
+            </fieldset>
+            <label class="muted" style="display:block;font-size:13px;margin-top:10px">
+              Justification personnelle (facultative)
+              <textarea class="input" name="content" placeholder="Expliquez votre choix…" style="min-height:75px"></textarea>
+            </label>
+          {% else %}
+            <textarea class="input" name="content" placeholder="Décrivez votre analyse, votre décision ou votre proposition…" required></textarea>
+          {% endif %}
           <div style="height:12px"></div>
           <button type="submit" class="btn">Valider l'étape</button>
         </form>
@@ -70,6 +96,19 @@
       </ul>
       {% if session.join_code and session.status == 'RUNNING' %}
         <p class="muted" style="font-size:13px">Code d'équipe : <strong>{{ session.join_code }}</strong></p>
+      {% endif %}
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3>Retour pédagogique</h3>
+      {% if last_feedback %}
+        <span class="badge {% if last_feedback.correct %}green{% else %}red{% endif %}">
+          {% if last_feedback.correct %}Bonne réponse{% else %}À revoir{% endif %}
+          · +{{ last_feedback.points_earned }} point{{ last_feedback.points_earned|pluralize }}
+        </span>
+        <p style="margin:10px 0 0">{{ last_feedback.feedback }}</p>
+      {% else %}
+        <p class="muted" style="margin:0">Le retour apparaît après chaque question.</p>
       {% endif %}
     </div>
 

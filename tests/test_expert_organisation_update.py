@@ -75,7 +75,9 @@ def test_adopted_gt_choice_stays_review_only(client, expert_factory):
     )
     version = OrganisationVersion.objects.create(
         code='reorganisation-2026-10-15', name='Rapport adopté',
-        source_document='Rapport adopté du 15 octobre 2026',
+        status='ACTIVE', source_document='Rapport adopté du 15 octobre 2026',
+        activation_reference='Décision active', gt_catalogue_reference='Catalogue actif',
+        permissions_reference='Habilitations actives', circuit_reference='Circuit actif',
     )
     sc1 = Organe.objects.create(
         version=version, code='SC-IT', name='Infrastructures de transport',
