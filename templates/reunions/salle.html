@@ -3,141 +3,425 @@
 <html lang="fr" class="h-full">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1222" />
     <title>{{ reunion.titre }} — Salle CNE-ITP</title>
     <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.13.0/dist/livekit-client.umd.min.js"></script>
+    <script src="{% static 'js/conference-camera.js' %}?v=20261208-1" defer></script>
+    <script src="{% static 'vendor/lucide.js' %}" defer></script>
     <style>
-        :root { --cnetp-blue: #0095c9; --cnetp-yellow: #fff24b; --cnetp-red: #db3832; --ink: #0b1220; }
+        :root {
+            --blue: #0095c9; --yellow: #fff24b; --red: #db3832;
+            --night: #0a1222; --night-2: #0f1a2e; --slate: #1e293b; --slate-2: #273449; --line: #334155;
+            --text: #e2e8f0; --muted: #94a3b8;
+            --head-h: 56px; --dock-h: 72px; --safe-b: env(safe-area-inset-bottom, 0px);
+            --dock-total: calc(var(--dock-h) + var(--safe-b));
+        }
         * { box-sizing: border-box; }
-        body { margin: 0; min-height: 100vh; background: var(--ink); color: #e5edf7; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
-        header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 22px; border-bottom: 1px solid #1c2942; background: #0f172a; }
-        header h1 { font-size: 15px; margin: 0; }
-        header p { margin: 3px 0 0; font-size: 11px; color: #8fa3bf; }
-        .badge { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; background: rgba(0,149,201,.14); border: 1px solid rgba(0,149,201,.35); color: #7fd6ef; }
-        main { padding: 18px 22px 110px; max-width: 1400px; margin: 0 auto; }
-        #grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
-        .tile { position: relative; min-height: 190px; border-radius: 16px; overflow: hidden; background: radial-gradient(circle at 20% 0%, #1c2b46, #0a101d 65%); border: 1px solid #22304b; display: flex; align-items: center; justify-content: center; }
-        .tile video { width: 100%; height: 100%; object-fit: cover; background: #000; }
-        .tile .placeholder { font-size: 44px; font-weight: 800; color: #3b5479; }
-        .tile .name { position: absolute; left: 10px; bottom: 10px; background: rgba(3,10,22,.75); padding: 4px 8px; border-radius: 7px; font-size: 11px; font-weight: 700; }
-        .tile .role { position: absolute; right: 10px; top: 10px; font-size: 9px; text-transform: uppercase; letter-spacing: .05em; background: rgba(0,149,201,.18); border: 1px solid rgba(0,149,201,.35); color: #9ae3f7; padding: 3px 6px; border-radius: 999px; }
-        .tile.local { border-color: rgba(255,242,75,.55); }
-        .tile.speaking { box-shadow: 0 0 0 2px var(--cnetp-yellow), 0 0 24px rgba(255,242,75,.18); }
-        .controls { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 10px; padding: 16px; background: linear-gradient(transparent, rgba(3,10,22,.96) 45%); }
-        .controls button { border: 1px solid #2a3a58; background: #13203a; color: #e5edf7; padding: 11px 16px; border-radius: 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
-        .controls button:hover { border-color: var(--cnetp-blue); }
-        .controls button.active { background: rgba(0,149,201,.2); border-color: var(--cnetp-blue); }
-        .controls button.danger { background: rgba(219,56,50,.18); border-color: rgba(219,56,50,.55); color: #ffb4b1; }
-        #status { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(3,10,22,.88); z-index: 20; text-align: center; }
+        [hidden] { display: none !important; }
+        html, body { height: 100%; }
+        body { margin: 0; background: var(--night); color: var(--text); font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+        button, input, textarea { font: inherit; color: inherit; }
+        svg.lucide { width: 22px; height: 22px; stroke-width: 2; flex: none; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+        :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+        .topbar { position: fixed; inset: 0 0 auto; height: calc(var(--head-h) + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 10px; background: var(--night-2); border-bottom: 1px solid #1b2840; z-index: 20; }
+        .topbar .title { min-width: 0; flex: 1; }
+        .topbar h1 { margin: 0; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .topbar p { margin: 2px 0 0; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .count { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: var(--slate); color: var(--text); white-space: nowrap; }
+        .count::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+        .icon-link, .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 0; background: transparent; color: var(--text); cursor: pointer; text-decoration: none; flex: none; }
+        .icon-link:hover, .icon-btn:hover { background: var(--slate); }
+
+        .stage { position: fixed; left: 0; right: 0; top: calc(var(--head-h) + env(safe-area-inset-top, 0px)); bottom: var(--dock-total); padding: 10px max(10px, env(safe-area-inset-right)) 10px max(10px, env(safe-area-inset-left)); overflow-y: auto; transition: right .2s ease; }
+        body.has-prompt .stage { bottom: calc(var(--dock-total) + 64px); }
+        #grid { display: grid; gap: 10px; min-height: 100%; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(170px, 1fr); }
+        #grid[data-layout="duo"], #grid[data-layout="quad"] { grid-auto-rows: minmax(150px, 1fr); }
+        #grid[data-layout="quad"], #grid[data-layout="many"] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(130px, 1fr); }
+        .tile { position: relative; overflow: hidden; border-radius: 14px; background: #111c31; border: 1px solid #1f2c45; display: grid; place-items: center; min-width: 0; }
+        .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+        .tile.screen video { object-fit: contain; }
+        .tile .avatar { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--slate-2); color: #cbd5e1; font-size: 26px; font-weight: 700; }
+        .tile .label { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px 5px 7px; border-radius: 9px; background: rgba(10,18,34,.82); font-size: 13px; font-weight: 600; line-height: 1.2; }
+        .tile .label .who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .tile .label svg.lucide { width: 16px; height: 16px; }
+        .tile[data-mic="true"] .mic-off, .tile[data-mic="false"] .mic-on { display: none; }
+        .tile[data-mic="false"] .mic-off { color: #fca5a5; }
+        .tile.screen .mic-on, .tile.screen .mic-off { display: none; }
+        .tile .role { position: absolute; right: 8px; top: 8px; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 999px; background: rgba(10,18,34,.82); color: #bae6fd; }
+        .tile.speaking { border-color: var(--yellow); box-shadow: 0 0 0 2px var(--yellow); }
+        .tile-alert { position: fixed; left: 50%; right: auto; top: auto; bottom: calc(var(--dock-total) + 10px); transform: translateX(-50%); width: min(560px, calc(100% - 20px)); z-index: 32; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #1e293b; border: 1px solid #475569; font-size: 13px; line-height: 1.35; }
+        .tile-alert p { margin: 0; flex: 1; }
+        .tile-alert button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 600; cursor: pointer; flex: none; }
+        body.has-device-alert .stage { bottom: calc(var(--dock-total) + 92px); }
+        body.has-device-alert.has-prompt .stage { bottom: calc(var(--dock-total) + 166px); }
+        body.has-prompt .tile-alert { bottom: calc(var(--dock-total) + 78px); }
+        .tile-alert::before { content: "!"; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: rgba(219,56,50,.18); color: #fecaca; font-weight: 800; flex: none; }
+        .tile-alert .alert-copy { min-width: 0; flex: 1; }
+        .tile-alert .alert-copy strong { display: block; margin-bottom: 2px; color: #fff; }
+
+        .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; min-height: var(--dock-total); padding: 8px max(6px, env(safe-area-inset-right)) calc(8px + var(--safe-b)) max(6px, env(safe-area-inset-left)); background: var(--slate); border-top: 1px solid var(--line); }
+        .dock-inner { display: flex; align-items: center; justify-content: center; gap: 4px; max-width: 640px; margin: 0 auto; }
+        .ctl { position: relative; flex: 1 1 auto; min-width: 48px; min-height: 56px; padding: 2px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 14px; background: transparent; color: var(--text); font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; }
+        .ctl .ico { display: grid; place-items: center; width: 44px; height: 32px; border-radius: 999px; background: var(--slate-2); transition: background-color .15s ease; }
+        .ctl:hover:not(:disabled) .ico { background: #34445e; }
+        .ctl[data-on="true"] .ico, .ctl[aria-expanded="true"] .ico { background: var(--blue); color: #fff; }
+        .ctl[data-on="true"] .i-off, .ctl:not([data-on="true"]) .i-on { display: none; }
+        .ctl:disabled { opacity: .45; cursor: not-allowed; }
+        .ctl[aria-disabled="true"], .menu-item[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+        .ctl .dot { position: absolute; top: 2px; left: calc(50% + 10px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--yellow); color: #111827; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+        .dock .sep { flex: none; width: 1px; height: 36px; margin: 0 4px; background: var(--line); }
+        .ctl.leave .ico { background: var(--red); color: #fff; }
+        .ctl.leave:hover .ico { background: #c22f29; }
+        .ctl.desk-only { display: none; }
+
+        .prompt, .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--dock-total) + 10px); z-index: 31; width: min(560px, calc(100% - 20px)); display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 14px; background: #16233b; border: 1px solid #36507a; font-size: 13px; line-height: 1.35; }
+        .prompt p { margin: 0; flex: 1; }
+        .prompt button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 600; cursor: pointer; white-space: nowrap; }
+        .toast { padding: 12px 14px; background: #0f172a; border-color: var(--line); }
+        body.has-prompt .toast { bottom: calc(var(--dock-total) + 74px); }
+
+        .scrim { position: fixed; inset: 0 0 var(--dock-total); z-index: 24; background: rgba(2,6,15,.55); }
+        .panel { position: fixed; z-index: 25; left: 0; right: 0; bottom: var(--dock-total); display: flex; flex-direction: column; background: var(--night-2); border-top: 1px solid var(--line); }
+        .panel-chat { top: calc(var(--head-h) + env(safe-area-inset-top, 0px)); }
+        .panel-more { max-height: min(78dvh, calc(100dvh - var(--dock-total) - 24px)); border-radius: 18px 18px 0 0; border: 1px solid var(--line); border-bottom: 0; }
+        .panel-head { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 16px; border-bottom: 1px solid #1f2c45; }
+        .panel-head h2 { margin: 0; flex: 1; font-size: 16px; font-weight: 700; }
+        .panel-body { padding: 8px 12px 14px; overflow-y: auto; flex: 1; }
+        .note { margin: 6px 4px 10px; font-size: 12px; line-height: 1.45; color: var(--muted); }
+        .menu-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 10px; border: 0; border-radius: 12px; background: transparent; color: var(--text); text-align: left; text-decoration: none; font-size: 14px; font-weight: 600; cursor: pointer; }
+        .menu-item:hover:not(:disabled) { background: var(--slate); }
+        .menu-item:disabled { opacity: .45; cursor: not-allowed; }
+        .menu-item small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--muted); }
+        .menu-item[data-on="true"] svg { color: #7dd3fc; }
+        .menu-item.warn svg { color: #fca5a5; }
+        .menu-sep { height: 1px; margin: 8px 4px; background: #1f2c45; }
+        .volume { padding: 6px 10px 10px; }
+        .volume label { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; }
+        .volume output { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+        .volume input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--blue); }
+        .volume .hint { margin: 6px 0 0 34px; font-size: 13px; color: var(--muted); }
+        #chat-messages { list-style: none; margin: 0; padding: 4px 4px 8px; display: flex; flex-direction: column; gap: 10px; }
+        #chat-messages li { max-width: 88%; padding: 8px 11px; border-radius: 12px; background: var(--slate); font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+        #chat-messages li.mine { align-self: flex-end; background: #0b4f6c; }
+        #chat-messages li strong { display: block; margin-bottom: 2px; font-size: 12px; color: #bae6fd; }
+        #chat-messages li time { margin-left: 6px; font-weight: 400; color: var(--muted); }
+        #chat-messages:empty::before { content: "Aucun message pour l’instant."; color: var(--muted); font-size: 13px; }
+        .chat-form { display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px; border-top: 1px solid #1f2c45; }
+        .chat-form textarea { flex: 1; min-width: 0; width: 100%; min-height: 48px; max-height: 120px; resize: none; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--night); color: var(--text); font-size: 16px; line-height: 22px; }
+        .chat-form textarea::placeholder { color: var(--muted); }
+        .chat-form button { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 12px; background: var(--blue); color: #fff; cursor: pointer; }
+        .chat-form button:disabled { opacity: .45; cursor: not-allowed; }
+
+        #status { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(2,6,15,.9); z-index: 40; text-align: center; }
         #status.visible { display: flex; }
-        #status .card { max-width: 460px; border: 1px solid #2a3a58; background: #0f172a; border-radius: 18px; padding: 26px; }
-        #status h2 { margin: 0 0 10px; font-size: 17px; }
-        #status p { margin: 0; color: #9fb1ca; font-size: 13px; line-height: 1.5; }
-        #status a { display: inline-block; margin-top: 18px; color: #7fd6ef; font-weight: 700; text-decoration: none; }
-        .muted { opacity: .55; }
+        #status .card { max-width: 440px; border: 1px solid var(--line); background: var(--night-2); border-radius: 18px; padding: 26px; }
+        #status h2 { margin: 0 0 10px; font-size: 18px; }
+        #status p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+        #status .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+        #status button, #status a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+        #status button { border: 0; background: var(--blue); color: #fff; cursor: pointer; }
+        #status a { background: var(--slate); color: var(--text); }
+
+        @media (max-width: 359px) {
+            .ctl { font-size: 11px; padding: 2px; }
+            .ctl .ico { width: 40px; }
+            .dock .sep { margin: 0 2px; }
+            .topbar .count { padding: 6px 8px; }
+        }
+        @media (min-width: 768px) {
+            :root { --head-h: 64px; --dock-h: 80px; }
+            .topbar { padding-left: 20px; padding-right: 20px; }
+            .topbar h1 { font-size: 17px; }
+            .stage { padding: 16px 20px; }
+            #grid { gap: 14px; }
+            #grid[data-layout="duo"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            #grid[data-layout="many"] { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); grid-auto-rows: minmax(180px, 1fr); }
+            .dock-inner { gap: 10px; max-width: 760px; }
+            .ctl { flex: 0 0 auto; min-width: 84px; }
+            .ctl .ico { width: 52px; height: 36px; }
+            .scrim { display: none; }
+            .panel { left: auto; right: 16px; bottom: calc(var(--dock-total) + 12px); width: 360px; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.4); }
+            .panel-chat { top: calc(var(--head-h) + 16px); width: 380px; }
+            body[data-panel="chat-panel"] .stage { right: 412px; }
+        }
+        @media (min-width: 1024px) {
+            .ctl.desk-only { display: flex; }
+            .menu-item.mobile-only { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+        @media (max-width: 767px) {
+            #grid { position: relative; }
+            #grid[data-layout="duo"] .tile.local:not(.screen) { position: absolute; z-index: 8; top: 10px; right: 10px; width: 108px; height: 144px; min-height: 0; border: 2px solid rgba(255,255,255,.72); box-shadow: 0 10px 28px rgba(0,0,0,.42); border-radius: 12px; }
+            #grid[data-layout="duo"] .tile.local:not(.screen) .avatar { width: 48px; height: 48px; font-size: 18px; }
+            #grid[data-layout="duo"] .tile.local:not(.screen) .label { left: 5px; right: 5px; bottom: 5px; max-width: none; padding: 4px 6px; font-size: 10px; }
+            #grid[data-layout="duo"] .tile.local:not(.screen) .role { display: none; }
+            #grid[data-layout="duo"] .tile.local:not(.screen) + .tile:not(.local) { min-height: 100%; }
+        }
+        body[data-panel] .toast { display: none; }
+        .tile-alert { align-items: flex-start; background: rgba(15,26,46,.96); border-color: #8b5a55; }
+        body.has-device-alert .stage { bottom: calc(var(--dock-total) + 92px); }
+        body.has-device-alert.has-prompt .stage { bottom: calc(var(--dock-total) + 166px); }
+        .tile-alert { position: fixed; left: 50%; right: auto; top: auto; bottom: calc(var(--dock-total) + 10px); transform: translateX(-50%); width: min(560px, calc(100% - 20px)); z-index: 32; }
+        body.has-prompt .tile-alert { bottom: calc(var(--dock-total) + 78px); }
+        body.has-device-alert .toast { display: none; }
+        .tile-alert::before { content: "!"; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: rgba(219,56,50,.18); color: #fecaca; font-weight: 800; flex: none; }
+        .tile-alert .alert-copy { min-width: 0; flex: 1; }
+        .tile-alert .alert-copy strong { display: block; margin-bottom: 2px; color: #fff; }
+
     </style>
 </head>
 <body>
     {% csrf_token %}
-    <header>
-        <div>
+    <header class="topbar">
+        <div class="title">
             <h1>{{ reunion.titre }}</h1>
             <p>{{ reunion.get_type_display }}{% if reunion.wg %} · {{ reunion.wg }}{% elif reunion.ctm %} · {{ reunion.ctm }}{% endif %}</p>
         </div>
-        <div style="display:flex;gap:8px;align-items:center">
-            <span id="presence-count" class="badge">Connexion…</span>
-            <a href="{% url 'web:app' %}" class="badge" style="text-decoration:none">Quitter</a>
-        </div>
+        <span id="presence-count" class="count" role="status">Connexion…</span>
+        <a href="{% url 'web:meeting_details' reunion.pk %}" class="icon-link" aria-label="Revenir à la fiche de la réunion" title="Revenir à la fiche de la réunion"><i data-lucide="file-text"></i></a>
     </header>
 
-    <main>
-        <div id="grid"></div>
+    <main class="stage" id="stage">
+        <h2 class="sr-only">Participants</h2>
+        <div id="grid" data-layout="solo"></div>
+        <div id="remote-audio" hidden></div>
     </main>
 
-    <div class="controls">
-        <button id="btn-mic" type="button">Micro</button>
-        <button id="btn-cam" type="button">Caméra</button>
-        <button id="btn-screen" type="button">Partager</button>
-        <button id="btn-leave" type="button" class="danger">Quitter la salle</button>
-    </div>
+    <div id="scrim" class="scrim" hidden></div>
 
-    <div id="status">
+    <section id="chat-panel" class="panel panel-chat" role="dialog" aria-labelledby="chat-title" hidden>
+        <div class="panel-head">
+            <h2 id="chat-title" tabindex="-1">Discussion</h2>
+            <button type="button" class="icon-btn" data-close aria-label="Fermer la discussion et revenir à la vidéo"><i data-lucide="x"></i></button>
+        </div>
+        <div class="panel-body">
+            <p class="note">Messages échangés pendant votre connexion, sans archivage. Pour conserver une pièce, utilisez les Documents de travail du groupe.</p>
+            <ol id="chat-messages" aria-live="polite" aria-label="Messages reçus"></ol>
+        </div>
+        <form id="chat-form" class="chat-form">
+            <label for="chat-input" class="sr-only">Votre message</label>
+            <textarea id="chat-input" maxlength="2000" required rows="1" placeholder="Écrire un message…"></textarea>
+            <button id="chat-send" type="submit" disabled aria-label="Envoyer le message"><i data-lucide="send"></i></button>
+        </form>
+    </section>
+
+    <section id="more-panel" class="panel panel-more" role="dialog" aria-labelledby="more-title" hidden>
+        <div class="panel-head">
+            <h2 id="more-title" tabindex="-1">Plus d’options</h2>
+            <button type="button" class="icon-btn" data-close aria-label="Fermer les options"><i data-lucide="x"></i></button>
+        </div>
+        <div class="panel-body">
+            <div class="volume">
+                <label for="listen-volume"><i data-lucide="volume-2"></i> Volume d’écoute <output id="volume-value" for="listen-volume">100 %</output></label>
+                <input id="listen-volume" type="range" min="0" max="100" value="100" step="5">
+                <p id="volume-hint" class="hint" hidden>Utilisez les boutons de volume du téléphone.</p>
+            </div>
+            <div class="menu-sep"></div>
+            <button id="btn-screen" type="button" class="menu-item mobile-only" disabled>
+                <i data-lucide="screen-share"></i>
+                <span><span class="lbl">Partager l’écran</span><small id="screen-hint">Montrer une fenêtre ou votre écran aux participants.</small></span>
+            </button>
+            <button id="btn-camera-switch" type="button" class="menu-item" hidden>
+                <i data-lucide="switch-camera"></i>
+                <span>Retourner la caméra<small>Basculer entre la caméra avant et la caméra arrière.</small></span>
+            </button>
+            <button id="btn-mirror-video" type="button" class="menu-item" aria-pressed="true">
+                <i data-lucide="refresh-cw"></i>
+                <span>Retourner ma vidéo<small>Inverser uniquement votre aperçu, sans modifier l’image envoyée.</small></span>
+            </button>
+            <a href="{% url 'web:meeting_details' reunion.pk %}" class="menu-item">
+                <i data-lucide="file-text"></i>
+                <span>Fiche de la réunion<small>Ordre du jour, documents et participants.</small></span>
+            </a>
+            {% if can_manage %}
+            <div class="menu-sep"></div>
+            <button id="btn-close-meeting" type="button" class="menu-item warn">
+                <i data-lucide="lock"></i>
+                <span>Clôturer la réunion pour tous<small>Réservé au responsable : ferme la salle et termine la réunion.</small></span>
+            </button>
+            {% endif %}
+            <div class="menu-sep"></div>
+            <p class="note">Le micro et la caméra sont coupés à l’entrée. « Activer l’écoute » autorise le son reçu ; cette commande n’allume pas votre micro. Au besoin, autorisez les appareils dans les permissions du navigateur et utilisez un casque.</p>
+            {% if not participant.peut_parler %}<p class="note" id="rights-note">Votre invitation autorise l’écoute uniquement : le microphone, la caméra et le partage d’écran sont désactivés. Contactez l’organisateur si vos droits doivent être revus.</p>{% elif not participant.peut_video %}<p class="note" id="rights-note">Votre invitation autorise la parole, mais pas la caméra ni le partage d’écran. Ces commandes restent désactivées ; contactez l’organisateur pour toute modification.</p>{% endif %}
+        </div>
+    </section>
+
+    <div id="audio-prompt" class="prompt" role="region" aria-label="Son des participants" hidden>
+        <i data-lucide="headphones"></i>
+        <p>Le navigateur attend votre accord pour diffuser le son des participants. Votre micro reste coupé.</p>
+        <button id="btn-audio" type="button">Activer l’écoute</button>
+    </div>
+    <p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+
+    <nav class="dock" aria-label="Commandes de la salle">
+        <div class="dock-inner">
+            <button id="btn-mic" type="button" class="ctl" data-on="false" disabled aria-label="Activer le micro">
+                <span class="ico"><i data-lucide="mic" class="i-on"></i><i data-lucide="mic-off" class="i-off"></i></span><span>Micro</span>
+            </button>
+            <button id="btn-cam" type="button" class="ctl" data-on="false" disabled aria-label="Activer la caméra">
+                <span class="ico"><i data-lucide="video" class="i-on"></i><i data-lucide="video-off" class="i-off"></i></span><span>Caméra</span>
+            </button>
+            <button id="btn-chat" type="button" class="ctl" aria-expanded="false" aria-controls="chat-panel">
+                <span class="ico"><i data-lucide="message-square"></i></span><span>Discussion</span>
+                <span id="chat-unread" class="dot" hidden>0</span><span id="chat-unread-sr" class="sr-only"></span>
+            </button>
+            <button id="btn-screen-desk" type="button" class="ctl desk-only" data-on="false" disabled aria-label="Partager l’écran">
+                <span class="ico"><i data-lucide="screen-share" class="i-off"></i><i data-lucide="screen-share-off" class="i-on"></i></span><span class="lbl">Partager</span>
+            </button>
+            <button id="btn-more" type="button" class="ctl" aria-expanded="false" aria-controls="more-panel" aria-label="Plus d’options">
+                <span class="ico"><i data-lucide="ellipsis"></i></span><span>Plus</span>
+            </button>
+            <span class="sep" aria-hidden="true"></span>
+            <button id="btn-leave" type="button" class="ctl leave" aria-label="Quitter la salle (la réunion continue)">
+                <span class="ico"><i data-lucide="phone-off"></i></span><span>Quitter</span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="status" role="alertdialog" aria-labelledby="status-title" aria-describedby="status-message">
         <div class="card">
             <h2 id="status-title">Connexion à la salle…</h2>
             <p id="status-message">Préparation de votre accès sécurisé.</p>
-            <a href="{% url 'web:app' %}">Retour à l’espace de travail</a>
+            <div class="actions">
+                <button type="button" id="btn-retry">Réessayer la connexion</button>
+                <a href="{% url 'web:meeting_details' reunion.pk %}">Retour à la réunion</a>
+            </div>
         </div>
     </div>
 
     <script>
         (function () {
+            'use strict';
             const reunionId = {{ reunion.pk }};
             const roleLabel = "{{ participant.get_role_display|escapejs }}";
+            const detailsUrl = "{% url 'web:meeting_details' reunion.pk %}";
+            const allowVideo = {{ participant.peut_video|yesno:"true,false" }} && {{ participant.peut_parler|yesno:"true,false" }};
             const csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
-            const grid = document.getElementById('grid');
-            const statusBox = document.getElementById('status');
-            const statusTitle = document.getElementById('status-title');
-            const statusMessage = document.getElementById('status-message');
-            const presenceCount = document.getElementById('presence-count');
-            const btnMic = document.getElementById('btn-mic');
-            const btnCam = document.getElementById('btn-cam');
-            const btnScreen = document.getElementById('btn-screen');
-            const btnLeave = document.getElementById('btn-leave');
-            const tiles = new Map();
-            let room = null;
+            const $ = id => document.getElementById(id);
+            const grid = $('grid'), statusBox = $('status'), presenceCount = $('presence-count');
+            const btnMic = $('btn-mic'), btnCam = $('btn-cam'), btnChat = $('btn-chat'), btnMore = $('btn-more'), btnLeave = $('btn-leave');
+            const btnScreen = $('btn-screen'), btnScreenDesk = $('btn-screen-desk'), btnSwitch = $('btn-camera-switch');
+            const btnAudio = $('btn-audio'), btnRetry = $('btn-retry'), btnCloseMeeting = $('btn-close-meeting');
+            const chatPanel = $('chat-panel'), morePanel = $('more-panel'), scrim = $('scrim');
+            const chatForm = $('chat-form'), chatInput = $('chat-input'), chatSend = $('chat-send'), chatList = $('chat-messages');
+            const volume = $('listen-volume'), volumeValue = $('volume-value'), toastBox = $('toast'), audioPrompt = $('audio-prompt');
+            const remoteAudio = $('remote-audio');
+            const CHAT_TOPIC = 'cnetp-meeting-chat', CLOSE_TOPIC = 'cnetp-meeting-closed';
+            const tiles = new Map(), busy = new Set();
+            const screenSupported = Boolean(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
+            // iOS ignore le volume des éléments média : seuls les boutons du téléphone agissent.
+            const volumeControllable = (() => {
+                try { const probe = document.createElement('audio'); probe.volume = 0.5; return Math.abs(probe.volume - 0.5) < 0.01; } catch (_) { return false; }
+            })();
+            let room = null, connecting = false, leaving = false, unread = 0, cameraCount = 0, toastTimer = null, lastTrigger = null;
 
-            function showStatus(title, message) {
-                statusTitle.textContent = title;
-                statusMessage.textContent = message;
+            const icons = () => window.lucide && window.lucide.createIcons();
+            document.addEventListener('DOMContentLoaded', icons);
+
+            function toast(text, ms = 5000) {
+                clearTimeout(toastTimer);
+                toastBox.textContent = text || '';
+                toastBox.hidden = !text;
+                if (text) toastTimer = setTimeout(() => { toastBox.hidden = true; }, ms);
+            }
+
+            function showStatus(title, message, canRetry = true) {
+                $('status-title').textContent = title;
+                $('status-message').textContent = message;
+                btnRetry.hidden = !canRetry;
+                presenceCount.textContent = 'Non connecté';
+                closePanels(false);
                 statusBox.classList.add('visible');
             }
 
             function hideStatus() {
-                statusBox.classList.remove('visible');
-            }
-
-            function initials(name) {
                 return (name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
             }
 
-            function ensureTile(identity, name, isLocal) {
-                if (tiles.has(identity)) return tiles.get(identity);
+            const displayName = participant => participant.name || participant.identity;
+            const isScreen = (track, publication) => (publication && publication.source === 'screen_share') || track.source === 'screen_share';
+
+            function layoutGrid() {
+                const n = tiles.size;
+                grid.dataset.layout = n <= 1 ? 'solo' : n === 2 ? 'duo' : n <= 4 ? 'quad' : 'many';
+            }
+
+            function ensureTile(key, name, options = {}) {
+                if (tiles.has(key)) return tiles.get(key);
                 const tile = document.createElement('div');
-                tile.className = 'tile' + (isLocal ? ' local' : '');
-                tile.dataset.identity = identity;
-                tile.innerHTML = `<div class="placeholder">${initials(name)}</div>
-                    <div class="name">${name || identity}${isLocal ? ' (vous)' : ''}</div>
-                    ${isLocal ? `<div class="role">${roleLabel}</div>` : ''}`;
+                tile.className = 'tile' + (options.local ? ' local' : '') + (options.screen ? ' screen' : '');
+                tile.dataset.mic = 'false';
+                const avatar = document.createElement('div');
+                avatar.className = 'avatar';
+                avatar.setAttribute('aria-hidden', 'true');
+                avatar.textContent = initials(name);
+                const label = document.createElement('div');
+                label.className = 'label';
+                label.innerHTML = '<i data-lucide="mic" class="mic-on" aria-hidden="true"></i><i data-lucide="mic-off" class="mic-off" aria-hidden="true"></i>';
+                const who = document.createElement('span');
+                who.className = 'who';
+                who.textContent = options.screen ? `${name} · écran partagé` : `${name}${options.local ? ' (vous)' : ''}`;
+                const micText = document.createElement('span');
+                micText.className = 'sr-only mic-text';
+                label.append(who, micText);
+                tile.append(avatar, label);
+                if (options.local && !options.screen && roleLabel) {
+                    const role = document.createElement('div');
+                    role.className = 'role';
+                    role.textContent = roleLabel;
+                    tile.append(role);
+                }
                 grid.appendChild(tile);
-                tiles.set(identity, tile);
+                tiles.set(key, tile);
+                layoutGrid();
+                icons();
                 return tile;
             }
 
-            function attachTrack(track, participant, isLocal) {
-                const tile = ensureTile(participant.identity, participant.name || participant.identity, isLocal);
-                if (track.kind === 'video') {
-                    const media = track.attach();
-                    media.autoplay = true;
-                    media.playsInline = true;
-                    media.style.width = '100%';
-                    media.style.height = '100%';
-                    media.style.objectFit = 'cover';
-                    const placeholder = tile.querySelector('.placeholder');
-                    if (placeholder) placeholder.remove();
-                    tile.appendChild(media);
-                } else if (track.kind === 'audio') {
-                    const media = track.attach();
-                    media.autoplay = true;
-                    media.style.display = 'none';
-                    tile.appendChild(media);
-                }
-            }
-
-            function removeTile(identity) {
-                const tile = tiles.get(identity);
+            function removeTile(key) {
+                const tile = tiles.get(key);
                 if (!tile) return;
                 tile.remove();
-                tiles.delete(identity);
+                tiles.delete(key);
+                layoutGrid();
+            }
+
+            function currentVolume() {
+                return volumeControllable ? Number(volume.value) / 100 : 1;
+            }
+
+            function attachTrack(track, publication, participant, isLocal) {
+                if (track.kind === 'audio') {
+                    if (isLocal || remoteAudio.querySelector(`[data-track="${track.sid}"]`)) return;
+                    const media = track.attach();
+                    media.autoplay = true;
+                    media.dataset.track = track.sid;
+                    remoteAudio.append(media);
+                    track.setVolume?.(currentVolume());
+                    return;
+                }
+                if (track.kind !== 'video') return;
+                const screen = isScreen(track, publication);
+                const tile = ensureTile(screen ? participant.identity + '::screen' : participant.identity, displayName(participant), {local: isLocal, screen});
+                const existing = tile.querySelector('video');
+                if (existing && existing.dataset.track === String(track.sid)) return;
+                if (existing) existing.remove();
+                const media = track.attach();
+                media.autoplay = true;
+                media.playsInline = true;
+                media.muted = true;
+                media.dataset.track = String(track.sid);
+                media.setAttribute('aria-hidden', 'true');
+                tile.prepend(media);
+            }
+
+            function detachTrack(track, publication, participant) {
+                if (!track) return;
+                track.detach().forEach(el => el.remove());
+                if (isScreen(track, publication)) removeTile(participant.identity + '::screen');
             }
 
             function updateCount() {
@@ -145,7 +429,211 @@
                 presenceCount.textContent = `${count} connecté${count > 1 ? 's' : ''}`;
             }
 
+            function setToggle(button, on, onLabel, offLabel) {
+                button.dataset.on = String(on);
+                button.setAttribute('aria-label', on ? onLabel : offLabel);
+                button.title = on ? onLabel : offLabel;
+            }
+
+            function syncMedia() {
+                if (!room) return;
+                const local = room.localParticipant;
+                setToggle(btnMic, local.isMicrophoneEnabled, 'Couper le micro', 'Activer le micro');
+                setToggle(btnCam, local.isCameraEnabled, 'Couper la caméra', 'Activer la caméra');
+                const sharing = local.isScreenShareEnabled;
+                setToggle(btnScreenDesk, sharing, 'Arrêter le partage d’écran', 'Partager l’écran');
+                btnScreenDesk.querySelector('.lbl').textContent = sharing ? 'Arrêter' : 'Partager';
+                btnScreen.dataset.on = String(sharing);
+                btnScreen.querySelector('.lbl').textContent = sharing ? 'Arrêter le partage d’écran' : 'Partager l’écran';
+                btnSwitch.hidden = !(local.isCameraEnabled && cameraCount > 1);
+                btnSwitch.disabled = busy.has('switch');
+                for (const person of [local, ...room.remoteParticipants.values()]) {
+                    const tile = ensureTile(person.identity, displayName(person), {local: person === local});
+                    const micOn = person.isMicrophoneEnabled;
+                    tile.dataset.mic = String(micOn);
+                    tile.querySelector('.mic-text').textContent = micOn ? ', micro actif' : ', micro coupé';
+                    tile.querySelector('.label').title = micOn ? 'Micro actif' : 'Micro coupé';
+                    const video = tile.querySelector('video');
+                    if (video) video.hidden = !person.isCameraEnabled;
+                }
+            }
+
+            async function refreshCameras() {
+                try {
+                    const devices = await navigator.mediaDevices.enumerateDevices();
+                    const cameras = devices.filter(device => device.kind === 'videoinput');
+                    cameraCount = new Set(cameras.map(device => device.deviceId).filter(Boolean)).size;
+                    if (!cameraCount && cameras.length > 1) cameraCount = cameras.length;
+                } catch (_) { cameraCount = 0; }
+                syncMedia();
+            }
+            navigator.mediaDevices?.addEventListener?.('devicechange', refreshCameras);
+
+            function clearDeviceAlert(kind) {
+                const tile = room && tiles.get(room.localParticipant.identity);
+                tile?.querySelector(`.tile-alert[data-kind="${kind}"]`)?.remove();
+                if (!document.querySelector('.tile-alert')) document.body.classList.remove('has-device-alert');
+            }
+
+            function showDeviceAlert(kind, error) {
+                const tile = room && tiles.get(room.localParticipant.identity);
+                if (!tile) return;
+                document.querySelector('.tile-alert')?.remove();
+                const box = document.createElement('div');
+                box.className = 'tile-alert';
+                box.dataset.kind = kind;
+                box.setAttribute('role', 'alert');
+                const copy = document.createElement('div');
+                copy.className = 'alert-copy';
+                const title = document.createElement('strong');
+                const text = document.createElement('p');
+                const label = kind === 'mic' ? 'Micro' : 'Caméra';
+                const denied = error && (['NotAllowedError', 'PermissionDeniedError', 'SecurityError'].includes(error.name) || /permission|autorisation|denied|not allowed/i.test(String(error.message)));
+                title.textContent = denied ? `${label} bloqué${kind === 'mic' ? '' : 'e'} par le navigateur` : `${label} indisponible`;
+                text.textContent = denied
+                    ? `Autorisez le ${kind === 'mic' ? 'microphone' : 'périphérique caméra'} dans les permissions du site, puis réessayez.`
+                    : `Vérifiez que le ${kind === 'mic' ? 'microphone' : 'périphérique caméra'} est branché et disponible, puis réessayez.`;
+                copy.append(title, text);
+                const retry = document.createElement('button');
+                retry.type = 'button';
+                retry.textContent = 'Réessayer';
+                retry.setAttribute('aria-label', `Réessayer d’activer ${kind === 'mic' ? 'le micro' : 'la caméra'}`);
+                retry.addEventListener('click', () => { box.remove(); document.body.classList.remove('has-device-alert'); toggleMedia(kind, true); });
+                box.append(copy, retry);
+                tile.append(box);
+                document.body.classList.add('has-device-alert');
+            }
+
+            async function toggleMedia(kind, wanted) {
+                if (!room || busy.has(kind)) return;
+                const local = room.localParticipant;
+                const current = kind === 'mic' ? local.isMicrophoneEnabled : kind === 'cam' ? local.isCameraEnabled : local.isScreenShareEnabled;
+                const target = wanted ?? !current;
+                if (kind === 'screen' && target && !screenSupported) {
+                    toast('Le partage d’écran n’est pas proposé par ce navigateur. Utilisez un ordinateur.');
+                    return;
+                }
+                busy.add(kind);
+                const buttons = kind === 'mic' ? [btnMic] : kind === 'cam' ? [btnCam] : [btnScreen, btnScreenDesk];
+                buttons.forEach(button => button.setAttribute('aria-busy', 'true'));
+                try {
+                    if (kind === 'mic') await local.setMicrophoneEnabled(target);
+                    else if (kind === 'cam') await local.setCameraEnabled(target);
+                    else await local.setScreenShareEnabled(target);
+                    if (kind !== 'screen') clearDeviceAlert(kind);
+                    if (kind === 'cam' && target) await refreshCameras();
+                } catch (error) {
+                    const denied = error && (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError' || /permission/i.test(String(error.message)));
+                    if (kind === 'screen') {
+                        // Un refus ici correspond à l'annulation du sélecteur par l'utilisateur.
+                        if (!denied) toast('Partage d’écran interrompu ou indisponible sur ce navigateur.');
+                    } else {
+                        showDeviceAlert(kind, error);
+                    }
+                } finally {
+                    busy.delete(kind);
+                    buttons.forEach(button => button.removeAttribute('aria-busy'));
+                    syncMedia();
+                }
+            }
+
+            function syncAudio() {
+                const blocked = Boolean(room && room.state === 'connected' && !room.canPlaybackAudio);
+                const wasShown = !audioPrompt.hidden;
+                audioPrompt.hidden = !blocked;
+                document.body.classList.toggle('has-prompt', blocked);
+                if (wasShown && !blocked && document.activeElement === document.body) btnMic.focus();
+            }
+
+            function applyVolume() {
+                volumeValue.textContent = `${volume.value} %`;
+                if (!room) return;
+                const level = currentVolume();
+                room.remoteParticipants.forEach(person => person.audioTrackPublications.forEach(publication => publication.track?.setVolume(level)));
+            }
+
+            function renderUnread() {
+                const dot = $('chat-unread');
+                dot.hidden = unread === 0;
+                dot.textContent = unread > 9 ? '9+' : String(unread);
+                $('chat-unread-sr').textContent = unread ? ` (${unread} ${unread > 1 ? 'nouveaux messages' : 'nouveau message'})` : '';
+            }
+
+            function openPanel(panel, trigger) {
+                closePanels(false);
+                clearTimeout(toastTimer);
+                toastBox.hidden = true;
+                panel.hidden = false;
+                if (panel === morePanel) refreshCameras();
+                scrim.hidden = panel !== morePanel;
+                trigger.setAttribute('aria-expanded', 'true');
+                lastTrigger = trigger;
+                document.body.dataset.panel = panel.id;
+                if (panel === chatPanel) {
+                    unread = 0;
+                    renderUnread();
+                    chatList.lastElementChild?.scrollIntoView({block: 'end'});
+                }
+                panel.querySelector('h2').focus();
+            }
+
+            function closePanels(restoreFocus = true) {
+                const wasOpen = !chatPanel.hidden || !morePanel.hidden;
+                chatPanel.hidden = true;
+                morePanel.hidden = true;
+                scrim.hidden = true;
+                btnChat.setAttribute('aria-expanded', 'false');
+                btnMore.setAttribute('aria-expanded', 'false');
+                delete document.body.dataset.panel;
+                if (wasOpen && restoreFocus && lastTrigger) lastTrigger.focus();
+                if (wasOpen) lastTrigger = null;
+            }
+
+            function togglePanel(panel, trigger) {
+                if (panel.hidden) openPanel(panel, trigger); else closePanels();
+            }
+
+            function appendMessage(author, text, mine = false) {
+                const item = document.createElement('li');
+                if (mine) item.className = 'mine';
+                const head = document.createElement('strong');
+                head.textContent = author;
+                const time = document.createElement('time');
+                const now = new Date();
+                time.dateTime = now.toISOString();
+                time.textContent = now.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+                head.append(time);
+                const body = document.createElement('span');
+                body.textContent = text;
+                item.append(head, body);
+                chatList.append(item);
+                if (chatList.children.length > 100) chatList.firstElementChild.remove();
+                if (!chatPanel.hidden) item.scrollIntoView({block: 'nearest'});
+                else if (!mine) {
+                    unread += 1;
+                    renderUnread();
+                    toast(`${author} : ${text.length > 80 ? text.slice(0, 80) + '…' : text}`, 4000);
+                }
+            }
+
+            async function confirmClosed() {
+                try {
+                    const response = await fetch(`/api/v1/reunions/${reunionId}/`, {credentials: 'same-origin', cache: 'no-store'});
+                    const data = await response.json();
+                    if (response.ok && (data.status === 'COMPLETED' || data.status === 'CANCELLED')) {
+                        leaving = true;
+                        await room?.disconnect();
+                        showStatus('Réunion clôturée', 'Le responsable a clôturé la réunion. Vous pouvez consulter sa fiche.', false);
+                    }
+                } catch (_) { /* annonce non vérifiable : la session reste ouverte */ }
+            }
+
             async function connect() {
+                if (connecting) return;
+                connecting = true; leaving = false; btnRetry.disabled = true;
+                try {
+                if (room) { room.removeAllListeners(); await room.disconnect(); }
+                grid.replaceChildren(); tiles.clear(); remoteAudio.replaceChildren(); layoutGrid();
                 const response = await fetch(`/api/v1/reunions/${reunionId}/rejoindre/`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf },
@@ -158,37 +646,56 @@
                 }
 
                 if (!window.LivekitClient) {
-                    showStatus('Client de visioconférence indisponible', 'Le module LiveKit n’a pas pu être chargé. Vérifiez votre connexion.');
+                    showStatus('Salle indisponible', 'La salle n’a pas pu être chargée. Vérifiez votre connexion puis réessayez depuis la fiche de réunion.');
                     return;
                 }
 
                 const { Room, RoomEvent } = window.LivekitClient;
                 room = new Room({ adaptiveStream: true, dynacast: true });
-                room.on(RoomEvent.ParticipantConnected, updateCount);
+                room.on(RoomEvent.ParticipantConnected, () => { updateCount(); syncMedia(); });
+                room.on(RoomEvent.Reconnecting, () => { showStatus('Reconnexion en cours', 'Patientez pendant la restauration du réseau.'); });
+                room.on(RoomEvent.Reconnected, () => { hideStatus(); updateCount(); syncMedia(); syncAudio(); });
+                room.on(RoomEvent.TrackMuted, syncMedia);
+                room.on(RoomEvent.TrackUnmuted, syncMedia);
+                room.on(RoomEvent.TrackPublished, syncMedia);
+                room.on(RoomEvent.TrackUnpublished, syncMedia);
+                room.on(RoomEvent.AudioPlaybackStatusChanged, syncAudio);
+                room.on(RoomEvent.DataReceived, (bytes, participant, kind, topic) => {
+                    if (!participant || bytes.length > 10000) return;
+                    if (topic === CLOSE_TOPIC) { confirmClosed(); return; }
+                    if (topic !== CHAT_TOPIC) return;
+                    try {
+                        const data = JSON.parse(new TextDecoder().decode(bytes));
+                        if (typeof data.text === 'string' && data.text.trim() && data.text.length <= 2000) appendMessage(displayName(participant), data.text);
+                    } catch (_) { /* données étrangères ignorées */ }
+                });
                 room.on(RoomEvent.ParticipantDisconnected, participant => {
                     removeTile(participant.identity);
+                    removeTile(participant.identity + '::screen');
                     updateCount();
                 });
                 room.on(RoomEvent.TrackSubscribed, (track, publication, participant) => {
-                    attachTrack(track, participant, false);
-                });
-                room.on(RoomEvent.LocalTrackPublished, publication => {
-                    if (publication.track) {
-                        attachTrack(publication.track, room.localParticipant, true);
-                    }
+                    attachTrack(track, publication, participant, false); syncMedia();
                 });
                 room.on(RoomEvent.TrackUnsubscribed, (track, publication, participant) => {
-                    track.detach().forEach(el => el.remove());
+                    detachTrack(track, publication, participant); syncMedia();
+                });
+                room.on(RoomEvent.LocalTrackPublished, publication => {
+                    if (publication.track) attachTrack(publication.track, publication, room.localParticipant, true);
+                    syncMedia();
+                });
+                room.on(RoomEvent.LocalTrackUnpublished, publication => {
+                    detachTrack(publication.track, publication, room.localParticipant); syncMedia();
                 });
                 room.on(RoomEvent.Disconnected, () => {
-                    showStatus('Salle fermée', 'La connexion à la salle a été interrompue.');
+                    [btnMic, btnCam, btnScreen, btnScreenDesk, chatSend].forEach(button => { button.disabled = true; });
+                    syncAudio();
+                    if (leaving) return;
+                    showStatus('Connexion interrompue', 'Vous avez quitté la salle ou la connexion a été interrompue. La réunion n’est pas clôturée par cette sortie.');
                 });
                 room.on(RoomEvent.ActiveSpeakersChanged, speakers => {
-                    document.querySelectorAll('.tile').forEach(tile => tile.classList.remove('speaking'));
-                    speakers.forEach(speaker => {
-                        const tile = tiles.get(speaker.identity);
-                        if (tile) tile.classList.add('speaking');
-                    });
+                    tiles.forEach(tile => tile.classList.remove('speaking'));
+                    speakers.forEach(speaker => tiles.get(speaker.identity)?.classList.add('speaking'));
                 });
 
                 try {
@@ -200,44 +707,122 @@
                 }
 
                 hideStatus();
-                ensureTile(
-                    room.localParticipant.identity,
-                    room.localParticipant.name || 'Vous',
-                    true,
-                );
-                room.localParticipant.trackPublications.forEach(publication => {
-                    if (publication.track) attachTrack(publication.track, room.localParticipant, true);
+                const local = room.localParticipant;
+                ensureTile(local.identity, local.name || 'Vous', {local: true});
+                local.trackPublications.forEach(publication => {
+                    if (publication.track) attachTrack(publication.track, publication, local, true);
                 });
                 room.remoteParticipants.forEach(participant => {
                     participant.trackPublications.forEach(publication => {
-                        if (publication.track) attachTrack(publication.track, participant, false);
+                        if (publication.track) attachTrack(publication.track, publication, participant, false);
                     });
                 });
                 updateCount();
-
-                btnMic.addEventListener('click', async () => {
-                    const enabled = room.localParticipant.isMicrophoneEnabled;
-                    await room.localParticipant.setMicrophoneEnabled(!enabled);
-                    btnMic.classList.toggle('active', !enabled);
-                    btnMic.textContent = !enabled ? 'Micro coupé' : 'Micro';
-                });
-                btnCam.addEventListener('click', async () => {
-                    const enabled = room.localParticipant.isCameraEnabled;
-                    await room.localParticipant.setCameraEnabled(!enabled);
-                    btnCam.classList.toggle('active', !enabled);
-                    btnCam.textContent = !enabled ? 'Caméra coupée' : 'Caméra';
-                });
-                btnScreen.addEventListener('click', async () => {
-                    const enabled = room.localParticipant.isScreenShareEnabled;
-                    await room.localParticipant.setScreenShareEnabled(!enabled);
-                    btnScreen.classList.toggle('active', !enabled);
-                });
-                btnLeave.addEventListener('click', async () => {
-                    await room.disconnect();
-                    window.location.href = "{% url 'web:app' %}";
-                });
+                // Les droits précis de la salle restent imposés par le jeton.
+                chatSend.disabled = false;
+                btnMic.disabled = false;
+                btnCam.disabled = false;
+                btnScreen.disabled = false;
+                btnScreenDesk.disabled = false;
+                btnMic.setAttribute('aria-disabled', String(!payload.peut_parler));
+                btnCam.setAttribute('aria-disabled', String(!allowVideo));
+                btnScreen.setAttribute('aria-disabled', String(!(allowVideo && screenSupported)));
+                btnScreenDesk.setAttribute('aria-disabled', String(!(allowVideo && screenSupported)));
+                if (!allowVideo) $('screen-hint').textContent = 'Non autorisé par votre invitation.';
+                else if (!screenSupported) $('screen-hint').textContent = 'Non proposé par ce navigateur : utilisez un ordinateur.';
+                syncMedia();
+                syncAudio();
+                refreshCameras();
+                } finally { connecting = false; btnRetry.disabled = false; }
             }
 
+            function explainUnavailable(kind) {
+                if (kind === 'mic') toast('Le micro est désactivé par votre invitation.', 5000);
+                else if (kind === 'cam') toast('La caméra est désactivée par votre invitation.', 5000);
+                else if (!allowVideo) toast('Le partage d’écran est désactivé par votre invitation.', 5000);
+                else toast('Le partage d’écran n’est pas proposé par ce navigateur.', 5000);
+            }
+
+            btnMic.addEventListener('click', () => { if (btnMic.getAttribute('aria-disabled') === 'true') explainUnavailable('mic'); else toggleMedia('mic'); });
+            btnCam.addEventListener('click', () => { if (btnCam.getAttribute('aria-disabled') === 'true') explainUnavailable('cam'); else toggleMedia('cam'); });
+            btnScreenDesk.addEventListener('click', () => { if (btnScreenDesk.getAttribute('aria-disabled') === 'true') explainUnavailable('screen'); else toggleMedia('screen'); });
+            btnScreen.addEventListener('click', () => { closePanels(false); btnMore.focus(); if (btnScreen.getAttribute('aria-disabled') === 'true') explainUnavailable('screen'); else toggleMedia('screen'); });
+            btnChat.addEventListener('click', () => togglePanel(chatPanel, btnChat));
+            btnMore.addEventListener('click', () => togglePanel(morePanel, btnMore));
+            scrim.addEventListener('click', () => closePanels());
+            document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => closePanels()));
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && (!chatPanel.hidden || !morePanel.hidden)) { event.preventDefault(); closePanels(); }
+            });
+            // Sur ordinateur, un clic hors du menu Plus le referme sans bloquer l'action visée.
+            document.addEventListener('pointerdown', event => {
+                if (!morePanel.hidden && !morePanel.contains(event.target) && !btnMore.contains(event.target) && event.target !== scrim) closePanels(false);
+            });
+
+            btnLeave.addEventListener('click', async () => {
+                if (!window.confirm('Quitter la salle ?\n\nLa réunion restera ouverte pour les autres participants.')) return;
+                leaving = true;
+                btnLeave.disabled = true;
+                try { await room?.disconnect(); } finally { window.location.href = detailsUrl; }
+            });
+
+            btnCloseMeeting?.addEventListener('click', async () => {
+                if (!window.confirm('Clôturer la réunion pour tous les participants ?\n\nLa salle sera fermée et la réunion marquée comme terminée. Pour partir seul, utilisez « Quitter ».')) return;
+                btnCloseMeeting.disabled = true;
+                try {
+                    const response = await fetch(`/api/v1/reunions/${reunionId}/cloturer_salle/`, {
+                        method: 'POST', credentials: 'same-origin',
+                        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf }, body: '{}',
+                    });
+                    const data = await response.json().catch(() => ({}));
+                    if (!response.ok) { toast(data.detail || 'La clôture n’a pas été acceptée par le serveur.', 7000); return; }
+                    try {
+                        await room?.localParticipant.publishData(new TextEncoder().encode('{}'), {reliable: true, topic: CLOSE_TOPIC});
+                    } catch (_) { /* les invités verront la clôture à leur prochaine connexion */ }
+                    leaving = true;
+                    await room?.disconnect();
+                    window.location.href = detailsUrl;
+                } catch (_) {
+                    toast('Clôture impossible : vérifiez la connexion puis réessayez.', 7000);
+                } finally { btnCloseMeeting.disabled = false; }
+            });
+
+            btnRetry.addEventListener('click', () => connect().catch(() => showStatus('Connexion impossible', 'Vérifiez votre réseau puis réessayez.')));
+            btnAudio.addEventListener('click', async () => {
+                try { await room?.startAudio(); } catch (_) { toast('Le navigateur bloque encore le son. Autorisez la lecture audio pour ce site, puis réessayez.', 7000); }
+                syncAudio();
+                if (audioPrompt.hidden) toast(`Écoute activée. Votre micro reste ${room?.localParticipant.isMicrophoneEnabled ? 'actif' : 'coupé'}.`);
+            });
+            volume.addEventListener('input', applyVolume);
+            btnSwitch.addEventListener('click', async () => {
+                if (busy.has('switch')) return;
+                busy.add('switch');
+                syncMedia();
+                try {
+                    const next = await window.ConferenceCamera.switchPublishedCamera(room, await navigator.mediaDevices.enumerateDevices());
+                    if (next) toast('Caméra retournée : ' + (next.label || 'autre caméra') + '.');
+                } catch (error) {
+                    const denied = error && (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError');
+                    toast(denied ? 'Autorisez la caméra dans le navigateur, puis réessayez.' : 'Impossible de retourner la caméra. Vérifiez qu’elle est disponible.', 7000);
+                } finally { busy.delete('switch'); closePanels(); await refreshCameras(); }
+            });
+            chatInput.addEventListener('keydown', event => {
+                if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); chatForm.requestSubmit(); }
+            });
+            chatForm.addEventListener('submit', async event => {
+                event.preventDefault();
+                const text = chatInput.value.trim();
+                if (!text || chatSend.disabled) return;
+                chatSend.disabled = true;
+                try {
+                    await room.localParticipant.publishData(new TextEncoder().encode(JSON.stringify({text})), {reliable: true, topic: CHAT_TOPIC});
+                    appendMessage('Vous', text, true);
+                    chatInput.value = '';
+                } catch (_) {
+                    toast('Message non envoyé. Vérifiez la connexion et réessayez ; votre texte est conservé.', 7000);
+                } finally { chatSend.disabled = room?.state !== 'connected'; chatInput.focus(); }
+            });
+            window.addEventListener('pagehide', () => room?.disconnect());
             showStatus('Connexion à la salle…', 'Préparation de votre accès sécurisé.');
             connect().catch(error => {
                 console.error(error);

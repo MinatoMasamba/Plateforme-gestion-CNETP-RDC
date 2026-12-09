@@ -1,10 +1,12 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static meeting_access %}
 
 {% block title %}Mes réunions — CNE-ITP{% endblock %}
 
 {% block content %}
-<div class="premium-page">
+<div class="px-4 pt-4"><a href="{% url 'web:conference_centre' %}" class="font-bold text-sky-700 dark:text-sky-300">Conférences inter-SC →</a></div>
+<link rel="stylesheet" href="{% static 'css/meetings.css' %}">
+<div class="premium-page meeting-page">
     <div class="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
 
         {% if messages %}
@@ -15,18 +17,23 @@
         </div>
         {% endif %}
 
-        <header class="mb-6">
+        <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
             <p class="premium-eyebrow">Espace expert</p>
             <h1 class="premium-page-title mt-1">Mes réunions</h1>
             <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Retrouvez vos convocations, l’ordre du jour et la liste des participants.</p>
+            </div>
+            <button type="button" data-meeting-open-planner hidden class="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#0095c9] px-4 py-3 text-sm font-bold text-white">Créer une réunion</button>
         </header>
+        <p data-meeting-planner-note hidden class="mb-5 text-sm text-slate-500 dark:text-slate-400" role="status"></p>
+        <div class="mb-6">{% include "reunions/_planner.html" %}</div>
 
         <section class="mb-8">
-            <h2 class="mb-3 text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">À venir</h2>
+            <h2 class="mb-3 text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">En cours et à venir</h2>
             {% if upcoming %}
             <div class="space-y-3">
                 {% for reunion in upcoming %}
-                <a href="{% url 'web:meeting_details' reunion.pk %}" class="institutional-card block p-4 transition-colors hover:border-[#0095c9] sm:p-5">
+                <article class="institutional-card block p-4 transition-colors hover:border-[#0095c9] sm:p-5">
                     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div class="min-w-0">
                             <div class="mb-2 flex flex-wrap items-center gap-2">
@@ -36,9 +43,14 @@
                             <p class="truncate text-base font-black text-slate-800 dark:text-slate-100">{{ reunion.titre }}</p>
                             <p class="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">{{ reunion.date|date:"l j F Y à H:i" }}{% if reunion.lieu %} · {{ reunion.lieu }}{% endif %}</p>
                         </div>
-                        <span class="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#0095c9] px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-white">Voir les détails</span>
+                        <div class="flex shrink-0 flex-wrap gap-2">
+                            <a href="{% url 'web:meeting_details' reunion.pk %}" class="institutional-secondary text-xs">Voir les détails</a>
+                            {% with availability=reunion|meeting_join_availability:request.user %}
+                            {% if availability.can_join %}<a href="{% url 'web:meeting_room' reunion.pk %}" class="institutional-primary inline-flex items-center justify-center px-4 py-2.5 text-xs font-bold">Rejoindre</a>{% else %}<p class="w-full max-w-sm text-xs text-slate-500 dark:text-slate-400">{{ availability.reason }}</p>{% endif %}
+                            {% endwith %}
+                        </div>
                     </div>
-                </a>
+                </article>
                 {% endfor %}
             </div>
             {% else %}

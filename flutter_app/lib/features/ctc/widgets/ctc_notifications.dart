@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/api/api_client.dart';
+import '../../../core/storage/local_database.dart';
 import '../../../theme/app_colors.dart';
 import 'ged_shared.dart';
 
@@ -36,10 +37,19 @@ class CtcNotifications extends ChangeNotifier {
     try {
       final response = await _client.get('/api/v1/st/notifications/');
       if (_disposed || revision != _revision) return;
+      await LocalDatabase.instance.write('/api/v1/st/notifications/', response.data);
       _apply(response.data);
     } catch (_) {
       if (_disposed || revision != _revision) return;
-      error = 'Impossible de charger les notifications. Réessayez.';
+      // Hors connexion : on ressort le dernier cache connu.
+      final cached = await LocalDatabase.instance.read('/api/v1/st/notifications/');
+      if (_disposed || revision != _revision) return;
+      if (cached is Map) {
+        _apply(cached);
+        error = null;
+      } else {
+        error = 'Impossible de charger les notifications. Réessayez.';
+      }
     } finally {
       if (!_disposed && revision == _revision) {
         loading = false;

@@ -1,0 +1,43 @@
+{% extends "dashboard/console/base.html" %}{% load static %}
+{% block subheading %}<p>Organisez les échanges institutionnels entre les sous-commissions.</p>{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/conference-admin.css' %}?v=20261127-2">
+<div class="cf-layout">
+<section class="console-card cf-create">
+  <div class="cf-intro"><span class="cf-kicker">NOUVELLE CONFÉRENCE</span><h2>Préparer une séance inter-SC</h2><p>Définissez la séance, les participants et les documents de référence.</p></div>
+  {% if can_create %}<form method="post" enctype="multipart/form-data" class="console-form cf-form">{% csrf_token %}
+  {% if form.errors %}<div class="cf-errors" role="alert"><strong>Veuillez vérifier les informations saisies.</strong>{{ form.non_field_errors }}{% if form.fichiers.errors %}{{ form.fichiers.errors }}{% endif %}</div>{% endif %}
+  <fieldset class="cf-section"><legend><span>01</span> Informations générales</legend>
+    <div class="cf-two"><div class="cf-field"><label for="id_titre">Intitulé de la conférence <span class="cf-required">*</span></label>{{ form.titre }}{{ form.titre.errors }}</div><div class="cf-field"><label for="id_date">Date et heure <span class="cf-required">*</span></label>{{ form.date }}{{ form.date.errors }}<small>Heure de Kinshasa (UTC+1).</small></div></div>
+    <div class="cf-field"><label for="id_description">Présentation <span class="cf-optional">Facultatif</span></label>{{ form.description }}{{ form.description.errors }}</div>
+    <div class="cf-field"><label for="id_ordre_jour">Ordre du jour <span class="cf-required">*</span></label>{{ form.ordre_jour }}{{ form.ordre_jour.errors }}</div>
+  </fieldset>
+  <fieldset class="cf-section"><legend><span>02</span> Participants et responsabilités</legend>
+    <p class="cf-section-note">L’organisateur assure la modération. Attribuez un seul rôle par personne.</p>
+    {% include 'dashboard/console/_conference_picker.html' with field=form.experts help='Participation aux échanges de la conférence.' %}
+    <div class="cf-two">
+    {% include 'dashboard/console/_conference_picker.html' with field=form.observateurs help='Consultation en direct, sans intervention.' %}
+    {% include 'dashboard/console/_conference_picker.html' with field=form.moderateurs help='Admission des invités et gestion des sources vidéo.' %}
+    </div>
+  </fieldset>
+  <fieldset class="cf-section"><legend><span>03</span> Accès et enregistrement</legend>
+    <label class="cf-setting" for="id_salle_attente"><span><strong>Salle d’attente</strong><small>Les invités rejoignent la séance après validation d’un modérateur.</small></span><span class="cf-switch">{{ form.salle_attente }}<span aria-hidden="true"></span></span></label>{{ form.salle_attente.errors }}
+    <label class="cf-setting" for="id_captation"><span><strong>Autoriser l’enregistrement</strong><small>Une information est présentée aux invités avant leur entrée dans la salle.</small></span><span class="cf-switch">{{ form.captation }}<span aria-hidden="true"></span></span></label>{{ form.captation.errors }}
+    <p class="cf-section-note">L’enregistrement est démarré par un modérateur, si le service est disponible.</p>
+  </fieldset>
+  <fieldset class="cf-section"><legend><span>04</span> Documents de séance</legend>
+    <div class="cf-doc-tabs" role="tablist" aria-label="Ajouter des documents"><button type="button" role="tab" id="cf-tab-files" aria-controls="cf-files" aria-selected="true" data-doc-tab="cf-files">Importer un fichier</button><button type="button" role="tab" id="cf-tab-links" aria-controls="cf-links" aria-selected="false" data-doc-tab="cf-links">Ajouter un lien</button></div>
+    <div id="cf-files" role="tabpanel" aria-labelledby="cf-tab-files">
+      <label class="cf-upload" for="id_fichiers"><i data-lucide="upload-cloud" aria-hidden="true"></i><strong>Sélectionner les documents</strong><span>PDF, Word, Excel, PowerPoint ou texte</span><small>10 Mo par fichier · 10 fichiers maximum</small>{{ form.fichiers }}</label>
+      <ul class="cf-file-list" id="cf-file-list" aria-live="polite"></ul><small class="cf-section-note">Les fichiers sont réservés aux experts invités et aux modérateurs.</small>
+    </div>
+    <div id="cf-links" role="tabpanel" aria-labelledby="cf-tab-links"><div class="cf-field"><label for="id_documents">Liens des documents</label>{{ form.documents }}{{ form.documents.errors }}<small>Une adresse http(s) par ligne. Vous pouvez ajouter des fichiers et des liens à la même séance.</small></div></div>
+  </fieldset>
+  <div class="cf-form-footer"><p>Les invitations seront disponibles dans la plateforme.<br><span>Aucun courriel n’est envoyé à cette étape.</span></p><button class="console-btn console-btn-primary" type="submit"><i data-lucide="video"></i> Créer la conférence</button></div>
+  </form>{% else %}<p>Votre compte ne possède pas le droit de créer une conférence.</p>{% endif %}
+</section>
+<aside class="console-card cf-existing"><div class="cf-existing-head"><span class="cf-kicker">SUIVI DES SÉANCES</span><h2>Conférences existantes</h2></div>
+  {% for conference in conferences %}<article class="cf-session"><span class="cf-status">{{ conference.reunion.get_status_display }}</span><h3>{{ conference.reunion.titre }}</h3><p>{{ conference.reunion.date|date:'d/m/Y · H:i' }}</p><a class="console-btn" href="{% url 'web:conference_room' conference.reunion_id %}">Ouvrir la conférence <span aria-hidden="true">→</span></a></article>{% empty %}<div class="cf-empty"><i data-lucide="calendar-days" aria-hidden="true"></i><h3>Aucune séance programmée</h3><p>Les conférences créées apparaîtront ici.</p></div>{% endfor %}
+</aside></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/conference-admin.js' %}?v=20261127-2" defer></script>{% endblock %}

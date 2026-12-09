@@ -654,7 +654,9 @@ class UserLoginForm(forms.Form):
         try:
             if email and password:
                 logger.info(f"[UserLoginForm]-[{method}] - Appel à authenticate()")
-                user = authenticate(email=email, password=password)
+                accounts = list(User.objects.filter(email__iexact=email)[:2])
+                account = accounts[0] if len(accounts) == 1 else None
+                user = authenticate(username=account.username, password=password) if account else None
                 if user is None:
                     logger.warning(f"[UserLoginForm]-[{method}] - Échec d'authentification - Email ou mot de passe invalide: {email}")
                     raise ValidationError("Email ou mot de passe invalide.")

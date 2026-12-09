@@ -360,21 +360,33 @@ class STGEDViewSet(AdminBase):
 
     @action(detail=True,methods=['get'],url_path='code-check')
     def code_check(self,request,pk=None):
+        # A guessed process/code identifier must not bypass the GED perimeter.
+        get_object_or_404(service.processes(request.user), pk=pk)
         try:
             code_id=int(request.query_params.get('code_id',''))
         except (TypeError, ValueError) as exc:
             raise ValidationError('Code documentaire invalide.') from exc
         used=STGEDIndexation.objects.filter(code_id=code_id).exclude(process_id=pk).select_related('process__norme').first()
-        return Response({'used':bool(used),'reference':used.process.norme.reference_number if used else None})
+        readable = used and service.processes(request.user).filter(pk=used.process_id).exists()
+        return Response({'used':bool(used),'reference':(
+            used.process.norme.reference_number if readable else 'un dossier hors de votre périmètre'
+        ) if used else None})
 
     @action(detail=False,methods=['get'],url_path='code-lookup')
     def code_lookup(self,request):
+        permitted = service.processes(request.user)
         code=(request.query_params.get('code') or '').strip()
         if not code:
             raise ValidationError('Saisissez un code documentaire à vérifier.')
         result=STGEDCode.objects.filter(code__iexact=code).select_related('norme','sc').first()
         if not result:
             return Response({'available':True,'code':code,'used':False,'author':''})
+        if not permitted.filter(norme_id=result.norme_id).exists():
+            # The unique code is reserved globally, but its dossier is not
+            # disclosed to a reader who cannot consult it.
+            return Response({'available':False,'code':result.code,'used':True,
+                'restricted':True,'reference':'Dossier hors périmètre',
+                'sc':'','source_reference':'','author':''})
         return Response({'available':False,'code':result.code,'used':True,
             'reference':result.norme.reference_number,'norme_id':result.norme_id,
             'sc':result.sc.code,'source_reference':result.source_reference,

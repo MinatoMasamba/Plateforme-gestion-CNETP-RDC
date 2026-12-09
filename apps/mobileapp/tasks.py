@@ -182,9 +182,17 @@ def dispatch_notification(self, notification_id):
                 },
                 android=messaging.AndroidConfig(
                     priority='high' if notification.priority in ('HIGH', 'URGENT') else 'normal',
+                    notification=messaging.AndroidNotification(
+                        channel_id='cnetp_general',
+                        default_sound=True,
+                        sound='default',
+                    ),
                 ),
                 apns=messaging.APNSConfig(
                     headers={'apns-priority': '10' if notification.priority in ('HIGH', 'URGENT') else '5'},
+                    payload=messaging.APNSPayload(
+                        aps=messaging.Aps(sound='default'),
+                    ),
                 ),
             )
             try:

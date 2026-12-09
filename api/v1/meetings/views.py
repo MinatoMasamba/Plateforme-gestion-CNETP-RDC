@@ -49,6 +49,32 @@ def _pv_audit_snapshot(pv):
     return json.loads(JSONRenderer().render(ProcessusVerbauxSerializer(pv).data))
 
 
+def _invitation_candidates(reunion):
+    """Proposer les personnes du cadre convoqué, sans déduire une habilitation."""
+    from apps.governance.models import Affectation, CTCMembership, PilotageMembreship
+    from apps.governance.phoenix_models import MandatOrganisation
+    from apps.governance.phoenix_runtime import current_st_version, current_organisation_version
+
+    experts = Expert.objects.filter(status='ACTIVE', user__is_active=True).select_related('user', 'structure')
+    if reunion.wg_id:
+        return experts.filter(pk__in=Affectation.objects.filter(wg_id=reunion.wg_id).values('expert_id'))
+    if reunion.ctm_id:
+        return experts.filter(pk__in=Affectation.objects.filter(ctm_id=reunion.ctm_id).values('expert_id'))
+    if reunion.type in ('CTC', 'PILOTAGE'):
+        legacy = CTCMembership.objects.all() if reunion.type == 'CTC' else PilotageMembreship.objects.all()
+        version = current_st_version() if reunion.type == 'CTC' else current_organisation_version()
+        kinds = ('ST', 'ST_POLE') if reunion.type == 'CTC' else ('COPIL',)
+        today = timezone.localdate()
+        mandates = MandatOrganisation.objects.filter(
+            poste__organe__version=version, poste__organe__type__in=kinds,
+            status='ACTIVE', capacity='ORGANISATION',
+        ).filter(Q(start_date__isnull=True) | Q(start_date__lte=today)).filter(
+            Q(end_date__isnull=True) | Q(end_date__gte=today),
+        )
+        return experts.filter(Q(pk__in=legacy.values('expert_id')) | Q(pk__in=mandates.values('expert_id')))
+    return experts
+
+
 class ReunionViewSet(viewsets.ModelViewSet):
     """ViewSet pour les réunions"""
     queryset = Reunion.objects.select_related(
@@ -135,11 +161,15 @@ class ReunionViewSet(viewsets.ModelViewSet):
         from ..permissions import _is_staff_like, _is_reunion_officer_anywhere
         from apps.governance.models import CTM, WG
         from apps.governance.phoenix_runtime import active_st_mandate
-        expert = Expert.objects.filter(user=request.user).first()
+        expert = Expert.objects.filter(user=request.user, status='ACTIVE').first()
+        if expert is None:
+            return Response({'can_plan': False, 'can_plan_ctm_ids': [], 'ctms': [], 'workgroups': [], 'types': []})
         mandate = active_st_mandate(expert) if expert else None
-        transverse = _is_staff_like(request.user) or bool(mandate and mandate.poste.code == 'ST-V3-07')
+        staff = _is_staff_like(request.user)
+        st_manager = bool(mandate and mandate.poste.code == 'ST-V3-07')
+        transverse = staff or st_manager
         if not transverse and not _is_reunion_officer_anywhere(expert):
-            return Response({'can_plan': False, 'can_plan_ctm_ids': [], 'ctms': [], 'workgroups': []})
+            return Response({'can_plan': False, 'can_plan_ctm_ids': [], 'ctms': [], 'workgroups': [], 'types': []})
         ctms = CTM.objects.all() if transverse else CTM.objects.filter(Q(secretary=expert) | Q(rapporteur=expert)) if expert else CTM.objects.none()
         allowed_ctm_ids = list(ctms.values_list('pk', flat=True))
         groups = WG.objects.all() if transverse else WG.objects.filter(Q(secretary=expert) | Q(rapporteur=expert) | Q(ctm_id__in=allowed_ctm_ids)) if expert else WG.objects.none()
@@ -149,11 +179,20 @@ class ReunionViewSet(viewsets.ModelViewSet):
             'can_plan_ctm_ids': allowed_ctm_ids,
             'ctms': list(CTM.objects.filter(pk__in=parent_ids).values('id', 'name')),
             'workgroups': list(groups.values('id', 'name', 'ctm_id')),
+            'types': [
+                {'value': code, 'label': label}
+                for code, label in Reunion.TYPE_CHOICES
+                if staff or (st_manager and code in ('CTC', 'CTM', 'WG'))
+                or (not transverse and ((code == 'CTM' and allowed_ctm_ids) or (code == 'WG' and groups.exists())))
+            ],
         })
 
+    @transaction.atomic
     def perform_create(self, serializer):
         """Créer la réunion, sa salle et les invitations attendues."""
-        expert = Expert.objects.filter(user=self.request.user).first()
+        expert = Expert.objects.filter(user=self.request.user, status='ACTIVE').first()
+        if expert is None:
+            raise PermissionDenied('Un compte expert actif est requis pour organiser une réunion.')
         from ..permissions import _is_reunion_officer, _is_staff_like
         from types import SimpleNamespace
         wg = serializer.validated_data.get('wg')
@@ -168,12 +207,25 @@ class ReunionViewSet(viewsets.ModelViewSet):
         from apps.governance.phoenix_runtime import active_st_mandate
         mandate = active_st_mandate(expert) if expert else None
         st_manager = mandate and mandate.poste.code == 'ST-V3-07'
+        if not _is_staff_like(self.request.user) and not st_manager and serializer.validated_data.get('type') not in ('CTM', 'WG'):
+            raise PermissionDenied('Votre habilitation permet de planifier les réunions de vos comités et groupes uniquement.')
         if not (_is_staff_like(self.request.user) or st_manager or _is_reunion_officer(expert, target)):
             raise PermissionDenied('Vous ne pouvez pas planifier une réunion pour ce groupe.')
         reunion = serializer.save(organisateur=expert)
         if reunion.mode == 'SALLE':
             ensure_room_name(reunion)
         sync_participants_from_affectations(reunion)
+        # L'organisateur doit retrouver et rejoindre sa propre réunion, même
+        # lorsqu'il ne figure pas dans les affectations du groupe convoqué.
+        organizer_invitation, _ = ReunionParticipant.objects.get_or_create(
+            reunion=reunion, expert=expert, defaults={'role': 'SECRETAIRE', 'peut_video': True},
+        )
+        # La création est déjà réservée à un gestionnaire. Autoriser sa caméra
+        # ne l'active pas : le navigateur demandera encore son consentement.
+        if not organizer_invitation.peut_video:
+            organizer_invitation.peut_video = True
+            organizer_invitation.save(update_fields=['peut_video'])
+        Presence.objects.get_or_create(reunion=reunion, expert=expert, defaults={'status': 'ABSENT'})
 
     def _sync_expected_presences(self, reunion):
         sync_participants_from_affectations(reunion)
@@ -542,6 +594,26 @@ Généré le: {timezone.now().strftime('%Y-%m-%d %H:%M:%S')}
             return Response({'detail': 'Participant introuvable.'}, status=status.HTTP_404_NOT_FOUND)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
+    @action(detail=True, methods=['get'], url_path='invitation-candidates')
+    def invitation_candidates(self, request, pk=None):
+        reunion = self.get_object()
+        if not IsReunionManager().has_object_permission(request, self, reunion):
+            raise PermissionDenied('La recherche d’invités est réservée aux gestionnaires de cette réunion.')
+        candidates = _invitation_candidates(reunion).exclude(
+            pk__in=reunion.participants.values('expert_id'),
+        )
+        query = (request.query_params.get('q') or '').strip()[:100]
+        if query:
+            candidates = candidates.filter(
+                Q(user__first_name__icontains=query) | Q(user__last_name__icontains=query)
+                | Q(structure__name__icontains=query) | Q(structure__acronym__icontains=query),
+            )
+        return Response({'results': [
+            {'id': person.pk, 'name': person.user.get_full_name() or 'Nom à renseigner',
+             'structure': person.structure.acronym or person.structure.name if person.structure else ''}
+            for person in candidates.order_by('user__last_name', 'user__first_name', 'pk')[:100]
+        ]})
+
     @action(detail=True, methods=['post'], throttle_classes=[MeetingJoinThrottle])
     def rejoindre(self, request, pk=None):
         """Délivrer un jeton LiveKit à un invité autorisé."""
@@ -553,41 +625,14 @@ Généré le: {timezone.now().strftime('%Y-%m-%d %H:%M:%S')}
                 status=status.HTTP_403_FORBIDDEN,
             )
 
-        if reunion.mode != 'SALLE':
-            return Response(
-                {'detail': 'Cette réunion ne dispose pas de salle sur la plateforme.'},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-        if reunion.status in ('CANCELLED', 'COMPLETED'):
-            return Response(
-                {'detail': 'La salle est fermée.'},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-
+        from apps.meetings.services.joining import join_availability
         participant = ReunionParticipant.objects.filter(reunion=reunion, expert=expert).first()
-        if participant is None:
+        availability = join_availability(reunion, participant)
+        if not availability['can_join']:
+            excluded = participant and participant.exclu_jusqua and participant.exclu_jusqua > timezone.now()
             return Response(
-                {'detail': "Vous n'êtes pas invité à cette réunion."},
-                status=status.HTTP_403_FORBIDDEN,
-            )
-
-        now = timezone.now()
-        if participant.exclu_jusqua and participant.exclu_jusqua > now:
-            return Response(
-                {'detail': 'Vous êtes temporairement exclu de la salle.'},
-                status=status.HTTP_403_FORBIDDEN,
-            )
-
-        window = timedelta(minutes=int(getattr(settings, 'REUNION_JOIN_WINDOW_MINUTES', 15)))
-        if now < reunion.date - window:
-            return Response(
-                {'detail': "La salle n'est pas encore ouverte."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-        if reunion.cloture_salle and now > reunion.cloture_salle:
-            return Response(
-                {'detail': 'La salle est fermée.'},
-                status=status.HTTP_400_BAD_REQUEST,
+                {'detail': availability['reason'], 'join_availability': availability},
+                status=status.HTTP_403_FORBIDDEN if participant is None or excluded else status.HTTP_400_BAD_REQUEST,
             )
 
         try:
@@ -598,6 +643,7 @@ Généré le: {timezone.now().strftime('%Y-%m-%d %H:%M:%S')}
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
 
+        payload.update({'peut_parler': participant.peut_parler, 'peut_video': participant.peut_video})
         return Response(payload)
 
     @action(detail=True, methods=['get'])

@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:dio/dio.dart';
 
 import '../network/network_failover_manager.dart';
+import '../network/connectivity_provider.dart';
+import '../storage/local_database.dart';
 import '../diagnostics/client_diagnostics.dart';
 
 /// Client HTTP unique vers l'API Django CNE-ITP.
@@ -135,8 +138,61 @@ class ApiClient {
     d.interceptors.add(
       DiagnosticInterceptor(() => networkFailover.activeRoute.name),
     );
+    // Cache « offline-first » : toute réponse GET est mise en cache ; en cas
+    // de panne réseau, le dernier cache connu est resservi (le module affiche
+    // alors les données enregistrées au lieu d'une erreur).
+    d.interceptors.add(
+      InterceptorsWrapper(
+        onResponse: (response, handler) {
+          final req = response.requestOptions;
+          if (req.method == 'GET' &&
+              _isCacheable(req) &&
+              _isOk(response.statusCode)) {
+            unawaited(LocalDatabase.instance.write(_cacheKey(req), response.data));
+          }
+          appOffline.value = false;
+          handler.next(response);
+        },
+        onError: (error, handler) async {
+          final req = error.requestOptions;
+          if (req.method == 'GET' &&
+              _isCacheable(req) &&
+              _isNetworkFailure(error.type)) {
+            final cached = await LocalDatabase.instance.read(_cacheKey(req));
+            if (cached != null) {
+              appOffline.value = true;
+              handler.resolve(
+                Response(
+                  requestOptions: req,
+                  data: cached,
+                  statusCode: 200,
+                ),
+              );
+              return;
+            }
+          }
+          appOffline.value = true;
+          handler.next(error);
+        },
+      ),
+    );
     return d;
   }
+
+  static bool _isOk(int? code) => code != null && code >= 200 && code < 300;
+
+  static bool _isNetworkFailure(DioExceptionType type) =>
+      type == DioExceptionType.connectionError ||
+      type == DioExceptionType.connectionTimeout ||
+      type == DioExceptionType.receiveTimeout ||
+      type == DioExceptionType.sendTimeout;
+
+  static bool _isCacheable(RequestOptions req) =>
+      !req.path.startsWith('/api/v1/mobile/auth/') &&
+      !req.path.startsWith('/api/v1/expert-registration/');
+
+  static String _cacheKey(RequestOptions req) =>
+      '${req.method}:${req.uri.path}?${req.uri.query}';
 
   static Uri api(String path) => Uri.parse(
     path.startsWith('http://') || path.startsWith('https://')

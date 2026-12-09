@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ conference.reunion.titre }} — CNE-ITP</title>
+<script src="{% static 'js/theme.js' %}"></script><script src="{% static 'vendor/lucide.js' %}" defer></script>
+<link rel="stylesheet" href="{% static 'css/conference-room.css' %}?v=20261208-1">
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2.13.0/dist/livekit-client.umd.min.js" defer></script>
+<script src="{% static 'js/conference-camera.js' %}?v=20261208-1" defer></script>
+<script src="{% static 'js/conference-room.js' %}?v=20261208-1" defer></script>
+<style>body{margin:0;background:#0b1220}html:not(.dark) body{background:#f4f8fc}</style></head>
+<body><div id="conference-room"><div class="product">
+<header class="app-header"><div class="brand"><img class="cnetp-logo" src="{% static 'img/logo-cnetp.png' %}" alt="CNE-ITP"><span class="tricolor" aria-hidden="true"></span><div><strong>CNE-ITP</strong><small>ESPACE EXPERT · CONFÉRENCES</small></div></div><span class="scope">Toutes les sous-commissions</span><div class="identity"><button class="theme-button" id="theme-toggle" aria-label="Changer le thème"><i data-lucide="sun-moon"></i></button><span class="mini-avatar">{{ request.user.username|slice:':1'|upper }}</span><span>{{ request.user.get_full_name|default:request.user.username }}<small>{{ access.get_role_display }}</small></span></div></header>
+<p id="camera-status" class="camera-notice" role="status" aria-live="polite"></p>
+<div id="error" class="error" role="status" aria-live="polite"></div>
+<section id="prejoin" class="page"><span class="eyebrow">AVANT LA CONFÉRENCE</span><h1>{{ conference.reunion.titre }}</h1><p>{{ conference.reunion.date }} · {{ access.get_role_display }}{% if source %} · Source : {{ source.label }}{% endif %}</p>
+<div class="split"><div><div class="prepare-video"><div id="preview-placeholder"><div class="avatar">{{ request.user.username|slice:':2'|upper }}</div><strong id="preview-label">Caméra désactivée</strong><p>Microphone et caméra coupés à l’entrée.</p></div><video id="preview" autoplay muted playsinline hidden></video></div>
+{% if access.role != 'OBSERVER' %}<div class="prepare-controls"><button class="light-btn" id="preview-mic">Tester le microphone</button><button class="light-btn" id="preview-cam">Tester la caméra</button><button class="light-btn" id="preview-camera-switch" type="button" disabled title="Basculer entre les caméras disponibles"><i data-lucide="switch-camera" aria-hidden="true"></i> Changer de caméra</button></div><p id="mic-test" aria-live="polite"></p>{% endif %}</div>
+<div><h2>{{ request.user.get_full_name|default:request.user.username }}</h2><p>{{ access.get_role_display }}</p>
+{% if access.role != 'OBSERVER' %}<label class="form-label" for="microphone">Microphone</label><select id="microphone" class="form-select"><option value="">Périphérique par défaut</option></select><label class="form-label" for="camera">Caméra</label><select id="camera" class="form-select"><option value="">Périphérique par défaut</option></select>{% else %}<p>Suivi de la conférence : aucune autorisation de caméra ou de microphone ne vous sera demandée.</p>{% endif %}
+<div class="notice">{% if conference.reunion.consentement_enregistrement %}Une captation est prévue pour cette séance. Son état sera indiqué pendant la conférence.{% else %}Aucune captation n’est prévue pour cette séance.{% endif %}</div>
+<button id="join" class="primary" type="button">{% if source %}Connecter cette caméra{% else %}Rejoindre la conférence{% endif %}</button>
+<p id="waiting-status" aria-live="polite"></p><div id="waiting-list"></div>
+{% if access.role == 'MODERATOR' and not source %}<div class="row-actions" style="margin-top:12px"><button class="light-btn" id="open-prejoin">Ouvrir la conférence maintenant</button></div>{% endif %}
+<div class="notice"><a href="{% url 'web:conference_centre' %}">Centre des conférences</a>{% if access.role == 'MODERATOR' %} · <a href="{% url 'console:conferences' %}">Administration</a>{% endif %}</div>
+<details><summary>Ordre du jour et documents</summary><p style="white-space:pre-wrap">{{ conference.reunion.ordre_jour|default:'Ordre du jour non renseigné.' }}</p>{% for doc in documents %}<p><a href="{{ doc.url }}" target="_blank" rel="noopener noreferrer">{{ doc.title }}</a></p>{% endfor %}</details></div></div></section>
+<section class="room" id="live-room" hidden><div class="room-top"><div><h1>{{ conference.reunion.titre }}</h1><p>Conférence inter-SC · <span id="connection-state">Connexion…</span></p></div><div class="status"><span class="live inactive" id="live-indicator">HORS LIGNE</span><span id="duration">00:00:00</span><span id="participant-count">0 connecté</span><span id="record-state">Non enregistré</span></div></div>
+<div class="sources-toolbar" id="moderator-tools" hidden><button class="light-btn" data-panel="Régie">Régie multi-caméras</button> <button class="light-btn" data-panel="Admission">Salle d’attente</button> <button class="light-btn" id="record" disabled>Enregistrer</button> <span id="record-reason">Captation soumise à habilitation et configuration du serveur.</span> <button class="light-btn" id="close-conference">Clôturer la conférence</button></div>
+<div class="room-layout" id="room-layout"><div class="stage"><div class="video-main"><div class="video-meta"><span id="main-source-label">Intervenant principal</span><button class="text-btn" id="mosaic">Mosaïque</button></div><div id="main-video"><div class="speaker"><div class="avatar">CNE</div><small>En attente d’une source vidéo.</small></div></div><div class="video-footer"><span id="source-status">Source sélectionnée par la modération</span><span>{{ access.get_role_display }}</span></div></div><div class="filmstrip" id="tiles"></div></div>
+<aside class="sidepanel" id="side-panel"><div class="panel-head"><h2 id="panel-title">Participants</h2><button class="text-btn" id="close-panel">Fermer</button></div><div class="panel-content" id="panel-content"></div></aside></div>
+<div class="callbar"><div class="session">CONFÉRENCE INTER-SC<br>{{ access.get_role_display }}</div><div class="controls">
+{% if access.role != 'OBSERVER' %}
+<button class="control" id="mic" aria-pressed="false"><span class="icon-box"><i data-lucide="mic-off"></i></span><span>Micro coupé</span></button>
+<button class="control" id="cam" aria-pressed="false"><span class="icon-box"><i data-lucide="video-off"></i></span><span>Caméra coupée</span></button>
+<button class="control" id="camera-switch" type="button" disabled title="Basculer entre les caméras disponibles"><span class="icon-box"><i data-lucide="switch-camera" aria-hidden="true"></i></span><span>Changer de caméra</span></button>
+<button class="control" id="share" aria-pressed="false" disabled><span class="icon-box"><i data-lucide="screen-share"></i></span><span>Partager</span></button>
+<button class="control" id="hand" aria-pressed="false"><span class="icon-box"><i data-lucide="hand"></i></span><span>Lever la main</span></button>
+<button class="control" data-panel="Discussion"><span class="icon-box"><i data-lucide="message-square"></i></span><span>Discussion</span></button>
+{% endif %}
+<button class="control" data-panel="Participants"><span class="icon-box"><i data-lucide="users"></i></span><span>{% if access.role == 'OBSERVER' %}Intervenants{% else %}Participants{% endif %}</span></button>
+{% if access.role != 'OBSERVER' %}<button class="control" data-panel="Documents"><span class="icon-box"><i data-lucide="file-text"></i></span><span>Documents</span></button><button class="control" data-panel="Ordre du jour"><span class="icon-box"><i data-lucide="list"></i></span><span>Ordre du jour</span></button>{% endif %}
+<button class="control" data-panel="Paramètres"><span class="icon-box"><i data-lucide="settings"></i></span><span>Paramètres</span></button>
+<button class="control" id="fullscreen"><span class="icon-box"><i data-lucide="maximize"></i></span><span>Plein écran</span></button>
+<button class="control leave" id="leave"><span class="icon-box"><i data-lucide="phone-off"></i></span><span>Quitter</span></button>
+</div></div><div id="remote-audio"></div></section>
+<template id="agenda-template"><p style="white-space:pre-wrap">{{ conference.reunion.ordre_jour|default:'Ordre du jour non renseigné.' }}</p></template>
+<template id="documents-template">{% for doc in documents %}<p><a href="{{ doc.url }}" target="_blank" rel="noopener noreferrer">{{ doc.title }}</a></p>{% empty %}<p>Aucun document joint.</p>{% endfor %}</template>
+</div></div>{{ config|json_script:'conference-config' }}<form hidden>{% csrf_token %}</form></body></html>

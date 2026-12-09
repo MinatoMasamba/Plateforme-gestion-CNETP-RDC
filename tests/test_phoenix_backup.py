@@ -1,6 +1,7 @@
 import hashlib
 import json
 import sqlite3
+import tarfile
 from types import SimpleNamespace
 
 from apps.governance.phoenix_backup import prepare_backup
@@ -30,5 +31,10 @@ def test_backup_restores_private_phoenix_documents(monkeypatch, tmp_path):
     destination = prepare_backup()
     manifest = json.loads((destination / 'manifest.json').read_text())
     assert manifest['restore_verified']
+    assert manifest['copy_restore_verified']
+    assert manifest['application_restore_verified'] is False
     assert manifest['private_documents']['pv.txt'] == hashlib.sha256(b'Proces-verbal de recette').hexdigest()
-    assert (destination / 'restore-check' / 'private_documents' / 'pv.txt').read_bytes() == b'Proces-verbal de recette'
+    with tarfile.open(destination / 'media.tar.gz', 'r:gz') as archive:
+        assert archive.extractfile('private_documents/pv.txt').read() == b'Proces-verbal de recette'
+    assert not (destination / 'restore-check').exists()
+    assert not list(destination.glob('.verification-*'))

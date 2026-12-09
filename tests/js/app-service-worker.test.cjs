@@ -55,3 +55,15 @@ for (const path of ['web/static/dist/app-sw.js', 'web/static/dist/sw.js']) {
     assert.equal(mode, 'no-cache');
   });
 }
+
+for (const pathname of ['/conferences/4/actions/', '/conferences/4/', '/conferences/4/documents/piece/', '/meeting/', '/app/salle/4/', '/wgs/95/travail/', '/group-documents/1/download/']) {
+  test('les conférences ignorent les anciennes réponses en cache : ' + pathname, async () => {
+    let mode;
+    const {handlers} = worker(async (_request, options) => {mode = options?.cache; return new Response('État en direct');}, 'web/static/dist/sw.js');
+    let result;
+    handlers.fetch({request: {method: 'GET', url: 'http://localhost' + pathname, mode: pathname.endsWith('/4/') ? 'navigate' : 'cors'},
+      respondWith: value => {result = value;}, waitUntil() {}});
+    assert.equal(await (await result).text(), 'État en direct');
+    assert.equal(mode, 'no-store');
+  });
+}

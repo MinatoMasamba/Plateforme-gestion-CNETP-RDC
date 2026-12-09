@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/api/api_client.dart';
+import '../../../core/storage/local_database.dart';
 import 'expert_download.dart';
 import 'expert_messaging.dart';
 import 'expert_theme.dart';
@@ -58,31 +59,45 @@ class ExpertModuleState extends State<ExpertModule> {
   Future<void> load() async {
     final request = ++_request;
     setState(() => loading = true);
-    await Future.wait(
-      widget.endpoints.entries.map((entry) async {
-        try {
-          final response = await ApiClient.dio.get(entry.value);
-          dynamic value = response.data;
-          if (value is Map &&
-              value['results'] is List &&
-              value['next'] != null) {
-            value = [
-              ...expertRows(value),
-              ...await expertList('${value['next']}'),
-            ];
+    try {
+      await Future.wait(
+        widget.endpoints.entries.map((entry) async {
+          try {
+            final response = await ApiClient.dio.get(entry.value);
+            dynamic value = response.data;
+            if (value is Map &&
+                value['results'] is List &&
+                value['next'] != null) {
+              value = [
+                ...expertRows(value),
+                ...await expertList('${value['next']}'),
+              ];
+            }
+            // Conserve la réponse pour un usage hors connexion.
+            await LocalDatabase.instance.write(entry.value, value);
+            if (!mounted || request != _request) return;
+            setState(() {
+              data[entry.key] = value;
+              errors.remove(entry.key);
+            });
+          } catch (error) {
+            // Hors connexion : on ressort le dernier cache connu.
+            final cached = await LocalDatabase.instance.read(entry.value);
+            if (!mounted || request != _request) return;
+            if (cached != null) {
+              setState(() {
+                data[entry.key] = cached;
+                errors.remove(entry.key);
+              });
+            } else {
+              setState(() => errors[entry.key] = expertError(error));
+            }
           }
-          if (!mounted || request != _request) return;
-          setState(() {
-            data[entry.key] = value;
-            errors.remove(entry.key);
-          });
-        } catch (error) {
-          if (!mounted || request != _request) return;
-          setState(() => errors[entry.key] = expertError(error));
-        }
-      }),
-    );
-    if (mounted && request == _request) setState(() => loading = false);
+        }),
+      );
+    } finally {
+      if (mounted && request == _request) setState(() => loading = false);
+    }
   }
 
   void notify(String message) {
@@ -228,57 +243,74 @@ class ExpertModuleState extends State<ExpertModule> {
 
   @override
   Widget build(BuildContext context) => DefaultTextStyle(
-    style: TextStyle(
-      color: p.text,
-      fontSize: ExpertType.body,
-      height: ExpertType.bodyHeight,
-    ),
-    child: SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(
-        MediaQuery.sizeOf(context).width < 700 ? 16 : 24,
-        MediaQuery.sizeOf(context).width < 700 ? 16 : 24,
-        MediaQuery.sizeOf(context).width < 700 ? 16 : 24,
-        expertFabClearance,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Wrap(
-            spacing: 16,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Text(
-                widget.title,
-                style: TextStyle(
-                  color: p.title,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
+    style: (Theme.of(context).textTheme.bodyMedium ?? const TextStyle())
+        .copyWith(
+          color: p.text,
+          fontSize: ExpertType.body,
+          height: ExpertType.bodyHeight,
+        ),
+    child: LayoutBuilder(
+      builder: (context, constraints) {
+        // Match the history tab using the available content width, not the
+        // whole window (which can include the desktop sidebar).
+        final side = constraints.maxWidth < 560 ? 16.0 : 24.0;
+        final padding = EdgeInsets.fromLTRB(
+          side,
+          side,
+          side,
+          expertFabClearance,
+        );
+        final minHeight = constraints.hasBoundedHeight
+            ? (constraints.maxHeight - padding.vertical)
+                  .clamp(0.0, double.infinity)
+                  .toDouble()
+            : 0.0;
+        return SingleChildScrollView(
+          padding: padding,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: minHeight),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Wrap(
+                  spacing: 16,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      widget.title,
+                      style: TextStyle(
+                        color: p.title,
+                        fontSize: ExpertType.pageTitle,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: loading || busy ? null : load,
+                      tooltip: 'Actualiser',
+                      icon: Icon(Icons.refresh, color: p.blue),
+                    ),
+                  ],
                 ),
-              ),
-              IconButton(
-                onPressed: loading || busy ? null : load,
-                tooltip: 'Actualiser',
-                icon: Icon(Icons.refresh, color: p.blue),
-              ),
-            ],
-          ),
-          if (loading || busy) const LinearProgressIndicator(),
-          for (final error in errors.entries)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Text(
-                '${error.key} : ${error.value}',
-                style: TextStyle(color: p.red),
-              ),
+                if (loading || busy) const LinearProgressIndicator(),
+                for (final error in errors.entries)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Text(
+                      '${error.key} : ${error.value}',
+                      style: TextStyle(color: p.red),
+                    ),
+                  ),
+                const SizedBox(height: 16),
+                if (loading && data.isEmpty)
+                  for (var i = 0; i < 3; i++) _ExpertSkeletonCard(palette: p)
+                else if (!loading || data.isNotEmpty)
+                  widget.builder(this),
+                const SizedBox(height: 24),
+              ],
             ),
-          const SizedBox(height: 16),
-          if (loading && data.isEmpty)
-            for (var i = 0; i < 3; i++) _ExpertSkeletonCard(palette: p)
-          else if (!loading || data.isNotEmpty)
-            widget.builder(this),
-          const SizedBox(height: 24),
-        ],
-      ),
+          ),
+        );
+      },
     ),
   );
 }

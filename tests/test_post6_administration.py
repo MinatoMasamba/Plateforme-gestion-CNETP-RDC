@@ -12,7 +12,7 @@ from apps.governance.st_operations_models import STAccessPolicy
 from apps.governance.st_admin_models import STReception,STReceptionPiece,STPVVersion
 from apps.governance import st_admin as service
 from apps.core.models import AuditLog
-from apps.meetings.models import Reunion
+from apps.meetings.models import Reunion, ReunionParticipant
 
 
 def pdf():
@@ -149,7 +149,12 @@ def test_pv_versions_freeze_on_submission_no_auto_approval(setup,client,user_fac
     post=PosteOrganisation.objects.get(code='ST-V3-01')
     MandatOrganisation.objects.create(expert=coordinator,poste=post,function=post.title,status='ACTIVE',start_date=timezone.localdate(),appointment_reference='Recette')
     client.force_login(coordinator.user)
-    assert client.post(f'/api/v1/pv/{meeting.pv.pk}/sign/').status_code==400
+    # Le mandat ne donne pas accès à toutes les réunions.
+    assert client.post(f'/api/v1/pv/{meeting.pv.pk}/sign/').status_code==404
+    ReunionParticipant.objects.create(reunion=meeting, expert=coordinator)
+    response = client.post(f'/api/v1/pv/{meeting.pv.pk}/sign/')
+    assert response.status_code == 400
+    assert 'validateur officiel' in response.json()['detail']
     meeting.status='COMPLETED';meeting.save()
     client.force_login(secretary.user)
     assert client.post(f'/api/v1/reunions/{meeting.pk}/generate_pv/').status_code==409

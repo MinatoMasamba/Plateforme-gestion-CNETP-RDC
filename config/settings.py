@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'apps.documents.apps.DocumentsConfig',
     'apps.messaging.apps.MessagingConfig',
     'apps.ia_agent.apps.IaAgentConfig',
+    'apps.email_agent.apps.EmailAgentConfig',
     'apps.dashboard.apps.DashboardConfig',
     'apps.gemini_drafts.apps.GeminiDraftsConfig',
     'apps.reporting.apps.ReportingConfig',
@@ -347,6 +348,10 @@ CELERY_BEAT_SCHEDULE = {
         'task': 'apps.ia_agent.tasks.send_neuronne_daily_report',
         'schedule': crontab(hour=23, minute=55),
     },
+    'relève-boite-email-agent': {
+        'task': 'apps.email_agent.tasks.poll_inbox',
+        'schedule': config('EMAIL_AGENT_POLL_INTERVAL', default=60, cast=int),
+    },
 }
 
 # Email Configuration
@@ -371,6 +376,29 @@ DEEPSEEK_MAX_TOKENS = config('DEEPSEEK_MAX_TOKENS', default=8192, cast=int)
 DEEPSEEK_TEMPERATURE = config('DEEPSEEK_TEMPERATURE', default=0.7, cast=float)
 DEEPSEEK_TIMEOUT = config('DEEPSEEK_TIMEOUT', default=120, cast=int)
 IA_AGENT_MAX_TOOL_ITERATIONS = config('IA_AGENT_MAX_TOOL_ITERATIONS', default=8, cast=int)
+
+# Agent e-mail CNE-ITP — réponse automatique aux experts.
+# Mode : DISABLED (aucune réponse), DRAFT (brouillons à valider), AUTO (envoi direct autorisé).
+EMAIL_AGENT_MODE = config('EMAIL_AGENT_MODE', default='DISABLED')
+EMAIL_AGENT_POLL_INTERVAL = config('EMAIL_AGENT_POLL_INTERVAL', default=60, cast=int)
+EMAIL_AGENT_MIN_CONFIDENCE = config('EMAIL_AGENT_MIN_CONFIDENCE', default=0.55, cast=float)
+# Instructions système complémentaires (base de connaissances / consignes de style).
+EMAIL_AGENT_SYSTEM_PROMPT_EXTRA = config('EMAIL_AGENT_SYSTEM_PROMPT_EXTRA', default='')
+# Réception IMAP — laisser EMAIL_IMAP_HOST vide pour désactiver la relève.
+EMAIL_IMAP_HOST = config('EMAIL_IMAP_HOST', default='')
+EMAIL_IMAP_PORT = config('EMAIL_IMAP_PORT', default=993, cast=int)
+EMAIL_IMAP_USE_SSL = config('EMAIL_IMAP_USE_SSL', default=True, cast=bool)
+EMAIL_IMAP_USER = config('EMAIL_IMAP_USER', default='')
+EMAIL_IMAP_PASSWORD = config('EMAIL_IMAP_PASSWORD', default='')
+EMAIL_IMAP_MAILBOX = config('EMAIL_IMAP_MAILBOX', default='INBOX')
+# Coordonnées professionnelles du support diffusées aux experts (jamais de secrets).
+SUPPORT_NAME = config('SUPPORT_NAME', default='Support technique CNE-ITP')
+SUPPORT_WHATSAPP = config('SUPPORT_WHATSAPP', default='')
+SUPPORT_PHONE = config('SUPPORT_PHONE', default='')
+SUPPORT_EMAIL = config('SUPPORT_EMAIL', default='')
+SUPPORT_HOURS = config('SUPPORT_HOURS', default='')
+SUPPORT_SIGNATURE = config('SUPPORT_SIGNATURE', default='Le Secrétariat technique CNE-ITP')
+
 # Administration Neuronne : verrouille la création console au profit de l'assistant.
 NEURONNE_CONSOLE_WRITE_LOCK = config('NEURONNE_CONSOLE_WRITE_LOCK', default=True, cast=bool)
 NEURONNE_REPORT_RECIPIENTS = config('NEURONNE_REPORT_RECIPIENTS', default='')
@@ -381,6 +409,7 @@ LIVEKIT_API_URL = config('LIVEKIT_API_URL', default='')
 LIVEKIT_API_KEY = config('LIVEKIT_API_KEY', default='')
 LIVEKIT_API_SECRET = config('LIVEKIT_API_SECRET', default='')
 LIVEKIT_TOKEN_TTL_SECONDS = config('LIVEKIT_TOKEN_TTL_SECONDS', default=300, cast=int)
+LIVEKIT_EGRESS_OUTPUT_DIR = config('LIVEKIT_EGRESS_OUTPUT_DIR', default='')
 REUNION_JOIN_WINDOW_MINUTES = config('REUNION_JOIN_WINDOW_MINUTES', default=15, cast=int)
 MEETING_VOTE_REQUIRE_SESSION = config('MEETING_VOTE_REQUIRE_SESSION', default=False, cast=bool)
 # Fichiers audio privés, hors de MEDIA_ROOT public.

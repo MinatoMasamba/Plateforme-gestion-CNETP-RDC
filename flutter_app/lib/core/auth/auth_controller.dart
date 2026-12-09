@@ -309,10 +309,23 @@ class AuthController extends StateNotifier<AuthState> {
     final data = e.response?.data;
     if (data is Map && data['error'] != null) return data['error'].toString();
     if (data is Map && data['detail'] != null) return data['detail'].toString();
-    if (e.response?.statusCode == 401) {
+    // 403 EMAIL_NOT_CONFIRMED : l'API renvoie {"error_code", "message"}.
+    if (data is Map && data['message'] != null) {
+      return data['message'].toString();
+    }
+    // L'API mobile renvoie les identifiants invalides en 400
+    // ({"non_field_errors": ["Email ou mot de passe incorrect."]}).
+    if (data is Map && data['non_field_errors'] is List) {
+      final messages = (data['non_field_errors'] as List)
+          .map((message) => '$message'.trim())
+          .where((message) => message.isNotEmpty);
+      if (messages.isNotEmpty) return messages.join(' ');
+    }
+    final status = e.response?.statusCode;
+    if (status == 401 || status == 400) {
       return 'Email ou mot de passe incorrect.';
     }
-    return 'Erreur réseau (${e.response?.statusCode ?? '?'}).';
+    return 'Erreur réseau (${status ?? '?'}).';
   }
 }
 

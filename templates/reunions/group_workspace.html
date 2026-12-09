@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% load static meeting_access %}
+{% block title %}{{ group.name }} — Travaux du groupe{% endblock %}
+{% block content %}
+<style>.wg-workspace{max-width:1100px;margin:auto;padding:24px 18px}.wg-workspace section{margin:22px 0;padding:22px;border:1px solid #9baeb944;border-radius:12px}.wg-workspace h1{font-size:25px;font-weight:700}.wg-workspace h2{font-size:18px;font-weight:650;margin-bottom:14px}.wg-workspace p{margin:10px 0}.wg-workspace a{color:#0095c9;font-weight:650}.wg-workspace label{display:block;font-weight:650;margin:12px 0 5px}.wg-workspace input{max-width:100%;border:1px solid #8799aa;border-radius:6px;padding:10px;background:transparent}.wg-workspace button[type=submit]{padding:10px 18px;background:#0095c9;color:white;border-radius:7px}.wg-workspace .errorlist{color:#db3832}.wg-workspace li{padding:14px 0;border-bottom:1px solid #9baeb933}.wg-workspace .helptext{display:block;font-size:12px}.wg-workspace .row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}</style>
+<main class="wg-workspace">
+<a href="{% url 'web:app' %}">Espace expert</a> · <a href="{% url 'web:meeting_list' %}">Mes réunions</a>
+<p>{{ group.ctm.name }} · WG {{ group.ctm.number }}.{{ group.number }}</p><h1>{{ group.name }}</h1>
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+<section><div class="row"><h2>Réunions du groupe</h2>{% if can_plan %}<button type="button" data-meeting-open-planner hidden>Créer une réunion</button>{% endif %}</div>
+<p>Les convocations ci-dessous sont celles auxquelles vous êtes invité. La salle ouvre quinze minutes avant l’heure prévue.</p>
+{% if can_plan %}{% include 'reunions/_planner.html' %}{% else %}<p>La convocation relève du secrétaire ou du rapporteur habilité du groupe ou de sa sous-commission.</p>{% endif %}
+<ul>{% for meeting in meetings %}<li class="row"><div><strong>{{ meeting.titre }}</strong><p>{{ meeting.date|date:'d/m/Y H:i T' }} · {{ meeting.get_status_display }}</p></div><div><a href="{% url 'web:meeting_details' meeting.pk %}">Voir les détails</a> {% with availability=meeting|meeting_join_availability:request.user %}{% if availability.can_join %} · <a href="{% url 'web:meeting_room' meeting.pk %}">Rejoindre la salle</a>{% else %}<p>{{ availability.reason }}</p>{% endif %}{% endwith %}</div></li>{% empty %}<li>Aucune convocation pour vous dans ce groupe.</li>{% endfor %}</ul></section>
+<section><h2>Documents de travail</h2><p>Documents privés du groupe. Actualisez cette page pour retrouver les nouveaux dépôts. Ces pièces ne constituent pas un dépôt dans le circuit Phoenix.</p>
+<ul>{% for document in documents %}<li class="row"><div><strong>{{ document.title }}</strong><p>{{ document.filename }} · {{ document.size }} octets · {{ document.created_at|date:'d/m/Y H:i' }}</p></div><a href="{% url 'web:group_document_download' document.pk %}">Télécharger</a></li>{% empty %}<li>Aucun document déposé.</li>{% endfor %}</ul>
+{% if can_write %}<form method="post" enctype="multipart/form-data">{% csrf_token %}<h2 style="margin-top:22px">Déposer un document</h2>{{ form.as_p }}<button type="submit">Déposer le document</button></form>{% else %}<p>Consultation autorisée. Le dépôt est réservé aux membres habilités de ce groupe.</p>{% endif %}</section>
+</main>
+<script src="{% static 'js/meeting-planner.js' %}?v=20261208-3" defer></script>
+<script>document.querySelector('[data-meeting-planner]')?.setAttribute('data-meeting-group', '{{ group.pk }}');</script>
+{% endblock %}

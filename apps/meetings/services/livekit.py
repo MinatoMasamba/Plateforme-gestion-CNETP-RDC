@@ -28,6 +28,11 @@ def ensure_room_name(reunion):
 
 def generate_join_token(reunion, participant):
     """Générer un jeton LiveKit lié à l'identité de l'expert invité."""
+    from apps.meetings.models import Conference
+    conference = Conference.objects.filter(reunion=reunion).first()
+    if conference:
+        from .conferences import access_for, token_for
+        return token_for(conference, access_for(conference, participant.expert.user))
     if not is_configured():
         raise LiveKitNotConfigured("LiveKit n'est pas configuré.")
 

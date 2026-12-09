@@ -1,0 +1,22 @@
+{% load static %}
+{% if review_panel %}
+<link rel="stylesheet" href="{% static 'css/ctc-review-workspace.css' %}?v=20261125-1">
+<section class="ctc-review no-print" data-ctc-review aria-labelledby="ctc-review-title">
+  <header><div><p class="ctc-review-eyebrow">Examen attribué à votre poste</p><h2 id="ctc-review-title">{{ review_panel.title }}</h2><p>{{ norme.reference_number }} · {{ processus.get_current_stage_display }}</p></div><span class="ctc-review-status">{{ review_panel.status_label }}</span></header>
+  <p class="ctc-review-notice">Consultez le texte et ses versions ci-dessous. Votre avis est distinct de l’adoption, de l’homologation et de la publication.</p>
+  <form data-review-form>
+    {% csrf_token %}
+    <fieldset {% if not review_panel.can_decide %}disabled{% endif %}>
+      {% if review_panel.kind == 'iso' %}<label>Références ISO / SADC<input name="iso_references" value="{{ review_panel.iso_references }}" maxlength="500" placeholder="Références examinées"></label>{% endif %}
+      <label for="ctc-review-notes">Avis motivé</label><textarea id="ctc-review-notes" name="notes" rows="5" maxlength="20000" required aria-describedby="ctc-review-help">{{ review_panel.notes }}</textarea>
+      <p id="ctc-review-help">Indiquez les vérifications effectuées, les références et les réserves éventuelles. Un refus doit également être motivé.</p>
+      {% if review_panel.can_decide %}<div class="ctc-review-actions"><button type="submit" name="decision" value="APPROVED">Accepter l’examen</button><button type="submit" name="decision" value="REJECTED" class="ctc-review-reject">Refuser l’examen</button></div>{% endif %}
+    </fieldset>
+  </form>
+  {% if not review_panel.can_decide %}<p class="ctc-review-notice">{{ review_panel.reason }}</p>{% endif %}
+  <p data-review-result role="status" aria-live="polite" hidden></p>
+  <button type="button" data-review-reload hidden>Relire l’avis enregistré</button>
+</section>
+{{ review_panel|json_script:"ctc-review-data" }}
+<script defer src="{% static 'js/ctc-review-workspace.js' %}?v=20261125-1"></script>
+{% endif %}

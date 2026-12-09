@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from apps.meetings.services.joining import availability_for_user
 from apps.meetings.models import (
     Reunion, Presence, ProcessusVerbaux, ReunionVote, ReunionParticipant, PresenceSession,
 )
@@ -26,6 +27,11 @@ class ReunionParticipantWriteSerializer(serializers.ModelSerializer):
     class Meta:
         model = ReunionParticipant
         fields = ['expert', 'role', 'peut_parler', 'peut_video', 'exclu_jusqua']
+
+    def validate_expert(self, value):
+        if value.status != 'ACTIVE' or not value.user.is_active:
+            raise serializers.ValidationError('Choisissez un expert dont le compte est actif.')
+        return value
 
 
 class PresenceSessionSerializer(serializers.ModelSerializer):
@@ -90,8 +96,15 @@ class ProcessusVerbauxSerializer(serializers.ModelSerializer):
         }
 
 
-class ReunionBasicSerializer(serializers.ModelSerializer):
+class MeetingJoinAvailabilityMixin:
+    def get_join_availability(self, obj):
+        request = self.context.get('request')
+        return availability_for_user(obj, request.user if request else None)
+
+
+class ReunionBasicSerializer(MeetingJoinAvailabilityMixin, serializers.ModelSerializer):
     """Serializer basique pour les réunions"""
+    join_availability = serializers.SerializerMethodField()
     presences_count = serializers.SerializerMethodField()
     ctm_name = serializers.CharField(source='ctm.name', read_only=True)
     wg_name = serializers.CharField(source='wg.name', read_only=True)
@@ -103,7 +116,7 @@ class ReunionBasicSerializer(serializers.ModelSerializer):
             'document_reglementaire', 'date', 'lieu', 'lien_reunion_virtuelle',
             'mode', 'room_name', 'ouverture_salle', 'cloture_salle',
             'enregistrement_actif', 'consentement_enregistrement',
-            'ordre_jour', 'status', 'presences_count', 'created_at'
+            'ordre_jour', 'status', 'presences_count', 'created_at', 'join_availability'
         ]
         read_only_fields = ['id', 'created_at']
 
@@ -111,13 +124,14 @@ class ReunionBasicSerializer(serializers.ModelSerializer):
         return obj.presences.count()
 
 
-class ReunionDetailSerializer(serializers.ModelSerializer):
+class ReunionDetailSerializer(MeetingJoinAvailabilityMixin, serializers.ModelSerializer):
     """Serializer détaillé pour les réunions"""
     presences = PresenceSerializer(many=True, read_only=True)
     participants = ReunionParticipantSerializer(many=True, read_only=True)
     votes = ReunionVoteSerializer(many=True, read_only=True)
     pv = ProcessusVerbauxSerializer(read_only=True)
     capabilities = serializers.SerializerMethodField()
+    join_availability = serializers.SerializerMethodField()
 
     def get_capabilities(self, obj):
         from datetime import timedelta
@@ -126,10 +140,12 @@ class ReunionDetailSerializer(serializers.ModelSerializer):
         request = self.context.get('request')
         invited = bool(request and obj.participants.filter(expert__user=request.user).exists())
         active = obj.status in ('PLANNED', 'IN_PROGRESS')
+        can_join = self.get_join_availability(obj)['can_join']
         return {
             'can_manage': bool(request and IsReunionManager().has_object_permission(request, None, obj)),
             'can_validate_pv': bool(request and IsCTCCoordinator().has_permission(request, None)),
             'can_participate': invited,
+            'can_join': can_join,
             'can_checkin': invited and active and timezone.now() >= obj.date - timedelta(minutes=15),
             'can_vote': bool(request and invited and active and obj.presences.filter(expert__user=request.user, status='PRESENT').exists()),
         }
@@ -150,7 +166,7 @@ class ReunionDetailSerializer(serializers.ModelSerializer):
             'ordre_jour', 'status',
             'organisateur', 'organisateur_name', 'presences', 'participants',
             'votes', 'pv', 'created_at', 'updated_at', 'document_links',
-            'question_vote', 'preparation_revision', 'capabilities'
+            'question_vote', 'preparation_revision', 'capabilities', 'join_availability'
         ]
         read_only_fields = [
             'id', 'organisateur_name', 'presences', 'participants', 'votes', 'pv',
@@ -160,22 +176,44 @@ class ReunionDetailSerializer(serializers.ModelSerializer):
 
 class ReunionCreateUpdateSerializer(serializers.ModelSerializer):
     """Serializer pour créer/mettre à jour une réunion"""
+    commencer_maintenant = serializers.BooleanField(write_only=True, required=False, default=False)
+
     class Meta:
         model = Reunion
         fields = [
             'type', 'titre', 'description', 'ctm', 'wg', 'document_reglementaire', 'date', 'lieu',
             'lien_reunion_virtuelle', 'mode', 'enregistrement_actif', 'consentement_enregistrement',
-            'ordre_jour'
+            'ordre_jour', 'commencer_maintenant',
         ]
+        extra_kwargs = {'date': {'required': False}}
 
-    def validate_date(self, value):
-        """Vérifier que la date n'est pas dans le passé"""
+    def validate(self, attrs):
+        """L'instant de départ immédiat est fixé côté serveur, pas par le navigateur."""
         from django.utils import timezone
-        if value < timezone.now():
-            raise serializers.ValidationError(
-                "La date de la réunion ne peut pas être dans le passé."
-            )
-        return value
+        immediate = attrs.pop('commencer_maintenant', False)
+        if immediate:
+            if self.instance is not None:
+                raise serializers.ValidationError({'commencer_maintenant': 'Cette option est réservée à la création.'})
+            if attrs.get('mode', 'PRESENTIEL') != 'SALLE':
+                raise serializers.ValidationError({'mode': 'Choisissez une salle de la plateforme pour créer et rejoindre maintenant.'})
+            attrs['date'] = timezone.now()
+        elif 'date' not in attrs and self.instance is None:
+            raise serializers.ValidationError({'date': 'Indiquez la date et l’heure de la réunion.'})
+        elif 'date' in attrs and attrs['date'] < timezone.now():
+            raise serializers.ValidationError({'date': 'La date de la réunion ne peut pas être dans le passé.'})
+
+        meeting_type = attrs.get('type', getattr(self.instance, 'type', None))
+        group = attrs.get('wg', getattr(self.instance, 'wg', None))
+        ctm = attrs.get('ctm', getattr(self.instance, 'ctm', None))
+        if meeting_type == 'WG' and group is None:
+            raise serializers.ValidationError({'wg': 'Choisissez le groupe de travail concerné.'})
+        if meeting_type == 'CTM' and ctm is None:
+            raise serializers.ValidationError({'ctm': 'Choisissez le comité technique miroir concerné.'})
+        if group is not None and ctm is not None and group.ctm_id != ctm.pk:
+            raise serializers.ValidationError({'wg': 'Le groupe doit appartenir au comité choisi.'})
+        if attrs.get('mode', getattr(self.instance, 'mode', None)) == 'EXTERNE' and not attrs.get('lien_reunion_virtuelle', getattr(self.instance, 'lien_reunion_virtuelle', None)):
+            raise serializers.ValidationError({'lien_reunion_virtuelle': 'Indiquez le lien de visioconférence externe.'})
+        return attrs
 
 
 class ReunionStatusUpdateSerializer(serializers.ModelSerializer):

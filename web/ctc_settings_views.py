@@ -1,6 +1,8 @@
 """Actions réelles des paramètres CTC, limitées aux services disponibles."""
 
 import json
+import logging
+from pathlib import Path
 
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
@@ -17,6 +19,8 @@ from apps.documents.drive_sync import candidate_count, configured, sync_backlog
 from apps.documents.tasks import sync_drive_backlog
 from .ctc_views import get_ctc_context
 
+logger = logging.getLogger(__name__)
+
 
 def _membership_context(request):
     expert = Expert.objects.filter(user=request.user).select_related('structure').first()
@@ -27,7 +31,8 @@ def _audit(request, key, before, after):
     AuditLog.objects.create(
         user=request.user, action='UPDATE', content_type='CTCSettings',
         object_id=request.user.pk, object_repr=key,
-        changes={'before': before, 'after': after},
+        changes={'scope': 'system' if key in ('backup', 'drive_sync') else 'ctc',
+                 'setting': key, 'before': before, 'after': after},
         ip_address=request.META.get('REMOTE_ADDR'),
         user_agent=request.META.get('HTTP_USER_AGENT', '')[:1000],
     )
@@ -74,9 +79,14 @@ class CTCBackupView(View):
         try:
             destination = prepare_backup()
         except Exception:
+            logger.error('Échec de la sauvegarde CTC (utilisateur %s).', request.user.pk)
+            _audit(request, 'backup', None, {'outcome': 'FAILED'})
             return JsonResponse({'ok': False, 'error': 'Échec de la sauvegarde ou de sa vérification.'}, status=500)
-        _audit(request, 'backup', None, {'location': str(destination), 'restore_verified': True})
-        return JsonResponse({'ok': True, 'message': 'Sauvegarde créée et restauration vérifiée.'})
+        _audit(request, 'backup', None, {'backup_id': Path(destination).name,
+               'integrity_verified': True, 'copy_restore_verified': True,
+               'application_restore_verified': False, 'outcome': 'SUCCESS'})
+        return JsonResponse({'ok': True, 'message': 'Sauvegarde créée, intégrité de la copie vérifiée. '
+                             'La restauration complète de l’application reste à tester.'})
 
 
 @method_decorator(login_required(login_url='/se-connecter/'), name='dispatch')

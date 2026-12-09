@@ -1,3 +1,4 @@
+from . import group_workspace_views
 from .st_report_views import report_workspace
 from django.urls import path
 from django.views.generic import RedirectView
@@ -65,6 +66,7 @@ from .activity_views import (
 )
 from .production_views import InstructionDashboardView, instruction_create, demande_transition
 from .meeting_room_views import meeting_details, meeting_list, salle_reunion
+from . import conference_views
 from .pilotage_profile_views import pilotage_profile
 from .president_sc_views import president_sc_page, president_sc_data
 from .conseiller_views import conseiller_dashboard, ctc_observation
@@ -130,6 +132,11 @@ urlpatterns = [
     path('', HomeView.as_view(), name='home'),
     path('sw.js', service_worker_view, name='service_worker'),
     path('app/', App.as_view(), name='app'),
+    path('conferences/', conference_views.centre, name='conference_centre'),
+    path('conferences/<int:pk>/', conference_views.room, name='conference_room'),
+    path('conferences/<int:pk>/documents/<uuid:document_id>/', conference_views.document, name='conference_document'),
+    path('conferences/<int:pk>/actions/', conference_views.api, name='conference_api'),
+    path('conferences/<int:pk>/enregistrements/<int:recording_id>/', conference_views.recording, name='conference_recording'),
     path('app/salle/<int:pk>/', salle_reunion, name='meeting_room'),
     # Liens de convocation envoyés par email aux experts.
     path('meeting/', meeting_list, name='meeting_list'),
@@ -151,6 +158,8 @@ urlpatterns = [
     path('mot-de-passe-oublie/demander/', password_reset_request, name='password_reset_request'),
     path('mot-de-passe-oublie/reinitialiser/', password_reset_confirm, name='password_reset_confirm'),
     # Redirections depuis les liens email vers l'application
+    path('wgs/<int:pk>/travail/', group_workspace_views.workspace, name='group_workspace'),
+    path('group-documents/<int:pk>/download/', group_workspace_views.download, name='group_document_download'),
     path('wgs/', wg_redirect, name='wg_redirect_index'),
     path('wgs/<int:wg_id>/', wg_redirect, name='wg_redirect'),
 

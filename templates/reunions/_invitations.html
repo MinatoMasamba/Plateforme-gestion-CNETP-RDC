@@ -1,0 +1,18 @@
+{% load static %}
+<div class="mt-5 border-t border-slate-200 pt-4 dark:border-white/10" data-meeting-invitations="{{ reunion.pk }}">
+    {% csrf_token %}
+    <h3 class="text-sm font-bold text-slate-900 dark:text-white">Inviter un participant</h3>
+    <p class="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">Recherchez une personne du cadre convoqué. L’invitation donne accès à cette réunion ; elle ne crée aucun mandat institutionnel.</p>
+    <form data-meeting-search class="mt-3 flex gap-2">
+        <label class="min-w-0 flex-1"><span class="sr-only">Nom ou structure du participant</span><input name="q" maxlength="100" placeholder="Nom ou structure" class="w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-white/20"></label>
+        <button type="submit" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold dark:border-white/20">Chercher</button>
+    </form>
+    <form data-meeting-invite class="mt-3 space-y-3">
+        <label class="block text-xs font-semibold">Personne à inviter<select name="expert" required class="mt-1 w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2.5 text-sm dark:border-white/20"><option value="">Rechercher une personne</option></select></label>
+        <label class="flex items-center gap-2 text-xs"><input name="peut_parler" type="checkbox" checked>Autoriser la prise de parole</label>
+        <label class="flex items-center gap-2 text-xs"><input name="peut_video" type="checkbox">Autoriser la caméra</label>
+        <button type="submit" class="w-full rounded-xl bg-[#0095c9] px-3 py-2.5 text-xs font-bold text-white disabled:opacity-60">Envoyer l’invitation</button>
+    </form>
+    <p data-meeting-invitation-status class="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400" role="status" aria-live="polite"></p>
+</div>
+<script src="{% static 'js/meeting-invitations.js' %}" defer></script>

@@ -1,3 +1,5 @@
+import uuid
+
 from django.db import models
 from django.contrib.postgres.fields import ArrayField
 from apps.core.models import BaseModel
@@ -332,3 +334,63 @@ class LiveKitWebhookEvent(BaseModel):
 
     def __str__(self):
         return f"{self.event_type} - {self.event_id}"
+
+
+class Conference(BaseModel):
+    """Paramètres inter-SC rattachés à une réunion existante."""
+    reunion = models.OneToOneField(Reunion, on_delete=models.CASCADE, related_name='conference')
+    salle_attente = models.BooleanField(default=True)
+    source_principale = models.CharField(max_length=100, blank=True)
+    type_source = models.CharField(max_length=10, choices=[('camera', 'Caméra'), ('screen', 'Écran')], default='camera')
+
+
+class ConferenceAccess(BaseModel):
+    ROLE_CHOICES = [('MODERATOR', 'Modérateur'), ('EXPERT', 'Expert'), ('OBSERVER', 'Observateur')]
+    STATE_CHOICES = [('INVITED', 'Invité'), ('WAITING', 'En attente'), ('ADMITTED', 'Admis'), ('REFUSED', 'Refusé')]
+    conference = models.ForeignKey(Conference, on_delete=models.CASCADE, related_name='accesses')
+    user = models.ForeignKey('core.User', on_delete=models.CASCADE, related_name='conference_accesses')
+    role = models.CharField(max_length=12, choices=ROLE_CHOICES)
+    admission = models.CharField(max_length=10, choices=STATE_CHOICES, default='INVITED')
+    partage_autorise = models.BooleanField(default=False)
+    main_levee = models.DateTimeField(null=True, blank=True)
+    revoque = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['conference', 'user'], name='conference_user_unique')]
+
+    @property
+    def identity(self):
+        if self.role != 'OBSERVER':
+            expert = Expert.objects.filter(user_id=self.user_id).first()
+            if expert:
+                return str(expert.pk)
+        return f'conference-user-{self.user_id}'
+
+
+class ConferenceSource(BaseModel):
+    """Caméra secondaire : propriétaire authentifié, aucune présence supplémentaire."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    conference = models.ForeignKey(Conference, on_delete=models.CASCADE, related_name='sources')
+    owner = models.ForeignKey('core.User', on_delete=models.CASCADE)
+    label = models.CharField(max_length=80)
+    expires_at = models.DateTimeField()
+    active = models.BooleanField(default=True)
+
+    @property
+    def identity(self):
+        return f'camera-{self.pk}'
+
+
+class ConferenceMessage(BaseModel):
+    conference = models.ForeignKey(Conference, on_delete=models.CASCADE, related_name='messages')
+    author = models.ForeignKey('core.User', on_delete=models.CASCADE)
+    texte = models.CharField(max_length=2000)
+
+
+class ConferenceConnection(models.Model):
+    """Connexions effectives observées par les webhooks signés du serveur média."""
+    conference = models.ForeignKey(Conference, on_delete=models.CASCADE, related_name='connections')
+    identity = models.CharField(max_length=100)
+    sid = models.CharField(max_length=100, unique=True)
+    joined_at = models.DateTimeField()
+    left_at = models.DateTimeField(null=True, blank=True)

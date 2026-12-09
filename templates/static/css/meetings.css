@@ -1,0 +1,18 @@
+/* Contrastes de réunion indépendants de la compilation runtime de Tailwind. */
+.dark .meeting-page{color:#e4edf7}
+.dark .meeting-page h1,.dark .meeting-page h2,.dark .meeting-page h3,
+.dark .meeting-page [class*="text-slate-900"],.dark .meeting-page [class*="text-slate-800"],
+.dark .meeting-page [class*="text-slate-700"]{color:#e4edf7}
+.dark .meeting-page [class*="text-slate-600"],.dark .meeting-page [class*="text-slate-500"]{color:#b7c8dc}
+.dark .meeting-page [class*="text-slate-400"]{color:#a4b8d1}
+.dark .meeting-page [class*="bg-slate-50"],.dark .meeting-page [class*="bg-slate-100"],
+.dark .meeting-page .bg-white{background-color:#1a2b42}
+.dark .meeting-page [class*="border-slate-200"],.dark .meeting-page [class*="border-slate-300"]{border-color:#41546e}
+.dark .meeting-page [class*="bg-emerald-50"]{background-color:#113e32;color:#c5f8e7;border-color:#296d58}
+.dark .meeting-page [class*="bg-amber-50"]{background-color:#40321a;color:#ffedbd;border-color:#786032}
+.dark .meeting-page input,.dark .meeting-page select,.dark .meeting-page textarea{color:#e4edf7;background-color:#132237;color-scheme:dark}
+.dark .meeting-page .institutional-badge{background-color:#233d56;color:#c0eaff}
+.meeting-page input:focus-visible,.meeting-page select:focus-visible,.meeting-page textarea:focus-visible,.meeting-page button:focus-visible,.meeting-page a:focus-visible{outline:3px solid #0095c9;outline-offset:3px}
+
+.meeting-page #reunion-planner{scroll-margin-top:100px}
+.dark .meeting-page [class*="bg-sky-50"]{background-color:#17344a;color:#c1e1f2}

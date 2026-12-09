@@ -1,0 +1,52 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/communication-workspace.css' %}?v=20261125-1">
+<section class="comm-workspace" data-communication-workspace data-current-user="{{ request.user.pk }}" aria-labelledby="comm-title">
+  <header class="comm-header">
+    <div><p class="premium-eyebrow">Communication institutionnelle</p><h2 id="comm-title" class="premium-page-title">Envois aux SC et GT</h2><p class="comm-muted">Préparer une transmission et suivre séparément son dépôt, son envoi par e-mail et sa lecture.</p></div>
+    <button type="button" class="comm-button" data-comm-refresh><i data-lucide="refresh-cw" aria-hidden="true"></i>Actualiser</button>
+  </header>
+  <p class="comm-notice" data-comm-message role="status" aria-live="polite" hidden></p>
+  <div class="comm-columns">
+    <section class="institutional-card comm-compose" aria-labelledby="comm-compose-title">
+      <div class="comm-section-heading"><i data-lucide="send" aria-hidden="true"></i><h3 id="comm-compose-title">Nouvel envoi</h3></div>
+      <p class="comm-muted">Les destinataires sont les membres confirmés et actifs de la cible choisie.</p>
+      <p class="comm-access" data-comm-access role="status">Vérification de votre droit d’envoi…</p>
+      <form data-comm-form>
+        <fieldset data-comm-fields disabled>
+          <label class="comm-field">Destinataire<select name="target" data-comm-target required><option value="">Choisir une SC ou un GT</option></select></label>
+          <p class="comm-help" data-comm-target-hint>Les cibles disponibles sont déterminées par l’organisation en service.</p>
+          <label class="comm-field">Objet<input name="subject" data-comm-subject maxlength="250" required autocomplete="off" placeholder="Objet de la transmission"></label>
+          <label class="comm-field">Message<textarea name="body" data-comm-body rows="5" maxlength="100000" placeholder="Précisez le contexte et la suite attendue."></textarea></label>
+          <label class="comm-field">Pièce jointe<select data-comm-attachment-mode><option value="none">Sans pièce jointe</option><option value="existing">Document déjà accessible</option><option value="local">Fichier de cet appareil</option></select></label>
+          <div data-comm-existing-wrap hidden><label class="comm-field">Document ou rapport<select data-comm-existing><option value="">Choisir un document accessible</option></select></label><p class="comm-help" data-comm-documents-note>Les pièces des envois affichés et vos rapports accessibles sont proposés.</p></div>
+          <div data-comm-file-wrap hidden><label class="comm-field">Choisir un fichier<input type="file" data-comm-file accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.txt,.csv,.png,.jpg,.jpeg"></label><p class="comm-help">10 Mo maximum. PDF, Office, ODT/ODS, TXT/CSV ou image PNG/JPG.</p></div>
+          <p class="comm-help">Un message ou une pièce est nécessaire. Vérifiez l’objet, la cible et le document avant de confirmer l’envoi.</p>
+          <button class="comm-button comm-primary comm-send" data-comm-send type="submit"><i data-lucide="send" aria-hidden="true"></i>Envoyer aux membres confirmés</button>
+        </fieldset>
+      </form>
+    </section>
+    <div class="comm-history-column">
+      <section class="institutional-card comm-history" aria-labelledby="comm-history-title">
+        <div class="comm-section-heading"><i data-lucide="history" aria-hidden="true"></i><h3 id="comm-history-title">Historique des transmissions</h3><span class="comm-count" data-comm-total>—</span></div>
+        <form class="comm-filters" data-comm-search-form role="search">
+          <label class="comm-field"><span class="comm-sr-only">Rechercher dans les envois</span><input type="search" data-comm-search placeholder="Rechercher un objet ou un message" maxlength="250"></label>
+          <label class="comm-field"><span class="comm-sr-only">Sens des envois</span><select data-comm-direction><option value="all">Envoyés et reçus</option><option value="sent">Envoyés</option><option value="received">Reçus</option></select></label>
+          <button type="submit" class="comm-button">Rechercher</button>
+        </form>
+        <div class="comm-list" data-comm-list aria-live="polite"><p class="comm-empty">Chargement de l’historique…</p></div>
+        <nav class="comm-pagination" aria-label="Pages de l’historique"><button type="button" class="comm-button" data-comm-previous disabled>Précédent</button><span data-comm-page></span><button type="button" class="comm-button" data-comm-next disabled>Suivant</button></nav>
+      </section>
+      <section class="institutional-card comm-detail" data-comm-detail aria-labelledby="comm-detail-title" hidden>
+        <div class="comm-detail-head"><div><p class="premium-eyebrow" data-comm-detail-target></p><h3 id="comm-detail-title" data-comm-detail-subject></h3></div><button type="button" class="comm-button" data-comm-close aria-label="Fermer le détail de l’envoi">Fermer</button></div>
+        <p class="comm-muted" data-comm-detail-meta></p>
+        <p class="comm-message-body" data-comm-detail-body></p>
+        <a class="comm-attachment" data-comm-detail-attachment hidden><i data-lucide="paperclip" aria-hidden="true"></i><span></span></a>
+        <div class="comm-delivery-summary" data-comm-delivery-summary></div>
+        <p class="comm-help">« Accepté par le serveur e-mail » ne signifie pas que le message a été lu. La lecture dans la plateforme fait l’objet d’un accusé distinct.</p>
+        <div class="comm-detail-actions"><button class="comm-button" data-comm-mark-read type="button" hidden>Marquer comme lu</button><button class="comm-button" data-comm-retry type="button" hidden>Relancer les e-mails en échec</button></div>
+        <div class="comm-recipients" data-comm-recipients></div>
+      </section>
+    </div>
+  </div>
+</section>
+<script defer src="{% static 'js/communication-workspace.js' %}?v=20261125-1"></script>

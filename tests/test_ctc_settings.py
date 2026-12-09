@@ -70,6 +70,25 @@ class CTCSettingsTests(SimpleTestCase):
         self.assertEqual(response.status_code, 200)
         backup.assert_called_once_with()
         audit.assert_called_once()
+        result = json.loads(response.content)
+        self.assertIn('reste à tester', result['message'])
+        details = audit.call_args.args[3]
+        self.assertFalse(details['application_restore_verified'])
+        self.assertEqual(details['backup_id'], 'verified')
+        self.assertNotIn('location', details)
+
+    def test_backup_failure_is_audited_without_sensitive_exception(self):
+        request = self.factory.post('/ctc/parametres/sauvegarde/')
+        request.user = self.user
+        with (
+            patch('web.ctc_settings_views._membership_context', return_value={'can_admin_system': True}),
+            patch('web.ctc_settings_views.prepare_backup', side_effect=RuntimeError('secret-path')),
+            patch('web.ctc_settings_views._audit') as audit,
+        ):
+            response = CTCBackupView.as_view()(request)
+        self.assertEqual(response.status_code, 500)
+        self.assertNotIn('secret-path', response.content.decode())
+        audit.assert_called_once_with(request, 'backup', None, {'outcome': 'FAILED'})
 
     def test_drive_activation_requires_it_post(self):
         request = self.factory.post(

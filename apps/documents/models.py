@@ -143,3 +143,17 @@ class DriveSyncAttempt(BaseModel):
             models.Index(fields=['source_kind', 'source_id', 'sha256']),
             models.Index(fields=['status', '-created_at']),
         ]
+
+
+class GroupDocument(BaseModel):
+    """Document privé partagé dans un WG historique (hors pièces Phoenix)."""
+    group = models.ForeignKey('governance.WG', on_delete=models.PROTECT, related_name='work_documents')
+    uploaded_by = models.ForeignKey(User, on_delete=models.PROTECT)
+    title = models.CharField(max_length=255)
+    filename = models.CharField(max_length=255)
+    storage_name = models.CharField(max_length=255)
+    sha256 = models.CharField(max_length=64)
+    size = models.PositiveBigIntegerField()
+
+    class Meta:
+        ordering = ['-created_at', '-pk']

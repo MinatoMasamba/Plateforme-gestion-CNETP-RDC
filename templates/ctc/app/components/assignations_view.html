@@ -12,6 +12,7 @@
                 <input
                     type="text"
                     id="assign-search-input"
+                    aria-label="Rechercher une assignation"
                     oninput="handleAssignFilterChange()"
                     placeholder="Rechercher une assignation..."
                     class="pl-9 pr-4 py-2 w-full sm:w-64 border border-slate-200 rounded-lg text-sm bg-white text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 dark:bg-black/40 dark:border-white/10 dark:text-white"
@@ -20,6 +21,7 @@
 
             <select
                 id="assign-category-filter"
+                aria-label="Catégorie des assignations"
                 onchange="handleAssignFilterChange()"
                 class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium focus:outline-hidden cursor-pointer text-slate-800 hover:bg-slate-50 dark:bg-black/45 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/5"
             >
@@ -99,6 +101,15 @@
     </div>
 </div>
 
+{% if my_review_history %}
+<section class="institutional-card mx-6 mb-6 p-5" aria-labelledby="my-review-history-title">
+  <h3 id="my-review-history-title" class="text-lg font-bold">Mes avis enregistrés</h3>
+  <p class="mt-1 text-sm institutional-muted">Relire votre avis et retrouver le dossier. Une nouvelle décision reste soumise à la phase et aux droits du poste.</p>
+  <ul class="mt-3 divide-y divide-slate-200 dark:divide-slate-700">
+    {% for item in my_review_history %}<li class="py-3"><a href="{{ item.url }}" class="flex flex-wrap items-center justify-between gap-3"><span><strong>{{ item.reference }}</strong> · {{ item.title }}</span><span class="text-sm">{{ item.status }} · {{ item.updated_at|date:"d/m/Y H:i" }}</span></a></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
 <script>
     function handleProcessTask(btn) {
         const viewId = btn.dataset.viewTarget;

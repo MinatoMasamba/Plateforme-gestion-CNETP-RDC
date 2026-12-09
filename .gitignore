@@ -64,3 +64,8 @@ private/report_sources/
 /.client_diagnostics/
 /.private_build/
 /external_redaction/releases/
+
+# Pièces privées des conférences
+.conference_documents/
+
+.group_documents/

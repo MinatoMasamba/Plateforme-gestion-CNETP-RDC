@@ -20,6 +20,7 @@ from django.contrib.auth.decorators import login_required
 from django.utils.decorators import method_decorator
 from django.contrib import messages
 from django.http import HttpResponse, JsonResponse
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.utils import timezone
 from django.utils.dateparse import parse_date
 from django.conf import settings
@@ -147,80 +148,16 @@ def _resolve_ctc_sub_role(ctc_role: str, acronym: str) -> str:
 
 
 def _initialize_ctc_reviews(norme):
-    """Crée les examens CTC requis et les attribue aux postes disponibles."""
-    simulation = norme.source_reference == 'SIMULATION — SANS VALEUR OFFICIELLE'
+    """Compatibilité des appels historiques ; une seule initialisation métier."""
+    from apps.governance.ctc_workflow import initialize_reviews
+    return initialize_reviews(norme)
 
-    def eligible_members(role):
-        members = CTCMembership.objects.filter(role=role)
-        if simulation:
-            return members.filter(expert__user__username__endswith='@example.invalid')
-        return members.exclude(expert__user__username__endswith='@example.invalid')
 
-    assignments = {
-        'legistic_review': (LegisticReview, 'legist', 'LEGAL', 'Examen légistique CTC'),
-        'iso_review': (ISOReview, 'expert', 'ISO_EXPERT', 'Examen ISO / SADC'),
-        'ecological_review': (EcologicalReview, 'expert', 'ENVIRONMENTAL', 'Examen environnemental et social'),
-        'economic_review': (EconomicReview, 'expert', 'ECONOMIST', 'Évaluation économique'),
-        'industrial_consultation': (IndustrialConsultation, 'expert', 'INDUSTRIAL', 'Consultation industrielle FEC'),
-    }
-    created = []
-    for relation, (model, expert_field, membership_role, label) in assignments.items():
-        member = (
-            eligible_members(membership_role)
-            .select_related('expert__user')
-            .order_by('id')
-            .first()
-        )
-        defaults = {'status': 'PENDING'}
-        if member:
-            defaults[expert_field] = member.expert
-        review, was_created = model.objects.get_or_create(norme=norme, defaults=defaults)
-        if member and not getattr(review, f'{expert_field}_id'):
-            setattr(review, expert_field, member.expert)
-            review.save(update_fields=[expert_field, 'updated_at'])
-            was_created = True
-        if was_created and member:
-            create_notification_for_user(
-                member.expert.user,
-                f'{label} attribué',
-                f'Le dossier {norme.reference_number} vous a été attribué dans le circuit CTC.',
-                'SYSTEM',
-                priority='HIGH',
-                data={'norme_id': norme.id, 'review_id': review.id, 'review_type': relation},
-            )
-        created.append(review)
+def _workflow_error(exc):
+    status = getattr(exc, 'status_code', 403 if isinstance(exc, PermissionDenied) else 400)
+    message = ' '.join(exc.messages) if isinstance(exc, ValidationError) else str(exc)
+    return JsonResponse({'ok': False, 'error': message}, status=status)
 
-    schedule_member = {
-        'planner': eligible_members('PLANNER').select_related('expert__user').order_by('id').first(),
-        'scientist': eligible_members('SCIENTIFIC').select_related('expert__user').order_by('id').first(),
-    }
-    schedule, was_created = ScheduleReview.objects.get_or_create(
-        norme=norme,
-        defaults={
-            'planner': schedule_member['planner'].expert if schedule_member['planner'] else None,
-            'scientist': schedule_member['scientist'].expert if schedule_member['scientist'] else None,
-            'planner_status': 'PENDING',
-            'scientist_status': 'PENDING',
-        },
-    )
-    changed_fields = []
-    for field, member in schedule_member.items():
-        if member and not getattr(schedule, f'{field}_id'):
-            setattr(schedule, field, member.expert)
-            changed_fields.append(field)
-    if changed_fields:
-        schedule.save(update_fields=changed_fields + ['updated_at'])
-    for field, member in schedule_member.items():
-        if (was_created or field in changed_fields) and member:
-            create_notification_for_user(
-                member.expert.user,
-                'Examen chronogramme attribué',
-                f'Le dossier {norme.reference_number} vous a été attribué pour validation {field}.',
-                'SYSTEM',
-                priority='HIGH',
-                data={'norme_id': norme.id, 'review_id': schedule.id, 'review_type': 'schedule'},
-            )
-    return created + [schedule]
 
 
 def _pole_for_sub_role(sub_role: str) -> str:
@@ -468,6 +405,20 @@ def get_ctc_context(expert: Expert) -> dict | None:
             .select_related('norme')
             .order_by('-created_at')
         )
+
+    my_review_history = []
+    if sub_role in _review_model_for_sub:
+        model_cls, owner_field = _review_model_for_sub[sub_role]
+        state_field = f'{owner_field}_status' if model_cls is ScheduleReview else 'status'
+        for review in model_cls.objects.filter(**{owner_field: expert}).exclude(
+                **{f'{state_field}__in': ['PENDING', 'ASSIGNED', 'IN_REVIEW']}).select_related('norme').order_by('-updated_at')[:30]:
+            if review.norme.circuit_version != 'LEGACY':
+                continue
+            my_review_history.append({'reference': review.norme.reference_number,
+                'title': review.norme.title, 'status': getattr(review, f'get_{state_field}_display')(),
+                'updated_at': review.updated_at,
+                'url': reverse('web:ctc_norme_read', args=[review.norme_id])})
+    ctx['my_review_history'] = my_review_history
 
     ctx.update({
         'active_processus':      active_processus,
@@ -791,7 +742,7 @@ def _ctc_shared_context(expert: Expert) -> dict | None:
         meeting_qs = visible_meetings(expert, ctx)
     else:
         meeting_qs = Reunion.objects.all()
-    upcoming_meetings = list(meeting_qs.filter(date__gte=now).select_related(
+    upcoming_meetings = list(meeting_qs.filter(status__in=('PLANNED', 'IN_PROGRESS')).select_related(
         'organisateur__user', 'ctm', 'wg').order_by('date')[:12])
     is_st_space = ctx.get('st_space') == 'ST'
     is_p2_space = ctx.get('st_space') == 'ST-P2'
@@ -1172,6 +1123,7 @@ class CTCMethodologyActionView(View):
     ou de validation scientifique (Conseiller Scientifique INBTP) d'un ScheduleReview.
     """
 
+    @transaction.atomic
     def post(self, request, pk):
         if PlatformFreeze.get_solo().is_locked:
             return JsonResponse(
@@ -1180,7 +1132,7 @@ class CTCMethodologyActionView(View):
             )
 
         expert = Expert.objects.filter(user=request.user).select_related('structure').first()
-        if not expert:
+        if not expert or expert.status != 'ACTIVE':
             return JsonResponse({'ok': False, 'error': 'Expert introuvable.'}, status=403)
 
         membership = CTCMembership.objects.filter(expert=expert).first()
@@ -1190,34 +1142,45 @@ class CTCMethodologyActionView(View):
         acronym  = (expert.structure.acronym or '').upper() if expert.structure else ''
         sub_role = _effective_ctc_sub_role(expert, membership.role if membership else '', acronym)
 
-        review = get_object_or_404(ScheduleReview, pk=pk)
+        review = get_object_or_404(ScheduleReview.objects.select_related('norme'), pk=pk)
+        from apps.governance.ctc_workflow import ensure_review_phase
+        try:
+            processus = ensure_review_phase(review.norme)
+        except (PermissionDenied, ValidationError) as exc:
+            return _workflow_error(exc)
         notes  = (request.POST.get('notes') or '').strip()
         status = (request.POST.get('status') or '').strip().upper()
 
-        valid_statuses = {choice[0] for choice in ScheduleReview.PLANNER_STATUS_CHOICES}
+        valid_statuses = {'IN_REVIEW', 'APPROVED', 'REJECTED'}
         if status not in valid_statuses:
             return JsonResponse({'ok': False, 'error': 'Statut invalide.'}, status=400)
+
+        if not notes:
+            return JsonResponse({'ok': False, 'error': 'Un avis motivé est obligatoire.'}, status=400)
 
         if sub_role == 'planification_recons':
             if review.planner_id != expert.id:
                 return JsonResponse({'ok': False, 'error': "Ce dossier n'est pas assigné à votre poste."}, status=403)
             review.planner_notes = notes
             review.planner_status = status
-            review.save(update_fields=['planner_notes', 'planner_status'])
+            review.review_start_date = review.review_start_date or timezone.localdate()
+            review.review_end_date = timezone.localdate() if status in ('APPROVED', 'REJECTED') else None
+            review.save(update_fields=['planner_notes', 'planner_status', 'review_start_date', 'review_end_date', 'updated_at'])
         elif sub_role == 'scientifique_inbtp':
             if review.scientist_id != expert.id:
                 return JsonResponse({'ok': False, 'error': "Ce dossier n'est pas assigné à votre poste."}, status=403)
             review.scientist_notes = notes
             review.scientist_status = status
-            review.save(update_fields=['scientist_notes', 'scientist_status'])
+            review.review_start_date = review.review_start_date or timezone.localdate()
+            review.review_end_date = timezone.localdate() if status in ('APPROVED', 'REJECTED') else None
+            review.save(update_fields=['scientist_notes', 'scientist_status', 'review_start_date', 'review_end_date', 'updated_at'])
         else:
             return JsonResponse(
                 {'ok': False, 'error': "Réservé au pôle Analyse (Planification & Sciences)."},
                 status=403
             )
 
-        processus = CTCProcessus.objects.filter(norme=review.norme).first()
-        reviews_completed = processus.check_all_reviews() if processus else False
+        reviews_completed = processus.check_all_reviews()
         if reviews_completed:
             coordinators = (
                 CTCMembership.objects
@@ -1253,6 +1216,7 @@ class CTCReviewActionView(View):
         'economique': (EconomicReview, 'economiste_foner', 'comments'),
     }
 
+    @transaction.atomic
     def post(self, request, review_type, pk):
         if PlatformFreeze.get_solo().is_locked:
             return JsonResponse({'ok': False, 'error': 'Plateforme verrouillée : action suspendue.'}, status=423)
@@ -1262,7 +1226,7 @@ class CTCReviewActionView(View):
             return JsonResponse({'ok': False, 'error': 'Type d’examen inconnu.'}, status=404)
         model, required_role, notes_field = config
         expert = Expert.objects.filter(user=request.user).select_related('structure').first()
-        if not expert:
+        if not expert or expert.status != 'ACTIVE':
             return JsonResponse({'ok': False, 'error': 'Expert introuvable.'}, status=403)
         membership = CTCMembership.objects.filter(expert=expert).first()
         if not membership and not active_st_mandate(expert):
@@ -1272,18 +1236,30 @@ class CTCReviewActionView(View):
             return JsonResponse({'ok': False, 'error': 'Action réservée au poste chargé de cet examen.'}, status=403)
 
         review = get_object_or_404(model.objects.select_related('norme'), pk=pk, expert=expert)
-        processus = get_object_or_404(CTCProcessus, norme=review.norme)
-        if processus.current_stage != 'MULTI_REVIEW':
-            return JsonResponse({'ok': False, 'error': 'Le dossier n’est pas dans la phase des examens parallèles.'}, status=400)
+        from apps.governance.ctc_workflow import ensure_review_phase
+        try:
+            processus = ensure_review_phase(review.norme)
+        except (PermissionDenied, ValidationError) as exc:
+            return _workflow_error(exc)
 
         decision = (request.POST.get('status') or '').strip().upper()
         if decision not in {'APPROVED', 'REJECTED'}:
             return JsonResponse({'ok': False, 'error': 'Décision invalide.'}, status=400)
+        feedback = (request.POST.get('feedback') or '').strip()
+        if not feedback:
+            return JsonResponse({'ok': False, 'error': 'Un avis motivé est obligatoire.'}, status=400)
+        extra_fields = []
+        if review_type == 'iso' and 'iso_references' in request.POST:
+            references = request.POST['iso_references'].strip()
+            if len(references) > 500:
+                return JsonResponse({'ok': False, 'error': 'Références ISO : 500 caractères maximum.'}, status=400)
+            review.iso_references = references
+            extra_fields.append('iso_references')
         setattr(review, 'status', decision)
-        setattr(review, notes_field, (request.POST.get('feedback') or '').strip())
+        setattr(review, notes_field, feedback)
         review.review_start_date = review.review_start_date or timezone.now().date()
         review.review_end_date = timezone.now().date()
-        review.save(update_fields=['status', notes_field, 'review_start_date', 'review_end_date', 'updated_at'])
+        review.save(update_fields=['status', notes_field, 'review_start_date', 'review_end_date', 'updated_at'] + extra_fields)
         reviews_completed = processus.check_all_reviews()
         return JsonResponse({
             'ok': True,
@@ -1298,12 +1274,13 @@ class CTCReviewActionView(View):
 class CTCIndustrialActionView(View):
     """Enregistre l'acceptation ou le refus de la consultation industrielle FEC."""
 
+    @transaction.atomic
     def post(self, request, pk):
         if PlatformFreeze.get_solo().is_locked:
             return JsonResponse({'ok': False, 'error': 'Plateforme verrouillée : action suspendue.'}, status=423)
 
         expert = Expert.objects.filter(user=request.user).select_related('structure').first()
-        if not expert:
+        if not expert or expert.status != 'ACTIVE':
             return JsonResponse({'ok': False, 'error': 'Expert introuvable.'}, status=403)
 
         membership = CTCMembership.objects.filter(expert=expert).first()
@@ -1314,19 +1291,24 @@ class CTCIndustrialActionView(View):
             return JsonResponse({'ok': False, 'error': 'Réservé à la liaison industrielle FEC.'}, status=403)
 
         review = get_object_or_404(IndustrialConsultation.objects.select_related('norme'), pk=pk, expert=expert)
-        processus = get_object_or_404(CTCProcessus, norme=review.norme, current_stage='INDUSTRIAL')
+        from apps.governance.ctc_workflow import ensure_review_phase
+        try:
+            processus = ensure_review_phase(review.norme, 'INDUSTRIAL')
+        except (PermissionDenied, ValidationError) as exc:
+            return _workflow_error(exc)
         decision = (request.POST.get('status') or '').strip().upper()
         feedback = (request.POST.get('feedback') or '').strip()
         if decision not in {'APPROVED', 'REJECTED'}:
             return JsonResponse({'ok': False, 'error': 'Décision invalide.'}, status=400)
 
+        if not feedback:
+            return JsonResponse({'ok': False, 'error': 'Un avis industriel motivé est obligatoire.'}, status=400)
         review.status = decision
         review.fec_feedback = feedback
         review.review_end_date = timezone.now().date()
         review.save(update_fields=['status', 'fec_feedback', 'review_end_date', 'updated_at'])
-        if decision == 'APPROVED':
-            processus.industrial_completed_at = timezone.now()
-            processus.save(update_fields=['industrial_completed_at', 'updated_at'])
+        processus.industrial_completed_at = timezone.now() if decision == 'APPROVED' else None
+        processus.save(update_fields=['industrial_completed_at', 'updated_at'])
 
         return JsonResponse({
             'ok': True,
@@ -1338,57 +1320,20 @@ class CTCIndustrialActionView(View):
 
 @method_decorator(login_required(login_url='/se-connecter/'), name='dispatch')
 class CTCTransmitPilotageView(View):
-    """Transmet un dossier CTC réellement terminé au Comité de Pilotage."""
+    """Sortie CTC atomique et contrôlée à partir des avis actuels."""
 
     def post(self, request, pk):
-        if PlatformFreeze.get_solo().is_locked:
-            return JsonResponse({'ok': False, 'error': 'Plateforme verrouillée : action suspendue.'}, status=423)
-
+        from apps.governance.ctc_workflow import transmit_to_pilotage
         expert = Expert.objects.filter(user=request.user).select_related('structure').first()
-        if not expert:
-            return JsonResponse({'ok': False, 'error': 'Expert introuvable.'}, status=403)
-        membership = CTCMembership.objects.filter(expert=expert).first()
-        if not membership and not active_st_mandate(expert):
-            return JsonResponse({'ok': False, 'error': 'Non membre CTC.'}, status=403)
-        acronym = (expert.structure.acronym or '').upper() if expert.structure else ''
-        if _effective_ctc_sub_role(expert, membership.role if membership else '', acronym) not in {'coordonnateur_principal', 'coordonnateur_adjoint'}:
-            return JsonResponse({'ok': False, 'error': 'Réservé au Coordonnateur Technique.'}, status=403)
-
-        processus = get_object_or_404(CTCProcessus.objects.select_related('norme'), pk=pk)
-        if processus.current_stage != 'INDUSTRIAL':
-            return JsonResponse(
-                {'ok': False, 'error': f"Le dossier est à l'étape {processus.get_current_stage_display()}, pas à l'étape industrielle."},
-                status=400,
-            )
-        if not processus.all_reviews_completed:
-            return JsonResponse({'ok': False, 'error': 'Tous les examens CTC doivent être acceptés avant la transmission.'}, status=400)
-        if not processus.industrial_completed_at:
-            return JsonResponse({'ok': False, 'error': 'La consultation industrielle FEC doit être acceptée avant la transmission.'}, status=400)
-        if processus.signed_out_at:
-            return JsonResponse({'ok': False, 'error': 'Dossier déjà transmis au Pilotage.'}, status=400)
-
-        processus.mark_signed_out(expert)
-        pilotage_members = (
-            PilotageMembreship.objects
-            .filter(role__in=('PRESIDENT', 'RAPPORTEUR'))
-            .select_related('expert__user')
-        )
-        for member in pilotage_members:
-            create_notification_for_user(
-                member.expert.user,
-                'Dossier transmis au Pilotage',
-                f'{processus.norme.reference_number} a été signé et transmis par la CTC.',
-                'SYSTEM',
-                priority='HIGH',
-                data={'norme_id': processus.norme_id, 'processus_id': processus.id, 'stage': 'SIGNED_OUT'},
-            )
-
-        return JsonResponse({
-            'ok': True,
-            'message': f'{processus.norme.reference_number} transmis au Comité de Pilotage.',
-            'current_stage': processus.current_stage,
-            'transmitted_at': processus.transmitted_to_pilotage_at.isoformat(),
-        })
+        process = get_object_or_404(CTCProcessus, pk=pk)
+        try:
+            process = transmit_to_pilotage(process, expert)
+        except (PermissionDenied, ValidationError) as exc:
+            return _workflow_error(exc)
+        return JsonResponse({'ok': True,
+            'message': f'{process.norme.reference_number} transmis au Comité de Pilotage.',
+            'current_stage': process.current_stage,
+            'transmitted_at': process.transmitted_to_pilotage_at.isoformat()})
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1430,7 +1375,7 @@ class CTCReceptionActionView(View):
 
         action = (request.POST.get('action') or '').strip()
         context = get_ctc_context(expert) or {}
-        if context.get('st_matrix_v3') and processus.norme.circuit_version != 'LEGACY':
+        if processus.norme.circuit_version != 'LEGACY':
             return JsonResponse({'ok': False, 'error': 'Utiliser le circuit Phoenix pour ce dossier.'}, status=400)
         if context.get('st_post_code') == 'ST-V3-06' and action == 'receive':
             return JsonResponse({'ok': False, 'error': 'Utiliser le formulaire de réception contrôlée avec vote et justificatifs.'}, status=400)
@@ -1487,8 +1432,11 @@ class CTCReceptionActionView(View):
                 return JsonResponse({'ok': False, 'error': "L'indexation du dossier doit d'abord être finalisée par les Opérateurs de Saisie."}, status=400)
             if processus.intake_validated_at:
                 return JsonResponse({'ok': False, 'error': 'Introduction dans le circuit déjà validée.'}, status=400)
-            processus.mark_intake_validated(expert)
-            _initialize_ctc_reviews(processus.norme)
+            from apps.governance.ctc_workflow import validate_intake
+            try:
+                processus = validate_intake(processus, expert)
+            except (PermissionDenied, ValidationError) as exc:
+                return _workflow_error(exc)
             message = f"Dossier validé — transmis à l'étape « {processus.get_current_stage_display()} »."
 
         else:
@@ -1571,7 +1519,11 @@ class CTCValidationActionView(View):
             if context.get('st_matrix_v3') and (not report_for(processus) or not confirmed_for_intake(processus)):
                 return JsonResponse({'ok': False, 'error': 'Pièce du rapport de SC et confirmation documentaire du pôle 2 requises.'}, status=400)
             if processus.current_stage == 'RECEPTION' and not processus.intake_validated_at:
-                processus.mark_intake_validated(expert)
+                from apps.governance.ctc_workflow import validate_intake
+                try:
+                    processus = validate_intake(processus, expert)
+                except (PermissionDenied, ValidationError) as exc:
+                    return _workflow_error(exc)
             else:
                 if not processus.intake_validated_at or not processus.all_reviews_completed or not processus.consolidation_completed_at:
                     return JsonResponse({'ok': False, 'error': 'Entrée validée, examens terminés et consolidation requis avant la décision finale.'}, status=400)
@@ -1632,6 +1584,8 @@ class CTCNormeReadView(View):
             Norme.all_objects.select_related('ctm', 'wg'),
             pk=pk,
         )
+        if norme.circuit_version != 'LEGACY':
+            return HttpResponse('Utiliser le circuit Phoenix pour ce dossier.', status=403)
         processus = (
             CTCProcessus.objects
             .filter(norme=norme)
@@ -1656,7 +1610,10 @@ class CTCNormeReadView(View):
             .order_by('-created_at')[:10]
         )
 
+        from apps.governance.ctc_review_panel import panel_for
+        review_panel = panel_for(expert, norme, processus, get_ctc_context(expert) or {})
         return render(request, self.template_name, {
+            'review_panel': review_panel,
             'expert': expert,
             'norme': norme,
             'processus': processus,
@@ -1719,8 +1676,11 @@ def ctc_instruction_create(request):
     expert = Expert.objects.filter(user=request.user).select_related('structure').first()
     if not expert:
         return JsonResponse({'ok': False, 'error': 'Expert introuvable.'}, status=403)
-    if not CTCMembership.objects.filter(expert=expert).exists():
-        return JsonResponse({'ok': False, 'error': 'Accès réservé aux membres de la CTC.'}, status=403)
+    if request.method != 'POST':
+        return JsonResponse({'ok': False, 'error': 'Méthode non autorisée.'}, status=405)
+    context = get_ctc_context(expert) or {}
+    if context.get('ctc_sub_role') not in ('coordonnateur_principal', 'coordonnateur_adjoint'):
+        return JsonResponse({'ok': False, 'error': 'Instruction réservée aux coordonnateurs habilités.'}, status=403)
     if PlatformFreeze.get_solo().is_locked:
         return JsonResponse({'ok': False, 'error': 'Plateforme verrouillée.'}, status=423)
 

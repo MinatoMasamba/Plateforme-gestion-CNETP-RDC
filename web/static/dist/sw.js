@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cnetp-portail-v7';
+const CACHE_NAME = 'cnetp-portail-v9';
 
 const PRECACHE_URLS = [
     '/',
@@ -42,8 +42,8 @@ self.addEventListener('fetch', (event) => {
 
     // Données dynamiques (API REST + fragments AJAX des modules) : toujours réseau,
     // jamais de cache — sinon le navigateur ressert indéfiniment une réponse périmée.
-    if (url.pathname.startsWith('/api/')) {
-        event.respondWith(fetch(request));
+    if (['/api/', '/conferences/', '/meeting/', '/app/salle/', '/wgs/', '/group-documents/'].some(prefix => url.pathname.startsWith(prefix))) {
+        event.respondWith(fetch(request, { cache: 'no-store' }));
         return;
     }
 

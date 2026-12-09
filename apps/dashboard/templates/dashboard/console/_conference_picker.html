@@ -1,0 +1,14 @@
+<div class="cf-field cf-picker" data-picker>
+  <label id="{{ field.id_for_label }}_label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {{ field }}{{ field.errors }}
+  <div class="cf-picker-ui" hidden>
+    <button class="cf-picker-trigger" type="button" aria-expanded="false" aria-labelledby="{{ field.id_for_label }}_label {{ field.id_for_label }}_summary" aria-controls="{{ field.id_for_label }}_panel"><span id="{{ field.id_for_label }}_summary" data-picker-summary>Choisir des personnes</span><span aria-hidden="true">⌄</span></button>
+    <div class="cf-chips" aria-live="polite"></div>
+    <div class="cf-picker-panel" id="{{ field.id_for_label }}_panel" hidden>
+      <input type="search" class="cf-search" placeholder="Rechercher un nom ou un identifiant…" aria-label="Rechercher — {{ field.label }}" autocomplete="off">
+      <div class="cf-picker-results" role="group" aria-label="{{ field.label }}"></div>
+      <div class="cf-picker-footer"><span data-result-count></span><button type="button" data-picker-done>Terminer</button></div>
+    </div>
+  </div>
+  <small>{{ help }}</small>
+</div>

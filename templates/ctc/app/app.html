@@ -208,7 +208,7 @@
 <div id="view-training" class="view-container hidden">{% include "ctc/app/components/space_module_placeholder.html" with module_title="Formation" module_note="Les sessions, présences et évaluations de formation seront développées dans le lot Pôle 4." %}</div>
 {% endif %}
                 {% if not st_matrix_v3 or "communication" in st_allowed_views %}
-<div id="view-communication" class="view-container hidden">{% include "ctc/app/components/space_module_placeholder.html" with module_title="Communication" module_note="Le circuit de relecture et de publication des communiqués sera développé dans le lot Pôle 4." %}</div>
+<div id="view-communication" class="view-container hidden">{% include "ctc/app/components/communication_workspace.html" %}</div>
 {% endif %}
                 {% if not st_matrix_v3 or "usagers" in st_allowed_views %}
 <div id="view-usagers" class="view-container hidden">{% include "ctc/app/components/space_module_placeholder.html" with module_title="Relations usagers" module_note="La boîte des demandes d’usagers sera développée dans le lot Pôle 4." %}</div>

@@ -344,6 +344,8 @@ class MobileCTCViewSet(viewsets.ViewSet):
         if decision not in {'APPROVED', 'REJECTED'}:
             return Response({'detail': 'Décision invalide.'}, status=status.HTTP_400_BAD_REQUEST)
         comment = str(request.data.get('comment', '')).strip()
+        if not comment:
+            return Response({'detail': 'Un commentaire de décision est obligatoire.'}, status=status.HTTP_400_BAD_REQUEST)
         with transaction.atomic():
             item = CTCOperationalRequest.objects.select_for_update().select_related('requester__user').filter(pk=pk).first()
             if item is None:

@@ -14,7 +14,7 @@
     <script>
         tailwind.config = { darkMode: 'class' };
     </script>
-    <link rel="stylesheet" href="{% static 'css/console-admin.css' %}?v=20261027-airy">
+    <link rel="stylesheet" href="{% static 'css/console-admin.css' %}?v=20261127-conferences">
 </head>
 <body class="console-shell">
     <header class="console-topbar">
@@ -93,6 +93,9 @@
                 </a>
 
                 <p class="console-nav-label console-nav-label-spaced">Raccourcis</p>
+                <a href="{% url 'console:conferences' %}" class="console-nav-link{% if request.resolver_match.url_name == 'conferences' %} is-active{% endif %}" title="Conférences inter-SC">
+                    <i data-lucide="video"></i><span>Conférences inter-SC</span>
+                </a>
                 <a href="{% url 'console:model_list' 'norms' 'norme' %}" class="console-nav-link" title="Normes">
                     <i data-lucide="book-open"></i><span>Normes</span>
                 </a>

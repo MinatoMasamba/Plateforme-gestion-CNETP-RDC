@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../theme/app_colors.dart';
 import 'ctc_completion.dart';
+import '../../expert/widgets/expert_meetings_tab.dart';
 
 /// Vues CTC secondaires, structurées d'après les écrans Django de référence.
 /// Les valeurs métier absentes de l'API restent explicitement indisponibles :
@@ -66,7 +67,7 @@ class CtcModuleView extends StatelessWidget {
       case 'instructions':
         return const _Instructions();
       case 'reunions':
-        return const _Unavailable();
+        return const ExpertMeetingsTab();
       case 'drive':
         return _Drive(dossiers);
       case 'archives':
@@ -102,8 +103,8 @@ class CtcModulePlaceholder extends StatelessWidget {
     moduleTitle,
     moduleNote ??
         "Ce module est prévu par la matrice du Secrétariat technique. Il n'est "
-        "pas encore raccordé dans cette version ; aucune donnée n'est affichée "
-        "pour éviter toute valeur inventée.",
+            "pas encore raccordé dans cette version ; aucune donnée n'est affichée "
+            "pour éviter toute valeur inventée.",
     _Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 18),
@@ -371,7 +372,12 @@ class _Financial extends StatelessWidget {
               'Données financières à connecter',
               Color(0xFF00B57A),
             ),
-            _Metric('ENGAGÉ', '—', 'Données financières à connecter', Color(0xFFFFA000)),
+            _Metric(
+              'ENGAGÉ',
+              '—',
+              'Données financières à connecter',
+              Color(0xFFFFA000),
+            ),
             _Metric(
               'À LIQUIDER',
               '—',
@@ -403,7 +409,12 @@ class _Financial extends StatelessWidget {
 }
 
 class _Statistics extends StatelessWidget {
-  const _Statistics(this.counts, this.stageRows, this.groupNormRows, this.performance);
+  const _Statistics(
+    this.counts,
+    this.stageRows,
+    this.groupNormRows,
+    this.performance,
+  );
   final Map<String, int> counts;
   final List<Map<String, dynamic>> stageRows;
   final List<Map<String, dynamic>> groupNormRows;
@@ -443,7 +454,10 @@ class _Statistics extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    CtcCompletionDonut(value: perf, colorHex: performance?['color']?.toString()),
+                    CtcCompletionDonut(
+                      value: perf,
+                      colorHex: performance?['color']?.toString(),
+                    ),
                     const SizedBox(width: 20),
                     Expanded(
                       child: Column(
@@ -462,8 +476,8 @@ class _Statistics extends StatelessWidget {
                             perf == null
                                 ? 'Aucune tâche pondérée'
                                 : perf % 1 == 0
-                                    ? '${perf.toInt()} %'
-                                    : '$perf %',
+                                ? '${perf.toInt()} %'
+                                : '$perf %',
                             style: TextStyle(
                               fontSize: 26,
                               fontWeight: FontWeight.w800,
@@ -535,39 +549,39 @@ class _Statistics extends StatelessWidget {
               ],
             ),
           ),
-        const SizedBox(height: 18),
-        _Card(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const _Label('PRODUCTION NORMATIVE'),
-              const Text(
-                'Normes par statut',
-                style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
-              ),
-              const SizedBox(height: 20),
-              _StatisticBars(stageRows),
-            ],
+          const SizedBox(height: 18),
+          _Card(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const _Label('PRODUCTION NORMATIVE'),
+                const Text(
+                  'Normes par statut',
+                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 20),
+                _StatisticBars(stageRows),
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: 18),
-        _Card(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const _Label('RÉPARTITION PAR GROUPE'),
-              const Text(
-                'Normes suivies',
-                style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
-              ),
-              const SizedBox(height: 20),
-              _StatisticBars(groupNormRows),
-            ],
+          const SizedBox(height: 18),
+          _Card(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const _Label('RÉPARTITION PAR GROUPE'),
+                const Text(
+                  'Normes suivies',
+                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 20),
+                _StatisticBars(groupNormRows),
+              ],
+            ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
   }
 }
 
@@ -717,26 +731,6 @@ class _Instructions extends StatelessWidget {
           ),
         ),
       ],
-    ),
-  );
-}
-
-class _Unavailable extends StatelessWidget {
-  const _Unavailable();
-  @override
-  Widget build(BuildContext context) => const _Page(
-    'Outils',
-    'Réunions',
-    'Planification et convocations de la Coordination technique.',
-    _Card(
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 24),
-        child: _Empty(
-          Icons.calendar_month_outlined,
-          'Non disponible',
-          "La création d'une réunion sera proposée lorsque le service d'enregistrement et d'envoi sera opérationnel.",
-        ),
-      ),
     ),
   );
 }

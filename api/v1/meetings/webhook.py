@@ -135,12 +135,34 @@ def _handle_egress(reunion, event, statut):
     egress_id = getattr(getattr(event, 'egress_info', None), 'egress_id', '')
     if not egress_id:
         return
+    info = getattr(event, 'egress_info', None)
+    # EGRESS_COMPLETE=3 ; les sorties échouées ou abandonnées ne sont pas disponibles.
+    if event.event == 'egress_ended' and getattr(info, 'status', 3) != 3:
+        statut = 'ECHEC'
     Enregistrement.objects.filter(reunion=reunion, egress_id=egress_id).update(statut=statut)
 
 
 def _process_event(event):
     room_name = getattr(getattr(event, 'room', None), 'name', '')
+    if not room_name and event.event.startswith('egress_'):
+        room_name = getattr(getattr(event, 'egress_info', None), 'room_name', '')
     reunion = _reunion_for_room(room_name)
+    if reunion is not None:
+        from apps.meetings.models import Conference, ConferenceConnection
+        conference = Conference.objects.filter(reunion=reunion).first()
+        if conference:
+            identity = getattr(getattr(event, 'participant', None), 'identity', '')
+            sid = getattr(getattr(event, 'participant', None), 'sid', '')
+            if event.event == 'participant_joined' and sid:
+                ConferenceConnection.objects.get_or_create(conference=conference, sid=sid,
+                    defaults={'identity': identity, 'joined_at': timezone.now()})
+            elif event.event == 'participant_left' and sid:
+                ConferenceConnection.objects.filter(conference=conference, sid=sid, left_at__isnull=True).update(left_at=timezone.now())
+            elif event.event == 'room_finished':
+                conference.connections.filter(left_at__isnull=True).update(left_at=timezone.now())
+            # Sources caméra et comptes sans profil expert n'ouvrent aucune présence expert.
+            if event.event in ('participant_joined', 'participant_left') and not identity.isdigit():
+                return
 
     if event.event == 'room_started':
         _handle_room_started(reunion)

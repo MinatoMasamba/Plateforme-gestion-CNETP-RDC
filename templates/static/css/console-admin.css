@@ -142,7 +142,10 @@ html.dark .theme-icon-dark { display: inline-block; }
     top: 57px;
     height: calc(100vh - 57px);
     overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
+.console-sidebar::-webkit-scrollbar { display: none; }
 .console-nav-label { margin: 4px 10px 8px; color: #6f87a5; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; }
 .console-nav-label-spaced { margin-top: 22px; }
 .console-nav-link {

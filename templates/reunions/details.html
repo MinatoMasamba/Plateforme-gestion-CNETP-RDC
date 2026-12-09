@@ -4,7 +4,8 @@
 {% block title %}{{ reunion.titre }} — Convocation CNE-ITP{% endblock %}
 
 {% block content %}
-<div class="premium-page">
+<link rel="stylesheet" href="{% static 'css/meetings.css' %}">
+<div class="premium-page meeting-page">
     <div class="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
 
         {% if messages %}
@@ -12,6 +13,12 @@
             {% for message in messages %}
             <div role="status" class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">{{ message }}</div>
             {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if just_created %}
+        <div class="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-4 text-sm text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-100" role="status">
+            <strong>Réunion créée.</strong> Votre convocation est enregistrée. {% if peut_rejoindre %}Vous pouvez rejoindre la salle ci-dessous.{% else %}Les conditions d’accès à la salle sont précisées sur cette fiche.{% endif %}
         </div>
         {% endif %}
 
@@ -74,6 +81,10 @@
                         <span class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-400">
                             Salle non ouverte
                         </span>
+                        <p class="max-w-sm text-xs leading-relaxed text-slate-500 dark:text-slate-400" role="status">{{ join_unavailable_reason }}</p>
+                        {% endif %}
+                        {% if return_to_ctc %}
+                        <a href="{% url 'web:ctc_dashboard' %}#reunions" class="inline-flex items-center justify-center rounded-xl border border-slate-200 px-5 py-3 text-xs font-bold dark:border-white/10">Retour aux réunions du ST</a>
                         {% endif %}
                         <a href="{% url 'web:app' %}" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-xs font-black uppercase tracking-wider text-slate-700 transition-colors hover:bg-slate-50 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10">
                             Mon espace
@@ -88,7 +99,7 @@
                     </div>
                     <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-white/10 dark:bg-white/5">
                         <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Cadre</p>
-                        <p class="mt-1 text-sm font-bold text-slate-800 dark:text-slate-100">{% if reunion.wg %}{{ reunion.wg.name }}{% elif reunion.ctm %}{{ reunion.ctm.name }}{% else %}Assemblée{% endif %}</p>
+                        <p class="mt-1 text-sm font-bold text-slate-800 dark:text-slate-100">{% if reunion.wg %}{{ reunion.wg.name }}{% elif reunion.ctm %}{{ reunion.ctm.name }}{% else %}{{ reunion.get_type_display }}{% endif %}</p>
                     </div>
                     <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-white/10 dark:bg-white/5">
                         <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Participants</p>
@@ -199,6 +210,9 @@
                     </ul>
                     {% else %}
                     <p class="mt-3 text-sm italic text-slate-400">Aucun participant invité.</p>
+                    {% endif %}
+                    {% if can_manage and reunion.status != 'CANCELLED' and reunion.status != 'COMPLETED' %}
+                    {% include "reunions/_invitations.html" %}
                     {% endif %}
                 </section>
 

@@ -9,12 +9,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/api/api_client.dart';
 import 'core/diagnostics/client_diagnostics.dart';
 import 'core/auth/auth_controller.dart';
+import 'core/notifications/push_service.dart';
 import 'core/routing/app_router.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await ClientDiagnostics.initialize();
+  // Push FCM + notifications locales (Android) : sans Firebase configuré,
+  // l'initialisation se dégrade proprement (aucun crash).
+  unawaited(PushService.instance.init());
   ClientDiagnostics.authenticated = () =>
       ApiClient.accessToken?.isNotEmpty == true;
   ClientDiagnostics.sender = (report) async {
@@ -62,6 +66,10 @@ class _CnetpAppState extends ConsumerState<CnetpApp> {
   @override
   void initState() {
     super.initState();
+    // Appui sur une notification → onglet Notifications (expert, tab 7).
+    PushService.instance.onMessageTap = (_) async {
+      ref.read(routerProvider).go('/expert?tab=7');
+    };
     _lifecycle = AppLifecycleListener(
       onResume: () => unawaited(ClientDiagnostics.flush()),
       onHide: () => unawaited(ClientDiagnostics.persist()),

@@ -1,10 +1,12 @@
 from django.urls import path
 
 from . import console_views as views
+from .conference_views import conferences
 
 app_name = 'console'
 
 urlpatterns = [
+    path('conferences/', conferences, name='conferences'),
     path('', views.home, name='home'),
     path('modeles/', views.models_index, name='models'),
     path(

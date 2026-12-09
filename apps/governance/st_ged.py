@@ -628,7 +628,10 @@ def statistics(user, days=30):
         if received_at and entry.confirmation.created_at >= received_at:
             confirmed_delays.append((entry.confirmation.created_at-received_at).total_seconds()/86400)
     entries = list(qs.select_related('sc', 'group', 'code'))
-    duplicate_codes = len(entries) - len({entry.code_id for entry in entries})
+    # A code normally follows all versions of one dossier. Only its reuse
+    # across distinct dossiers is a duplicate, never a legitimate revision.
+    dossier_codes = {(entry.process_id, entry.code_id) for entry in entries}
+    duplicate_codes = len(dossier_codes) - len({code_id for _, code_id in dossier_codes})
     classified = sum(bool(entry.sc_id and entry.group_id) for entry in entries)
     identifiable = sum(bool(entry.version_id) for entry in entries)
     return {'weeks':weeks, 'tomes':tones, 'indexations':len(entries),

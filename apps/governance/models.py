@@ -1,4 +1,4 @@
-from django.db import models
+from django.db import models, transaction
 from django.core.validators import MinValueValidator, MaxValueValidator
 from apps.core.models import BaseModel
 from apps.experts.models import Expert
@@ -871,36 +871,51 @@ class CTCProcessus(BaseModel):
         self.multi_review_started_at = timezone.now()
         self.save()
 
-    def check_all_reviews(self):
-        """Vérifie si tous les examens parallèles sont APPROVED → passe à INDUSTRIAL."""
-        norme = self.norme
+    def reviews_are_approved(self):
+        """État actuel des avis, indépendant d'un ancien jalon mémorisé."""
+        norme = self.norme.__class__._base_manager.get(pk=self.norme_id)
         # Le toilettage légistique possède un état métier intermédiaire
         # REVIEW_COMPLETED ; il vaut acceptation pour le passage CTC suivant.
         legistic = getattr(norme, 'legistic_review', None)
-        reviews_done = all([
+        return all([
             legistic and legistic.status in ('APPROVED', 'REVIEW_COMPLETED'),
             getattr(norme, 'iso_review', None) and norme.iso_review.status == 'APPROVED',
             getattr(norme, 'ecological_review', None) and norme.ecological_review.status == 'APPROVED',
             getattr(norme, 'economic_review', None) and norme.economic_review.status == 'APPROVED',
             getattr(norme, 'schedule_review', None) and norme.schedule_review.is_completed,
         ])
-        if reviews_done and not self.all_reviews_completed:
-            self.all_reviews_completed = True
-            self.all_reviews_completed_at = timezone.now()
+    def check_all_reviews(self):
+        """Actualise la complétude ; seule la phase d'examen peut avancer."""
+        reviews_done = (self.norme.circuit_version == 'LEGACY'
+                        and not self.returned_to_sc_at and self.reviews_are_approved())
+        changes = []
+        if self.all_reviews_completed != reviews_done:
+            self.all_reviews_completed = reviews_done
+            self.all_reviews_completed_at = timezone.now() if reviews_done else None
+            changes.extend(['all_reviews_completed', 'all_reviews_completed_at'])
+        if reviews_done and self.current_stage == 'MULTI_REVIEW':
             self.current_stage = 'INDUSTRIAL'
-            self.save()
+            changes.append('current_stage')
+        if changes:
+            self.save(update_fields=changes + ['updated_at'])
         return reviews_done
 
+    @transaction.atomic
     def mark_signed_out(self, expert):
+        # Valider la transition avant d'enregistrer la sortie ; rollback commun
+        # même pour un appel ne provenant pas de la vue web.
+        if self.norme.circuit_version != 'LEGACY':
+            raise ValueError('Utiliser le circuit Phoenix pour ce dossier.')
+        if self.returned_to_sc_at:
+            raise ValueError('Un dossier renvoyé ne peut pas être transmis.')
+        if self.norme.status != 'PILOTAGE_REVIEW':
+            self.norme.transition_to('PILOTAGE_REVIEW')
+            self.norme.save(update_fields=['status', 'updated_at'])
         self.signed_out_by = expert
         self.signed_out_at = timezone.now()
         self.transmitted_to_pilotage_at = timezone.now()
         self.current_stage = 'SIGNED_OUT'
         self.save()
-        # Le statut macro suit la transmission réelle, pas un simple clic d'interface.
-        if self.norme.status != 'PILOTAGE_REVIEW':
-            self.norme.transition_to('PILOTAGE_REVIEW')
-            self.norme.save(update_fields=['status', 'updated_at'])
 
     @property
     def pilotage_reception_complete(self):

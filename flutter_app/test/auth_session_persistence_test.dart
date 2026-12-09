@@ -26,6 +26,8 @@ class _AuthAdapter implements HttpClientAdapter {
   bool offline = false;
   bool failBootstrapAfterRefresh = false;
   bool invalidRefresh = false;
+  bool loginRejected = false;
+  bool loginUnconfirmed = false;
   bool ctcMembership = true;
   bool? coordinationAccess;
   final refreshFinished = Completer<void>();
@@ -61,6 +63,17 @@ class _AuthAdapter implements HttpClientAdapter {
     }
     if (options.path.endsWith('/logout/')) return json({});
     if (options.path.endsWith('/login/')) {
+      if (loginUnconfirmed) {
+        return json({
+          'error_code': 'EMAIL_NOT_CONFIRMED',
+          'message': 'Votre email n\'est pas confirmé.',
+        }, 403);
+      }
+      if (loginRejected) {
+        return json({
+          'non_field_errors': ['Email ou mot de passe incorrect.'],
+        }, 400);
+      }
       return json({
         'access': 'fresh',
         'refresh': 'refresh-new',
@@ -242,5 +255,29 @@ void main() {
       (await AuthController.loadInitialState()).status,
       AuthStatus.unauthenticated,
     );
+  });
+
+  test('Un refus d’identifiants affiche le message du serveur', () async {
+    adapter.loginRejected = true;
+    ApiClient.accessToken = null;
+    final controller = AuthController(
+      initialState: const AuthState(status: AuthStatus.unauthenticated),
+    );
+    addTearDown(controller.dispose);
+    await controller.login('inconnu@example.test', 'mauvais-mot-de-passe');
+    expect(controller.state.status, AuthStatus.failure);
+    expect(controller.state.error, 'Email ou mot de passe incorrect.');
+  });
+
+  test('Un email non confirmé affiche le message du serveur', () async {
+    adapter.loginUnconfirmed = true;
+    ApiClient.accessToken = null;
+    final controller = AuthController(
+      initialState: const AuthState(status: AuthStatus.unauthenticated),
+    );
+    addTearDown(controller.dispose);
+    await controller.login('public@example.test', 'mot-de-passe');
+    expect(controller.state.status, AuthStatus.failure);
+    expect(controller.state.error, 'Votre email n\'est pas confirmé.');
   });
 }
