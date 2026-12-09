@@ -47,6 +47,7 @@ urlpatterns = [
     path('drafts/', include('apps.gemini_drafts.urls')),
     path('ctc/rapports/', include('apps.reporting.urls')),
     path('simulation/', include('apps.simulation.urls')),
+    path('public/', include('apps.public.urls')),
     
     # Documentation OpenAPI/Swagger
     path('api/v1/schema/', SpectacularAPIView.as_view(), name='schema'),
