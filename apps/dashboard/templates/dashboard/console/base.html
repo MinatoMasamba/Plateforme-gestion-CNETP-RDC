@@ -79,6 +79,10 @@
                    title="Accueil" class="console-nav-link{% if request.resolver_match.url_name == 'home' %} is-active{% endif %}">
                     <i data-lucide="layout-dashboard"></i><span>Accueil</span>
                 </a>
+                <a href="{% url 'console:communications' %}"
+                   title="Communications officielles" class="console-nav-link{% if request.resolver_match.url_name and 'communication' in request.resolver_match.url_name %} is-active{% endif %}">
+                    <i data-lucide="message-square"></i><span>Communications</span>
+                </a>
                 <a href="{% url 'console:downloads' %}"
                    title="Téléchargements" class="console-nav-link{% if request.resolver_match.url_name == 'downloads' %} is-active{% endif %}">
                     <i data-lucide="download"></i><span>Téléchargements</span>

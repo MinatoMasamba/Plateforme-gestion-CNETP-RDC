@@ -161,3 +161,13 @@ class CommuniqueOfficiel(BaseModel):
         return f"Communiqué N° {self.numero_label} du {self.date_communique:%d/%m/%Y}"
 
 from .dispatch_models import InstitutionalDispatch, DispatchRecipient, DispatchEmailAttempt  # noqa: E402,F401
+
+from .communication_models import (  # noqa: E402,F401
+    CommunicationAttachment,
+    CommunicationCampaign,
+    CommunicationDeliveryAttempt,
+    CommunicationEvent,
+    CommunicationRecipient,
+    CommunicationTemplate,
+    CommunicationVersion,
+)

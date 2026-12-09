@@ -1,0 +1,46 @@
+{% extends 'dashboard/console/base.html' %}
+{% block title %}Archives des communications — CNE-ITP{% endblock %}
+{% block eyebrow %}Centre de communication{% endblock %}
+{% block heading %}Archives des communications{% endblock %}
+{% block subheading %}<p class="console-page-subtitle">Recherche par numéro, objet, date, émetteur ou destinataire. Chaque archive conserve le contenu réellement envoyé, les pièces jointes et les résultats de diffusion.</p>{% endblock %}
+{% block page_actions %}
+<a href="{% url 'console:communications' %}" class="console-btn console-btn-ghost"><i data-lucide="arrow-left"></i>Communications</a>
+<a href="{% url 'console:communication_archive_export' %}?{{ request.GET.urlencode }}" class="console-btn console-btn-primary"><i data-lucide="download"></i>Exporter le rapport CSV</a>
+{% endblock %}
+{% block content %}
+<section class="console-card">
+  <div class="console-card-head"><div><h2>Filtres</h2></div></div>
+  <form method="get" class="console-form">
+    <div class="console-grid console-grid-3">
+      <div class="console-field"><label for="{{ form.q.id_for_label }}">Recherche</label>{{ form.q }}</div>
+      <div class="console-field"><label for="{{ form.kind.id_for_label }}">Type</label>{{ form.kind }}</div>
+      <div class="console-field"><label for="{{ form.date_from.id_for_label }}">Du</label>{{ form.date_from }}</div>
+      <div class="console-field"><label for="{{ form.date_to.id_for_label }}">Au</label>{{ form.date_to }}</div>
+    </div>
+    <div class="console-form-actions"><button type="submit" class="console-btn console-btn-primary"><i data-lucide="search"></i>Rechercher</button><a href="{% url 'console:communication_archive' %}" class="console-btn console-btn-ghost">Réinitialiser</a></div>
+  </form>
+</section>
+
+<section class="console-card">
+  <div class="console-card-head"><div><h2>{{ total }} communication(s) archivée(s)</h2><p class="console-muted">Seules les communications lancées ou terminées apparaissent dans l’archive.</p></div></div>
+  {% if campaigns %}
+  <div class="console-table-wrap"><table class="console-table"><thead><tr><th>Référence</th><th>Type</th><th>N°</th><th>Titre / objet envoyé</th><th>Émetteur</th><th>Statut</th><th>Envoyée le</th><th>Résultats</th><th></th></tr></thead><tbody>
+    {% for campaign in campaigns %}
+    <tr>
+      <td class="console-small console-muted">{{ campaign.reference }}</td>
+      <td>{{ campaign.get_kind_display }}</td>
+      <td>{{ campaign.official_number_label|default:"—" }}</td>
+      <td><a href="{% url 'console:communication_detail' campaign.reference %}" class="console-text-link">{{ campaign.title }}</a><div class="console-small console-muted">{{ campaign.sent_subject|default:campaign.subject }}</div></td>
+      <td>{{ campaign.sender_name|default:"—" }}</td>
+      <td><span class="console-badge {% if campaign.status == 'SENT' %}console-badge-green{% elif campaign.status == 'PARTIAL' or campaign.status == 'FAILED' %}console-badge-red{% else %}console-badge-gold{% endif %}">{{ campaign.get_status_display }}</span></td>
+      <td>{{ campaign.sent_at|date:"d/m/Y H:i"|default:"—" }}</td>
+      <td>{{ campaign.recipients.count }} retenus</td>
+      <td><a href="{% url 'console:communication_detail' campaign.reference %}" class="console-btn console-btn-ghost console-btn-sm">Consulter</a></td>
+    </tr>
+    {% endfor %}
+  </tbody></table></div>
+  {% else %}
+  <div class="console-empty"><i data-lucide="archive"></i><p>Aucune communication ne correspond aux critères.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

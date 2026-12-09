@@ -76,3 +76,65 @@ class DispatchRecipientAdmin(DispatchReadOnlyAdmin):
 class DispatchEmailAttemptAdmin(DispatchReadOnlyAdmin):
     list_display = ('recipient', 'number', 'started_at', 'outcome', 'finished_at')
     readonly_fields = tuple(f.name for f in DispatchEmailAttempt._meta.fields)
+
+
+from .communication_models import (  # noqa: E402
+    CommunicationAttachment,
+    CommunicationCampaign,
+    CommunicationDeliveryAttempt,
+    CommunicationEvent,
+    CommunicationRecipient,
+    CommunicationTemplate,
+    CommunicationVersion,
+)
+
+
+@admin.register(CommunicationTemplate)
+class CommunicationTemplateAdmin(admin.ModelAdmin):
+    list_display = ('code', 'name', 'is_active', 'sort_order', 'updated_at')
+    list_filter = ('is_active',)
+    search_fields = ('code', 'name', 'description')
+    readonly_fields = ('created_at', 'updated_at', 'created_by', 'updated_by')
+
+
+@admin.register(CommunicationCampaign)
+class CommunicationCampaignAdmin(DispatchReadOnlyAdmin):
+    list_display = ('created_at', 'title', 'get_kind_display', 'status', 'official_number_label', 'sender_name')
+    list_filter = ('kind', 'status', 'created_at')
+    search_fields = ('title', 'subject', 'sent_subject', 'sender_name', 'reference')
+    exclude = ('audience', 'audience_report', 'sent_body_html', 'sent_body_text', 'sent_attachment_manifest')
+    readonly_fields = tuple(f.name for f in CommunicationCampaign._meta.fields if f.name not in ('audience', 'audience_report', 'sent_body_html', 'sent_body_text', 'sent_attachment_manifest'))
+
+
+@admin.register(CommunicationVersion)
+class CommunicationVersionAdmin(DispatchReadOnlyAdmin):
+    list_display = ('campaign', 'version_number', 'subject', 'created_at')
+    readonly_fields = tuple(f.name for f in CommunicationVersion._meta.fields)
+
+
+@admin.register(CommunicationAttachment)
+class CommunicationAttachmentAdmin(DispatchReadOnlyAdmin):
+    list_display = ('original_filename', 'campaign', 'size', 'mime', 'created_at')
+    exclude = ('file',)
+    readonly_fields = tuple(f.name for f in CommunicationAttachment._meta.fields if f.name != 'file')
+
+
+@admin.register(CommunicationRecipient)
+class CommunicationRecipientAdmin(DispatchReadOnlyAdmin):
+    list_display = ('campaign', 'name', 'email', 'status', 'attempts', 'sent_at')
+    list_filter = ('status',)
+    search_fields = ('name', 'email')
+    readonly_fields = tuple(f.name for f in CommunicationRecipient._meta.fields)
+
+
+@admin.register(CommunicationDeliveryAttempt)
+class CommunicationDeliveryAttemptAdmin(DispatchReadOnlyAdmin):
+    list_display = ('recipient', 'number', 'outcome', 'started_at', 'finished_at')
+    readonly_fields = tuple(f.name for f in CommunicationDeliveryAttempt._meta.fields)
+
+
+@admin.register(CommunicationEvent)
+class CommunicationEventAdmin(DispatchReadOnlyAdmin):
+    list_display = ('campaign', 'kind', 'actor', 'created_at')
+    list_filter = ('kind', 'created_at')
+    readonly_fields = tuple(f.name for f in CommunicationEvent._meta.fields)

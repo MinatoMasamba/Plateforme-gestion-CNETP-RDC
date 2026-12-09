@@ -1,5 +1,7 @@
 from django.urls import path
 
+from apps.messaging import communication_views as communications
+
 from . import console_views as views
 from .conference_views import conferences
 
@@ -35,6 +37,25 @@ urlpatterns = [
         views.model_list,
         name='model_list',
     ),
+    path('communications/', communications.communication_home, name='communications'),
+    path('communications/nouvelle/', communications.communication_create, name='communication_create'),
+    path('communications/archives/', communications.communication_archive, name='communication_archive'),
+    path('communications/archives/export/', communications.communication_archive_export, name='communication_archive_export'),
+    path('communications/<uuid:reference>/', communications.communication_detail, name='communication_detail'),
+    path('communications/<uuid:reference>/modifier/', communications.communication_edit, name='communication_edit'),
+    path('communications/<uuid:reference>/destinataires/', communications.communication_audience, name='communication_audience'),
+    path('communications/<uuid:reference>/pieces-jointes/', communications.communication_attachments, name='communication_attachments'),
+    path('communications/<uuid:reference>/apercu/', communications.communication_preview, name='communication_preview'),
+    path('communications/<uuid:reference>/pieces-jointes/<int:pk>/', communications.communication_attachment_download, name='communication_attachment_download'),
+    path('communications/<uuid:reference>/pieces-jointes/<int:pk>/supprimer/', communications.communication_attachment_delete, name='communication_attachment_delete'),
+    path('communications/<uuid:reference>/recalculer/', communications.communication_recalculate, name='communication_recalculate'),
+    path('communications/<uuid:reference>/soumettre/', communications.communication_submit, name='communication_submit'),
+    path('communications/<uuid:reference>/approuver/', communications.communication_approve, name='communication_approve'),
+    path('communications/<uuid:reference>/rejeter/', communications.communication_reject, name='communication_reject'),
+    path('communications/<uuid:reference>/test/', communications.communication_test, name='communication_test'),
+    path('communications/<uuid:reference>/envoyer/', communications.communication_send, name='communication_send'),
+    path('communications/<uuid:reference>/relancer/', communications.communication_retry, name='communication_retry'),
+    path('communications/<uuid:reference>/supprimer/', communications.communication_delete, name='communication_delete'),
     path('utilisateurs/', views.users, name='users'),
     path('utilisateurs/creer/', views.user_create, name='user_create'),
     path('utilisateurs/<int:pk>/', views.user_detail, name='user_detail'),

@@ -1,0 +1,60 @@
+{% extends 'dashboard/console/base.html' %}
+{% block title %}{{ page_title }} — CNE-ITP{% endblock %}
+{% block eyebrow %}Centre de communication{% endblock %}
+{% block heading %}{{ page_title }}{% endblock %}
+{% block subheading %}<p class="console-page-subtitle">Le contenu reste modifiable tant que la communication n’est pas soumise. La version effectivement envoyée sera figée dans l’archive.</p>{% endblock %}
+{% block page_actions %}
+{% if campaign %}<a href="{% url 'console:communication_detail' campaign.reference %}" class="console-btn console-btn-ghost"><i data-lucide="arrow-left"></i>Retour au suivi</a>{% endif %}
+<a href="{% url 'console:communications' %}" class="console-btn console-btn-ghost">Communications</a>
+{% endblock %}
+{% block content %}
+<div class="console-grid console-grid-2">
+  <section class="console-card">
+    <div class="console-card-head"><div><h2>Contenu de la communication</h2><p class="console-muted">Objet, corps HTML institutionnel et version texte de secours.</p></div></div>
+    <form method="post" class="console-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="console-message console-message-error">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="console-grid console-grid-2">
+        <div class="console-field"><label for="{{ form.kind.id_for_label }}">Type de communication</label>{{ form.kind }}{{ form.kind.errors }}</div>
+        <div class="console-field"><label for="{{ form.template.id_for_label }}">Modèle documentaire</label>{{ form.template }}{{ form.template.errors }}</div>
+      </div>
+      <div class="console-field"><label for="{{ form.title.id_for_label }}">Titre interne</label>{{ form.title }}{{ form.title.errors }}</div>
+      <div class="console-field"><label for="{{ form.subject.id_for_label }}">Objet envoyé</label>{{ form.subject }}{{ form.subject.errors }}</div>
+      <div class="console-field"><label for="{{ form.sender_name.id_for_label }}">Émetteur affiché</label>{{ form.sender_name }}{{ form.sender_name.errors }}</div>
+      <div class="console-field"><label for="{{ form.body_html.id_for_label }}">Corps HTML</label>{{ form.body_html }}{% if form.body_html.help_text %}<p class="console-small console-muted">{{ form.body_html.help_text }}</p>{% endif %}{{ form.body_html.errors }}</div>
+      <div class="console-field"><label for="{{ form.body_text.id_for_label }}">Version texte</label>{{ form.body_text }}{% if form.body_text.help_text %}<p class="console-small console-muted">{{ form.body_text.help_text }}</p>{% endif %}{{ form.body_text.errors }}</div>
+      <div class="console-field console-check-field"><label>{{ form.requires_approval }} {{ form.requires_approval.label }}</label>{% if form.requires_approval.help_text %}<p class="console-small console-muted">{{ form.requires_approval.help_text }}</p>{% endif %}</div>
+      <div class="console-form-actions">
+        <button type="submit" class="console-btn console-btn-primary"><i data-lucide="save"></i>Enregistrer le contenu</button>
+      </div>
+    </form>
+  </section>
+
+  <aside class="console-stack">
+    <section class="console-card">
+      <div class="console-card-head"><div><h2>Repères institutionnels</h2></div></div>
+      <ul class="console-detail-list">
+        <li><span>Numéro officiel</span><strong>{% if campaign.official_number %}N° {{ campaign.official_number_label }}{% else %}Attribué à l’approbation ou à l’envoi{% endif %}</strong></li>
+        <li><span>Validation</span><strong>{% if campaign.approved_by %}Approuvée par {{ campaign.approved_by.get_full_name|default:campaign.approved_by.username }}{% elif campaign.requires_approval %}Approbation requise{% else %}Sans approbation préalable{% endif %}</strong></li>
+        <li><span>Version envoyée</span><strong>{% if campaign.sent_version %}v{{ campaign.sent_version.version_number }}{% else %}Pas encore figée{% endif %}</strong></li>
+      </ul>
+    </section>
+    {% if templates %}
+    <section class="console-card">
+      <div class="console-card-head"><div><h2>Modèles disponibles</h2><p class="console-muted">COUR-01, GUIDE-01 et RAP-01 sont réutilisables sans redéfinir la charte.</p></div></div>
+      <div class="console-stack">
+        {% for template in templates %}
+        <a href="{% url 'console:communication_create' %}?modele={{ template.code }}" class="console-nav-link">
+          <i data-lucide="file-text"></i><span><strong>{{ template.code }}</strong> — {{ template.name }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+    <section class="console-card">
+      <div class="console-card-head"><div><h2>Bonnes pratiques</h2></div></div>
+      <p class="console-small console-muted">La validation syntaxique d’une adresse ne garantit pas que la boîte existe. Vérifiez les anomalies avant l’envoi. Les adresses ne sont jamais placées en copie visible.</p>
+    </section>
+  </aside>
+</div>
+{% endblock %}

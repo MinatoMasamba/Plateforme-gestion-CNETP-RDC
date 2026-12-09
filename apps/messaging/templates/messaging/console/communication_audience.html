@@ -1,0 +1,58 @@
+{% extends 'dashboard/console/base.html' %}
+{% block title %}Destinataires — {{ campaign.title }}{% endblock %}
+{% block eyebrow %}Centre de communication{% endblock %}
+{% block heading %}Destinataires{% endblock %}
+{% block subheading %}<p class="console-page-subtitle">{{ campaign.title }} · Les destinataires sont recalculés à partir des affectations actives du serveur, puis figés à l’envoi.</p>{% endblock %}
+{% block page_actions %}
+<a href="{% url 'console:communication_detail' campaign.reference %}" class="console-btn console-btn-ghost"><i data-lucide="arrow-left"></i>Retour au suivi</a>
+{% endblock %}
+{% block content %}
+<div class="console-grid console-grid-2">
+  <section class="console-card">
+    <div class="console-card-head"><div><h2>Critères de sélection</h2><p class="console-muted">Une même adresse n’est retenue qu’une fois. Les exclusions sont journalisées avec leur motif.</p></div></div>
+    <form method="post" class="console-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="console-message console-message-error">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="console-field console-check-field"><label>{{ form.all_eligible_experts }} {{ form.all_eligible_experts.label }}</label></div>
+      <div class="console-field console-check-field"><label>{{ form.include_st_coordination }} {{ form.include_st_coordination.label }}</label></div>
+      <div class="console-field"><label for="{{ form.sc_ids.id_for_label }}">Sous-commissions</label>{{ form.sc_ids }}<p class="console-small console-muted">Seules les SC validées ou actives de la version courante sont proposées.</p>{{ form.sc_ids.errors }}</div>
+      <div class="console-field"><label for="{{ form.gt_ids.id_for_label }}">Groupes de travail</label>{{ form.gt_ids }}<p class="console-small console-muted">Un GT ne diffuse jamais à sa SC ni à un autre GT.</p>{{ form.gt_ids.errors }}</div>
+      <div class="console-field"><label for="{{ form.role_codes.id_for_label }}">Rôles institutionnels</label>{{ form.role_codes }}{{ form.role_codes.errors }}</div>
+      <div class="console-field"><label for="{{ form.manual_entries.id_for_label }}">Sélection manuelle</label>{{ form.manual_entries }}{% if form.manual_entries.help_text %}<p class="console-small console-muted">{{ form.manual_entries.help_text }}</p>{% endif %}{{ form.manual_entries.errors }}</div>
+      <div class="console-form-actions">
+        <button type="submit" class="console-btn console-btn-primary"><i data-lucide="users"></i>Enregistrer et recalculer</button>
+      </div>
+    </form>
+  </section>
+
+  <aside class="console-stack">
+    <section class="console-card">
+      <div class="console-card-head"><div><h2>Contrôle avant envoi</h2></div></div>
+      {% if preview %}
+      <div class="console-metrics">
+        <div class="console-metric console-metric--success"><span class="console-metric-heading">Retenus</span><strong class="console-metric-value">{{ preview.retained_count }}</strong></div>
+        <div class="console-metric console-metric--warning"><span class="console-metric-heading">Exclus</span><strong class="console-metric-value">{{ preview.excluded_count }}</strong></div>
+        <div class="console-metric console-metric--neutral"><span class="console-metric-heading">Avertissements</span><strong class="console-metric-value">{{ preview.warning_count }}</strong></div>
+      </div>
+      <p class="console-small console-muted">Version d’organisation : {{ preview.version|default:"aucune" }}. La vérification est syntaxique : elle ne prouve pas l’existence de la boîte.</p>
+      {% else %}
+      <p class="console-muted">Aucun critère enregistré pour le moment.</p>
+      {% endif %}
+    </section>
+    {% if preview.warnings %}
+    <section class="console-card">
+      <div class="console-card-head"><div><h2>Anomalies à vérifier</h2></div></div>
+      <ul class="console-list">{% for warning in preview.warnings %}<li>{{ warning }}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+    {% if preview.excluded %}
+    <section class="console-card">
+      <div class="console-card-head"><div><h2>Exclusions</h2></div></div>
+      <div class="console-table-wrap"><table class="console-table"><thead><tr><th>Nom</th><th>Adresse</th><th>Motif</th></tr></thead><tbody>
+        {% for item in preview.excluded|slice:":100" %}<tr><td>{{ item.name }}</td><td>{{ item.email|default:"—" }}</td><td>{{ item.reason }}</td></tr>{% endfor %}
+      </tbody></table></div>
+    </section>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}
