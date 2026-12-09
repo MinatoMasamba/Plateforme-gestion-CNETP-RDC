@@ -243,46 +243,32 @@ def _is_staff_like(user):
 
 
 def _is_reunion_officer(expert, reunion):
-    """Secrétaire ou rapporteur du CTM/WG de la réunion."""
+    """Bureau désigné du CTM/WG de la réunion."""
     if expert is None or reunion is None:
         return False
     if reunion.ctm_id and reunion.ctm is not None:
-        if expert.pk in (reunion.ctm.secretary_id, reunion.ctm.rapporteur_id):
+        if expert.pk in (reunion.ctm.scientific_president_id, reunion.ctm.secretary_id, reunion.ctm.rapporteur_id):
             return True
     if reunion.wg_id and reunion.wg is not None:
-        if expert.pk in (reunion.wg.secretary_id, reunion.wg.rapporteur_id):
+        if expert.pk in (reunion.wg.president_id, reunion.wg.secretary_id, reunion.wg.rapporteur_id):
             return True
     return False
 
 
 def _is_reunion_officer_anywhere(expert):
-    """Secrétaire ou rapporteur d'au moins un CTM/WG (droit de planifier)."""
-    if expert is None:
-        return False
-    from django.db.models import Q
-    from apps.governance.models import Affectation
-
-    return Affectation.objects.filter(
-        Q(ctm__secretary=expert)
-        | Q(ctm__rapporteur=expert)
-        | Q(wg__secretary=expert)
-        | Q(wg__rapporteur=expert)
-    ).exists()
+    """Au moins un droit de convocation explicite, sans affectation obligatoire."""
+    from apps.meetings.services.planning import planning_scope
+    return bool(planning_scope(expert)['types'])
 
 
 class IsReunionManager(permissions.BasePermission):
-    """Créer/administrer une réunion : CTC, organisateur ou secrétaire/rapporteur."""
+    """Créer/administrer une réunion dans le périmètre de son bureau ou mandat."""
 
     def has_permission(self, request, view):
         if _is_staff_like(request.user):
             return True
         if getattr(view, 'action', None) == 'create':
-            expert = _get_expert(request.user)
-            from apps.governance.phoenix_runtime import active_st_mandate
-            mandate = active_st_mandate(expert) if expert else None
-            if mandate and mandate.poste.code == 'ST-V3-07':
-                return request.data.get('type') in ('CTC', 'CTM', 'WG')
-            return _is_reunion_officer_anywhere(expert)
+            return _is_reunion_officer_anywhere(_get_expert(request.user))
         # Pour les actions sur un objet, le contrôle fin se fait dans
         # ``has_object_permission`` (organisateur, secrétaire, rapporteur).
         return bool(request.user and request.user.is_authenticated)
@@ -292,13 +278,11 @@ class IsReunionManager(permissions.BasePermission):
             return True
         expert = _get_expert(request.user)
         reunion = getattr(obj, 'reunion', obj)
-        from apps.governance.phoenix_runtime import active_st_mandate
-        mandate = active_st_mandate(expert) if expert else None
-        if mandate and mandate.poste.code == 'ST-V3-07' and reunion.type in ('CTC', 'CTM', 'WG'):
+        if getattr(reunion, 'organisateur_id', None) and reunion.organisateur_id == getattr(expert, 'pk', None):
             return True
-        if getattr(reunion, 'organisateur_id', None) == getattr(expert, 'pk', None):
-            return True
-        return _is_reunion_officer(expert, reunion)
+        from apps.meetings.services.planning import planning_scope, can_plan_reunion
+        return can_plan_reunion(planning_scope(expert), reunion.type, reunion.ctm_id, reunion.wg_id)
+
 
 
 class IsInvitedToReunion(permissions.BasePermission):

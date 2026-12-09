@@ -1,16 +1,17 @@
 {% load static %}
+<link rel="stylesheet" href="{% static 'css/meeting-planner.css' %}?v=20261209-1">
 <style>[data-meeting-planner][hidden],[data-meeting-planner] [hidden],[data-meeting-open-planner][hidden],[data-meeting-planner-note][hidden]{display:none!important}</style>
-<section id="reunion-planner" class="institutional-card p-4 sm:p-5" data-meeting-planner {% if meeting_embedded %}data-meeting-embedded="true"{% endif %} hidden>
+<section id="reunion-planner" class="meeting-planner institutional-card p-4 sm:p-5" data-meeting-planner {% if meeting_dialog %}data-meeting-dialog="{{ meeting_dialog }}"{% endif %} {% if meeting_embedded %}data-meeting-embedded="true"{% endif %} hidden>
     <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-            <h2 class="text-base font-bold text-slate-900 dark:text-white">Créer une réunion</h2>
+            <h2 id="meeting-planner-title" class="text-base font-bold text-slate-900 dark:text-white">Créer une réunion</h2>
             <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Planifiez une séance ou créez une salle à rejoindre maintenant.</p>
         </div>
         <button type="button" data-meeting-close-planner class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold dark:border-white/15" aria-label="Fermer le formulaire de création" hidden>Fermer</button>
     </div>
     <form data-meeting-create class="space-y-4">
         {% csrf_token %}
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="meeting-fields-grid grid gap-4 sm:grid-cols-2">
             <label class="block text-sm font-semibold">Type de réunion
                 <select name="type" required class="mt-1 w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2.5 dark:border-white/20"></select>
             </label>
@@ -29,7 +30,7 @@
         <label class="block text-sm font-semibold">Titre de la réunion
             <input name="titre" required maxlength="255" autocomplete="off" class="mt-1 w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2.5 dark:border-white/20">
         </label>
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="meeting-fields-grid grid gap-4 sm:grid-cols-2">
             <label data-meeting-timing class="block text-sm font-semibold">Début
                 <select name="timing" class="mt-1 w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2.5 dark:border-white/20">
                     <option value="planned">Planifier une date</option><option value="now">Commencer maintenant</option>
@@ -54,4 +55,4 @@
         <button type="submit" data-meeting-submit class="inline-flex w-full items-center justify-center rounded-xl bg-[#0095c9] px-4 py-3 text-sm font-bold text-white disabled:cursor-wait disabled:opacity-60">Créer la réunion</button>
     </form>
 </section>
-<script src="{% static 'js/meeting-planner.js' %}?v=20261208-3" defer></script>
+<script src="{% static 'js/meeting-planner.js' %}?v=20261209-2" defer></script>

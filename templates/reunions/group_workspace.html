@@ -14,6 +14,6 @@
 <ul>{% for document in documents %}<li class="row"><div><strong>{{ document.title }}</strong><p>{{ document.filename }} · {{ document.size }} octets · {{ document.created_at|date:'d/m/Y H:i' }}</p></div><a href="{% url 'web:group_document_download' document.pk %}">Télécharger</a></li>{% empty %}<li>Aucun document déposé.</li>{% endfor %}</ul>
 {% if can_write %}<form method="post" enctype="multipart/form-data">{% csrf_token %}<h2 style="margin-top:22px">Déposer un document</h2>{{ form.as_p }}<button type="submit">Déposer le document</button></form>{% else %}<p>Consultation autorisée. Le dépôt est réservé aux membres habilités de ce groupe.</p>{% endif %}</section>
 </main>
-<script src="{% static 'js/meeting-planner.js' %}?v=20261208-3" defer></script>
+<script src="{% static 'js/meeting-planner.js' %}?v=20261209-2" defer></script>
 <script>document.querySelector('[data-meeting-planner]')?.setAttribute('data-meeting-group', '{{ group.pk }}');</script>
 {% endblock %}

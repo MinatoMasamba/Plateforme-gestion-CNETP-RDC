@@ -50,10 +50,9 @@ def workspace(request, pk):
             else:
                 messages.success(request, 'Document déposé. Les membres habilités du groupe peuvent le télécharger.')
                 return redirect('web:group_workspace', pk=pk)
-    from api.v1.permissions import _is_reunion_officer
-    from types import SimpleNamespace
+    from apps.meetings.services.planning import planning_scope, can_plan_reunion
     expert = request.user.expert_profile
-    can_plan = _is_reunion_officer(expert, SimpleNamespace(ctm_id=group.ctm_id, ctm=group.ctm, wg_id=group.pk, wg=group))
+    can_plan = can_plan_reunion(planning_scope(expert), 'WG', group.ctm_id, group.pk)
     meetings = Reunion.objects.filter(wg=group, participants__expert=expert).distinct().order_by('-date')
     return render(request, 'reunions/group_workspace.html', {
         'group': group, 'form': form, 'can_write': can_write, 'can_plan': can_plan,

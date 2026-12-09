@@ -14,6 +14,20 @@ ROLE_BY_LABEL = {
 }
 
 
+def designated_officer_role(expert, reunion):
+    """Rôle du bureau explicitement désigné, même sans ligne d'affectation."""
+    committee = reunion.ctm if reunion.ctm_id else reunion.wg.ctm if reunion.wg_id else None
+    for body, fields in (
+        (reunion.wg if reunion.wg_id else None, (('president_id', 'PRESIDENT'), ('secretary_id', 'SECRETAIRE'), ('rapporteur_id', 'RAPPORTEUR'))),
+        (committee, (('scientific_president_id', 'PRESIDENT'), ('secretary_id', 'SECRETAIRE'), ('rapporteur_id', 'RAPPORTEUR'))),
+    ):
+        if body:
+            for field, role in fields:
+                if getattr(body, field) == expert.pk:
+                    return role
+    return None
+
+
 def role_from_affectation(affectation, reunion):
     """Déduire le rôle de salle depuis le rôle de gouvernance de l'affectation."""
     label = affectation.wg_role if reunion.wg_id else affectation.ctm_role

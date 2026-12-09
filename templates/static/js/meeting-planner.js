@@ -9,6 +9,7 @@
         const type = form.elements.type, mode = form.elements.mode;
         const timing = form.elements.timing, ctm = form.elements.ctm, group = form.elements.wg;
         const triggers = document.querySelectorAll('[data-meeting-open-planner]');
+        const dialog = root.dataset.meetingDialog ? document.getElementById(root.dataset.meetingDialog) : null;
         let capabilities = null, pending = false;
         const localDate = date => new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
         form.elements.date.value = localDate(new Date(Date.now() + 86400000));
@@ -25,6 +26,7 @@
             select.replaceChildren(new Option(placeholder, ''));
             values.forEach(row => select.add(new Option(row.label || row.name, String(row.value || row.id))));
             if ([...select.options].some(option => option.value === selected)) select.value = selected;
+            if (!select.value && select.options.length === 2) select.selectedIndex = 1;
         }
         function refresh() {
             if (!capabilities) return;
@@ -51,36 +53,43 @@
             if (!capabilities) return;
             root.hidden = false;
             root.querySelector('[data-meeting-close-planner]').hidden = false;
-            root.scrollIntoView({behavior: 'smooth', block: 'start'});
+            if (dialog && !dialog.open) dialog.showModal();
+            else root.scrollIntoView({behavior: 'smooth', block: 'start'});
             form.elements.titre.focus({preventScroll: true});
         }));
-        root.querySelector('[data-meeting-close-planner]').addEventListener('click', () => {
+        function closePlanner() {
             root.hidden = true;
+            if (dialog?.open) dialog.close();
             triggers[0]?.focus();
-        });
+        }
+        root.querySelector('[data-meeting-close-planner]').addEventListener('click', closePlanner);
+        dialog?.addEventListener('cancel', event => { event.preventDefault(); closePlanner(); });
+        dialog?.addEventListener('click', event => { if (event.target === dialog) closePlanner(); });
         fetch('/api/v1/reunions/capabilities/', {credentials: 'same-origin'})
             .then(async response => { if (!response.ok) throw new Error('Les droits de planification ne peuvent pas être chargés.'); return response.json(); })
             .then(data => {
                 capabilities = data;
                 if (!data.can_plan) {
                     document.querySelectorAll('[data-meeting-planner-note]').forEach(el => {
-                        el.hidden = false; el.textContent = 'La création est réservée aux organisateurs habilités. Vos invitations restent accessibles ci-dessous.';
+                        el.hidden = false; el.textContent = 'La création est réservée aux dirigeants désignés et aux organisateurs habilités. Vos invitations restent accessibles ci-dessous.';
                     });
                     return;
                 }
                 options(type, data.types || [], 'Choisir le type');
                 if (type.options.length === 2) type.selectedIndex = 1;
-                if ([...type.options].some(option => option.value === 'CTC')) type.value = 'CTC';
+                const preferred = ['CTC', 'CTM', 'WG', 'PILOTAGE', 'ASSEMBLEE'].find(value => [...type.options].some(option => option.value === value));
+                if (preferred) type.value = preferred;
                 if (root.dataset.meetingGroup) type.value = 'WG';
                 refresh();
                 if (root.dataset.meetingGroup) {
                     const preset = data.workgroups.find(row => String(row.id) === root.dataset.meetingGroup);
                     if (preset) { ctm.value = String(preset.ctm_id); refresh(); group.value = String(preset.id); }
                 }
+                document.querySelectorAll('[data-meeting-planner-note]').forEach(el => { el.hidden = true; });
                 triggers.forEach(button => { button.hidden = false; });
                 if (root.dataset.meetingEmbedded === 'true') root.hidden = false;
             }).catch(error => {
-                document.querySelectorAll('[data-meeting-planner-note]').forEach(el => { el.hidden = false; el.textContent = error.message; });
+                document.querySelectorAll('[data-meeting-planner-note]').forEach(el => { el.hidden = false; el.textContent = 'Impossible de vérifier les droits de création. Actualisez la page ou réessayez depuis Mes réunions.'; });
             });
         form.addEventListener('submit', async event => {
             event.preventDefault();
@@ -104,6 +113,9 @@
                     headers: {'Content-Type': 'application/json', 'X-CSRFToken': form.elements.csrfmiddlewaretoken.value}, body: JSON.stringify(payload)});
                 const data = await response.json().catch(() => ({}));
                 if (!response.ok) {
+                    if (response.status === 403 && String(data.detail || '').includes('CSRF')) {
+                        throw new Error('Votre session de sécurité a expiré. Actualisez la page puis réessayez.');
+                    }
                     const labels = {date: 'Date', titre: 'Titre', type: 'Type', ctm: 'Comité', wg: 'Groupe', mode: 'Mode', lien_reunion_virtuelle: 'Lien'};
                     const errors = Object.entries(data).map(([key, value]) => `${labels[key] ? labels[key] + ' : ' : ''}${Array.isArray(value) ? value.join(' ') : String(value)}`);
                     throw new Error(errors.join(' ') || 'La création a été refusée. Vérifiez les champs et votre habilitation.');
@@ -115,7 +127,7 @@
                 if (root.closest('#view-reunions')) target.searchParams.set('retour', 'ctc');
                 window.location.assign(target.href);
             } catch (error) {
-                message(error.message || 'La réunion n’a pas pu être créée.', true); status.focus();
+                message(error instanceof TypeError ? 'La connexion au serveur est interrompue. Votre saisie est conservée ; réessayez lorsque la connexion est rétablie.' : error.message || 'La réunion n’a pas pu être créée.', true); status.focus();
                 pending = false; submit.disabled = false;
             }
         });

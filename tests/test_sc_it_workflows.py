@@ -50,7 +50,7 @@ def test_plenary_invitee_can_return_but_outsider_cannot(actors, client):
 def test_group_schedule_now_and_role_boundaries(actors):
     sc, a, b, president, secretary, one, two = actors
     api = APIClient()
-    for actor in [president, one, two]:
+    for actor in [one, two]:
         api.force_authenticate(actor.user)
         assert not api.get('/api/v1/reunions/capabilities/').data['can_plan']
         assert api.post('/api/v1/reunions/', {'type':'WG','titre':'Refus','wg':a.pk,'mode':'SALLE','commencer_maintenant':True}, format='json').status_code == 403

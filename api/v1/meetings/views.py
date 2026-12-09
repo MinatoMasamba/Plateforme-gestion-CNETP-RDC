@@ -92,13 +92,14 @@ class ReunionViewSet(viewsets.ModelViewSet):
         qs = super().get_queryset()
         if not (self.request.user.is_staff or self.request.user.is_superuser or
                 getattr(self.request.user, 'is_ctc_staff', False)):
+            from apps.meetings.services.planning import planning_scope
+            scope = planning_scope(Expert.objects.filter(user=self.request.user).select_related('user').first())
             qs = qs.filter(
+                Q(type__in=scope['global_types']) |
                 Q(participants__expert__user=self.request.user) |
                 Q(organisateur__user=self.request.user) |
-                Q(ctm__secretary__user=self.request.user) |
-                Q(ctm__rapporteur__user=self.request.user) |
-                Q(wg__secretary__user=self.request.user) |
-                Q(wg__rapporteur__user=self.request.user)
+                Q(ctm__in=scope['ctms']) |
+                Q(wg__in=scope['groups'])
             ).distinct()
         expert = Expert.objects.filter(user=self.request.user).first()
         if expert:
@@ -159,33 +160,19 @@ class ReunionViewSet(viewsets.ModelViewSet):
 
     @action(detail=False, methods=['get'])
     def capabilities(self, request):
-        from ..permissions import _is_staff_like, _is_reunion_officer_anywhere
-        from apps.governance.models import CTM, WG
-        from apps.governance.phoenix_runtime import active_st_mandate
-        expert = Expert.objects.filter(user=request.user, status='ACTIVE').first()
-        if expert is None:
-            return Response({'can_plan': False, 'can_plan_ctm_ids': [], 'ctms': [], 'workgroups': [], 'types': []})
-        mandate = active_st_mandate(expert) if expert else None
-        staff = _is_staff_like(request.user)
-        st_manager = bool(mandate and mandate.poste.code == 'ST-V3-07')
-        transverse = staff or st_manager
-        if not transverse and not _is_reunion_officer_anywhere(expert):
-            return Response({'can_plan': False, 'can_plan_ctm_ids': [], 'ctms': [], 'workgroups': [], 'types': []})
-        ctms = CTM.objects.all() if transverse else CTM.objects.filter(Q(secretary=expert) | Q(rapporteur=expert)) if expert else CTM.objects.none()
+        from apps.governance.models import CTM
+        from apps.meetings.services.planning import planning_scope
+        expert = Expert.objects.filter(user=request.user, status='ACTIVE').select_related('user').first()
+        scope = planning_scope(expert)
+        ctms, groups = scope['ctms'], scope['groups']
         allowed_ctm_ids = list(ctms.values_list('pk', flat=True))
-        groups = WG.objects.all() if transverse else WG.objects.filter(Q(secretary=expert) | Q(rapporteur=expert) | Q(ctm_id__in=allowed_ctm_ids)) if expert else WG.objects.none()
         parent_ids = set(allowed_ctm_ids) | set(groups.values_list('ctm_id', flat=True))
         return Response({
-            'can_plan': bool(allowed_ctm_ids or groups.exists() or transverse),
+            'can_plan': bool(scope['types']),
             'can_plan_ctm_ids': allowed_ctm_ids,
             'ctms': list(CTM.objects.filter(pk__in=parent_ids).values('id', 'name')),
             'workgroups': list(groups.values('id', 'name', 'ctm_id')),
-            'types': [
-                {'value': code, 'label': label}
-                for code, label in Reunion.TYPE_CHOICES
-                if staff or (st_manager and code in ('CTC', 'CTM', 'WG'))
-                or (not transverse and ((code == 'CTM' and allowed_ctm_ids) or (code == 'WG' and groups.exists())))
-            ],
+            'types': [{'value': code, 'label': label} for code, label in Reunion.TYPE_CHOICES if code in scope['types']],
         })
 
     @transaction.atomic
@@ -194,38 +181,36 @@ class ReunionViewSet(viewsets.ModelViewSet):
         expert = Expert.objects.filter(user=self.request.user, status='ACTIVE').first()
         if expert is None:
             raise PermissionDenied('Un compte expert actif est requis pour organiser une réunion.')
-        from ..permissions import _is_reunion_officer, _is_staff_like
-        from types import SimpleNamespace
+        from apps.meetings.services.planning import planning_scope, can_plan_reunion
         wg = serializer.validated_data.get('wg')
         ctm = serializer.validated_data.get('ctm') or (wg.ctm if wg else None)
         if wg and ctm and wg.ctm_id != ctm.pk:
             from rest_framework.exceptions import ValidationError
             raise ValidationError('Le groupe doit appartenir à la sous-commission choisie.')
-        target = SimpleNamespace(
-            ctm_id=getattr(ctm, 'pk', None), ctm=ctm,
-            wg_id=getattr(wg, 'pk', None), wg=wg,
-        )
-        from apps.governance.phoenix_runtime import active_st_mandate
-        mandate = active_st_mandate(expert) if expert else None
-        st_manager = mandate and mandate.poste.code == 'ST-V3-07'
-        if not _is_staff_like(self.request.user) and not st_manager and serializer.validated_data.get('type') not in ('CTM', 'WG'):
-            raise PermissionDenied('Votre habilitation permet de planifier les réunions de vos comités et groupes uniquement.')
-        if not (_is_staff_like(self.request.user) or st_manager or _is_reunion_officer(expert, target)):
-            raise PermissionDenied('Vous ne pouvez pas planifier une réunion pour ce groupe.')
+        if not can_plan_reunion(planning_scope(expert), serializer.validated_data.get('type'), getattr(ctm, 'pk', None), getattr(wg, 'pk', None)):
+            raise PermissionDenied('Vous ne pouvez pas convoquer de réunion en dehors de votre périmètre de responsabilité.')
         reunion = serializer.save(organisateur=expert)
         if reunion.mode == 'SALLE':
             ensure_room_name(reunion)
         sync_participants_from_affectations(reunion)
         # L'organisateur doit retrouver et rejoindre sa propre réunion, même
         # lorsqu'il ne figure pas dans les affectations du groupe convoqué.
+        from apps.meetings.services.participants import designated_officer_role
+        officer_role = designated_officer_role(expert, reunion)
         organizer_invitation, _ = ReunionParticipant.objects.get_or_create(
-            reunion=reunion, expert=expert, defaults={'role': 'SECRETAIRE', 'peut_video': True},
+            reunion=reunion, expert=expert, defaults={'role': officer_role or 'MEMBRE', 'peut_video': True},
         )
         # La création est déjà réservée à un gestionnaire. Autoriser sa caméra
         # ne l'active pas : le navigateur demandera encore son consentement.
+        changed = []
+        if officer_role and organizer_invitation.role != officer_role:
+            organizer_invitation.role = officer_role
+            changed.append('role')
         if not organizer_invitation.peut_video:
             organizer_invitation.peut_video = True
-            organizer_invitation.save(update_fields=['peut_video'])
+            changed.append('peut_video')
+        if changed:
+            organizer_invitation.save(update_fields=changed)
         Presence.objects.get_or_create(reunion=reunion, expert=expert, defaults={'status': 'ABSENT'})
 
     def _sync_expected_presences(self, reunion):
