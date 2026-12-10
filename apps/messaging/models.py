@@ -1,6 +1,7 @@
 from django.db import models
 from django.conf import settings
 from apps.core.models import BaseModel
+from .dispatch_models import DispatchPrivateStorage, dispatch_upload_to
 
 
 class Message(BaseModel):
@@ -27,6 +28,17 @@ class Message(BaseModel):
     is_clause_share = models.BooleanField(default=False)
     clause_code = models.CharField(max_length=255, blank=True, null=True)
     clause_excerpt = models.TextField(blank=True, null=True)
+    is_technical_note = models.BooleanField(default=False)
+    source_document = models.ForeignKey(
+        'norms.Norme', on_delete=models.SET_NULL, null=True, blank=True,
+        related_name='annotated_messages',
+    )
+    selection_start = models.PositiveIntegerField(null=True, blank=True)
+    selection_end = models.PositiveIntegerField(null=True, blank=True)
+    attachment = models.FileField(storage=DispatchPrivateStorage(), upload_to=dispatch_upload_to, blank=True, default='')
+    attachment_name = models.CharField(max_length=255, blank=True, default='')
+    attachment_size = models.PositiveIntegerField(default=0)
+    attachment_mime = models.CharField(max_length=120, blank=True, default='')
 
     class Meta:
         db_table = 'messaging_message'

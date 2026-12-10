@@ -95,7 +95,7 @@ class ExpertProfileUpdateForm(forms.Form):
             if raw_ctm_id.isdigit():
                 ctm_id = int(raw_ctm_id)
         elif expert is not None:
-            ctm_id = getattr(expert, 'ctm_id', None)
+            ctm_id = getattr(expert, 'requested_ctm_id', None) or getattr(expert, 'ctm_id', None)
 
         if ctm_id:
             self.fields['wg'].queryset = (
@@ -121,15 +121,19 @@ class ExpertProfileUpdateForm(forms.Form):
             if expert:
                 self.fields['specialties'].initial = expert.specialties
                 self.fields['whatsapp_number'].initial = expert.whatsapp_number
-                if getattr(expert, 'ctm_id', None):
-                    self.fields['ctm'].initial = expert.ctm_id
-                    current = (
-                        expert.governance_affectations
-                        .filter(ctm_id=expert.ctm_id, wg__isnull=False)
-                        .select_related('wg').first()
-                    )
-                    if current:
-                        self.fields['wg'].initial = current.wg_id
+                initial_ctm_id = expert.requested_ctm_id or expert.ctm_id
+                if initial_ctm_id:
+                    self.fields['ctm'].initial = initial_ctm_id
+                    if expert.requested_wg_id:
+                        self.fields['wg'].initial = expert.requested_wg_id
+                    else:
+                        current = (
+                            expert.governance_affectations
+                            .filter(ctm_id=initial_ctm_id, wg__isnull=False)
+                            .select_related('wg').first()
+                        )
+                        if current:
+                            self.fields['wg'].initial = current.wg_id
 
     def clean_cv(self):
         cv = self.cleaned_data.get('cv')
@@ -167,6 +171,24 @@ class ExpertProfileUpdateForm(forms.Form):
         ctm = data.get('ctm')
         wg = data.get('wg')
         if ctm:
+            current_ctm_id = expert.ctm_id
+            current_wg_id = (
+                expert.governance_affectations
+                .filter(ctm_id=current_ctm_id, wg__isnull=False)
+                .order_by('pk')
+                .values_list('wg_id', flat=True)
+                .first()
+            )
+            requested_changed = current_ctm_id != ctm.pk or current_wg_id != getattr(wg, 'pk', None)
+            if requested_changed:
+                expert.requested_ctm = ctm
+                expert.requested_wg = wg
+                expert.status = 'PENDING'
+                expert.save(update_fields=[
+                    'specialties', 'whatsapp_number', 'cv',
+                    'requested_ctm', 'requested_wg', 'status',
+                ])
+                return None
             expert.ctm = ctm
         expert.save()
 

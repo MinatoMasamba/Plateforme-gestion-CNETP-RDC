@@ -118,3 +118,35 @@ def test_admission_emails_profile_update_link(expert_factory, user_factory, ctm_
     assert messages
     assert 'mise-a-jour-profil/formulaire' in messages[0].body
     assert 'mettez à jour votre profil' in messages[0].subject.lower()
+
+
+def test_requested_change_is_visible_to_target_bureau_and_applied_on_admission(
+    expert_factory, user_factory, ctm_factory, wg_factory, monkeypatch,
+):
+    from apps.mobileapp.models import ActivationToken
+
+    old_leader = expert_factory()
+    target_leader = expert_factory(user=user_factory(username='target', email='target@example.test'))
+    old = ctm_factory(scientific_president=old_leader)
+    target = ctm_factory(scientific_president=target_leader)
+    old_wg = wg_factory(ctm=old)
+    target_wg = wg_factory(ctm=target)
+    member = expert_factory(ctm=old, user=user_factory(username='member', email='member@example.test'))
+    Affectation.objects.create(expert=member, ctm=old, wg=old_wg)
+
+    response = _client(member).patch(BASE + 'my-affiliation/', {'ctm': target.pk, 'wgs': [target_wg.pk]}, format='json')
+    assert response.status_code == 200
+    assert _client(old_leader).get(BASE + 'pending-for-my-ctm/').data == []
+    pending = _client(target_leader).get(BASE + 'pending-for-my-ctm/').data
+    assert [(item['id'], item['requested_ctm'], item['requested_wg']) for item in pending] == [
+        (member.pk, target.pk, target_wg.pk),
+    ]
+
+    monkeypatch.setattr(ActivationToken, 'create_for_expert', lambda expert: None)
+    response = _client(target_leader).post(f'{BASE}{member.pk}/admit-to-ctm/', {}, format='json')
+    assert response.status_code == 200
+    member.refresh_from_db()
+    assert member.status == 'ACTIVE'
+    assert member.ctm_id == target.pk
+    assert member.requested_ctm_id is None
+    assert list(Affectation.objects.filter(expert=member).values_list('ctm_id', 'wg_id')) == [(target.pk, target_wg.pk)]

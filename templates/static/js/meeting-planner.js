@@ -10,6 +10,8 @@
         const timing = form.elements.timing, ctm = form.elements.ctm, group = form.elements.wg;
         const triggers = document.querySelectorAll('[data-meeting-open-planner]');
         const dialog = root.dataset.meetingDialog ? document.getElementById(root.dataset.meetingDialog) : null;
+        const documents = root.querySelector('[data-meeting-documents]');
+        const documentsEmpty = root.querySelector('[data-meeting-documents-empty]');
         let capabilities = null, pending = false;
         const localDate = date => new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
         form.elements.date.value = localDate(new Date(Date.now() + 86400000));
@@ -43,10 +45,42 @@
             const immediate = timing.value === 'now' && mode.value === 'SALLE';
             root.querySelector('[data-meeting-date]').hidden = immediate;
             form.elements.date.required = !immediate;
+            root.querySelector('[data-meeting-close-at]').hidden = mode.value !== 'SALLE';
             root.querySelector('[data-meeting-place]').hidden = mode.value !== 'PRESENTIEL';
             root.querySelector('[data-meeting-link]').hidden = mode.value !== 'EXTERNE';
             form.elements.lien_reunion_virtuelle.required = mode.value === 'EXTERNE';
             submit.textContent = immediate ? 'Créer et rejoindre' : 'Créer la réunion';
+        }
+        function refreshDocuments() {
+            if (!documents || !documentsEmpty) return;
+            documentsEmpty.hidden = documents.children.length > 0;
+        }
+        function addDocument(title = '', url = '') {
+            if (!documents || documents.children.length >= 50) return;
+            const row = document.createElement('div');
+            row.className = 'meeting-document-row';
+            const titleInput = document.createElement('input');
+            titleInput.dataset.documentTitle = '';
+            titleInput.type = 'text';
+            titleInput.maxLength = 255;
+            titleInput.placeholder = 'Titre du document';
+            titleInput.value = title;
+            const urlInput = document.createElement('input');
+            urlInput.dataset.documentUrl = '';
+            urlInput.type = 'url';
+            urlInput.inputMode = 'url';
+            urlInput.placeholder = 'https://…';
+            urlInput.value = url;
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'meeting-document-remove';
+            remove.setAttribute('aria-label', 'Retirer ce document');
+            remove.textContent = '×';
+            remove.addEventListener('click', () => { row.remove(); refreshDocuments(); });
+            row.append(titleInput, urlInput, remove);
+            documents.appendChild(row);
+            refreshDocuments();
+            titleInput.focus();
         }
         [type, mode, timing, ctm].forEach(field => field.addEventListener('change', refresh));
         triggers.forEach(button => button.addEventListener('click', () => {
@@ -97,11 +131,22 @@
             const immediate = mode.value === 'SALLE' && timing.value === 'now';
             const payload = {type: type.value, titre: form.elements.titre.value.trim(), mode: mode.value,
                 ordre_jour: form.elements.ordre_jour.value.trim(), commencer_maintenant: immediate,
-                enregistrement_actif: false, consentement_enregistrement: false};
+                enregistrement_actif: false, consentement_enregistrement: false,
+                document_links: documents ? [...documents.children].map(row => ({
+                    title: row.querySelector('[data-document-title]').value.trim(),
+                    url: row.querySelector('[data-document-url]').value.trim(),
+                })).filter(item => item.title || item.url) : [],
+            };
             if (!immediate) {
                 const date = new Date(form.elements.date.value);
                 if (!Number.isFinite(date.getTime())) { message('Indiquez une date et une heure valides.', true); return; }
                 payload.date = date.toISOString();
+            }
+            const closeAtRaw = form.elements.cloture_salle?.value;
+            if (mode.value === 'SALLE' && closeAtRaw) {
+                const closeAt = new Date(closeAtRaw);
+                if (!Number.isFinite(closeAt.getTime())) { message('Indiquez une fermeture de salle valide.', true); return; }
+                payload.cloture_salle = closeAt.toISOString();
             }
             if (['CTM', 'WG'].includes(type.value) && ctm.value) payload.ctm = Number(ctm.value);
             if (type.value === 'WG' && group.value) payload.wg = Number(group.value);
@@ -131,6 +176,8 @@
                 pending = false; submit.disabled = false;
             }
         });
+        root.querySelector('[data-meeting-add-document]')?.addEventListener('click', () => addDocument());
+        refreshDocuments();
     }
     function init() { document.querySelectorAll('[data-meeting-planner]').forEach(initPlanner); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once: true}); else init();

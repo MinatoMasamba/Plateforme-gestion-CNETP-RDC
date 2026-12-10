@@ -14,14 +14,14 @@
     <meta name="application-name" content="CNE-ITP">
     <link rel="manifest" href="/app/manifest.json?v=20261206-brand-2">
     {% include 'includes/brand_icons.html' %}
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="{% static 'vendor/tailwindcss.js' %}"></script>
+    <script src="{% static 'vendor/lucide.js' %}"></script>
     <link rel="stylesheet" href="{% static 'css/norm-version-history.css' %}?v=20261106-1">
     <script src="{% static 'js/norm-version-history.js' %}?v=20261106-3"></script>
     <link rel="stylesheet" href="{% static 'vendor/quill/quill.core.css' %}?v=2.0.3">
     <link rel="stylesheet" href="{% static 'css/cnetp-rich-text.css' %}?v=20261122-1">
     <script src="{% static 'vendor/quill/quill.js' %}?v=2.0.3"></script>
-    <script src="{% static 'js/components/cnetp-rich-text.js' %}?v=20261122-1"></script>
+    <script src="{% static 'js/components/cnetp-rich-text.js' %}?v=20261210-note-tech-2"></script>
 
     <script>
         // --- Implémentations RÉELLES (utilisées dès que mock-api.js est absent, ex: déploiement Django) ---
@@ -124,6 +124,19 @@
         /* Gestion des zones dynamiques */
         .module-container { display: none; }
         .module-container.active { display: flex; animation: slideIn 0.3s ease-out forwards; }
+
+        .wg-rail {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.25rem;
+            scroll-snap-type: x proximity;
+        }
+
+        .wg-rail > button {
+            scroll-snap-align: start;
+            flex: 0 0 auto;
+        }
 
         #sidebar-container {
             width: var(--app-sidebar-width, 20rem);
@@ -386,7 +399,8 @@
         html:not(.dark) :focus { outline: 2px solid var(--blue-primary); outline-offset: 2px; }
 
     </style>
-    <link rel="stylesheet" href="{% static 'css/expert-workspace.css' %}?v=20261127-2">
+    <link rel="stylesheet" href="{% static 'css/expert-workspace.css' %}?v=20261210-proportions-3">
+    <script src="{% static 'js/expert-workspace-enhancements.js' %}?v=20261209-1" defer></script>
 </head>
 <body class="bg-[#020204] text-slate-300 h-screen w-screen overflow-hidden flex font-sans transition-colors duration-300">
     {% include "includes/workspace_splash.html" %}
@@ -1127,10 +1141,17 @@
             formatFor: detectContentFormat,
             onChange: () => handleTextChange(textarea),
             onSelect: showSelectedExcerpt,
-            onShare: showSelectedExcerpt,
+            onShare: (excerpt, anchor) => window.openSelectionComposer?.('share', excerpt, anchor),
+            onNote: (excerpt, anchor) => window.openSelectionComposer?.('note', excerpt, anchor),
             onFocus: closeRightNavAndVote,
         });
         if (!editor) return;
+        window.getEditorSelectionContext = () => ({
+            documentId: editorState.document?.id || null,
+            reference: editorState.document?.reference_number || editorState.document?.code || 'Norme',
+            excerpt: editorState.selectedExcerpt || '',
+            anchor: editor.quill.getSelection() || null,
+        });
         // Édition réservée à la version ordinateur ; le mobile lit le texte mis en forme.
         const mobile = window.matchMedia('(max-width: 699px)');
         const syncReadOnly = () => editor.setReadOnly(mobile.matches);
@@ -1181,11 +1202,7 @@
         document.getElementById('ed-share-excerpt').value = sel;
 
         const block = document.getElementById('ed-share-block');
-        if (block) {
-            block.classList.add('ring-2', 'ring-blue-400', 'ring-offset-2');
-            setTimeout(function() { block.classList.remove('ring-2', 'ring-blue-400', 'ring-offset-2'); }, 1400);
-            block.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
+        if (block) block.classList.remove('ring-2', 'ring-blue-400', 'ring-offset-2');
     }
 
     function updateCounts() {
@@ -1734,21 +1751,31 @@
 
     function handleShareClause(e) {
         e.preventDefault();
-        const recipientId = document.getElementById('ed-share-recipient').value;
-        const excerpt = document.getElementById('ed-share-excerpt').value;
-        const code = editorState.document.code;
+        const recipientEl = document.getElementById('ed-share-recipient');
+        const excerptEl = document.getElementById('ed-share-excerpt');
+        const messageEl = document.getElementById('ed-share-message');
+
+        const recipientId = recipientEl ? recipientEl.value : '';
+        const excerpt = excerptEl ? excerptEl.value : '';
+        const message = messageEl?.value?.trim() || '';
+        const code = editorState.document?.reference_number || editorState.document?.code || 'Norme';
         
         if(!recipientId) return;
 
         if (typeof window.shareClauseToChat === 'function') {
-            window.shareClauseToChat(recipientId, code, excerpt || "Projet en cours de modification");
+            window.shareClauseToChat(recipientId, code, excerpt || 'Extrait non renseigné', message);
+            if (messageEl) messageEl.value = '';
             
             const feedback = document.getElementById('ed-share-feedback');
-            feedback.innerHTML = `<i data-lucide="check-circle" class="h-3.5 w-3.5 inline mr-1"></i> Clause transmise cryptée ! Messagerie ouverte.`;
-            feedback.classList.remove('hidden');
+            if (feedback) {
+                feedback.innerHTML = `<i data-lucide="check-circle" class="h-3.5 w-3.5 inline mr-1"></i> Clause transmise cryptée ! Messagerie ouverte.`;
+                feedback.classList.remove('hidden');
+            }
             lucide.createIcons();
             
-            setTimeout(() => { feedback.classList.add('hidden'); }, 4000);
+            setTimeout(() => {
+                if (feedback) feedback.classList.add('hidden');
+            }, 4000);
         }
     }
 
@@ -1980,6 +2007,14 @@
     <div id="view-wg" class="w-full space-y-6 animate-fadeIn">
 
     <div class="space-y-6">
+
+        <section aria-labelledby="wg-rail-title" class="rounded-xl border border-slate-200 bg-white dark:border-white/10 dark:bg-black/25 p-4">
+            <div class="flex items-center justify-between gap-3 mb-3">
+                <h3 id="wg-rail-title" class="text-sm font-extrabold text-slate-900 dark:text-white">Groupes de la sous-commission</h3>
+                <span id="wg-rail-count" class="text-[10px] font-mono text-slate-500"></span>
+            </div>
+            <div id="wg-rail" class="wg-rail" role="listbox" aria-label="Groupes de travail de la sous-commission"></div>
+        </section>
 
             <div class="bg-white border-slate-200 dark:bg-black/30 dark:border-white/10 rounded-xl p-5 relative overflow-hidden backdrop-blur-md border shadow-sm">
                 <div class="absolute top-0 right-0 w-24 h-24 bg-blue-500/5 rounded-full filter blur-xl pointer-events-none"></div>
@@ -2247,6 +2282,7 @@
         myProfile: {
             roleId: "",
             wg: "",
+            wgId: null,
             ctm: "",
             ctmId: null,
             ctmRole: "",
@@ -2266,6 +2302,12 @@
 
     function sameId(left, right) {
         return String(left) === String(right);
+    }
+
+    function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, character => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+        })[character]);
     }
 
     function stripSidebarPrefix(id, prefix) {
@@ -2347,7 +2389,7 @@
 
     async function loadWorkingGroups() {
         try {
-            const response = await window.fetchWithTimeout('/api/v1/wg/', { headers: { 'X-Requested-With': 'XMLHttpRequest' }});
+            const response = await window.fetchWithTimeout('/api/v1/wg/?page_size=100', { headers: { 'X-Requested-With': 'XMLHttpRequest' }});
             if (!response.ok) throw new Error('Impossible de charger les groupes de travail');
             const data = await response.json();
             expState.workingGroups = asArray(data).map(normalizeWg);
@@ -2360,7 +2402,7 @@
 
     async function loadExperts() {
         try {
-            const response = await window.fetchWithTimeout('/api/v1/experts/', { headers: { 'X-Requested-With': 'XMLHttpRequest' }});
+            const response = await window.fetchWithTimeout('/api/v1/experts/?page_size=100', { headers: { 'X-Requested-With': 'XMLHttpRequest' }});
             if (!response.ok) throw new Error('Impossible de charger les experts');
             const data = await response.json();
             expState.experts = asArray(data);
@@ -2408,6 +2450,7 @@
                 expState.myProfile.roleId = profileData.role_id || expState.myProfile.roleId;
                 expState.myProfile.affectations = profileData.affectations || [];
                 expState.myProfile.wg = primaryAff?.wg_name || "";
+                expState.myProfile.wgId = primaryAff?.wg || null;
                 expState.myProfile.ctm = primaryAff?.ctm_name || "";
                 expState.myProfile.ctmId = primaryAff?.ctm || null;
                 expState.myProfile.ctmRole = primaryAff?.ctm_role || "";
@@ -2424,6 +2467,9 @@
 
         syncExpertsModuleSelection(false);
 
+        if (expState.myProfile.wgId && expState.workingGroups.some(wg => sameId(wg.id, expState.myProfile.wgId))) {
+            expState.activeWgId = expState.myProfile.wgId;
+        }
         if (!expState.activeWgId) {
             const firstWg = getVisibleWgs()[0] || expState.workingGroups[0];
             if (firstWg) expState.activeWgId = firstWg.id;
@@ -2585,18 +2631,88 @@
         lucide.createIcons();
     }
 
+    function selectWorkingGroup(wgId) {
+        const wg = expState.workingGroups.find(item => sameId(item.id, wgId));
+        if (!wg) return;
+        expState.activeWgId = wg.id;
+        expState.activeCtmId = wg.ctmId || expState.activeCtmId;
+        const state = window.sidebarState;
+        if (state) state.selectedWgId = wg.id;
+        renderWgView();
+        document.getElementById('wg-title-text')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    window.selectWorkingGroup = selectWorkingGroup;
+
+    function renderWorkingGroupRail(selectedId) {
+        const rail = document.getElementById('wg-rail');
+        const counter = document.getElementById('wg-rail-count');
+        if (!rail) return;
+        const groups = getVisibleWgs();
+        counter.textContent = `${groups.length} groupe${groups.length > 1 ? 's' : ''}`;
+        const ownWgId = getExpertPrimaryAffectation({ affectations: expState.myProfile.affectations })?.wg;
+        rail.innerHTML = groups.map(group => {
+            const selected = sameId(group.id, selectedId);
+            const mine = sameId(group.id, ownWgId);
+            return `<button type="button" role="option" aria-selected="${selected}" onclick="selectWorkingGroup('${group.id}')"
+                class="w-64 rounded-xl border p-3 text-left transition ${selected ? 'border-sky-500 bg-sky-50 shadow-sm' : 'border-slate-200 bg-white hover:border-sky-300'}">
+                <span class="flex items-center justify-between gap-2"><b class="text-[10px] font-mono text-sky-700">${escapeHtml(group.code || `WG ${group.number}`)}</b>${mine ? '<span class="rounded-full bg-sky-600 px-2 py-0.5 text-[9px] font-bold text-white">Mon groupe</span>' : ''}</span>
+                <span class="mt-2 block text-xs font-bold text-slate-900">${escapeHtml(group.name || group.title || 'Groupe sans nom')}</span>
+                <span class="mt-1 block text-[10px] text-slate-500">${group.expert_count || group.expert_list?.length || 0} expert(s) · ${(group.latest_norms || []).length} norme(s)</span>
+            </button>`;
+        }).join('');
+    }
+
     // =========================================================================
     // 3. RENDU DE LA VUE WG
     // =========================================================================
     async function renderWgView() {
         const wg = expState.workingGroups.find(w => sameId(w.id, expState.activeWgId)) || getVisibleWgs()[0] || expState.workingGroups[0];
         if (!wg) {
-            document.getElementById('view-wg').innerHTML = '<p class="text-center text-slate-500 py-10">Aucun groupe de travail disponible.</p>';
+            renderWorkingGroupRail(null);
+            const title = document.getElementById('wg-title-text');
+            const description = document.getElementById('wg-description-text') || title?.nextElementSibling;
+            if (title) title.textContent = 'Aucun groupe disponible';
+            if (description) description.textContent = 'Aucun groupe de travail n’est rattaché à votre sous-commission.';
             return;
         }
 
         document.getElementById('wg-code-badge').textContent = wg.code || wg.number;
         document.getElementById('wg-title-text').textContent = wg.name || wg.title;
+        renderWorkingGroupRail(wg.id);
+
+        const descriptionEl = document.getElementById('wg-description-text') || document.getElementById('wg-title-text')?.nextElementSibling;
+        if (descriptionEl) {
+            descriptionEl.textContent = wg.description || wg.summary || wg.objective || "Aucune description disponible pour ce groupe.";
+        }
+
+        const detailCard = document.getElementById('wg-title-text')?.closest('.relative');
+        const metadataRow = detailCard?.querySelector('.mt-6');
+        if (metadataRow && !metadataRow.querySelector('#wg-ctm-name')) {
+            metadataRow.innerHTML = `
+                <div class="flex items-start gap-2"><i data-lucide="layers" class="h-4 w-4 text-slate-500 shrink-0"></i><div><span class="text-slate-500">Sous-commission :</span><p id="wg-ctm-name" class="text-slate-800 dark:text-slate-200"></p></div></div>
+                <div class="flex items-start gap-2"><i data-lucide="users" class="h-4 w-4 text-blue-500 shrink-0"></i><div><span class="text-slate-500">Bureau du groupe :</span><p id="wg-leadership-text" class="text-slate-800 dark:text-slate-200"></p></div></div>`;
+        }
+
+        const ctmNameEl = document.getElementById('wg-ctm-name');
+        if (ctmNameEl) {
+            ctmNameEl.textContent = wg.ctm_name || wg.ctm?.name || expState.ctms.find(c => sameId(c.id, wg.ctmId))?.name || "Non renseignée";
+        }
+
+        const leadershipEl = document.getElementById('wg-leadership-text');
+        if (leadershipEl) {
+            const leadershipMembers = (wg.expert_list || []).filter(member => {
+                const role = (member.role || '').toLowerCase();
+                return role.includes('président')
+                    || role.includes('president')
+                    || role.includes('rapporteur')
+                    || role.includes('secrétaire')
+                    || role.includes('secretaire')
+                    || role.includes('coordinateur')
+                    || role.includes('coordonnateur')
+                    || role.includes('coordonateur');
+            }).map(member => `${member.expert_name || 'Expert'}${member.role ? ` (${member.role})` : ''}`);
+            leadershipEl.textContent = leadershipMembers.length ? leadershipMembers.join(' • ') : "Bureau non renseigné";
+        }
 
         const isMyWg = sameId(getExpertPrimaryAffectation({ affectations: expState.myProfile.affectations })?.wg, wg.id);
         const isSameCmt = sameId(expState.myProfile.ctmId, wg.ctmId);
@@ -2607,14 +2723,14 @@
         const descContainer = document.getElementById('wg-access-desc');
 
         if (hasWriteAccess) {
-            badgeContainer.innerHTML = `<span class="text-[9.5px] px-2 py-0.5 rounded font-extrabold bg-blue-100 text-blue-700 border border-blue-200 dark:bg-blue-500/15 dark:text-blue-400 dark:border-blue-500/25 uppercase tracking-wide">✍️ Droits d'écriture accordés</span>`;
-            descContainer.innerHTML = `<span class="text-blue-700 dark:text-blue-300">Vous êtes affecté à <strong>${wg.name || wg.title}</strong>. Vous avez le droit statutaire de modifier l'avancement des livrables.</span>`;
+            badgeContainer.innerHTML = `<span class="text-[9.5px] px-2 py-0.5 rounded font-extrabold bg-blue-100 text-blue-700 border border-blue-200 dark:bg-blue-500/15 dark:text-blue-400 dark:border-blue-500/25 uppercase tracking-wide">Droits d'écriture accordés</span>`;
+            descContainer.innerHTML = `<span class="text-blue-700 dark:text-blue-300">Vous êtes affecté à <strong>${escapeHtml(wg.name || wg.title)}</strong>. Vous pouvez modifier l’avancement des livrables.</span>`;
         } else if (isSameCmt) {
-            badgeContainer.innerHTML = `<span class="text-[9.5px] px-2 py-0.5 rounded font-extrabold bg-blue-100 text-blue-700 border border-blue-200 dark:bg-blue-500/15 dark:text-blue-400 dark:border-blue-500/25 uppercase tracking-wide">👁️ Lecture Seule (Même CTM)</span>`;
-            descContainer.innerHTML = `<span class="text-blue-700 dark:text-blue-300">En tant que membre permanent du même comité, vous pouvez suivre l'atelier en lecture seule.</span>`;
+            badgeContainer.innerHTML = `<span class="text-[9.5px] px-2 py-0.5 rounded font-extrabold bg-blue-100 text-blue-700 border border-blue-200 dark:bg-blue-500/15 dark:text-blue-400 dark:border-blue-500/25 uppercase tracking-wide">Lecture seule · même sous-commission</span>`;
+            descContainer.innerHTML = `<span class="text-blue-700 dark:text-blue-300">Vous pouvez suivre les travaux de ce groupe en lecture seule.</span>`;
         } else {
-            badgeContainer.innerHTML = `<span class="text-[9.5px] px-2 py-0.5 rounded font-extrabold bg-amber-100 text-amber-700 border border-amber-200 dark:bg-amber-500/10 dark:text-amber-500/80 dark:border-amber-500/20 uppercase tracking-wide">🔒 Observateur (Hors CTM)</span>`;
-            descContainer.innerHTML = `<span class="text-slate-500 dark:text-slate-400 italic">Les travaux appartiennent à un autre comité. Consultation autorisée, édition interdite.</span>`;
+            badgeContainer.innerHTML = `<span class="text-[9.5px] px-2 py-0.5 rounded font-extrabold bg-amber-100 text-amber-700 border border-amber-200 dark:bg-amber-500/10 dark:text-amber-500/80 dark:border-amber-500/20 uppercase tracking-wide">Accès observateur</span>`;
+            descContainer.innerHTML = `<span class="text-slate-500 dark:text-slate-400">Les travaux appartiennent à une autre sous-commission. Consultation autorisée, édition interdite.</span>`;
         }
         document.getElementById('wg-status-badge').textContent = wg.status || "Actif";
         let workLink = document.getElementById('wg-workspace-link');
@@ -2626,11 +2742,9 @@
         workLink.href = `/wgs/${Number(wg.id)}/travail/`;
         workLink.textContent = 'Réunions et documents du groupe';
 
-        // Load and render norms for this WG
+        // Load and render norms and programme for this WG.
         loadAndRenderWGNorms(wg.id);
-
-        // Render Tasks checklist - Placeholder for now, needs API
-        document.getElementById('wg-tasks-list').innerHTML = `<p class="text-xs text-slate-500 italic py-4 text-center">Aucun livrable planifié pour la sélection.</p>`;
+        loadAndRenderWGProgramme(wg.id);
 
         // Render WG members
         const wgMembers = wg.expert_list || [];
@@ -2733,6 +2847,44 @@
     // =========================================================================
     // 5. ACTIONS INTERACTIVES
     // =========================================================================
+    function openCreateNormForActiveWg() {
+        const wg = expState.workingGroups.find(w => sameId(w.id, expState.activeWgId)) || getVisibleWgs()[0];
+        if (!wg) {
+            if(window.showAppToast) window.showAppToast("Aucun groupe de travail sélectionné.", "warning");
+            return;
+        }
+
+        if (typeof window.openCreateNormModal !== 'function') {
+            if(window.showAppToast) window.showAppToast("Le formulaire de création de norme est indisponible.", "error");
+            return;
+        }
+
+        window.openCreateNormModal();
+        if (typeof window.selectManualChoice === 'function') window.selectManualChoice();
+
+        const ctmSelect = document.getElementById('cnm-ctm');
+        const wgSelect = document.getElementById('cnm-wg');
+
+        if (ctmSelect) {
+            ctmSelect.value = wg.ctmId ? String(wg.ctmId) : '';
+            if (typeof populateWgs === 'function') populateWgs(ctmSelect.value);
+        }
+        if (wgSelect) wgSelect.value = String(wg.id);
+    }
+
+    window.openCreateNormForActiveWg = function() {
+        const wg = expState.workingGroups.find(item => sameId(item.id, expState.activeWgId));
+        if (!wg) return window.openCreateNormModal?.();
+        openCreateNormForActiveWg();
+    };
+
+    function openWGNormInEditor(normId) {
+        if (!normId) return;
+        if (typeof loadModule === 'function') loadModule('editor');
+        if (typeof sidebarSelect === 'function') sidebarSelect('doc', String(normId));
+    }
+    window.openWGNormInEditor = openWGNormInEditor;
+
     function setNormFilter(code) {
         expState.selectedNormFilter = code;
         renderWgView();
@@ -2803,6 +2955,79 @@
     // =========================================================================
     // 6. RENDU DE LA SIDEBAR WG
     // =========================================================================
+    async function loadAndRenderWGProgramme(wgId) {
+        const container = document.getElementById('wg-tasks-list');
+        if (!container) return;
+        const panel = container.closest('.rounded-xl');
+        const heading = panel?.querySelector('h4');
+        if (heading) heading.innerHTML = '<i data-lucide="calendar-days" class="h-4 w-4 text-blue-500"></i> Programme du groupe';
+        let counter = document.getElementById('wg-programme-count');
+        if (!counter && heading?.parentElement) {
+            counter = document.createElement('span');
+            counter.id = 'wg-programme-count';
+            counter.className = 'text-[10px] font-mono text-slate-500';
+            heading.parentElement.appendChild(counter);
+        }
+        container.className = 'grid grid-cols-1 lg:grid-cols-2 gap-4';
+        container.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-4">Chargement du programme…</p>';
+
+        try {
+            const response = await window.fetchWithTimeout(`/api/v1/wg/${wgId}/programme/`, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            });
+            if (!response.ok) throw new Error('Impossible de charger le programme du groupe');
+
+            const data = await response.json();
+            const rawTasks = Array.isArray(data) ? data : (data.results || data.tasks || data.programme || []);
+            const meetings = Array.isArray(data.meetings) ? data.meetings : [];
+            if (counter) counter.textContent = `${rawTasks.length} tâche(s) · ${meetings.length} réunion(s)`;
+            expState.wgTasks = rawTasks.map((task, index) => {
+                const status = task.status || task.state || 'Planned';
+                const progress = Number(task.progress ?? (status === 'Completed' ? 100 : status === 'In Progress' ? 50 : 0));
+                return {
+                    id: task.id || `task-${index + 1}`,
+                    title: task.title || task.name || `Tâche ${index + 1}`,
+                    description: task.description || '',
+                    status,
+                    progress: Math.max(0, Math.min(100, progress))
+                };
+            });
+
+            if (!expState.wgTasks.length) {
+                if (!meetings.length) {
+                    container.innerHTML = `<p class="col-span-full text-xs text-slate-500 italic py-4 text-center">Aucune tâche ni réunion planifiée pour ce groupe.</p>`;
+                    return;
+                }
+                container.innerHTML = '';
+            } else {
+                const isDark = document.documentElement.classList.contains('dark');
+                container.innerHTML = expState.wgTasks.map(task => `
+                <div class="rounded-xl border p-3.5 space-y-2 ${isDark ? 'bg-black/30 border-white/10' : 'bg-white border-slate-200'}">
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs font-bold text-slate-900 dark:text-white">${escapeHtml(task.title)}</p>
+                        <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded ${task.status === 'Completed' ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400' : task.status === 'In Progress' ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400' : 'bg-slate-200 text-slate-600 dark:bg-white/10 dark:text-slate-400'}">${escapeHtml(task.status)}</span>
+                    </div>
+                    <p class="text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">${escapeHtml(task.description || 'Aucune description fournie.')}</p>
+                    <div class="h-1.5 rounded-full overflow-hidden bg-slate-200 dark:bg-white/5">
+                        <div class="h-full bg-blue-500 transition-all" style="width:${task.progress}%"></div>
+                    </div>
+                </div>
+            `).join('');
+            }
+            container.insertAdjacentHTML('beforeend', meetings.map(meeting => `
+                <article class="rounded-xl border border-sky-200 bg-sky-50/60 p-4 dark:border-sky-500/20 dark:bg-sky-500/5">
+                    <div class="flex items-center gap-2 text-sky-700 dark:text-sky-300"><i data-lucide="calendar" class="h-4 w-4"></i><span class="text-[10px] font-bold uppercase">Prochaine réunion</span></div>
+                    <h5 class="mt-2 text-xs font-bold text-slate-900 dark:text-white">${escapeHtml(meeting.title)}</h5>
+                    <p class="mt-1 text-[11px] text-slate-600 dark:text-slate-400">${new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(meeting.date))}${meeting.location ? ` · ${escapeHtml(meeting.location)}` : ''}</p>
+                </article>`).join(''));
+            window.safeCreateIcons?.();
+        } catch (error) {
+            console.error("Erreur de chargement du programme WG:", error);
+            expState.wgTasks = [];
+            container.innerHTML = `<p class="text-xs text-slate-500 italic py-4 text-center">Programme indisponible pour ce WG.</p>`;
+        }
+    }
+
     async function loadAndRenderWGNorms(wgId) {
         try {
             const response = await window.fetchWithTimeout(`/api/v1/wg/${wgId}/`, {
@@ -5866,11 +6091,15 @@
 
                 <form onsubmit="handleSendMessage(event)" class="p-3 border-t shrink-0 bg-slate-50 border-blue-200 dark:border-white/10 dark:bg-black/30">
                     <div class="flex items-center gap-2">
+                        <button type="button" onclick="document.getElementById('chat-input-file').click()" class="h-9.5 w-9.5 rounded-lg flex items-center justify-center shrink-0 border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 dark:border-white/10 dark:bg-black/40 dark:text-slate-300 dark:hover:bg-white/10" title="Joindre un fichier" aria-label="Joindre un fichier">
+                            <i data-lucide="plus" class="h-4 w-4"></i>
+                        </button>
+                        <input type="file" id="chat-input-file" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.txt,.csv,.png,.jpg,.jpeg" onchange="window.updateChatAttachment(this)">
                         <input 
                             type="text" 
                             id="chat-input-text" 
                             placeholder="Écrire un message..." 
-                            oninput="document.getElementById('send-msg-btn').disabled = !this.value.trim()" 
+                            oninput="document.getElementById('send-msg-btn').disabled = !this.value.trim() && !document.getElementById('chat-input-file').files.length" 
                             class="flex-1 text-xs px-3.5 py-2.5 rounded-lg border focus:outline-hidden focus:ring-2 font-medium transition-colors bg-white border-slate-300 text-slate-800 placeholder-slate-400 focus:border-blue-400 focus:ring-blue-100 dark:border-white/5 dark:bg-black/50 dark:text-white dark:placeholder-slate-600 dark:focus:border-blue-500/40 dark:focus:ring-blue-500/5"
                         />
                         <button 
@@ -5898,12 +6127,14 @@
             isOpen: false,
             isMinimized: false,
             activeContactId: null,
-            myId: '',
+            myId: {{ current_user_id }},
             searchQuery: '',
             contacts: [],
             messages: {},
             unreadCount: 0,
             pollTimer: null,
+            pollBusy: false,
+            renderedSignature: {},
         };
     }
     var chatState = window.chatState;
@@ -5975,20 +6206,26 @@
 
     async function loadMessages(contactId) {
         if (!contactId) return;
+        var changed = false;
         try {
-            var r = await window.fetchWithTimeout('/api/v1/messages/?participant_id=' + contactId, {
+            var r = await window.fetchWithTimeout('/api/v1/messages/?participant_id=' + encodeURIComponent(contactId), {
                 headers: { 'X-Requested-With': 'XMLHttpRequest' }
             });
             if (!r.ok) return;
             var data = await r.json();
-            chatState.messages[contactId] = Array.isArray(data) ? data : (data.results || []);
-            await markConversationAsRead(contactId);
+            var next = Array.isArray(data) ? data : (data.results || []);
+            var signature = next.map(function(item) { return item.id + ':' + item.status + ':' + item.is_read; }).join('|');
+            if (chatState.renderedSignature[contactId] === signature) return;
+            chatState.messages[contactId] = next;
+            chatState.renderedSignature[contactId] = signature;
+            changed = true;
+            var hasUnread = next.some(function(item) { return String(item.sender) !== String(chatState.myId) && !item.is_read; });
+            if (hasUnread) await markConversationAsRead(contactId);
             await loadUnreadCount();
         } catch(e) {
             console.error('loadMessages:', e);
-            chatState.messages[contactId] = [];
         } finally {
-            renderMessages();
+            if (changed && String(chatState.activeContactId) === String(contactId)) renderMessages();
         }
     }
 
@@ -6157,6 +6394,8 @@
         document.getElementById('messaging-minimized-title').classList.add('hidden');
         document.getElementById('minimize-icon').classList.remove('rotate-180');
 
+        bindChatComposerEvents();
+
         await loadContacts();
         await loadUnreadCount();
 
@@ -6233,36 +6472,85 @@
     async function handleSendMessage(e) {
         e.preventDefault();
         var input = document.getElementById('chat-input-text');
+        var fileInput = document.getElementById('chat-input-file');
         var text = input.value.trim();
-        if (!text || !chatState.activeContactId) return;
+        var file = fileInput && fileInput.files[0];
+        if ((!text && !file) || !chatState.activeContactId) return;
 
         var btn = document.getElementById('send-msg-btn');
 
         try {
             await window.withButtonLoading(btn, async function() {
+                var payload = new FormData();
+                payload.append('receiver_id', chatState.activeContactId);
+                payload.append('content', text || 'Pièce jointe partagée.');
+                if (file) payload.append('attachment', file);
                 var r = await window.fetchWithTimeout('/api/v1/messages/', {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json',
                         'X-CSRFToken': getCsrfToken(),
                         'X-Requested-With': 'XMLHttpRequest',
                     },
-                    body: JSON.stringify({
-                        receiver_id: chatState.activeContactId,
-                        content: text,
-                    }),
+                    body: payload,
                 });
                 if (!r.ok) throw new Error('Échec envoi');
                 var msg = await r.json();
                 if (!chatState.messages[chatState.activeContactId]) chatState.messages[chatState.activeContactId] = [];
                 chatState.messages[chatState.activeContactId].push(msg);
                 input.value = '';
+                if (fileInput) fileInput.value = '';
+                window.updateChatAttachment(fileInput);
                 renderMessages();
                 await loadUnreadCount();
             });
         } catch(err) {
             console.error(err);
+            window.showAppToast?.('Envoi impossible : vérifiez le format (10 Mo maximum).', 'warning');
         }
+    }
+
+    window.updateChatAttachment = function(fileInput) {
+        var file = fileInput && fileInput.files[0];
+        var input = document.getElementById('chat-input-text');
+        var sendBtn = document.getElementById('send-msg-btn');
+        if (!input) return;
+        input.placeholder = file ? 'Pièce jointe : ' + file.name : 'Écrire un message...';
+        if (sendBtn) sendBtn.disabled = !file && !input.value.trim();
+    };
+
+    var chatInputEl = document.getElementById('chat-input-text');
+    if (chatInputEl && !chatInputEl.dataset.boundImmediateSendState) {
+        chatInputEl.addEventListener('input', function() {
+            var sendBtn = document.getElementById('send-msg-btn');
+            var fileCount = document.getElementById('chat-input-file')?.files?.length || 0;
+            if (sendBtn) sendBtn.disabled = !this.value.trim() && !fileCount;
+        });
+        chatInputEl.dataset.boundImmediateSendState = '1';
+    }
+
+    window.updateChatSendState = function(inputEl) {
+        var input = inputEl || document.getElementById('chat-input-text');
+        var fileInput = document.getElementById('chat-input-file');
+        var file = fileInput && fileInput.files[0];
+        var sendBtn = document.getElementById('send-msg-btn');
+        if (!input || !sendBtn) return;
+        sendBtn.disabled = !file && !input.value.trim();
+    };
+
+    function bindChatComposerEvents() {
+        var input = document.getElementById('chat-input-text');
+        var fileInput = document.getElementById('chat-input-file');
+        if (input && !input.dataset.boundSendState) {
+            input.addEventListener('input', function() { window.updateChatSendState(input); });
+            input.dataset.boundSendState = '1';
+        }
+        if (fileInput && !fileInput.dataset.boundSendState) {
+            fileInput.addEventListener('change', function() {
+                window.updateChatAttachment(fileInput);
+            });
+            fileInput.dataset.boundSendState = '1';
+        }
+        window.updateChatSendState(input);
     }
 
     // =========================================================================
@@ -6313,10 +6601,12 @@
     // =========================================================================
     // INITIALISATION & POLLING
     // =========================================================================
-    setTimeout(function() {
-        lucide.createIcons();
-        loadUnreadCount();
-        if (!chatState.pollTimer) {
+    ```html
+        setTimeout(function() {
+            lucide.createIcons();
+            bindChatComposerEvents();
+            loadUnreadCount();
+            if (!chatState.pollTimer) {
             chatState.pollTimer = setInterval(async function() {
                 await loadUnreadCount();
                 if (chatState.isOpen && !chatState.isMinimized && chatState.activeContactId) {
@@ -6507,28 +6797,45 @@
 
     // ── Chargement des experts PENDING ──
     function loadPendingExperts() {
-        const list    = document.getElementById('pending-experts-list');
+        const list = document.getElementById('pending-experts-list');
         const loading = document.getElementById('pending-experts-loading');
-        const empty   = document.getElementById('pending-experts-empty');
-        if (!list) return;
+        const empty = document.getElementById('pending-experts-empty');
+        if (!list || !loading || !empty) return;
 
         loading.style.display = 'flex';
-        empty.style.display   = 'none';
-        list.querySelectorAll('.pending-expert-card').forEach(c => c.remove());
+        loading.classList.remove('hidden');
+        empty.style.display = 'none';
+        empty.classList.add('hidden');
+        list.querySelectorAll('.pending-expert-card').forEach(card => card.remove());
 
-        window.fetchWithTimeout('/api/v1/experts/pending-for-my-ctm/', {
-            headers: _getHeaders(), credentials: 'include'
-        })
-        .then(r => r.ok ? r.json() : [])
-        .then(experts => {
-            loading.style.display = 'none';
-            if (!experts.length) { empty.style.display = 'flex'; _updateBadge(0); return; }
-            _updateBadge(experts.length);
-            experts.forEach(expert => _renderExpertCard(expert, list));
-            if (typeof lucide !== 'undefined') lucide.createIcons();
-        })
-        .catch(() => { loading.style.display = 'none'; empty.style.display = 'flex'; });
+        (async () => {
+            try {
+                const response = await window.fetchWithTimeout('/api/v1/experts/pending-for-my-ctm/', {
+                    headers: _getHeaders(), credentials: 'include'
+                }, 10000);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const payload = await response.json();
+                const experts = Array.isArray(payload) ? payload : (payload.results || []);
+                _updateBadge(experts.length);
+                experts.forEach(expert => _renderExpertCard(expert, list));
+                if (!experts.length) {
+                    empty.querySelector('span').textContent = 'Aucune demande en attente.';
+                    empty.style.display = 'flex';
+                    empty.classList.remove('hidden');
+                }
+                lucide?.createIcons();
+            } catch (error) {
+                console.error('[PendingExperts] Chargement impossible :', error);
+                empty.querySelector('span').textContent = 'Demandes indisponibles. Réouvrez ce panneau pour réessayer.';
+                empty.style.display = 'flex';
+                empty.classList.remove('hidden');
+            } finally {
+                loading.style.display = 'none';
+                loading.classList.add('hidden');
+            }
+        })();
     }
+    window.loadPendingExperts = loadPendingExperts;
 
     // ── Rendu d'une carte expert ──
     function _renderExpertCard(expert, container) {
@@ -6544,7 +6851,7 @@
         card.querySelector('.expert-name').textContent       = `${expert.user?.first_name || ''} ${expert.user?.last_name || ''}`.trim();
         card.querySelector('.expert-email').textContent      = expert.user?.email || '';
         card.querySelector('.expert-structure').textContent  = expert.structure?.name || '';
-        card.querySelector('.expert-ctm').textContent        = expert.ctm_name || '';
+        card.querySelector('.expert-ctm').textContent        = expert.requested_ctm ? 'Affectation demandée · ' + (expert.requested_ctm_name || 'CTM') : (expert.ctm_name || 'CTM demandée');
         card.querySelector('.expert-specialties').textContent = expert.specialties ? `"${expert.specialties}"` : '';
 
         // Charger les vrais WGs du CTM (avec cache)
@@ -6596,9 +6903,11 @@
         const card    = btn.closest('.pending-expert-card');
         const expertId = card.dataset.expertId;
         const ctmId   = card.dataset.ctmId;
-        const wgId    = card.querySelector('.wg-select')?.value;
+        const select  = card.querySelector('.wg-select');
+        const wgId    = select?.value;
+        const hasGroups = select ? select.options.length > 1 : false;
 
-        if (!wgId) {
+        if (!wgId && hasGroups) {
             _toast('Veuillez affecter l\'expert à un groupe de travail (WG).', 'error');
             return;
         }
@@ -6607,7 +6916,7 @@
             method: 'POST',
             headers: _getHeaders(true),
             credentials: 'include',
-            body: JSON.stringify({ ctm_id: ctmId ? parseInt(ctmId) : undefined, wg_id: parseInt(wgId) }),
+            body: JSON.stringify({ ctm_id: ctmId ? parseInt(ctmId) : undefined, wg_id: wgId ? parseInt(wgId) : null }),
         })
         .then(r => r.ok ? r.json() : r.json().then(e => { throw e; }))
         .then(() => {
@@ -6822,7 +7131,7 @@
     var cnmImportedFile = null;
 
     // Ouverture et Fermeture
-    window.openCreateNormModal = function() {
+    window.openCreateNormModal = function(options = {}) {
         // Re-query DOM elements to ensure they exist
         cnmModal = document.getElementById('create-norm-modal');
         cnmChoiceStep = document.getElementById('cnm-choice-step');
@@ -6842,14 +7151,17 @@
         const extractBadge = document.getElementById('cnm-extract-badge');
         if (extractBadge) extractBadge.classList.add('hidden');
         
-        // Ensure sidebarState is loaded before populating
         if (typeof sidebarState !== 'undefined') {
             populateCtms();
+            if (options.ctmId) {
+                const ctmSelect = document.getElementById('cnm-ctm');
+                ctmSelect.value = String(options.ctmId);
+                populateWgs(options.ctmId);
+                if (options.wgId) document.getElementById('cnm-wg').value = String(options.wgId);
+            }
         } else {
             console.warn('Create Norm Modal: sidebarState not initialized yet');
         }
-        
-        console.log('Create Norm Modal opened');
     };
 
     window.closeCreateNormModal = function() {
@@ -6880,7 +7192,7 @@
         }
 
         if (typeof sidebarState !== 'undefined' && sidebarState.workingGroups) {
-            const filteredWgs = sidebarState.workingGroups.filter(wg => wg.ctm == ctmId);
+            const filteredWgs = sidebarState.workingGroups.filter(wg => String(wg.ctm?.id || wg.ctm || wg.ctmId) === String(ctmId));
             if (filteredWgs.length > 0) {
                 wgSelect.innerHTML = '<option value="">-- Sélectionner WG --</option>' + 
                     filteredWgs.map(wg => `<option value="${wg.id}">${wg.code} - ${wg.title}</option>`).join('');

@@ -1,58 +1,84 @@
 {% load static %}
-<link rel="stylesheet" href="{% static 'css/meeting-planner.css' %}?v=20261209-1">
+<link rel="stylesheet" href="{% static 'css/meeting-planner.css' %}?v=20261210-3">
 <style>[data-meeting-planner][hidden],[data-meeting-planner] [hidden],[data-meeting-open-planner][hidden],[data-meeting-planner-note][hidden]{display:none!important}</style>
 <section id="reunion-planner" class="meeting-planner institutional-card p-4 sm:p-5" data-meeting-planner {% if meeting_dialog %}data-meeting-dialog="{{ meeting_dialog }}"{% endif %} {% if meeting_embedded %}data-meeting-embedded="true"{% endif %} hidden>
-    <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
-        <div>
-            <h2 id="meeting-planner-title" class="text-base font-bold text-slate-900 dark:text-white">Créer une réunion</h2>
-            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Planifiez une séance ou créez une salle à rejoindre maintenant.</p>
+    <div class="meeting-planner-header flex items-start justify-between gap-3">
+        <div class="meeting-planner-heading">
+            <span class="meeting-planner-eyebrow">Planification technique</span>
+            <h2 id="meeting-planner-title" class="font-bold text-slate-900 dark:text-white">Créer une réunion</h2>
+            <p class="meeting-planner-subtitle text-slate-500 dark:text-slate-400">Définissez le cadre, ajoutez les documents puis envoyez les convocations.</p>
         </div>
-        <button type="button" data-meeting-close-planner class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold dark:border-white/15" aria-label="Fermer le formulaire de création" hidden>Fermer</button>
+        <button type="button" data-meeting-close-planner class="meeting-planner-close" aria-label="Fermer le formulaire de création" hidden>
+            <svg class="meeting-planner-close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+            <span class="meeting-planner-close-label">Fermer</span>
+        </button>
     </div>
     <form data-meeting-create class="space-y-4">
         {% csrf_token %}
-        <div class="meeting-fields-grid grid gap-4 sm:grid-cols-2">
-            <label class="block text-sm font-semibold">Type de réunion
-                <select name="type" required class="mt-1 w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2.5 dark:border-white/20"></select>
+        <fieldset class="meeting-planner-section">
+            <legend><span class="meeting-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span>Cadre de la réunion</legend>
+            <div class="meeting-fields-grid">
+                <label>Type de réunion
+                    <select name="type" required></select>
+                </label>
+                <label>Mode
+                    <select name="mode" required>
+                        <option value="SALLE">Salle de la plateforme</option><option value="PRESENTIEL">Présentiel</option><option value="EXTERNE">Visioconférence externe</option>
+                    </select>
+                </label>
+                <label data-meeting-ctm hidden>Comité technique miroir
+                    <select name="ctm"></select>
+                </label>
+                <label data-meeting-wg hidden>Groupe de travail
+                    <select name="wg"></select>
+                </label>
+            </div>
+            <label>Titre de la réunion
+                <input name="titre" required maxlength="255" autocomplete="off" placeholder="Ex. : Révision des spécifications techniques">
             </label>
-            <label class="block text-sm font-semibold">Mode
-                <select name="mode" required class="mt-1 w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2.5 dark:border-white/20">
-                    <option value="SALLE">Salle de la plateforme</option><option value="PRESENTIEL">Présentiel</option><option value="EXTERNE">Visioconférence externe</option>
-                </select>
+            <div class="meeting-fields-grid">
+                <label data-meeting-timing>Début
+                    <select name="timing"><option value="planned">Planifier une date</option><option value="now">Commencer maintenant</option></select>
+                </label>
+                <label data-meeting-date>Date et heure
+                    <input name="date" type="datetime-local" required>
+                    <small>Heure de votre appareil · affichage en heure de Kinshasa.</small>
+                </label>
+            </div>
+            <label data-meeting-close-at>
+                Fermeture prévue de la salle
+                <input name="cloture_salle" type="datetime-local">
+                <small>Optionnel · au-delà de cette heure, la salle se ferme automatiquement.</small>
             </label>
-            <label data-meeting-ctm class="block text-sm font-semibold" hidden>Comité technique miroir
-                <select name="ctm" class="mt-1 w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2.5 dark:border-white/20"></select>
+            <label data-meeting-place hidden>Lieu
+                <input name="lieu" maxlength="255" placeholder="Salle ou adresse">
             </label>
-            <label data-meeting-wg class="block text-sm font-semibold" hidden>Groupe de travail
-                <select name="wg" class="mt-1 w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2.5 dark:border-white/20"></select>
+            <label data-meeting-link hidden>Lien de visioconférence
+                <input name="lien_reunion_virtuelle" type="url" placeholder="https://…">
             </label>
-        </div>
-        <label class="block text-sm font-semibold">Titre de la réunion
-            <input name="titre" required maxlength="255" autocomplete="off" class="mt-1 w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2.5 dark:border-white/20">
-        </label>
-        <div class="meeting-fields-grid grid gap-4 sm:grid-cols-2">
-            <label data-meeting-timing class="block text-sm font-semibold">Début
-                <select name="timing" class="mt-1 w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2.5 dark:border-white/20">
-                    <option value="planned">Planifier une date</option><option value="now">Commencer maintenant</option>
-                </select>
+        </fieldset>
+
+        <fieldset class="meeting-planner-section">
+            <legend><span class="meeting-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4h7l4 4v12H4V4h5Z"/><path d="M16 4v5h5M8 13h8M8 17h6"/></svg></span>Documents & ordre du jour</legend>
+            <label>Ordre du jour
+                <textarea name="ordre_jour" rows="4" maxlength="20000" placeholder="Un point par ligne…"></textarea>
             </label>
-            <label data-meeting-date class="block text-sm font-semibold">Date et heure
-                <input name="date" type="datetime-local" required class="mt-1 w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2.5 dark:border-white/20">
-                <span class="mt-1 block text-xs font-normal text-slate-500 dark:text-slate-400">Heure de votre appareil ; la convocation affiche l’heure de Kinshasa.</span>
-            </label>
-        </div>
-        <label data-meeting-place class="block text-sm font-semibold" hidden>Lieu
-            <input name="lieu" maxlength="255" class="mt-1 w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2.5 dark:border-white/20">
-        </label>
-        <label data-meeting-link class="block text-sm font-semibold" hidden>Lien de visioconférence
-            <input name="lien_reunion_virtuelle" type="url" placeholder="https://…" class="mt-1 w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2.5 dark:border-white/20">
-        </label>
-        <label class="block text-sm font-semibold">Ordre du jour
-            <textarea name="ordre_jour" rows="3" maxlength="20000" class="mt-1 w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2.5 dark:border-white/20"></textarea>
-        </label>
-        <p class="rounded-xl bg-sky-50 px-3 py-3 text-xs leading-relaxed text-slate-600 dark:bg-sky-950/40 dark:text-slate-300">L’organisateur est invité automatiquement. Les membres affectés au comité ou au groupe sont conviés selon le cadre choisi. Vous pourrez consulter les invitations et ajouter les participants autorisés depuis la fiche.</p>
+            <div class="meeting-documents">
+                <div class="meeting-documents-title">
+                    <div><strong>Documents de la réunion</strong><small>Ajoutez des PDF, rapports ou liens Drive en HTTPS.</small></div>
+                    <button type="button" data-meeting-add-document class="meeting-secondary-button"><span aria-hidden="true">+</span> Ajouter</button>
+                </div>
+                <div data-meeting-documents class="meeting-document-list"></div>
+                <p data-meeting-documents-empty class="meeting-documents-empty">Aucun document ajouté.</p>
+            </div>
+        </fieldset>
+
+        <p class="meeting-planner-help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span><strong>Convocation sécurisée.</strong> L’organisateur est ajouté automatiquement. Les membres du périmètre choisi recevront leur invitation.</span></p>
         <p data-meeting-form-status class="hidden rounded-xl border px-3 py-3 text-sm" role="status" aria-live="polite" tabindex="-1"></p>
-        <button type="submit" data-meeting-submit class="inline-flex w-full items-center justify-center rounded-xl bg-[#0095c9] px-4 py-3 text-sm font-bold text-white disabled:cursor-wait disabled:opacity-60">Créer la réunion</button>
+        <div class="meeting-planner-actions">
+            <span class="meeting-planner-action-hint">Vérifiez les participants après création de la réunion.</span>
+            <button type="submit" data-meeting-submit>Créer la réunion</button>
+        </div>
     </form>
 </section>
-<script src="{% static 'js/meeting-planner.js' %}?v=20261209-2" defer></script>
+<script src="{% static 'js/meeting-planner.js' %}?v=20261210-3" defer></script>

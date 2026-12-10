@@ -1,8 +1,13 @@
 """Notifications de réunion réservées aux invitations explicites."""
+import logging
+
 from django.db import transaction
 from django.utils import timezone
 
 from apps.mobileapp.models import Notification
+
+
+logger = logging.getLogger(__name__)
 
 
 def notify_participant(participant, event):
@@ -23,17 +28,26 @@ def notify_participant(participant, event):
         if event == 'CANCELLED' else
         f'« {meeting.titre} » : {date}. Consultez les informations et les documents de la séance.'
     )
-    notification = Notification.objects.create(
-        user=participant.expert.user, notification_type=kind,
-        title=f'{title} : {meeting.titre}'[:255], body=body, priority='HIGH',
-        data={'reunion_id': str(meeting.pk), 'event': event,
-              'date': meeting.date.isoformat(), 'route': '/expert?tab=3',
-              'meeting_id': str(meeting.pk), 'meeting_title': meeting.titre,
-              'meeting_type': meeting.get_type_display(),
-              'meeting_mode': meeting.get_mode_display(),
-              'meeting_lieu': meeting.lieu or '',
-              'scheduled_date': date},
-    )
+    try:
+        notification = Notification.objects.create(
+            user=participant.expert.user, notification_type=kind,
+            title=f'{title} : {meeting.titre}'[:255], body=body, priority='HIGH',
+            data={'reunion_id': str(meeting.pk), 'event': event,
+                  'date': meeting.date.isoformat(), 'route': '/expert?tab=3',
+                  'meeting_id': str(meeting.pk), 'meeting_title': meeting.titre,
+                  'meeting_type': meeting.get_type_display(),
+                  'meeting_mode': meeting.get_mode_display(),
+                  'meeting_lieu': meeting.lieu or '',
+                  'scheduled_date': date},
+        )
+    except Exception:
+        logger.exception(
+            "Notification réunion non créée (meeting_id=%s, user_id=%s, event=%s)",
+            meeting.pk,
+            participant.expert.user_id,
+            event,
+        )
+        return None
 
     def dispatch():
         from apps.mobileapp.signals import _fire_task

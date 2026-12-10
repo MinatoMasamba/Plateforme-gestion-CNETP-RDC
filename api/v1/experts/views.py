@@ -6,6 +6,7 @@ from rest_framework.exceptions import PermissionDenied
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter, OrderingFilter
 from django.db import transaction
+from django.db.models import Q
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework.exceptions import ValidationError
 from django.utils import timezone
@@ -105,6 +106,8 @@ class ExpertViewSet(viewsets.ModelViewSet):
         return ctm_bureau_ids(Expert.objects.filter(user=user).first())
 
     def _target_ctm_id(self, expert):
+        if expert.requested_ctm_id:
+            return expert.requested_ctm_id
         affectation = expert.governance_affectations.order_by('-is_primary_ctm', '-is_primary_wg').first()
         if affectation:
             return affectation.ctm_id
@@ -199,12 +202,12 @@ class ExpertViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=['post'], permission_classes=[IsAuthenticated], url_path='admit-to-ctm')
     @transaction.atomic
     def admit_to_ctm(self, request, pk=None):
-        """Accepter l'adhésion CTM, affecter au WG, créer le token d'activation et envoyer l'email."""
+        """Accepter l'adhésion demandée, puis appliquer l'affectation CTM/WG."""
         from apps.governance.models import Affectation
 
         expert = self.get_object()
         ctm_id = request.data.get('ctm_id') or self._target_ctm_id(expert)
-        wg_id  = request.data.get('wg_id')
+        wg_id = request.data.get('wg_id') or expert.requested_wg_id
 
         if not ctm_id:
             return Response({'detail': 'ctm_id est requis.'}, status=status.HTTP_400_BAD_REQUEST)
@@ -216,15 +219,20 @@ class ExpertViewSet(viewsets.ModelViewSet):
         if str(self._target_ctm_id(expert)) != str(ctm_id):
             return Response({'detail': 'La CTM doit correspondre à la demande d’adhésion.'}, status=400)
         from apps.governance.models import WG
-        try:
-            wg_id = int(wg_id)
-        except (ValueError, TypeError):
-            return Response({'wg_id': 'Sélectionnez un groupe de travail valide.'}, status=400)
-        if not wg_id or not WG.objects.filter(pk=wg_id, ctm_id=ctm_id).exists():
-            return Response({'wg_id': 'Sélectionnez un groupe de travail de cette CTM.'}, status=400)
+        if wg_id in (None, '') and not WG.objects.filter(ctm_id=ctm_id).exists():
+            wg_id = None
+        else:
+            try:
+                wg_id = int(wg_id)
+            except (ValueError, TypeError):
+                return Response({'wg_id': 'Sélectionnez un groupe de travail valide.'}, status=400)
+            if not WG.objects.filter(pk=wg_id, ctm_id=ctm_id).exists():
+                return Response({'wg_id': 'Sélectionnez un groupe de travail de cette CTM.'}, status=400)
 
-        expert.ctm_id          = ctm_id
-        expert.status          = 'ACTIVE'
+        expert.requested_ctm = None
+        expert.requested_wg = None
+        expert.ctm_id = ctm_id
+        expert.status = 'ACTIVE'
         expert.activation_date = timezone.now()
 
         try:
@@ -234,17 +242,19 @@ class ExpertViewSet(viewsets.ModelViewSet):
         except Expert.DoesNotExist:
             pass
 
-        expert.save(update_fields=['ctm', 'status', 'activation_date', 'accepted_by', 'accepted_at'])
+        expert.save(update_fields=[
+            'ctm', 'status', 'activation_date', 'accepted_by', 'accepted_at',
+            'requested_ctm', 'requested_wg',
+        ])
+        Affectation.objects.filter(expert=expert).delete()
+        Affectation.objects.create(
+            expert=expert,
+            ctm_id=ctm_id,
+            wg_id=wg_id,
+            is_primary_ctm=True,
+            is_primary_wg=True,
+        )
 
-        if wg_id:
-            Affectation.objects.update_or_create(
-                expert=expert,
-                ctm_id=ctm_id,
-                wg_id=wg_id,
-                defaults={'is_primary_ctm': True, 'is_primary_wg': True},
-            )
-
-        # Crée le token d'activation → le signal envoie l'email automatiquement
         from apps.mobileapp.models import ActivationToken
         ActivationToken.create_for_expert(expert)
 
@@ -252,7 +262,7 @@ class ExpertViewSet(viewsets.ModelViewSet):
 
     @action(detail=True, methods=['post'], permission_classes=[IsAuthenticated], url_path='reject')
     def reject(self, request, pk=None):
-        """Rejeter la demande d'adhésion avec un motif."""
+        """Rejeter la demande d'adhésion sans casser l'affectation déjà approuvée."""
         expert = self.get_object()
         if expert.status != 'PENDING':
             return Response(
@@ -270,10 +280,16 @@ class ExpertViewSet(viewsets.ModelViewSet):
         except Expert.DoesNotExist:
             pass
 
-        expert.status          = 'REJECTED'
-        expert.rejected_at     = timezone.now()
+        has_current_affiliation = expert.governance_affectations.exists()
+        expert.status = 'ACTIVE' if has_current_affiliation else 'REJECTED'
+        expert.rejected_at = timezone.now()
         expert.rejection_reason = reason
-        expert.save(update_fields=['status', 'rejected_by', 'rejected_at', 'rejection_reason'])
+        expert.requested_ctm = None
+        expert.requested_wg = None
+        expert.save(update_fields=[
+            'status', 'rejected_by', 'rejected_at', 'rejection_reason',
+            'requested_ctm', 'requested_wg',
+        ])
 
         try:
             from apps.mobileapp.signals import create_notification_for_user
@@ -292,18 +308,22 @@ class ExpertViewSet(viewsets.ModelViewSet):
 
     @action(detail=False, methods=['get'], permission_classes=[IsAuthenticated], url_path='pending-for-my-ctm')
     def pending_for_my_ctm(self, request):
-        """Liste des experts PENDING pour les CTM que l'utilisateur connecté dirige."""
+        """Liste des demandes PENDING pour les CTM que l'utilisateur dirige."""
         my_ctms = self._managed_ctm_ids(request.user)
-        pending = Expert.objects.filter(
-            ctm__in=my_ctms, status='PENDING'
-        ).select_related('user', 'structure', 'ctm')
+        pending = Expert.objects.filter(status='PENDING').filter(
+            Q(requested_ctm__in=my_ctms) |
+            Q(requested_ctm__isnull=True, ctm__in=my_ctms)
+        ).select_related('user', 'structure', 'ctm', 'requested_ctm', 'requested_wg')
         return Response(ExpertDetailSerializer(pending, many=True).data)
 
     @action(detail=False, methods=['get'], permission_classes=[IsAuthenticated], url_path='pending-count-for-my-ctm')
     def pending_count_for_my_ctm(self, request):
-        """Compteur de demandes en attente — utilisé par le badge du widget web."""
+        """Compteur des demandes d'adhésion en attente de la portée dirigée."""
         my_ctms = self._managed_ctm_ids(request.user)
-        count = Expert.objects.filter(ctm__in=my_ctms, status='PENDING').count()
+        count = Expert.objects.filter(status='PENDING').filter(
+            Q(requested_ctm__in=my_ctms) |
+            Q(requested_ctm__isnull=True, ctm__in=my_ctms)
+        ).count()
         return Response({'count': count, 'is_ctm_leader': bool(my_ctms)})
 
     @action(detail=True, methods=['post'], permission_classes=[IsCTCCoordinator])
@@ -329,7 +349,7 @@ class ExpertViewSet(viewsets.ModelViewSet):
 
     @action(detail=False, methods=['get', 'patch'], url_path='my-affiliation')
     def my_affiliation(self, request):
-        """Choix autonome de la sous-commission et des WG du profil connecté."""
+        """Soumettre un choix d’affectation pour approbation par le bureau CTM."""
         from rest_framework import serializers
         from apps.governance.models import Affectation, CTM, WG
         from web.profile_update_views import ctm_bureau_ids
@@ -356,19 +376,31 @@ class ExpertViewSet(viewsets.ModelViewSet):
             if len(wgs) > 1 and ctm.pk not in bureau_ids:
                 raise ValidationError({'wgs': 'Un seul groupe de travail est autorisé pour ce profil.'})
             with transaction.atomic():
-                Affectation.objects.filter(expert=expert).delete()
-                Affectation.objects.bulk_create([
-                    Affectation(expert=expert, ctm=ctm, wg=wg,
-                                is_primary_ctm=True, is_primary_wg=True)
-                    for wg in (wgs or [None])
-                ])
-                expert.ctm = ctm
-                expert.save(update_fields=['ctm'])
+                if ctm.pk in bureau_ids:
+                    Affectation.objects.filter(expert=expert).delete()
+                    Affectation.objects.bulk_create([
+                        Affectation(expert=expert, ctm=ctm, wg=wg,
+                                    is_primary_ctm=True, is_primary_wg=True)
+                        for wg in (wgs or [None])
+                    ])
+                    expert.ctm = ctm
+                    expert.requested_ctm = None
+                    expert.requested_wg = None
+                    expert.status = 'ACTIVE'
+                    expert.save(update_fields=['ctm', 'requested_ctm', 'requested_wg', 'status'])
+                else:
+                    expert.requested_ctm = ctm
+                    expert.requested_wg = wgs[0] if wgs else None
+                    expert.status = 'PENDING'
+                    expert.save(update_fields=['requested_ctm', 'requested_wg', 'status'])
         return Response({
             'ctm': expert.ctm_id,
             'wgs': list(expert.governance_affectations.filter(
                 ctm_id=expert.ctm_id, wg__isnull=False,
             ).values_list('wg_id', flat=True)),
+            'requested_ctm': expert.requested_ctm_id,
+            'requested_wg': expert.requested_wg_id,
+            'approval_pending': bool(expert.requested_ctm_id),
             'bureau_ctm_ids': sorted(bureau_ids),
             'ctms': list(CTM.objects.order_by('number').values('id', 'number', 'name')),
             'workgroups': list(WG.objects.order_by('number').values('id', 'ctm_id', 'number', 'name')),

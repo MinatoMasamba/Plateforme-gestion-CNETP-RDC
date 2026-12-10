@@ -173,16 +173,43 @@ class ExpertAffectationUpdateView(LoginRequiredMixin, View):
             )
 
         with transaction.atomic():
-            Affectation.objects.filter(expert=expert).delete()
-            Affectation.objects.bulk_create([
-                Affectation(
-                    expert=expert, ctm=ctm, wg=wg,
-                    is_primary_ctm=True, is_primary_wg=True,
-                )
-                for wg in (wgs or [None])
-            ])
-            if expert.ctm_id != ctm.pk:
+            current_wg_id = (
+                expert.governance_affectations
+                .filter(ctm_id=expert.ctm_id, wg__isnull=False)
+                .order_by('pk')
+                .values_list('wg_id', flat=True)
+                .first()
+            )
+            selected_wg = wgs[0] if wgs else None
+            if ctm.pk in ctm_bureau_ids(expert):
+                Affectation.objects.filter(expert=expert).delete()
+                Affectation.objects.bulk_create([
+                    Affectation(expert=expert, ctm=ctm, wg=wg,
+                                is_primary_ctm=True, is_primary_wg=True)
+                    for wg in (wgs or [None])
+                ])
                 expert.ctm = ctm
-                expert.save(update_fields=['ctm'])
+                expert.requested_ctm = None
+                expert.requested_wg = None
+                expert.status = 'ACTIVE'
+                expert.save(update_fields=['ctm', 'requested_ctm', 'requested_wg', 'status'])
+            elif expert.ctm_id == ctm.pk and current_wg_id == getattr(selected_wg, 'pk', None):
+                expert.requested_ctm = None
+                expert.requested_wg = None
+                expert.save(update_fields=['requested_ctm', 'requested_wg'])
+            else:
+                expert.requested_ctm = ctm
+                expert.requested_wg = selected_wg
+                expert.status = 'PENDING'
+                expert.save(update_fields=['requested_ctm', 'requested_wg', 'status'])
 
-        return JsonResponse({'ok': True, 'ctm': ctm.pk, 'wgs': [wg.pk for wg in wgs]})
+        return JsonResponse({
+            'ok': True,
+            'ctm': expert.ctm_id,
+            'wgs': list(expert.governance_affectations.filter(
+                ctm_id=expert.ctm_id, wg__isnull=False,
+            ).values_list('wg_id', flat=True)),
+            'requested_ctm': expert.requested_ctm_id,
+            'requested_wg': expert.requested_wg_id,
+            'approval_pending': bool(expert.requested_ctm_id),
+        })

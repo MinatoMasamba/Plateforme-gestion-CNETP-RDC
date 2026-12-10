@@ -30,6 +30,7 @@ from apps.meetings.services.presence import (
     apply_presence_at_close, presence_seconds_for_expert, real_duration_seconds,
 )
 from apps.meetings.services.votes import apply_reunion_votes_to_norme
+from apps.meetings.services.lifecycle import autoclose_overdue_room_meetings
 from ..permissions import (
     IsExpert, IsCTCCoordinator, IsMeetingOrganizerOrCTC,
     IsReunionManager, IsInvitedToReunion, IsReunionParticipantOrManager,
@@ -89,6 +90,7 @@ class ReunionViewSet(viewsets.ModelViewSet):
     ordering = ['-date']
 
     def get_queryset(self):
+        autoclose_overdue_room_meetings()
         qs = super().get_queryset()
         if not (self.request.user.is_staff or self.request.user.is_superuser or
                 getattr(self.request.user, 'is_ctc_staff', False)):

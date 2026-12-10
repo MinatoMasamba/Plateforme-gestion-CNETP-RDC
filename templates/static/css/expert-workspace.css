@@ -9,19 +9,77 @@
 #expert-web-current-view { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #workspace-viewport { background-image: none; }
 #editor-content { gap: 20px; }
-#editor-main-grid { gap: 20px; }
-#editor-left-col { min-width: 0; }
-#editor-left-col > .border { border-radius: 8px; box-shadow: none; }
-#editor-left-col > .border:focus-within { box-shadow: none; }
-#editor-left-col .cnetp-rt-toolbar { gap: 3px; padding: 8px 10px; background: #f1f5f9; }
-#editor-left-col .cnetp-rt-btn,
-#editor-left-col .cnetp-rt-select {
-    min-height: 30px; border-radius: 4px; padding: 4px 7px;
-    font-family: inherit; font-size: 12px; font-weight: 500; line-height: 1.3;
+#module-editor { container-type: inline-size; }
+
+/* En-tête du document : disposition fondée sur la largeur utile, pas sur le viewport. */
+#editor-content > .hidden.md\:block { padding-bottom: 18px; }
+#editor-content > .hidden.md\:block > .flex {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: clamp(14px, 2.2cqi, 24px);
 }
-#editor-left-col .cnetp-rt-select { max-width: 132px; }
-#editor-left-col .cnetp-rt-sep { height: 18px; margin: 0 3px; flex-shrink: 0; }
-#editor-left-col .cnetp-rt-editor .ql-editor { padding: 24px 28px; font-size: 14px; line-height: 1.8; }
+#editor-content > .hidden.md\:block > .flex > div:first-child { min-width: 0; }
+#editor-content > .hidden.md\:block > .flex > div:last-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(150px, 210px));
+    gap: 10px;
+}
+#editor-content #ed-doc-title {
+    font-size: clamp(1.25rem, 1.05rem + 1.1cqi, 1.75rem);
+    line-height: 1.2;
+    overflow-wrap: break-word;
+    max-width: 28ch;
+}
+#editor-content #ed-doc-title-mobile {
+    font-size: clamp(1.125rem, 1rem + 1.1cqi, 1.5rem);
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+#editor-content #ed-doc-desc {
+    font-size: clamp(.8125rem, .75rem + .35cqi, .875rem);
+    line-height: 1.5;
+    max-width: 65ch;
+}
+#editor-left-col .cnetp-rt-editor .ql-editor {
+    font-size: clamp(.9375rem, .875rem + .3cqi, 1rem);
+    line-height: clamp(1.55, 1.8 - .2cqi, 1.8);
+    max-width: 75ch;
+}
+#editor-content #ed-doc-code {
+    max-width: min(100%, 30ch);
+    font-size: clamp(.6875rem, .65rem + .25cqi, .75rem);
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#editor-content #ed-doc-family { font-size: clamp(.625rem, .6rem + .2cqi, .6875rem); }
+#editor-content #editor-ctm-button { max-width: 210px; width: 100%; }
+#editor-content #ed-doc-ctm {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@container (max-width: 899px) {
+    #editor-content > .hidden.md\:block > .flex { grid-template-columns: minmax(0, 1fr); }
+    #editor-content > .hidden.md\:block > .flex > div:last-child {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+    #editor-content #editor-ctm-button { max-width: none; }
+    #editor-content #ed-doc-title { max-width: none; }
+}
+
+@container (max-width: 559px) {
+    #editor-content > .hidden.md\:block > .flex > div:last-child { grid-template-columns: minmax(0, 1fr); }
+    #editor-content > .hidden.md\:block > .flex > div:first-child > .flex { align-items: flex-start; }
+    #editor-content #ed-doc-desc { max-width: none; }
+}
+
+#editor-main-grid { gap: 20px; }
 .dark #editor-left-col .cnetp-rt-toolbar { background: #111827; border-color: #293548; }
 .dark #editor-left-col .cnetp-rt-select { background: #182233; border-color: #334155; }
 @media (min-width: 768px) {
@@ -53,6 +111,13 @@
 }
 #ed-nav-floating-btn > button svg, #ed-vote-floating-btn > button svg { width: 18px; height: 18px; }
 #toggle-messaging-floating { border-radius: 8px; box-shadow: none; }
+/* Rendu léger : pas de flou ni d'animation continue sur les postes modestes. */
+.module-container.active { animation: none; }
+#messaging-window, #toggle-messaging-floating { backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 8px 24px rgba(15, 23, 42, .12); }
+#messaging-widget-container .animate-pulse, #messaging-widget-container .animate-bounce,
+#editor-content .animate-pulse, #editor-content .animate-fadeIn { animation: none; }
+#messages-container { contain: content; }
+#ed-share-block { transition: none; }
 @media (min-width: 768px) {
     #editor-left-col .cnetp-rt-toolbar { gap: 2px; }
     #editor-left-col .cnetp-rt-btn { padding: 4px 5px; }
@@ -76,3 +141,68 @@ html:not(.dark) #expert-web-nav .expert-nav-button.is-active { color: #fff; back
 }
 #expert-sidebar-scroll:focus-visible { outline: 2px solid #0095c9; outline-offset: -2px; }
 #expert-web-nav { overflow: visible; }
+/* Liste des normes du groupe : défilement interne et cibles tactiles. */
+#wg-norms-grid { max-height: 320px; overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
+#wg-norms-grid > button { min-height: 126px; cursor: pointer; }
+#wg-norms-grid > button:focus-visible { outline: 2px solid #0095c9; outline-offset: 2px; }
+#wg-norms-count { white-space: nowrap; }
+@media (max-width: 640px) {
+    #wg-norms-grid { max-height: 360px; }
+    #module-experts h4 { font-size: 11px; }
+}
+/* Navigation horizontale des groupes de travail. */
+.wg-rail { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 10px; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; }
+.wg-rail > button { width: 260px; min-height: 104px; flex: 0 0 260px; scroll-snap-align: start; }
+.wg-rail > button:focus-visible { outline: 2px solid #0095c9; outline-offset: 2px; }
+#wg-tasks-list > article { min-width: 0; }
+@media (max-width: 640px) {
+    .wg-rail > button { width: min(78vw, 260px); flex-basis: min(78vw, 260px); }
+}
+
+/* Mise en page fluide et compacte pour la barre d'outils de l'éditeur */
+#editor-left-col .cnetp-rt-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(2px, .55cqi, 4px);
+    padding: clamp(6px, 1cqi, 8px) clamp(7px, 1.2cqi, 10px);
+    min-height: 42px;
+}
+#editor-left-col .cnetp-rt-toolbar .cnetp-rt-btn {
+    flex: 0 0 auto;
+    min-width: 32px;
+    min-height: clamp(30px, 6cqi, 32px);
+    padding-inline: clamp(5px, .9cqi, 8px);
+    font-size: clamp(.6875rem, .64rem + .2cqi, .75rem);
+    white-space: nowrap;
+}
+#editor-left-col .cnetp-rt-toolbar .cnetp-rt-select {
+    flex: 1 1 96px;
+    min-width: 88px;
+    width: clamp(96px, 22cqi, 132px);
+    max-width: clamp(118px, 24cqi, 132px);
+    min-height: clamp(30px, 6cqi, 32px);
+    padding-inline: clamp(5px, .8cqi, 7px);
+    font-size: clamp(.6875rem, .64rem + .2cqi, .75rem);
+}
+#editor-left-col .cnetp-rt-toolbar .cnetp-rt-sep {
+    flex: 0 0 1px;
+    width: 1px;
+    min-width: 1px;
+    height: 20px;
+    margin: 0 clamp(1px, .4cqi, 3px);
+    align-self: center;
+}
+@container (max-width: 559px) {
+    #editor-left-col .cnetp-rt-toolbar { row-gap: 4px; }
+    #editor-left-col .cnetp-rt-toolbar .cnetp-rt-select {
+        flex-basis: 88px;
+        width: clamp(88px, 26cqi, 112px);
+        max-width: 112px;
+    }
+    #editor-left-col .cnetp-rt-toolbar .cnetp-rt-sep { display: none; }
+}
+@media (pointer: coarse) {
+    #editor-left-col .cnetp-rt-toolbar .cnetp-rt-btn,
+    #editor-left-col .cnetp-rt-toolbar .cnetp-rt-select { min-height: 38px; }
+}

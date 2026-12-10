@@ -464,13 +464,14 @@
         + '<button type="button" data-rt="underline" title="Souligné" class="' + BUTTON + '"><u>S</u></button>'
         + '<button type="button" data-rt="background" title="Surligner" class="' + BUTTON + '"><span class="cnetp-rt-mark">ab</span></button>'
         + '<button type="button" data-rt="link" title="Lien" class="' + BUTTON + '">🔗</button>'
+        + '<button type="button" data-rt="note" title="Ajouter une note technique" class="' + BUTTON + '">Note tech</button>'
         + '<button type="button" data-rt="share" title="Partager l’extrait" class="' + BUTTON + '">Partager</button>';
 
     /**
      * Monte Quill à la place de [textarea], qui reste la source Markdown
      * (lue/écrite par le reste de /app/ via `.value`).
      * options: { formatFor(value) → 'md'|'plain', onChange(md), onSelect(plain),
-     *            onFocus(), onShare(plain) }
+     *            onFocus(), onShare(plain, anchor), onNote(plain, anchor) }
      */
     function mount(textarea, options) {
         if (!root.Quill || !textarea || textarea.__cnetpRich) return null;
@@ -686,7 +687,12 @@
             } else if (name === 'share') {
                 var selection = savedRange;
                 if (selection && selection.length && options.onShare) {
-                    options.onShare(quill.getText(selection.index, selection.length).trim());
+                    options.onShare(quill.getText(selection.index, selection.length).trim(), selection);
+                }
+            } else if (name === 'note') {
+                var selection = savedRange;
+                if (selection && selection.length && options.onNote) {
+                    options.onNote(quill.getText(selection.index, selection.length).trim(), selection);
                 }
             } else {
                 toggle(name, true);

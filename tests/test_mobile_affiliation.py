@@ -29,11 +29,15 @@ def test_selection_replaces_affiliation_and_updates_norm_scope(
     assert response.status_code == 200
     expert.refresh_from_db()
     other.refresh_from_db()
-    assert expert.ctm_id == target.pk
+    assert expert.ctm_id == old.pk
+    assert expert.requested_ctm_id == target.pk
+    assert expert.requested_wg_id == wg.pk
+    assert expert.status == 'PENDING'
     assert other.ctm_id == old.pk
-    assert list(expert.governance_affectations.values_list('ctm_id', 'wg_id')) == [(target.pk, wg.pk)]
-    assert user_ctm_scope(expert.user) == {target.pk}
-    assert client.get(URL).data['wgs'] == [wg.pk]
+    assert list(expert.governance_affectations.values_list('ctm_id', 'wg_id')) == [(old.pk, None)]
+    assert user_ctm_scope(expert.user) == {old.pk}
+    assert response.data['approval_pending'] is True
+    assert client.get(URL).data['requested_wg'] == wg.pk
 
 
 @pytest.mark.parametrize('selection', ['foreign', 'missing', 'multiple'])
@@ -67,6 +71,9 @@ def test_bureau_member_can_select_multiple_workgroups(expert_factory, ctm_factor
     response = client.patch(URL, {'ctm': ctm.pk, 'wgs': [first.pk, second.pk]}, format='json')
     assert response.status_code == 200
     assert set(response.data['wgs']) == {first.pk, second.pk}
+    expert.refresh_from_db()
+    assert expert.ctm_id == ctm.pk
+    assert expert.requested_ctm_id is None
 
 
 def test_anonymous_cannot_change_affiliation():

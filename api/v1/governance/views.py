@@ -1,3 +1,5 @@
+from django.utils import timezone
+
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -106,6 +108,41 @@ class WGViewSet(viewsets.ModelViewSet):
         )
         serializer = ExpertListSerializer(experts, many=True)
         return Response(serializer.data)
+
+    @action(detail=True, methods=['get'])
+    def programme(self, request, pk=None):
+        """Récupérer les tâches et réunions qui composent le programme du WG."""
+        wg = self.get_object()
+        tasks = wg.tasks.select_related('assigned_to__user', 'norme').order_by(
+            'due_date', '-priority', 'created_at'
+        )
+        meetings = wg.reunions.order_by('date').filter(
+            date__gte=timezone.now(),
+            status__in=['PLANNED', 'IN_PROGRESS'],
+        )
+
+        return Response({
+            'tasks': [{
+                'id': task.id,
+                'title': task.titre,
+                'description': task.description,
+                'status': task.status,
+                'progress': task.progress,
+                'priority': task.priority,
+                'due_date': task.due_date,
+                'assignee': task.assigned_to.user.get_full_name() if task.assigned_to else '',
+                'norme': task.norme.reference_number if task.norme else '',
+            } for task in tasks],
+            'meetings': [{
+                'id': meeting.id,
+                'title': meeting.titre,
+                'description': meeting.description or '',
+                'date': meeting.date,
+                'status': meeting.status,
+                'location': meeting.lieu or '',
+                'mode': meeting.mode,
+            } for meeting in meetings],
+        })
 
 
 class AffectationViewSet(viewsets.ModelViewSet):

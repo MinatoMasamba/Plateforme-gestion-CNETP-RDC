@@ -4,6 +4,7 @@ from rest_framework.response import Response
 from django.db.models import Count, F, IntegerField, OuterRef, Q, Subquery, Value
 from django.db.models.functions import Coalesce
 from django.utils import timezone
+from django.http import FileResponse, Http404
 from channels.layers import get_channel_layer
 from asgiref.sync import async_to_sync
 from .serializers import ConversationSerializer, MessageSerializer
@@ -24,6 +25,14 @@ class MessageViewSet(viewsets.ModelViewSet):
             return Message.objects.none()
 
         queryset = Message.objects.filter(Q(sender=user) | Q(recipient=user))
+
+        source_document_id = self.request.query_params.get('source_document_id')
+        if source_document_id:
+            queryset = queryset.filter(source_document_id=source_document_id)
+
+        technical = self.request.query_params.get('technical_notes')
+        if technical in ('1', 'true'):
+            queryset = queryset.filter(is_technical_note=True)
 
         reunion_id = self.request.query_params.get('reunion_id')
         if reunion_id:
@@ -219,3 +228,13 @@ class MessageViewSet(viewsets.ModelViewSet):
             return Response({'status': 'message marked as read'}, status=status.HTTP_200_OK)
         except Message.DoesNotExist:
             return Response({'detail': 'Message non trouvé ou non autorisé.'}, status=status.HTTP_404_NOT_FOUND)
+
+    @action(detail=True, methods=['get'])
+    def attachment(self, request, pk=None):
+        message = self.get_object()
+        if not message.attachment:
+            raise Http404
+        message.attachment.open('rb')
+        response = FileResponse(message.attachment, as_attachment=True, filename=message.attachment_name or message.attachment.name)
+        response['Content-Type'] = message.attachment_mime or 'application/octet-stream'
+        return response
