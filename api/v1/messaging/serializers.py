@@ -1,6 +1,8 @@
 from rest_framework import serializers
 from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError as DjangoValidationError
 from apps.experts.models import Expert
+from apps.messaging.dispatch_services import file_metadata
 from apps.messaging.models import Message
 
 User = get_user_model()
@@ -23,6 +25,40 @@ class MessageSerializer(serializers.ModelSerializer):
         required=False,
         allow_null=True,
     )
+    attachment_url = serializers.SerializerMethodField()
+
+    def get_attachment_url(self, obj):
+        if not obj.attachment:
+            return ''
+        request = self.context.get('request')
+        path = f'/api/v1/messages/{obj.pk}/attachment/'
+        return request.build_absolute_uri(path) if request else path
+
+    def validate_attachment(self, value):
+        if not value:
+            return value
+        try:
+            self._attachment_metadata = file_metadata(value)
+        except DjangoValidationError as exc:
+            raise serializers.ValidationError(exc.messages)
+        return value
+
+    def create(self, validated_data):
+        metadata = getattr(self, '_attachment_metadata', None)
+        if validated_data.get('attachment') and metadata:
+            validated_data['attachment_name'] = metadata['name']
+            validated_data['attachment_size'] = metadata['size']
+            validated_data['attachment_mime'] = metadata['mime']
+        return super().create(validated_data)
+
+    def validate(self, attrs):
+        start = attrs.get('selection_start')
+        end = attrs.get('selection_end')
+        if start is not None and end is not None and end < start:
+            raise serializers.ValidationError('La sélection est invalide.')
+        if attrs.get('is_technical_note') and not attrs.get('content', '').strip():
+            raise serializers.ValidationError('Une note technique doit contenir un commentaire.')
+        return attrs
 
     class Meta:
         model = Message
@@ -44,12 +80,23 @@ class MessageSerializer(serializers.ModelSerializer):
             'is_clause_share',
             'clause_code',
             'clause_excerpt',
+            'is_technical_note',
+            'source_document',
+            'selection_start',
+            'selection_end',
+            'attachment',
+            'attachment_url',
+            'attachment_name',
+            'attachment_size',
+            'attachment_mime',
         ]
         read_only_fields = [
             'sender', 'sender_name', 'sender_email',
             'receiver', 'receiver_name',
             'timestamp', 'status',
+            'attachment_name', 'attachment_size', 'attachment_mime',
         ]
+        extra_kwargs = {'attachment': {'write_only': True, 'required': False}}
 
 
 class ConversationSerializer(serializers.ModelSerializer):

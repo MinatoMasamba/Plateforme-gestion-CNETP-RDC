@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 from apps.experts.models import Expert
 from apps.meetings.models import Reunion, ReunionParticipant
 from apps.meetings.services.joining import join_availability
+from apps.meetings.services.lifecycle import autoclose_overdue_room_meetings
 
 
 def _current_expert(request):
@@ -24,6 +25,7 @@ def _join_availability(reunion, participant):
 @login_required(login_url='/se-connecter/')
 def meeting_list(request):
     """Lister les réunions auxquelles l'expert est convié."""
+    autoclose_overdue_room_meetings()
     expert = _current_expert(request)
     if expert is None:
         messages.error(request, "Seuls les experts invités peuvent consulter les réunions.")
@@ -48,6 +50,7 @@ def meeting_list(request):
 @login_required(login_url='/se-connecter/')
 def meeting_details(request, pk):
     """Afficher le détail d'une réunion aux invités et à l'organisateur."""
+    autoclose_overdue_room_meetings(reunion_ids=[pk])
     expert = _current_expert(request)
     if expert is None:
         messages.error(request, "Seuls les experts invités peuvent consulter les réunions.")
@@ -138,6 +141,7 @@ def meeting_details(request, pk):
 @login_required(login_url='/se-connecter/')
 def salle_reunion(request, pk):
     """Afficher la salle uniquement aux invités de la réunion."""
+    autoclose_overdue_room_meetings(reunion_ids=[pk])
     from apps.meetings.models import Conference
     if Conference.objects.filter(reunion_id=pk).exists():
         from .conference_views import room

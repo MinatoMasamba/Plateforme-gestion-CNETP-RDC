@@ -61,6 +61,20 @@ class Expert(BaseModel):
         null=True, blank=True,
         help_text="Sous-commission principale sélectionnée par l'expert"
     )
+    requested_ctm = models.ForeignKey(
+        'governance.CTM',
+        on_delete=models.SET_NULL,
+        related_name='requested_member_experts',
+        null=True, blank=True,
+        help_text="Sous-commission demandée, en attente de validation",
+    )
+    requested_wg = models.ForeignKey(
+        'governance.WG',
+        on_delete=models.SET_NULL,
+        related_name='requested_member_experts',
+        null=True, blank=True,
+        help_text="Groupe demandé, en attente de validation",
+    )
     
     # Statuts
     STATUS_CHOICES = [

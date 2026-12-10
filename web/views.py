@@ -143,10 +143,18 @@ class App(View):
         from .president_sc_views import _sc_bureau_ids
         from .profile_update_views import ctm_bureau_ids
         expert = Expert.objects.filter(user=request.user).first()
-        return render(request, self.template_name, {
+        response = render(request, self.template_name, {
             'sc_bureau_access': bool(_sc_bureau_ids(expert, timezone.localdate())),
             'bureau_ctm_ids': sorted(ctm_bureau_ids(expert)),
+            'current_user_id': request.user.pk,
         })
+        bootstrap = (
+            f'<script>window.CNETP_CURRENT_USER_ID={int(request.user.pk)};</script>'
+            '<script src="/static/js/expert-messaging-polish.js?v=20261210-selection-3" defer></script>'
+        ).encode()
+        response.content = response.content.replace(b'</body>', bootstrap + b'</body>')
+        return response
+
 
 class AboutView(View):
     """

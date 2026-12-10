@@ -68,7 +68,8 @@ class ReunionVoteSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = ReunionVote
-        fields = ['id', 'reunion', 'expert', 'expert_name', 'choix', 'justification', 'voted_at']
+        fields = ['id', 'reunion', 'expert', 'expert_name', 'choix', 'justification', 'voted_at'
+        ]
         read_only_fields = ['id', 'expert', 'expert_name', 'voted_at']
 
 
@@ -187,9 +188,24 @@ class ReunionCreateUpdateSerializer(serializers.ModelSerializer):
         fields = [
             'type', 'titre', 'description', 'ctm', 'wg', 'norme', 'document_reglementaire', 'date', 'lieu',
             'lien_reunion_virtuelle', 'mode', 'enregistrement_actif', 'consentement_enregistrement',
-            'ordre_jour', 'commencer_maintenant',
+            'ordre_jour', 'commencer_maintenant', 'document_links', 'cloture_salle',
         ]
         extra_kwargs = {'date': {'required': False}}
+
+    def validate_document_links(self, value):
+        from urllib.parse import urlsplit
+
+        if not isinstance(value, list) or len(value) > 50:
+            raise serializers.ValidationError('Ajoutez au maximum 50 documents.')
+        clean = []
+        for row in value:
+            title = str((row or {}).get('title', '')).strip()
+            url = str((row or {}).get('url', '')).strip()
+            parts = urlsplit(url)
+            if not title or parts.scheme != 'https' or not parts.netloc:
+                raise serializers.ValidationError('Chaque document exige un titre et un lien HTTPS valide.')
+            clean.append({'title': title[:255], 'url': url[:2000]})
+        return clean
 
     def validate(self, attrs):
         """L'instant de départ immédiat est fixé côté serveur, pas par le navigateur."""
@@ -206,6 +222,18 @@ class ReunionCreateUpdateSerializer(serializers.ModelSerializer):
         elif 'date' in attrs and attrs['date'] < timezone.now():
             raise serializers.ValidationError({'date': 'La date de la réunion ne peut pas être dans le passé.'})
 
+        meeting_mode = attrs.get('mode', getattr(self.instance, 'mode', None))
+        start_at = attrs.get('date', getattr(self.instance, 'date', None))
+        close_at = attrs.get('cloture_salle', getattr(self.instance, 'cloture_salle', None))
+
+        if meeting_mode != 'SALLE':
+            attrs['cloture_salle'] = None
+        elif close_at:
+            if start_at and close_at <= start_at:
+                raise serializers.ValidationError({'cloture_salle': 'La fermeture de salle doit être postérieure au début de la réunion.'})
+            if close_at <= timezone.now():
+                raise serializers.ValidationError({'cloture_salle': 'La fermeture de salle doit être dans le futur.'})
+
         meeting_type = attrs.get('type', getattr(self.instance, 'type', None))
         group = attrs.get('wg', getattr(self.instance, 'wg', None))
         ctm = attrs.get('ctm', getattr(self.instance, 'ctm', None))
@@ -215,7 +243,7 @@ class ReunionCreateUpdateSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError({'ctm': 'Choisissez le comité technique miroir concerné.'})
         if group is not None and ctm is not None and group.ctm_id != ctm.pk:
             raise serializers.ValidationError({'wg': 'Le groupe doit appartenir au comité choisi.'})
-        if attrs.get('mode', getattr(self.instance, 'mode', None)) == 'EXTERNE' and not attrs.get('lien_reunion_virtuelle', getattr(self.instance, 'lien_reunion_virtuelle', None)):
+        if meeting_mode == 'EXTERNE' and not attrs.get('lien_reunion_virtuelle', getattr(self.instance, 'lien_reunion_virtuelle', None)):
             raise serializers.ValidationError({'lien_reunion_virtuelle': 'Indiquez le lien de visioconférence externe.'})
         norme = attrs.get('norme', getattr(self.instance, 'norme', None))
         if norme:

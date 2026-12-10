@@ -34,6 +34,7 @@ class ExpertDetailSerializer(serializers.ModelSerializer):
     structure        = StructureSerializer(read_only=True)
     affectations     = serializers.SerializerMethodField()
     ctm_name         = serializers.SerializerMethodField()
+    requested_ctm_name = serializers.SerializerMethodField()
     accepted_by_name = serializers.SerializerMethodField()
     rejected_by_name = serializers.SerializerMethodField()
     role_id          = serializers.SerializerMethodField()
@@ -48,6 +49,7 @@ class ExpertDetailSerializer(serializers.ModelSerializer):
             'cv', 'bank_account', 'bank_name', 'mobile_money_number',
             'inscription_date', 'activation_date', 'affectations',
             'ctm', 'ctm_name', 'role_id',
+            'requested_ctm', 'requested_ctm_name', 'requested_wg',
             'accepted_by_name', 'accepted_at',
             'rejected_by_name', 'rejected_at', 'rejection_reason',
             'profile_update_status', 'profile_update_submitted_at',
@@ -91,6 +93,9 @@ class ExpertDetailSerializer(serializers.ModelSerializer):
 
     def get_ctm_name(self, obj):
         return str(obj.ctm) if obj.ctm else None
+
+    def get_requested_ctm_name(self, obj):
+        return str(obj.requested_ctm) if obj.requested_ctm else None
 
     def get_accepted_by_name(self, obj):
         return obj.accepted_by.user.get_full_name() if obj.accepted_by else None
