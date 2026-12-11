@@ -8,6 +8,21 @@ vm.runInNewContext(fs.readFileSync('templates/static/js/norm-version-history.js'
 const History = sandbox.window.NormVersionHistory;
 const deferred = () => {let resolve; const promise = new Promise(done => {resolve = done;}); return {promise, resolve};};
 
+test('le rendu illustré conserve les images et leur position dans la version cible', () => {
+  sandbox.document = {createElement: tag => ({tag, children: [], classList: {add() {}}, append(...nodes) {this.children.push(...nodes);}})};
+  const history = Object.create(History.prototype);
+  const version = {version_number: 4, content_plain: 'Schéma',
+    content_html: '<figure><img src="/api/v1/norms/1/images/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/" style="transform:translate(15px,10px)"></figure>'};
+  assert.equal(history.versionContent(version).innerHTML, version.content_html);
+  const nodes = [], viewer = {append: node => nodes.push(node)};
+  history.appendRenderedVersion(viewer, version);
+  assert.equal(nodes.length, 1);
+  assert.match(nodes[0].children[0].textContent, /Version cible v4/);
+  assert.equal(nodes[0].children[1].innerHTML, version.content_html);
+  history.appendRenderedVersion(viewer, {content_html: '<p>Sans image</p>'});
+  assert.equal(nodes.length, 2);
+});
+
 test('allège le rendu des longs textes sans modifier le texte ou les changements', () => {
   const source = [{type: 'equal', text: 'Un '}, {type: 'equal', text: 'texte\n'},
     {type: 'delete', text: 'ancien'}, {type: 'insert', text: 'corrigé'}];
@@ -108,4 +123,34 @@ test('une ancienne comparaison ne remplace pas la nouvelle sélection', async ()
   await older;
   assert.match(note.textContent, /Comparaison récente/);
   assert.doesNotMatch(note.textContent, /Ancienne comparaison/);
+});
+
+
+test('le texte versionné reste accessible lorsque la carte est agrandie hors de sa grille', async () => {
+  sandbox.document = {createElement: () => ({})};
+  const note = {textContent: ''}, contents = [];
+  const box = {replaceChildren: node => contents.push(node)};
+  const history = Object.create(History.prototype);
+  Object.assign(history, {key: 'carte-agrandie', comparison: 0, left: 8, right: 8,
+    rows: [{id: 8, version_number: 1, content: 'Version conservée dans la carte agrandie.'}],
+    viewer: box, note,
+    root: {querySelector() {assert.fail('La carte ne se trouve plus dans sa grille pendant le zoom.');}},
+    options: {compare() {assert.fail('Une seule version ne se compare pas.');}}});
+  await history.compare();
+  assert.match(note.textContent, /Une seule version enregistrée/);
+  assert.equal(contents[0].textContent, 'Version conservée dans la carte agrandie.');
+});
+
+
+test('la lecture d’une version affiche son texte lisible et non les balises de stockage', async () => {
+  sandbox.document = {createElement: () => ({})};
+  const note = {textContent: ''}, contents = [];
+  const history = Object.create(History.prototype);
+  Object.assign(history, {key: 'lecture', comparison: 0, left: 8, right: 8,
+    rows: [{id: 8, version_number: 1, content: '# Titre\n![image](/api/privee/)', content_plain: 'Titre\n\nIllustration'}],
+    viewer: {replaceChildren: node => contents.push(node)}, note,
+    options: {compare() {assert.fail('Lecture simple.');}}});
+  await history.compare();
+  assert.equal(contents[0].textContent, 'Titre\n\nIllustration');
+  assert.doesNotMatch(contents[0].textContent, /api\/privee/);
 });

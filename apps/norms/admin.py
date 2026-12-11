@@ -54,7 +54,10 @@ class NormsModelAdmin(admin.ModelAdmin):
         ]
 
     def get_fieldsets(self, request, obj=None):
-        fields = [field.name for field in self.model._meta.fields if field.editable]
+        fields = [
+            field.name for field in self.model._meta.fields
+            if field.editable and not isinstance(field, django_models.AutoField)
+        ]
         return [(None, {"fields": fields})]
 
     def has_add_permission(self, request):

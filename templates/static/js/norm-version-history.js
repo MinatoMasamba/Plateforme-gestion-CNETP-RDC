@@ -50,6 +50,20 @@
    const button=make('button',label,'nvh-button '+cls);button.type='button';button.addEventListener('click',run);return button;
   }
   message(box,text,error=false){box.replaceChildren(make(box.tagName==='OL'?'li':'p',text,'nvh-message'+(error?' nvh-error':'')));}
+  versionContent(version){
+   const content=make('div',undefined,'nvh-content');
+   // HTML produit par le convertisseur strict de l’API, jamais le contenu brut saisi.
+   if(typeof version.content_html==='string' && version.content_html){
+    content.classList.add('nvh-rich-content');content.innerHTML=version.content_html;
+   }else content.textContent=(version.content_plain??version.content)||'Aucun texte disponible pour cette version. Consultez le document source.';
+   return content;
+  }
+  appendRenderedVersion(viewer,version){
+   if(!version.content_html)return;
+   const section=make('section',undefined,'nvh-version-preview');
+   section.append(make('h4','Version cible v'+version.version_number,'nvh-preview-title'),this.versionContent(version));
+   viewer.append(section);
+  }
   render(){
    const root=this.root;root.replaceChildren();root.classList.add('norm-version-history');root.setAttribute('aria-busy',String(this.phase==='loading'));
    const context=make('div',undefined,'nvh-context');context.append(make('p',this.label||'Sélectionnez un document.','nvh-document'),make('span',this.phase==='ready'?this.rows.length+' version'+(this.rows.length===1?'':'s')+' enregistrée'+(this.rows.length===1?'':'s'):'','nvh-count'));root.append(context);
@@ -70,7 +84,8 @@
    head.append(controls);comparison.append(head);
    const legend=make('div',undefined,'nvh-legend');legend.append(make('span','Inchangé','nvh-equal'),make('span','Suppression','nvh-delete'),make('span','Ajout','nvh-insert'));comparison.append(legend);
    const note=make('p','','nvh-note');note.dataset.nvhNote='';comparison.append(note);
-   const viewer=make('div',undefined,'nvh-diff');viewer.dataset.nvhDiff='';viewer.setAttribute('aria-live','polite');comparison.append(viewer);
+   const viewer=make('div',undefined,'nvh-diff');viewer.dataset.nvhDiff='';viewer.setAttribute('aria-live','polite');viewer.tabIndex=0;viewer.setAttribute('aria-label','Texte versionné de la norme');comparison.append(viewer);
+   this.analysis=comparison;this.viewer=viewer;this.note=note;
    grid.append(history,comparison);root.append(grid);
    if(this.phase==='loading'){this.message(list,'Chargement des versions…');this.message(viewer,'Chargement du document…');}
    else if(this.phase==='error'){
@@ -99,7 +114,7 @@
      if(!window.confirm(`Restaurer le contenu de la version v${version.version_number} ? Une nouvelle version sera créée et l’historique sera conservé.`))return;
      const key=this.key,request=this.request;restore.disabled=true;
      try{await this.options.restore(version,key);if(this.request===request)await this.open(key,this.label);}
-     catch(error){if(this.request===request)this.message(this.root.querySelector('[data-nvh-diff]'),error.message,true);}
+     catch(error){if(this.request===request)this.message(this.viewer,error.message,true);}
      finally{restore.disabled=false;}
     },'nvh-restore');restore.prepend(icon('rotate-ccw'));actions.append(restore);}
     card.append(actions);row.append(dot,card);list.append(row);
@@ -107,14 +122,14 @@
    icons();
   }
   async compare(){
-   const viewer=this.root.querySelector('[data-nvh-diff]'),note=this.root.querySelector('[data-nvh-note]');
+   const viewer=this.viewer||this.root.querySelector('[data-nvh-diff]'),note=this.note||this.root.querySelector('[data-nvh-note]');
    const request=++this.comparison,key=this.key;
    if(!this.rows.length){this.message(viewer,'Aucun contenu versionné disponible.');return;}
    const left=this.rows.find(v=>v.id===this.left),right=this.rows.find(v=>v.id===this.right);
    if(!left||!right)return;
    if(left.id===right.id){
     note.textContent=this.rows.length===1?'Une seule version enregistrée · v'+right.version_number:'Lecture de la version v'+right.version_number+'. Sélectionnez deux versions distinctes pour les comparer.';
-    viewer.replaceChildren(make('div',right.content||'Aucun texte disponible pour cette version. Consultez le document source.','nvh-content'));return;
+    viewer.replaceChildren(this.versionContent(right));return;
    }
    note.textContent='Comparaison de v'+left.version_number+' vers v'+right.version_number;
    this.message(viewer,'Chargement des différences…');viewer.setAttribute('aria-busy','true');
@@ -122,9 +137,19 @@
     const result=await this.options.compare(left,right,key);
     if(request!==this.comparison||key!==this.key)return;
     viewer.replaceChildren();
+    let differences=viewer;
+    if(right.content_html){
+     this.appendRenderedVersion(viewer,right);
+     differences=make('details',undefined,'nvh-text-differences');
+     differences.append(make('summary','Voir les différences de texte entre les deux versions'));
+     viewer.append(differences);
+    }
     const segments=NormVersionHistory.compactSegments(result.diff_segments||result.segments||[]);
-    if(!segments.length)this.message(viewer,'Aucune différence de texte détectée.');
-    else{const content=make('div',undefined,'nvh-content');for(const segment of segments)content.append(make('span',segment.text,segment.type==='delete'?'nvh-delete':segment.type==='insert'?'nvh-insert':'nvh-equal'));viewer.append(content);}
+    if(!segments.length){
+     if(differences===viewer)this.message(viewer,'Aucune différence de texte détectée.');
+     else differences.append(make('p','Aucune différence de texte détectée.','nvh-message'));
+    }
+    else{const content=make('div',undefined,'nvh-content');for(const segment of segments)content.append(make('span',segment.text,segment.type==='delete'?'nvh-delete':segment.type==='insert'?'nvh-insert':'nvh-equal'));differences.append(content);}
     if(result.note)note.textContent+=' · '+result.note;
    }catch(error){if(request===this.comparison&&key===this.key)this.message(viewer,error.message,true);}
    finally{if(request===this.comparison&&key===this.key)viewer.removeAttribute('aria-busy');}

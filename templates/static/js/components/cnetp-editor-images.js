@@ -163,9 +163,9 @@
             var value = {}; value[key] = event.target.value;
             update(value, true);
         });
-        host.addEventListener('dblclick', function (event) {
+        host.addEventListener('click', function (event) {
             var node = event.target.closest('.cnetp-rt-figure');
-            if (node) { event.preventDefault(); open(node); }
+            if (node) { event.preventDefault(); event.stopPropagation(); open(node); }
         });
         host.addEventListener('keydown', function (event) {
             if (event.key === 'Enter' && event.target.closest('.cnetp-rt-figure')) {

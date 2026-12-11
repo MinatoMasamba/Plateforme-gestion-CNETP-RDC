@@ -156,6 +156,11 @@ Map<String, dynamic> _styleAttrs(String attributes) {
           throw CnetpRichTextException('Couleur de texte inconnue : $value');
         }
         result['color'] = color;
+      case 'position':
+        if (value != 'exposant' && value != 'indice') {
+          throw CnetpRichTextException('Position de texte inconnue : $value');
+        }
+        result['script'] = value == 'exposant' ? 'super' : 'sub';
       case 'surlignage':
         if (value != 'jaune') {
           throw CnetpRichTextException('Surlignage inconnu : $value');
@@ -488,6 +493,8 @@ String _serializeRun(String text, Map attrs) {
   final styles = [
     if (_key(cnetpSizes, attrs['size']) case final size?) 'taille=$size',
     if (_key(cnetpColors, attrs['color']) case final color?) 'couleur=$color',
+    if (attrs['script'] == 'super') 'position=exposant',
+    if (attrs['script'] == 'sub') 'position=indice',
     if ('${attrs['background']}'.toLowerCase() == cnetpHighlight)
       'surlignage=jaune',
   ];

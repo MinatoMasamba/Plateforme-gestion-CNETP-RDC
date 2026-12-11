@@ -13,7 +13,7 @@
     <div class="flex h-1.5" aria-hidden="true"><div class="flex-1 bg-[#0095c9]"></div><div class="flex-1 bg-[#fff24b]"></div><div class="flex-1 bg-[#db3832]"></div></div>
     <header class="border-b border-slate-200 bg-white dark:border-white/10 dark:bg-[#0a0b10]">
         <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
-            <a href="{% url 'web:expert_profile' %}" class="flex items-center gap-3" aria-label="Retour à mon profil expert">
+            <a href="{% url 'web:app' %}?module=profil" class="flex items-center gap-3" aria-label="Retour à mon profil expert">
                 <img src="{% static 'img/logo-cnetp.png' %}" alt="Logo CNE-ITP" class="h-10 w-10 rounded-full border border-slate-200 bg-white object-cover">
                 <span class="text-sm font-extrabold tracking-wide">CNE-ITP <span class="block text-xs font-medium text-slate-500 dark:text-slate-400">Espace expert</span></span>
             </a>
@@ -22,7 +22,7 @@
     </header>
     <main class="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
         <nav aria-label="Fil d’Ariane" class="text-sm text-slate-500 dark:text-slate-400">
-            <a href="{% url 'web:expert_profile' %}" class="hover:text-[#0095c9]">Mon profil</a> <span aria-hidden="true">›</span> <span aria-current="page">{{ sc.code }}</span>
+            <a href="{% url 'web:app' %}?module=profil" class="hover:text-[#0095c9]">Mon profil</a> <span aria-hidden="true">›</span> <span aria-current="page">{{ sc.code }}</span>
         </nav>
         <section class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-white/[.04]">
             <div class="h-2 bg-[#0095c9]"></div>

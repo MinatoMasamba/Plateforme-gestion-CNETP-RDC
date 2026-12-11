@@ -1,0 +1,38 @@
+/* Variables héritées par les cartes agrandies et les panneaux flottants. */
+:root{--app-font-scale:1;--app-accent:#007ca8;--app-accent-soft:#e5f5fb;--app-accent-dark:#153747;--app-accent-on-dark:#7dd3fc}
+#ed-editor-surface{font-family:inherit;font-size:calc(12px * var(--app-font-scale))}
+#ed-editor-surface .cnetp-rt-toolbar,#ed-editor-surface .cnetp-rt-mini{font-size:calc(12px * var(--app-font-scale))}
+#ed-editor-surface .cnetp-rt-btn,#ed-editor-surface .cnetp-rt-select{font-size:calc(12px * var(--app-font-scale)) !important;line-height:1.2}
+html[data-app-text-adjusted="true"] body{font-size:calc(16px * var(--app-font-scale))}
+html[data-app-text-adjusted="true"] #ed-editor-surface .ql-editor,html[data-app-text-adjusted="true"] .nvh-content{font-size:calc(15px * var(--app-font-scale)) !important}
+.appearance-settings{padding:16px;border:1px solid #dbe4ee;border-radius:12px;background:#f8fafc;display:grid;gap:18px;color:#334155;min-width:0}
+.appearance-heading{display:flex;align-items:flex-start;gap:10px}.appearance-heading svg{width:20px;height:20px;flex:none;color:var(--app-accent)}
+.appearance-heading h5{margin:0;font-size:13px;font-weight:700}.appearance-heading p{margin:4px 0 0;font-size:11px;line-height:1.6;color:#64748b}
+.appearance-field{display:grid;gap:8px;font-size:12px;font-weight:600}.appearance-field select{width:100%;min-height:44px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#334155;font:inherit}
+.appearance-palettes{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.appearance-palettes legend{margin-bottom:10px;font-size:12px;font-weight:600}
+.appearance-palettes label{display:flex;align-items:center;gap:7px;padding:10px 8px;min-height:44px;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer;font-size:11px;overflow-wrap:anywhere}
+.appearance-palettes label:has(input:checked){border-color:var(--app-accent);box-shadow:0 0 0 1px var(--app-accent);background:var(--app-accent-soft)}
+.appearance-palettes input,.appearance-auto input{accent-color:var(--app-accent);flex:none;width:15px;height:15px}
+.appearance-palettes label>span{width:14px;height:14px;border-radius:50%;background:var(--swatch);flex:none}
+.appearance-borders{display:grid;gap:12px}.appearance-auto{display:flex;align-items:center;gap:8px;font-size:11px;line-height:1.6;cursor:pointer}
+.appearance-color{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px}.appearance-color input{width:52px;height:40px;padding:4px;border:1px solid #cbd5e1;border-radius:8px;background:transparent;cursor:pointer}.appearance-color input:disabled{opacity:.4;cursor:default}
+.appearance-preview{padding:14px;border:1px solid var(--app-border,#cbd5e1);border-radius:9px;background:white;font-size:calc(12px * var(--app-font-scale));line-height:1.6}
+.appearance-preview strong{font-size:1.1em}.appearance-preview p{margin:6px 0 12px;color:#64748b}.appearance-preview>span{display:inline-block;padding:5px 9px;border-radius:6px;background:var(--app-accent);color:#fff;font-weight:600}
+.appearance-settings footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11px}.appearance-settings footer button{padding:8px 10px;min-height:40px;border:1px solid #cbd5e1;border-radius:8px;color:inherit;background:transparent;cursor:pointer}.appearance-settings footer [role="status"]{color:#64748b}
+.appearance-settings :focus-visible{outline:2px solid var(--app-accent);outline-offset:3px}
+.dark .appearance-settings{background:#101b2b;border-color:#334155;color:#e2e8f0}.dark .appearance-heading p,.dark .appearance-preview p,.dark .appearance-settings footer [role="status"]{color:#a5b4c7}
+.dark .appearance-field select,.dark .appearance-preview{background:#0b1422;color:#e2e8f0}.dark .appearance-field select,.dark .appearance-palettes label,.dark .appearance-color input,.dark .appearance-settings footer button{border-color:#475569}
+.dark .appearance-palettes label:has(input:checked){border-color:var(--app-accent-on-dark);box-shadow:0 0 0 1px var(--app-accent-on-dark);background:var(--app-accent-dark)}
+/* Les accents personnalisent la navigation et les commandes, en conservant les couleurs de statut. */
+html[data-app-palette] #expert-web-nav .expert-nav-button.is-active{box-shadow:inset 3px 0 0 var(--app-accent)}
+html[data-app-palette] #expert-web-nav .expert-nav-button.is-active svg{color:var(--app-accent-on-dark)}
+html[data-app-palette]:not(.dark) #expert-web-nav .expert-nav-button:hover{color:var(--app-accent);background:var(--app-accent-soft)}
+html[data-app-palette]:not(.dark) .cnetp-rt-btn.is-active{color:var(--app-accent);background:var(--app-accent-soft);border-color:var(--app-accent)}
+html[data-app-palette].dark .cnetp-rt-btn.is-active{color:var(--app-accent-on-dark);background:var(--app-accent-dark);border-color:var(--app-accent-on-dark)}
+html[data-app-palette] .cnetp-rt-primary,html[data-app-palette] #profile-save-btn,html[data-app-palette] #ed-save-btn{background:var(--app-accent) !important;color:#fff !important}
+html[data-app-palette] .norm-version-history{--nvh-accent:var(--app-accent)}html[data-app-palette].dark .norm-version-history{--nvh-accent:var(--app-accent-on-dark)}
+html[data-app-palette]:not([data-app-palette="institutional"]):not(.dark) [class*="text-blue-"]{color:var(--app-accent) !important}
+html[data-app-palette]:not([data-app-palette="institutional"]).dark [class*="text-blue-"]{color:var(--app-accent-on-dark) !important}
+html[data-app-palette]:not([data-app-palette="institutional"]) button[class*="bg-blue-6"],html[data-app-palette]:not([data-app-palette="institutional"]) a[class*="bg-blue-7"]{background:var(--app-accent) !important;color:#fff !important}
+html[data-app-custom-border="true"] :is(.border,.border-b,.border-t,.border-l,.border-r,.nvh-panel,.nvh-diff,.nvh-version,.appearance-settings,.appearance-preview,.appearance-field select,.appearance-color input,.appearance-palettes label,.cnetp-rt-toolbar,.cnetp-rt-select,.is-workspace-focused){border-color:var(--app-border) !important}
+@media(max-width:699px){.appearance-settings{padding:12px}.appearance-field select{font-size:16px}.appearance-palettes{grid-template-columns:minmax(0,1fr)}}

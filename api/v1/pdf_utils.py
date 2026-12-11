@@ -2,11 +2,14 @@ import io
 import os
 import re
 from datetime import datetime
+from functools import lru_cache
 from xml.sax.saxutils import escape as _xml_escape
 
 from django.conf import settings
 
 from reportlab.lib import colors
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
@@ -298,6 +301,26 @@ class _NormIllustration(Flowable):
         self.canv.drawImage(self.image, x, y, self.draw_width, self.draw_height, mask='auto')
 
 
+@lru_cache(maxsize=1)
+def _register_math_fonts():
+    directory = settings.BASE_DIR / 'templates' / 'static' / 'vendor' / 'dejavu'
+    pdfmetrics.registerFont(TTFont('CnetpMath', str(directory / 'DejaVuSans.ttf')))
+    pdfmetrics.registerFont(TTFont('CnetpMathBold', str(directory / 'DejaVuSans-Bold.ttf')))
+    pdfmetrics.registerFontFamily('CnetpMath', normal='CnetpMath', bold='CnetpMathBold',
+                                  italic='CnetpMath', boldItalic='CnetpMathBold')
+
+
+def _unicode_pdf_markup(markup):
+    """Garder Helvetica et sa mise en forme ; compléter les glyphes mathématiques."""
+    pattern = r'(?:[A-Za-z][\u0300-\u036f\u20d0-\u20ff]+|[^\x00-\xff]+)'
+    if not re.search(pattern, markup):
+        return markup
+    _register_math_fonts()
+    return ''.join(part if part.startswith('<') else re.sub(
+        pattern, lambda match: f'<font name="CnetpMath">{match[0]}</font>', part
+    ) for part in re.split(r'(<[^>]*>)', markup))
+
+
 def _rich_pdf_elements(block, styles, norme=None):
     if block.kind == 'image':
         from apps.norms.models import NormeImage
@@ -308,13 +331,13 @@ def _rich_pdf_elements(block, styles, norme=None):
             figure = _NormIllustration(stream.read(), block.image)
         elements = [figure]
         if block.image['alt']:
-            elements.append(Paragraph(_esc(block.image['alt']), styles['BodySmall']))
+            elements.append(Paragraph(_unicode_pdf_markup(_esc(block.image['alt'])), styles['BodySmall']))
         return elements + [Spacer(1, 0.12 * cm)]
 
     if block.kind == 'heading':
         style = styles["DocH1"] if block.level == 1 else styles["DocH2"]
         return [
-            Paragraph(block.pdf_html(), style),
+            Paragraph(_unicode_pdf_markup(block.pdf_html()), style),
             Spacer(1, 0.1 * cm),
         ]
 
@@ -323,7 +346,7 @@ def _rich_pdf_elements(block, styles, norme=None):
         elements = []
         for index, item in enumerate(items, start=1):
             marker = f'{index}.' if block.kind == 'ordered_list' else '•'
-            elements.append(Paragraph(f'{marker} {item}', styles["DocBody"]))
+            elements.append(Paragraph(_unicode_pdf_markup(f'{marker} {item}'), styles["DocBody"]))
         return elements + [Spacer(1, 0.12 * cm)]
 
     if block.kind == 'quote':
@@ -331,12 +354,12 @@ def _rich_pdf_elements(block, styles, norme=None):
             '</blockquote>'
         )
         return [
-            Paragraph(f'<i>{body}</i>', styles["DocBody"]),
+            Paragraph(_unicode_pdf_markup(f'<i>{body}</i>'), styles["DocBody"]),
             Spacer(1, 0.12 * cm),
         ]
 
     return [
-        Paragraph(block.pdf_html(), styles["DocBody"]),
+        Paragraph(_unicode_pdf_markup(block.pdf_html()), styles["DocBody"]),
         Spacer(1, 0.12 * cm),
     ]
 

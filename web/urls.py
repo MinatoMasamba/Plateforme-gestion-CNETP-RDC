@@ -66,6 +66,16 @@ from .activity_views import (
     activity_tasks_bulk_configure, review_activity_declaration, review_activity_dispute,
 )
 from .production_views import InstructionDashboardView, instruction_create, demande_transition
+from .expert_activity_views import (
+    ExpertActivityLibraryView,
+    comment_delete as expert_activity_comment_delete,
+    comment_update as expert_activity_comment_update,
+    note_delete as expert_activity_note_delete,
+    note_update as expert_activity_note_update,
+    norm_delete as expert_activity_norm_delete,
+    vote_delete as expert_activity_vote_delete,
+    vote_update as expert_activity_vote_update,
+)
 from .meeting_room_views import meeting_details, meeting_list, salle_reunion
 from . import conference_views
 from .pilotage_profile_views import pilotage_profile
@@ -248,6 +258,15 @@ urlpatterns = [
     path('api/ctc/contexte/', ctc_context_api, name='ctc_context_api'),
     path('api/activite/presence/', activity_heartbeat, name='activity_heartbeat'),
     path('profil/', ExpertProfileView.as_view(), name='expert_profile'),
+    path('app/mes-activites/', ExpertActivityLibraryView.as_view(), name='expert_activity_library'),
+    path('profil/mes-activites/', RedirectView.as_view(pattern_name='web:expert_activity_library', permanent=False)),
+    path('app/mes-activites/commentaire/<int:pk>/modifier/', expert_activity_comment_update, name='expert_activity_comment_update'),
+    path('app/mes-activites/commentaire/<int:pk>/supprimer/', expert_activity_comment_delete, name='expert_activity_comment_delete'),
+    path('app/mes-activites/vote/<int:pk>/modifier/', expert_activity_vote_update, name='expert_activity_vote_update'),
+    path('app/mes-activites/vote/<int:pk>/supprimer/', expert_activity_vote_delete, name='expert_activity_vote_delete'),
+    path('app/mes-activites/note/<int:pk>/modifier/', expert_activity_note_update, name='expert_activity_note_update'),
+    path('app/mes-activites/note/<int:pk>/supprimer/', expert_activity_note_delete, name='expert_activity_note_delete'),
+    path('app/mes-activites/norme/<int:pk>/supprimer/', expert_activity_norm_delete, name='expert_activity_norm_delete'),
     path('mise-a-jour-profil/', ExpertProfileUpdateNoticeView.as_view(), name='expert_profile_update_notice'),
     path('mise-a-jour-profil/formulaire/', ExpertProfileUpdateView.as_view(), name='expert_profile_update'),
     path('profil/actualiser-cv/', ExpertOrganisationUpdateView.as_view(), name='expert_organisation_update'),

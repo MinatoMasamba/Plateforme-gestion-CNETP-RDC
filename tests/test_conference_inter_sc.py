@@ -11,6 +11,54 @@ from apps.meetings.models import Conference, ConferenceAccess, ConferenceConnect
 pytestmark = pytest.mark.django_db
 
 
+def test_conference_scope_lists_only_current_assignments(user_factory, expert_factory, ctm_factory, wg_factory):
+    from apps.governance.models import Affectation
+    from apps.meetings.conference_forms import ConferenceForm
+
+    sc = ctm_factory()
+    group = wg_factory(ctm=sc)
+    current = expert_factory(user=user_factory(username='scope-current'))
+    ended = expert_factory(user=user_factory(username='scope-ended'))
+    future = expert_factory(user=user_factory(username='scope-future'))
+    for expert, fields in [
+        (current, {}), (ended, {'effective_to': timezone.localdate() - timedelta(days=1),
+                             'effective_from': timezone.localdate() - timedelta(days=10)}),
+        (future, {'effective_from': timezone.localdate() + timedelta(days=1)}),
+    ]:
+        Affectation.objects.create(expert=expert, ctm=sc, wg=group, **fields)
+    data = ConferenceForm().scope_data()
+    assert data['groups'][str(group.pk)] == str(sc.pk)
+    assert data['members'][str(current.user_id)] == [{'sc': str(sc.pk), 'wg': str(group.pk)}]
+    assert str(ended.user_id) not in data['members']
+    assert str(future.user_id) not in data['members']
+
+
+def test_scope_filters_do_not_automatically_invite_members(client, user_factory, expert_factory, ctm_factory, wg_factory):
+    from apps.governance.models import Affectation
+
+    admin = user_factory(is_staff=True, is_superuser=True)
+    guest = expert_factory(user=user_factory(username='scope-guest'))
+    sc = ctm_factory()
+    group = wg_factory(ctm=sc)
+    Affectation.objects.create(expert=guest, ctm=sc, wg=group)
+    client.force_login(admin)
+    url = reverse('console:conferences')
+    response = client.get(url)
+    assert response.status_code == 200
+    assert 'id_sous_commissions' in response.content.decode()
+    data = {'titre': 'Conférence filtrée', 'ordre_jour': 'Échanges',
+            'date': (timezone.now() + timedelta(days=1)).strftime('%Y-%m-%dT%H:%M'),
+            'sous_commissions': [sc.pk], 'groupes_travail': [group.pk]}
+    assert client.post(url, data).status_code == 302
+    conference = Conference.objects.get(reunion__titre=data['titre'])
+    assert list(conference.accesses.values_list('user_id', flat=True)) == [admin.pk]
+    assert not conference.reunion.participants.exists()
+    data.update(titre='Invité explicite', experts=[guest.user_id])
+    assert client.post(url, data).status_code == 302
+    conference = Conference.objects.get(reunion__titre=data['titre'])
+    assert conference.accesses.filter(user=guest.user, role='EXPERT').exists()
+
+
 @pytest.fixture
 def conference(user_factory):
     owner = user_factory(username='conference-admin', is_staff=True, is_superuser=True)

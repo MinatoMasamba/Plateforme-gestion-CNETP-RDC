@@ -23,7 +23,7 @@ _SIZES = {
     'grand': 14,
     'tres-grand': 18,
 }
-_STYLE_KEYS = {'taille', 'couleur', 'surlignage'}
+_STYLE_KEYS = {'taille', 'couleur', 'surlignage', 'position'}
 # « \< » est un chevron littéral échappé par les éditeurs riches.
 _RAW_HTML = re.compile(r'(?<!\\)<\s*/?\s*[a-zA-Z!]')
 _STYLED = re.compile(r'\[((?:\\.|[^\[\]\\\n])+)\]\{([^{}\n]+)\}')
@@ -72,6 +72,7 @@ def _safe_url(value):
 
 def _style_to_html(attributes):
     colors = {}
+    script = None
     for item in attributes.split('|'):
         if '=' not in item:
             raise _error('Attribut de style invalide')
@@ -86,14 +87,21 @@ def _style_to_html(attributes):
             if value not in _COLORS:
                 raise _error(f'Couleur de texte inconnue : {value}')
             colors['color'] = _COLORS[value]
+        elif key == 'position':
+            if value not in {'exposant', 'indice'}:
+                raise _error(f'Position de texte inconnue : {value}')
+            script = 'sup' if value == 'exposant' else 'sub'
         elif key == 'surlignage':
             if value != 'jaune':
                 raise _error(f'Surlignage inconnu : {value}')
             colors['backColor'] = '#FFF24B'
+    start, end = '', ''
     if colors:
         attrs = ' '.join(f'{key}="{value}"' for key, value in colors.items())
-        return f'<font {attrs}>', '</font>'
-    return '', ''
+        start, end = f'<font {attrs}>', '</font>'
+    if script:
+        start, end = start + f'<{script}>', f'</{script}>' + end
+    return start, end
 
 
 def _find_closing(text, marker, position):

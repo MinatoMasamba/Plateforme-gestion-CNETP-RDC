@@ -1,7 +1,7 @@
 {% extends "dashboard/console/base.html" %}{% load static %}
 {% block subheading %}<p>Organisez les échanges institutionnels entre les sous-commissions.</p>{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'css/conference-admin.css' %}?v=20261127-2">
+<link rel="stylesheet" href="{% static 'css/conference-admin.css' %}?v=20261212-filters-1">
 <div class="cf-layout">
 <section class="console-card cf-create">
   <div class="cf-intro"><span class="cf-kicker">NOUVELLE CONFÉRENCE</span><h2>Préparer une séance inter-SC</h2><p>Définissez la séance, les participants et les documents de référence.</p></div>
@@ -14,6 +14,15 @@
   </fieldset>
   <fieldset class="cf-section"><legend><span>02</span> Participants et responsabilités</legend>
     <p class="cf-section-note">L’organisateur assure la modération. Attribuez un seul rôle par personne.</p>
+    <div class="cf-scope-filters" aria-label="Filtrer les invités par sous-commission et groupe de travail">
+      <div class="cf-filter-heading"><i data-lucide="list-filter" aria-hidden="true"></i><strong>Retrouver les personnes à inviter</strong><button type="button" id="cf-clear-filters">Effacer les filtres</button></div>
+      <div class="cf-two">
+        {% include 'dashboard/console/_conference_picker.html' with field=form.sous_commissions search_placeholder='Rechercher une sous-commission…' help='Vous pouvez choisir plusieurs sous-commissions.' %}
+        {% include 'dashboard/console/_conference_picker.html' with field=form.groupes_travail search_placeholder='Rechercher un groupe de travail…' help='Les groupes proposés correspondent aux SC choisies.' %}
+      </div>
+      <p class="cf-section-note" id="cf-filter-status" role="status" aria-live="polite">Toutes les personnes sont affichées.</p>
+      <p class="cf-section-note">Choisissez ensuite vos invités ci-dessous. Les filtres n’ajoutent personne et conservent les personnes déjà sélectionnées.</p>
+    </div>
     {% include 'dashboard/console/_conference_picker.html' with field=form.experts help='Participation aux échanges de la conférence.' %}
     <div class="cf-two">
     {% include 'dashboard/console/_conference_picker.html' with field=form.observateurs help='Consultation en direct, sans intervention.' %}
@@ -40,4 +49,4 @@
   {% for conference in conferences %}<article class="cf-session"><span class="cf-status">{{ conference.reunion.get_status_display }}</span><h3>{{ conference.reunion.titre }}</h3><p>{{ conference.reunion.date|date:'d/m/Y · H:i' }}</p><a class="console-btn" href="{% url 'web:conference_room' conference.reunion_id %}">Ouvrir la conférence <span aria-hidden="true">→</span></a></article>{% empty %}<div class="cf-empty"><i data-lucide="calendar-days" aria-hidden="true"></i><h3>Aucune séance programmée</h3><p>Les conférences créées apparaîtront ici.</p></div>{% endfor %}
 </aside></div>
 {% endblock %}
-{% block scripts %}<script src="{% static 'js/conference-admin.js' %}?v=20261127-2" defer></script>{% endblock %}
+{% block scripts %}{{ scope_data|json_script:'cf-scope-data' }}<script src="{% static 'js/conference-admin.js' %}?v=20261212-filters-1" defer></script>{% endblock %}

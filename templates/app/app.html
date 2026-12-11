@@ -16,13 +16,15 @@
     {% include 'includes/brand_icons.html' %}
     <script src="{% static 'vendor/tailwindcss.js' %}"></script>
     <script src="{% static 'vendor/lucide.js' %}"></script>
-    <link rel="stylesheet" href="{% static 'css/norm-version-history.css' %}?v=20261106-1">
-    <script src="{% static 'js/norm-version-history.js' %}?v=20261106-3"></script>
+    <link rel="stylesheet" href="{% static 'css/norm-version-history.css' %}?v=20261212-images-3">
+    <script src="{% static 'js/norm-version-history.js' %}?v=20261212-images-3"></script>
     <link rel="stylesheet" href="{% static 'vendor/quill/quill.core.css' %}?v=2.0.3">
-    <link rel="stylesheet" href="{% static 'css/cnetp-rich-text.css' %}?v=20261212-images-1">
+    <link rel="stylesheet" href="{% static 'css/cnetp-rich-text.css' %}?v=20261212-appearance-1">
     <script src="{% static 'vendor/quill/quill.js' %}?v=2.0.3"></script>
-    <script src="{% static 'js/components/cnetp-editor-images.js' %}?v=20261212-images-1"></script>
-    <script src="{% static 'js/components/cnetp-rich-text.js' %}?v=20261212-images-1"></script>
+    <script src="{% static 'js/components/cnetp-editor-focus.js' %}?v=20261212-focus-4" defer></script>
+    <script src="{% static 'js/components/cnetp-editor-images.js' %}?v=20261212-images-3"></script>
+    <script src="{% static 'js/components/cnetp-math-symbols.js' %}?v=20261212-math-2"></script>
+    <script src="{% static 'js/components/cnetp-rich-text.js' %}?v=20261212-math-2"></script>
 
     <script>
         // --- Implémentations RÉELLES (utilisées dès que mock-api.js est absent, ex: déploiement Django) ---
@@ -401,9 +403,11 @@
 
     </style>
     <link rel="stylesheet" href="{% static 'css/expert-workspace.css' %}?v=20261210-proportions-3">
-    <script src="{% static 'js/expert-workspace-enhancements.js' %}?v=20261209-1" defer></script>
+    <link rel="stylesheet" href="{% static 'css/cnetp-appearance.css' %}?v=20261212-1">
+    <link rel="stylesheet" href="{% static 'css/cnetp-profile.css' %}?v=20261212-1">
+    <script defer src="{% static 'js/components/cnetp-appearance.js' %}?v=20261212-1"></script>
 </head>
-<body class="bg-[#020204] text-slate-300 h-screen w-screen overflow-hidden flex font-sans transition-colors duration-300">
+<body data-appearance-user="{{ current_user_id }}" class="bg-[#020204] text-slate-300 h-screen w-screen overflow-hidden flex font-sans transition-colors duration-300">
     {% include "includes/workspace_splash.html" %}
     <div id="pwa-install-banner" class="fixed bottom-4 left-4 right-4 z-[60] hidden">
         <div class="mx-auto max-w-3xl rounded-2xl border border-slate-700 bg-slate-950/95 shadow-2xl backdrop-blur px-4 py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -495,6 +499,7 @@
                 <i data-lucide="gamepad-2"></i><span class="expert-nav-label">Simulation &amp; entraînement</span>
             </a>
             <button class="expert-nav-button" data-expert-nav="notifications" title="Notifications" onclick="loadModule('notifications')"><i data-lucide="bell"></i><span class="expert-nav-label">Notifications</span></button>
+            <a class="expert-nav-button" data-expert-nav="activities" href="{% url 'web:expert_activity_library' %}" title="Mes activités"><i data-lucide="activity"></i><span class="expert-nav-label">Mes activités</span></a>
             <button class="expert-nav-button" data-expert-nav="profil" title="Mon profil" onclick="loadModule('profil')"><i data-lucide="user"></i><span class="expert-nav-label">Mon profil</span></button>
         </nav>
         <div class="min-w-0 p-4 space-y-6">
@@ -608,7 +613,7 @@
                 <i data-lucide="arrow-left" class="h-4 w-4"></i>
             </button>
 
-            <div id="module-editor" class="module-container active flex-col flex-1 h-full w-full"><div id="editor-content" class="hidden flex-1 overflow-y-auto scrollbar-none p-0 md:p-6 bg-transparent flex flex-col gap-6 text-slate-900 dark:text-slate-200">
+            <div id="module-editor" class="module-container {% if initial_module != 'activities' %}active{% endif %} flex-col flex-1 h-full w-full"><div id="editor-content" class="hidden flex-1 overflow-y-auto scrollbar-none p-0 md:p-6 bg-transparent flex flex-col gap-6 text-slate-900 dark:text-slate-200">
 
     <div class="hidden md:block border-b pb-5 border-slate-200 dark:border-white/10">
         <div class="flex items-start justify-between gap-4 flex-col md:flex-row">
@@ -670,7 +675,7 @@
                 </h2>
             </div>
 
-            <div class="border rounded-xl overflow-hidden transition-all shadow-md focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-blue-500/50 border-slate-200 bg-white dark:border-white/10 dark:bg-black/40 dark:shadow-[0_0_20px_rgba(0,0,0,0.3)]">
+            <div id="ed-editor-surface" class="border rounded-xl overflow-hidden transition-all shadow-md focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-blue-500/50 border-slate-200 bg-white dark:border-white/10 dark:bg-black/40 dark:shadow-[0_0_20px_rgba(0,0,0,0.3)]">
                 <div class="border-b px-4 py-2.5 flex items-center justify-center gap-3 flex-wrap text-xs bg-slate-50 border-slate-200 text-slate-500 dark:bg-black/30 dark:border-white/10">
                     <span class="font-bold text-[10.5px] uppercase tracking-wider text-slate-700 dark:text-slate-400">
                         TEXTE DE LA NORME
@@ -680,10 +685,13 @@
                     </span>
                 </div>
 
+                <button type="button" class="cnetp-editor-restore" data-editor-restore hidden
+                    aria-label="Revenir à la vue normale" title="Revenir à la vue normale (Échap)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"/></svg>
+                </button>
                 <textarea
                     id="ed-main-textarea"
                     oninput="handleTextChange(this)"
-                    onfocus="closeRightNavAndVote()"
                     onselect="handleTextSelect(this)"
                     onmouseup="handleTextSelect(this)"
                     onkeyup="handleTextSelect(this)"
@@ -1057,6 +1065,7 @@
         isNavOpen: true,
         isVoteOpen: true,
         isRessourcesExpanded: false,
+        isSaving: false,
         aiExpanded: false,
 
         text: "",
@@ -1149,7 +1158,6 @@
             onSelect: showSelectedExcerpt,
             onShare: (excerpt, anchor) => window.openSelectionComposer?.('share', excerpt, anchor),
             onNote: (excerpt, anchor) => window.openSelectionComposer?.('note', excerpt, anchor),
-            onFocus: closeRightNavAndVote,
         });
         if (!editor) return;
         window.getEditorSelectionContext = () => ({
@@ -1229,7 +1237,7 @@
         const resetBtn = document.getElementById('ed-reset-btn');
 
         const imageBusy = document.getElementById('ed-main-textarea')?.__cnetpEditor?.hasPendingImages();
-        if (saveBtn) saveBtn.disabled = imageBusy || !(hasContent && (isModified || comment.length > 0));
+        if (saveBtn) saveBtn.disabled = editorState.isSaving || imageBusy || !(hasContent && (isModified || comment.length > 0));
         if (resetBtn) resetBtn.disabled = !(isModified || comment.length > 0);
     }
 
@@ -1245,6 +1253,7 @@
     }
 
     async function saveEditorVersion(btn) {
+        if (editorState.isSaving) return;
         if (document.getElementById('ed-main-textarea')?.__cnetpEditor?.hasPendingImages()) {
             window.showAppToast?.("Patientez pendant le téléversement de l’image.", 'info');
             return;
@@ -1255,8 +1264,6 @@
         }
 
         if (!btn) btn = document.getElementById('ed-save-btn');
-        const icon = document.getElementById('ed-save-icon');
-        const textEl = document.getElementById('ed-save-text');
         const commentEl = document.getElementById('ed-edit-comment');
         const comment = commentEl ? commentEl.value.trim() : "";
 
@@ -1277,75 +1284,76 @@
             comment: comment,
         };
 
+        const savedDocument = editorState.document;
+        function setSaving(saving) {
+            editorState.isSaving = saving;
+            const currentButton = document.getElementById('ed-save-btn');
+            if (currentButton) {
+                currentButton.disabled = saving;
+                currentButton.setAttribute('aria-busy', saving ? 'true' : 'false');
+                currentButton.classList.toggle('cursor-wait', saving);
+                currentButton.classList.toggle('opacity-60', saving);
+            }
+            // Lucide remplace les nœuds : recréer l’icône dans le DOM courant.
+            const currentIcon = document.getElementById('ed-save-icon');
+            if (currentIcon) {
+                const replacement = document.createElement('i');
+                replacement.id = 'ed-save-icon';
+                replacement.className = 'h-3.5 w-3.5' + (saving ? ' animate-spin' : '');
+                replacement.setAttribute('data-lucide', saving ? 'loader-2' : 'save');
+                currentIcon.replaceWith(replacement);
+            }
+            const currentText = document.getElementById('ed-save-text');
+            if (currentText) currentText.textContent = saving ? 'Sauvegarde…' : 'Sauvegarder la version';
+            window.lucide?.createIcons();
+        }
+
         try {
-            await window.withButtonLoading(btn, async () => {
-                if (icon) {
-                    icon.setAttribute('data-lucide', 'loader-2');
-                    icon.classList.add('animate-spin');
-                }
-                if (textEl) textEl.textContent = "Sauvegarde...";
-                lucide.createIcons();
-
-                try {
-                    const response = await window.fetchWithTimeout(`/api/v1/norms/${editorState.document.id}/create_version/`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRFToken': getCookie('csrftoken'),
-                            'X-Requested-With': 'XMLHttpRequest',
-                        },
-                        body: JSON.stringify(payload)
-                    });
-
-                    if (!response.ok) {
-                        const errorData = await response.json().catch(() => ({}));
-                        const firstFieldError = Object.values(errorData)[0];
-                        const message = errorData.detail
-                            || (Array.isArray(firstFieldError) ? firstFieldError[0] : firstFieldError)
-                            || "Erreur lors de la sauvegarde de la version.";
-                        throw new Error(message);
-                    }
-
-                    const newVersion = await response.json();
-                    editorState.document.latest_version = newVersion;
-                    editorState.document.content = editorState.text;
-                    if (commentEl) commentEl.value = ""; // Vider le commentaire
-
-                    if(window.showAppToast) window.showAppToast("Nouvelle version sauvegardée avec succès !", "success");
-
-                    // Recharger l'historique des versions après la sauvegarde
-                    if (typeof loadHistoryData === 'function') {
-                        await loadHistoryData(editorState.document.id);
-                    }
-                } catch (error) {
-                    console.error("Erreur lors de la sauvegarde de la version:", error);
-                    throw error;
-                } finally {
-                    // Réinitialiser l'icône, qu'il y ait succès ou échec
-                    if (icon) {
-                        icon.classList.remove('animate-spin');
-                        icon.setAttribute('data-lucide', 'save');
-                    }
-                    if (textEl) textEl.textContent = "Sauvegarder la version";
-                    lucide.createIcons();
-                    validateSaveBtn();
-                }
+            setSaving(true);
+            const response = await window.fetchWithTimeout(`/api/v1/norms/${savedDocument.id}/create_version/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'X-Requested-With': 'XMLHttpRequest',
+                },
+                body: JSON.stringify(payload),
             });
-            // withButtonLoading restaure l'état initial du bouton : recalculer.
-            validateSaveBtn();
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                const firstFieldError = Object.values(errorData)[0];
+                throw new Error(errorData.detail
+                    || (Array.isArray(firstFieldError) ? firstFieldError[0] : firstFieldError)
+                    || "Erreur lors de la sauvegarde de la version.");
+            }
+            const newVersion = await response.json();
+            savedDocument.latest_version = newVersion;
+            savedDocument.content = newVersion.content ?? payload.content;
+            if (String(editorState.document?.id) === String(savedDocument.id)) {
+                editorState.document.latest_version = newVersion;
+                editorState.document.content = savedDocument.content;
+                // Le texte ou le commentaire saisi pendant la requête reste un brouillon.
+                if (commentEl && commentEl.value.trim() === comment) commentEl.value = '';
+            }
+            window.showAppToast?.('Nouvelle version sauvegardée avec succès !', 'success');
+            // La sauvegarde est terminée ; une lecture d’historique ne doit pas bloquer le bouton.
+            if (typeof loadHistoryData === 'function') {
+                Promise.resolve().then(() => {
+                    if (String(editorState.document?.id) === String(savedDocument.id)) return loadHistoryData(savedDocument.id);
+                }).catch(error => console.warn("Historique non actualisé après sauvegarde :", error));
+            }
         } catch (error) {
-            // withButtonLoading already showed the error toast; nothing else to do.
+            console.error('Erreur lors de la sauvegarde de la version :', error);
+            window.showAppToast?.(error.message || 'Sauvegarde impossible. Réessayez.', 'error');
+        } finally {
+            setSaving(false);
+            validateSaveBtn();
         }
     }
 
     // ==========================================
     // PANELS TOGGLES (Nav, Vote, Ressources)
     // ==========================================
-    function closeRightNavAndVote() {
-        if(editorState.isNavOpen) setIsNavOpen(false);
-        if(editorState.isVoteOpen) toggleVotePanel(false);
-    }
-
     function setIsNavOpen(isOpen) {
         editorState.isNavOpen = isOpen;
         const grid = document.getElementById('editor-main-grid');
@@ -5075,6 +5083,7 @@
     setTimeout(initLegistiqueModule, 100);
 </script>
 </div>
+            {% block expert_activity_content %}{% endblock %}
             <div id="module-profil" class="module-container flex-col flex-1 h-full w-full overflow-y-auto p-4 md:p-6">
     <div class="w-full max-w-4xl mx-auto flex flex-col">
         <div class="px-1 md:px-0 pb-4 flex items-center gap-3">
@@ -5086,7 +5095,18 @@
                 <p class="text-[10.5px] text-slate-500 dark:text-slate-400">Mettez à jour vos informations personnelles et professionnelles.</p>
             </div>
         </div>
-        <a href="{% url 'web:expert_organisation_update' %}" class="mb-5 inline-flex w-fit items-center rounded-xl bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white hover:bg-blue-800">Actualiser mon CV et choisir ma nouvelle sous-commission →</a>
+        <div class="profile-shortcuts" aria-label="Mes espaces personnels">
+            <a href="{% url 'web:expert_organisation_update' %}" class="profile-shortcut profile-shortcut-cv">
+                <span class="profile-shortcut-icon"><i data-lucide="file-user" aria-hidden="true"></i></span>
+                <span class="profile-shortcut-copy"><span class="profile-shortcut-eyebrow">Parcours et affectation</span><strong>Mon CV</strong><span>Actualiser mon CV et choisir ma sous-commission.</span></span>
+                <span class="profile-shortcut-arrow" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
+            </a>
+            <a href="{% url 'web:expert_activity_library' %}" class="profile-shortcut profile-shortcut-activities">
+                <span class="profile-shortcut-icon"><i data-lucide="activity" aria-hidden="true"></i></span>
+                <span class="profile-shortcut-copy"><span class="profile-shortcut-eyebrow">Contributions et suivi</span><strong>Mes activités</strong><span>Retrouver mes normes, versions, votes et notes techniques.</span></span>
+                <span class="profile-shortcut-arrow" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
+            </a>
+        </div>
 
         <form id="profile-form" onsubmit="handleApplyProfile(event)" oninput="markProfileDirty()" onchange="markProfileDirty()" class="flex-1 overflow-y-auto px-1 md:px-0 space-y-6 text-xs text-slate-600 dark:text-slate-300">
 
@@ -5251,6 +5271,23 @@
                         ❹ Statistiques et Rémunération
                     </h4>
                     <div class="space-y-3 pt-1">
+                        <section id="profile-appearance-preferences" class="appearance-settings" aria-labelledby="appearance-title">
+                            <div class="appearance-heading"><i data-lucide="sliders-horizontal" aria-hidden="true"></i><div><h5 id="appearance-title">Confort et couleurs</h5><p>Réglages appliqués immédiatement, mémorisés dans ce navigateur.</p></div></div>
+                            <label class="appearance-field" for="appearance-text-size"><span>Taille des textes</span>
+                                <select id="appearance-text-size"><option value="90">Petite · 90 %</option><option value="100" selected>Standard · 100 %</option><option value="110">Confort · 110 %</option><option value="125">Grande · 125 %</option><option value="150">Très grande · 150 %</option><option value="200">Maximum · 200 %</option></select>
+                            </label>
+                            <fieldset class="appearance-palettes"><legend>Palette de couleurs</legend>
+                                <label><input type="radio" name="appearance-palette" value="institutional" checked><span style="--swatch:#007ca8"></span>Institutionnelle</label>
+                                <label><input type="radio" name="appearance-palette" value="forest"><span style="--swatch:#047857"></span>Forêt</label>
+                                <label><input type="radio" name="appearance-palette" value="violet"><span style="--swatch:#6d28d9"></span>Violette</label>
+                                <label><input type="radio" name="appearance-palette" value="slate"><span style="--swatch:#475569"></span>Ardoise</label>
+                            </fieldset>
+                            <div class="appearance-borders"><label class="appearance-auto"><input type="checkbox" id="appearance-border-auto" checked> Bordures automatiques selon le thème</label>
+                                <label class="appearance-color" for="appearance-border-color">Couleur des bordures <input type="color" id="appearance-border-color" value="#94a3b8" disabled></label>
+                            </div>
+                            <div class="appearance-preview"><strong>Aperçu de votre espace</strong><p>Des textes lisibles et des repères adaptés à vos préférences.</p><span>Votre palette</span></div>
+                            <footer><button id="appearance-reset" type="button">Réglages par défaut</button><span id="appearance-status" role="status" aria-live="polite"></span></footer>
+                        </section>
                         <div>
                             <label class="block text-slate-600 mb-1 font-semibold uppercase tracking-wider text-[9px] dark:text-slate-400">Taux journalier enregistré :</label>
                             <input
@@ -7873,14 +7910,15 @@
             if(!topSection || !bottomSection) return;
             const isMobile = window.matchMedia('(max-width: 767px)').matches;
 
+            const documentHeader = `
+                    <div class="flex items-center justify-between mb-3 px-2">
+                        <h2 class="text-xs font-semibold text-slate-500 tracking-wider uppercase flex items-center gap-1.5"><i data-lucide="file-text" class="h-3.5 w-3.5"></i> ${isMobile ? 'Normes' : 'Documents'}</h2>
+                        <button id="sidebar-new-norm" type="button" aria-label="Créer une nouvelle norme" onclick="if(window.openCreateNormModal) window.openCreateNormModal(); else console.error('Modal function not found');" class="text-[10px] font-bold shrink-0 min-h-9 px-3 py-2 rounded-lg transition-all border text-blue-600 bg-blue-50 border-blue-200 hover:bg-blue-100 dark:text-blue-400 dark:bg-blue-500/10 dark:border-blue-500/20 cursor-pointer"><i data-lucide="plus" class="h-3 w-3 inline"></i> Nouveau</button>
+                    </div>
+            `;
             let topHtml = '';
             if (sidebarState.activeTab === 'editor') {
-                topHtml = `
-                    <div class="flex items-center justify-between mb-3 px-2">
-                        <h2 class="text-xs font-semibold text-slate-500 tracking-wider uppercase flex items-center gap-1.5"><i data-lucide="file-text" class="h-3.5 w-3.5"></i> ${isMobile ? 'Normes récentes' : 'Documents'}</h2>
-                        <button onclick="if(window.openCreateNormModal) window.openCreateNormModal(); else console.error('Modal function not found');" class="text-[10px] font-bold px-3 py-2 rounded-lg transition-all border text-blue-600 bg-blue-50 border-blue-200 hover:bg-blue-100 dark:text-blue-400 dark:bg-blue-500/10 dark:border-blue-500/20 cursor-pointer"><i data-lucide="plus" class="h-3 w-3 inline"></i> Nouveau</button>
-                    </div>
-                    <div class="space-y-1">
+                topHtml = documentHeader + `
                     <div class="md:hidden px-2 mb-3">
                         <div class="grid grid-cols-2 gap-2">
                             <button onclick="loadModule('editor')" class="rounded-xl border px-3 py-2 text-left ${sidebarState.activeTab === 'editor' ? 'bg-blue-50 border-blue-200 text-blue-800 dark:bg-blue-500/10 dark:border-blue-500/20 dark:text-blue-300' : 'bg-white/5 border-white/10 text-slate-300'}">
@@ -7896,10 +7934,6 @@
                                 <p class="text-[10px] font-bold uppercase tracking-wider">Validation</p>
                             </button>
                         </div>
-                    </div>
-                    <div class="flex items-center justify-between mb-3 px-2">
-                        <h2 class="text-xs font-semibold text-slate-500 tracking-wider uppercase flex items-center gap-1.5"><i data-lucide="file-text" class="h-3.5 w-3.5"></i> ${isMobile ? 'Normes' : 'Documents'}</h2>
-                        <button onclick="if(window.openCreateNormModal) window.openCreateNormModal(); else console.error('Modal function not found');" class="text-[10px] font-bold px-2 py-1 rounded transition-all border text-blue-600 bg-blue-50 border-blue-200 hover:bg-blue-100 dark:text-blue-400 dark:bg-blue-500/10 dark:border-blue-500/20 cursor-pointer"><i data-lucide="plus" class="h-3 w-3 inline"></i> Nouveau</button>
                     </div>
                     <div class="space-y-1">
                         ${sidebarState.documents.length ? sidebarState.documents.map(doc => {
@@ -7921,10 +7955,7 @@
                         }).join('') : '<p class="text-[10px] text-center py-4 text-slate-500 italic">Aucun document trouvé.</p>'}
                     </div>`;
             } else if (sidebarState.activeTab === 'history') {
-                topHtml = `
-                    <div class="flex items-center justify-between mb-3 px-2">
-                        <h2 class="text-xs font-semibold text-slate-500 tracking-wider uppercase flex items-center gap-1.5"><i data-lucide="file-text" class="h-3.5 w-3.5"></i> ${isMobile ? 'Normes' : 'Documents'}</h2>
-                    </div>
+                topHtml = documentHeader + `
                     <div class="px-2 mb-3 relative">
                         <i data-lucide="search" class="absolute left-4 top-2.5 h-3.5 w-3.5 text-slate-500"></i>
                         <input type="text" value="${sidebarState.searchQuery}" oninput="filterHistorySidebar(this.value)" placeholder="Rechercher..." class="w-full pl-9 py-1.5 rounded-lg border bg-white dark:bg-black/55 text-[11px] text-slate-800 dark:text-white border-slate-200 dark:border-white/10 focus:outline-hidden">
@@ -8261,9 +8292,9 @@
         // =========================================================================
         // 5. LOGIQUE DES ONGLETS AJAX ET INITIALISATION
         // =========================================================================
-        const loadedModules = new Set(['editor','history','experts','meetings','financial','validation','legistique','profil','notifications','manage-experts','pending-experts','norm-reader','meeting-reader','norm-vote']);
+        const loadedModules = new Set(['editor','history','experts','meetings','financial','validation','legistique','profil','activities','notifications','manage-experts','pending-experts','norm-reader','meeting-reader','norm-vote']);
 
-        const primaryModules = new Set(['editor','history','experts','meetings','profil']);
+        const primaryModules = new Set(['editor','history','experts','meetings','profil','activities']);
         const moduleHistoryStack = [];
 
         function goBackModule() {
@@ -8461,7 +8492,7 @@
                 fetchSidebarData();
                 refreshActivityCounter();
                 setInterval(refreshActivityCounter, 60000);
-                loadModule('editor');
+                loadModule('{{ initial_module|default:"editor"|escapejs }}');
                 if (typeof updateNotifBadge === 'function') updateNotifBadge();
 
                 const profileBtn = document.getElementById('profile-btn');

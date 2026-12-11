@@ -11,6 +11,7 @@ from apps.norms.rich_text import (
     FORMAT_PLAIN,
     RichTextValidationError,
     content_metrics,
+    to_html,
     validate,
 )
 from ..experts.serializers import ExpertBasicSerializer
@@ -65,13 +66,14 @@ class NormeVersionSerializer(serializers.ModelSerializer):
     structured_content = serializers.SerializerMethodField()
     content_blocks = NormeContentBlockSerializer(many=True, read_only=True)
     content_plain = serializers.SerializerMethodField()
+    content_html = serializers.SerializerMethodField()
     content_metrics = serializers.SerializerMethodField()
 
     class Meta:
         model = NormeVersion
         fields = [
             'id', 'norme', 'version_number', 'title', 'content',
-            'content_format', 'content_plain',
+            'content_format', 'content_plain', 'content_html',
             'content_metrics',
             'document', 'summary', 'is_draft', 'version_author',
             'author_name', 'author_email', 'created_at', 'changes',
@@ -90,6 +92,9 @@ class NormeVersionSerializer(serializers.ModelSerializer):
 
     def get_content_plain(self, obj):
         return obj.content_plain
+
+    def get_content_html(self, obj):
+        return to_html(obj.content, obj.content_format)
 
     def get_content_metrics(self, obj):
         return content_metrics(obj.content, obj.content_format)

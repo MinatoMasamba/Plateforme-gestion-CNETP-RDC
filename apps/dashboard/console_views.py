@@ -1034,9 +1034,15 @@ def user_reactivate(request, pk):
 def _changes_summary(changes):
     if not changes:
         return ''
+    if not isinstance(changes, dict):
+        return changes if isinstance(changes, str) else json.dumps(changes, ensure_ascii=False)
     parts = []
     for field, values in list(changes.items())[:6]:
-        parts.append(f'{field}: {values.get("old", "—")} → {values.get("new", "—")}')
+        if isinstance(values, dict) and ('old' in values or 'new' in values):
+            parts.append(f'{field}: {values.get("old", "—")} → {values.get("new", "—")}')
+        else:
+            value = values if isinstance(values, str) else json.dumps(values, ensure_ascii=False)
+            parts.append(f'{field}: {value}')
     if len(changes) > 6:
         parts.append(f'+{len(changes) - 6} autre(s)')
     return ' · '.join(parts)

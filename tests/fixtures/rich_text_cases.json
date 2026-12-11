@@ -70,5 +70,17 @@
     "content_format": "md",
     "source": "![Schéma](https://example.org/image.png){zoom=100|x=0|y=0}",
     "error": true
+  },
+  {
+    "name": "symboles_et_modeles_mathematiques",
+    "content_format": "md",
+    "source": "≠ ≈ ≡ ± √ ⁿ√ |x| ! % \\< > ≤ ≥ ≪ ≫ ∑ ∏ ∫ ∬ ∮ lim ∞ d/dx f′ ∂ Δ ∇ ∈ ∉ ⊂ ∪ ∩ ∅ ∀ ∃ ⇒ ⇔ ¬ π θ ⊥ ∥ ∠ u⃗ ℕ ℝ ; lim (y → ∞) f(y) ; ³√(x\\+1) ; ⁿ⁺¹√(y)",
+    "plain": "≠ ≈ ≡ ± √ ⁿ√ |x| ! % < > ≤ ≥ ≪ ≫ ∑ ∏ ∫ ∬ ∮ lim ∞ d/dx f′ ∂ Δ ∇ ∈ ∉ ⊂ ∪ ∩ ∅ ∀ ∃ ⇒ ⇔ ¬ π θ ⊥ ∥ ∠ u⃗ ℕ ℝ ; lim (y → ∞) f(y) ; ³√(x+1) ; ⁿ⁺¹√(y)"
+  },
+  {
+    "name": "indices_exposants_et_bornes",
+    "content_format": "md",
+    "source": "∫[a]{position=indice}[b]{position=exposant} sin(x) dx ; lim[x → ∞]{position=indice} f(x) ; [n+1]{position=exposant}√(x)",
+    "plain": "∫ab sin(x) dx ; limx → ∞ f(x) ; n+1√(x)"
   }
 ]

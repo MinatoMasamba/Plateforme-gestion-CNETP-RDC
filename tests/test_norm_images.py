@@ -55,6 +55,12 @@ def test_upload_private_read_save_reopen_and_pdf(editor, norme_factory):
     assert saved.status_code == 201, saved.data
     version = NormeVersion.objects.get(pk=saved.data['id'])
     assert version.content == content
+    assert saved.data['content_html'] == to_html(content)
+    versions = client.get(f'/api/v1/norms/{norme.pk}/versions/').data
+    rows = versions if isinstance(versions, list) else versions['results']
+    historical = next(row for row in rows if row['id'] == version.pk)
+    assert f'src="{response.data["url"]}"' in historical['content_html']
+    assert 'transform:translate(15px,10px)' in historical['content_html']
     assert to_plain(content) == 'Exigences\n\nAvant\n\nSchéma\n\nAprès'
     assert 'transform:translate(15px,10px)' in to_html(content)
     assert parse_blocks(content)[2].image['zoom'] == 125

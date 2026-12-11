@@ -140,20 +140,25 @@ class App(View):
             messages.warning(request, "Votre compte n'est pas encore validé en tant qu'expert. Veuillez patienter ou contacter l'administrateur.")
             return redirect('web:home')
 
-        from .president_sc_views import _sc_bureau_ids
-        from .profile_update_views import ctm_bureau_ids
         expert = Expert.objects.filter(user=request.user).first()
-        response = render(request, self.template_name, {
-            'sc_bureau_access': bool(_sc_bureau_ids(expert, timezone.localdate())),
-            'bureau_ctm_ids': sorted(ctm_bureau_ids(expert)),
-            'current_user_id': request.user.pk,
-        })
+        response = render(request, self.template_name, self.get_context_data(request, expert))
         bootstrap = (
             f'<script>window.CNETP_CURRENT_USER_ID={int(request.user.pk)};</script>'
             '<script src="/static/js/expert-messaging-polish.js?v=20261210-selection-3" defer></script>'
         ).encode()
         response.content = response.content.replace(b'</body>', bootstrap + b'</body>')
         return response
+
+    def get_context_data(self, request, expert):
+        from .president_sc_views import _sc_bureau_ids
+        from .profile_update_views import ctm_bureau_ids
+
+        return {
+            'sc_bureau_access': bool(_sc_bureau_ids(expert, timezone.localdate())),
+            'bureau_ctm_ids': sorted(ctm_bureau_ids(expert)),
+            'current_user_id': request.user.pk,
+            'initial_module': 'profil' if request.GET.get('module') == 'profil' else 'editor',
+        }
 
 
 class AboutView(View):
@@ -375,10 +380,23 @@ from django.contrib.auth.decorators import login_required
 
 class ExpertProfileView(View):
     """
-    Vue du profil de l'expert connecté.
+    Vue du profil du membre CTC connecté.
     Template: templates/expert/profile.html
     """
     template_name = 'expert/profile.html'
+
+    @method_decorator(login_required(login_url='/se-connecter/'))
+    def dispatch(self, request, *args, **kwargs):
+        from apps.governance.phoenix_runtime import active_st_mandate
+
+        expert = Expert.objects.filter(user=request.user).first()
+        if not expert or not (
+            CTCMembership.objects.filter(expert=expert).exists()
+            or active_st_mandate(expert)
+        ):
+            from django.core.exceptions import PermissionDenied
+            raise PermissionDenied("Ce profil est réservé aux membres du CTC. Utilisez l’onglet Profil de votre espace Expert.")
+        return super().dispatch(request, *args, **kwargs)
 
     @method_decorator(login_required(login_url='/se-connecter/'), name='dispatch')
     def get(self, request):

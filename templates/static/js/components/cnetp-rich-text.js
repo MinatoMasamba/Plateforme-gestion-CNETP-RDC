@@ -69,6 +69,9 @@
             } else if (key === 'couleur') {
                 if (!COLORS[value]) fail('Couleur de texte inconnue : ' + value);
                 result.color = COLORS[value];
+            } else if (key === 'position') {
+                if (!['exposant', 'indice'].includes(value)) fail('Position de texte inconnue : ' + value);
+                result.script = value === 'exposant' ? 'super' : 'sub';
             } else if (key === 'surlignage') {
                 if (value !== 'jaune') fail('Surlignage inconnu : ' + value);
                 result.background = HIGHLIGHT;
@@ -356,6 +359,8 @@
         if (size) styles.push('taille=' + size);
         if (color) styles.push('couleur=' + color);
         if (normalizeColor(attrs.background) === HIGHLIGHT) styles.push('surlignage=jaune');
+        if (attrs.script === 'super') styles.push('position=exposant');
+        if (attrs.script === 'sub') styles.push('position=indice');
         if (styles.length) value = '[' + value + ']{' + styles.join('|') + '}';
         if (typeof attrs.link === 'string' && isSafeUrl(attrs.link)) {
             var url = attrs.link.trim();
@@ -507,6 +512,7 @@
         + '<button type="button" data-rt="blockquote" title="Citation" class="' + BUTTON + '">❝</button>'
         + '<button type="button" data-rt="link" title="Lien (Ctrl+K)" class="' + BUTTON + '">🔗</button>'
         + '<button type="button" data-rt="image" title="Insérer une image (ou coller avec Ctrl+V)" class="' + BUTTON + '"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> Image</button>'
+        + '<button type="button" data-rt="math" title="Caractères mathématiques" aria-label="Caractères mathématiques" aria-haspopup="dialog" class="' + BUTTON + '"><span aria-hidden="true" class="cnetp-math-toolbar-icon">∬</span> Maths</button>'
         + '<span class="cnetp-rt-sep"></span>'
         + '<button type="button" data-rt="clean" title="Effacer la mise en forme" class="' + BUTTON + '">⌫ Effacer</button>';
 
@@ -551,7 +557,7 @@
         var quill = new root.Quill(host, {
             placeholder: textarea.getAttribute('placeholder') || '',
             formats: ['header', 'bold', 'italic', 'underline', 'list', 'blockquote',
-                'link', 'size', 'color', 'background', 'cnetpImage'],
+                'link', 'size', 'color', 'background', 'script', 'cnetpImage'],
             modules: {
                 history: { userOnly: true },
                 keyboard: {
@@ -639,9 +645,18 @@
             refreshToolbar();
             positionMini(range);
         });
+        var boundsFrame = null;
+        function alignMathBounds() {
+            if (boundsFrame !== null) return;
+            boundsFrame = root.requestAnimationFrame(function () {
+                boundsFrame = null;
+                if (root.CnetpMathSymbols) root.CnetpMathSymbols.alignScripts(quill.root);
+            });
+        }
         quill.on('editor-change', function (type) {
-            if (type === 'text-change') refreshToolbar();
+            if (type === 'text-change') { refreshToolbar(); alignMathBounds(); }
         });
+        if (document.fonts) document.fonts.ready.then(alignMathBounds);
 
         function currentRange() {
             return quill.getSelection(true) || savedRange || { index: quill.getLength(), length: 0 };
@@ -722,7 +737,9 @@
             if (!target || target.tagName === 'SELECT') return;
             event.preventDefault();
             var name = target.dataset.rt;
-            if (name === 'image') {
+            if (name === 'math') {
+                if (mathTools) mathTools.open(currentRange());
+            } else if (name === 'image') {
                 if (imageTools) imageTools.pick();
             } else if (name === 'bullet' || name === 'ordered') {
                 currentRange();
@@ -737,7 +754,7 @@
                 openLink();
             } else if (name === 'clean') {
                 var range = currentRange();
-                ['bold', 'italic', 'underline', 'size', 'color', 'background', 'link'].forEach(function (key) {
+                ['bold', 'italic', 'underline', 'size', 'color', 'background', 'link', 'script'].forEach(function (key) {
                     quill.formatText(range, key, false, 'user');
                 });
             } else if (name === 'share') {
@@ -782,6 +799,11 @@
             }
         });
 
+        var mathTools = root.CnetpMathSymbols ? root.CnetpMathSymbols.attach(quill, {
+            button: toolbar.querySelector('[data-rt="math"]'),
+            documentId: options.imageDocumentId,
+        }) : null;
+
         var imageTools = root.CnetpEditorImages ? root.CnetpEditorImages.attach({
             quill: quill, wrapper: wrapper, host: host, options: options,
             changed: function () {
@@ -804,6 +826,7 @@
             setReadOnly: function (readOnly) {
                 quill.enable(!readOnly);
                 if (imageTools) imageTools.close();
+                if (readOnly && mathTools) mathTools.close();
                 wrapper.classList.toggle('is-readonly', !!readOnly);
             },
         };

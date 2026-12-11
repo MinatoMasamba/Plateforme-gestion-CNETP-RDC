@@ -60,5 +60,6 @@ def conferences(request):
         return redirect('web:conference_room', pk=meeting.pk)
     return render(request, 'dashboard/console/conferences.html', {
         'page_title': 'Conférences inter-SC', 'form': form, 'can_create': can_create,
+        'scope_data': form.scope_data() if can_create else {},
         'conferences': Conference.objects.select_related('reunion').order_by('-reunion__date')[:100],
     })

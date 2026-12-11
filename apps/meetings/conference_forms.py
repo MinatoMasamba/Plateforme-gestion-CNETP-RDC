@@ -2,9 +2,20 @@ from datetime import timedelta
 from pathlib import Path
 
 from django import forms
+from django.db.models import Q
 from django.utils import timezone
 
 from apps.core.models import User
+from apps.governance.catalogue import SC_CATALOGUE
+from apps.governance.models import Affectation, CTM, WG
+
+
+class ConferenceScopeField(forms.ModelMultipleChoiceField):
+    def label_from_instance(self, obj):
+        if isinstance(obj, WG):
+            return f'{obj.catalogue_code} · {obj.name}'
+        code = SC_CATALOGUE.get(obj.number, (f'CTM {obj.number}',))[0]
+        return f'{code} · {obj.name}'
 
 
 class MultipleFileInput(forms.ClearableFileInput):
@@ -34,6 +45,12 @@ class ConferenceForm(forms.Form):
     ordre_jour = forms.CharField(label='Ordre du jour', widget=forms.Textarea(attrs={'rows': 5}))
     salle_attente = forms.BooleanField(label='Admission par le modérateur', initial=True, required=False)
     captation = forms.BooleanField(label='Prévoir une captation et l’annoncer avant l’entrée', required=False)
+    sous_commissions = ConferenceScopeField(
+        label='Sous-commissions', queryset=CTM.objects.none(), required=False,
+    )
+    groupes_travail = ConferenceScopeField(
+        label='Groupes de travail', queryset=WG.objects.none(), required=False,
+    )
     experts = forms.ModelMultipleChoiceField(label='Experts invités', queryset=User.objects.none(), required=False,
                                              help_text='Sélection explicite ; aucun droit n’est déduit d’une appartenance à une SC.')
     observateurs = forms.ModelMultipleChoiceField(label='Observateurs autorisés (comptes existants)', queryset=User.objects.none(), required=False)
@@ -48,8 +65,29 @@ class ConferenceForm(forms.Form):
         self.fields['experts'].queryset = accounts.filter(expert_profile__status='ACTIVE')
         self.fields['observateurs'].queryset = accounts
         self.fields['moderateurs'].queryset = accounts
+        self.fields['sous_commissions'].queryset = CTM.objects.order_by('number')
+        self.fields['groupes_travail'].queryset = WG.objects.select_related('ctm').order_by('ctm__number', 'number')
         for name in ('salle_attente', 'captation'):
             self.fields[name].widget.attrs['role'] = 'switch'
+
+    def scope_data(self):
+        """Index des affectations en cours pour filtrer, sans créer d’invitation."""
+        today = timezone.localdate()
+        assignments = (
+            Affectation.objects.filter(expert__status='ACTIVE', expert__user__is_active=True)
+            .filter(Q(effective_from__isnull=True) | Q(effective_from__lte=today))
+            .filter(Q(effective_to__isnull=True) | Q(effective_to__gte=today))
+            .values_list('expert__user_id', 'ctm_id', 'wg_id')
+        )
+        members = {}
+        for user_id, ctm_id, wg_id in assignments:
+            members.setdefault(str(user_id), []).append({
+                'sc': str(ctm_id), 'wg': str(wg_id) if wg_id else None,
+            })
+        return {
+            'groups': {str(pk): str(ctm) for pk, ctm in WG.objects.values_list('pk', 'ctm_id')},
+            'members': members,
+        }
 
     def clean_date(self):
         value = self.cleaned_data['date']
