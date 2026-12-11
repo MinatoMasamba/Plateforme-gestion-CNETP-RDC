@@ -19,9 +19,10 @@
     <link rel="stylesheet" href="{% static 'css/norm-version-history.css' %}?v=20261106-1">
     <script src="{% static 'js/norm-version-history.js' %}?v=20261106-3"></script>
     <link rel="stylesheet" href="{% static 'vendor/quill/quill.core.css' %}?v=2.0.3">
-    <link rel="stylesheet" href="{% static 'css/cnetp-rich-text.css' %}?v=20261122-1">
+    <link rel="stylesheet" href="{% static 'css/cnetp-rich-text.css' %}?v=20261212-images-1">
     <script src="{% static 'vendor/quill/quill.js' %}?v=2.0.3"></script>
-    <script src="{% static 'js/components/cnetp-rich-text.js' %}?v=20261210-note-tech-2"></script>
+    <script src="{% static 'js/components/cnetp-editor-images.js' %}?v=20261212-images-1"></script>
+    <script src="{% static 'js/components/cnetp-rich-text.js' %}?v=20261212-images-1"></script>
 
     <script>
         // --- Implémentations RÉELLES (utilisées dès que mock-api.js est absent, ex: déploiement Django) ---
@@ -1142,6 +1143,8 @@
         if (!textarea || !window.CnetpRichText || textarea.__cnetpRich) return;
         const editor = window.CnetpRichText.mount(textarea, {
             formatFor: detectContentFormat,
+            imageDocumentId: () => editorState.document?.id,
+            onImageBusy: () => validateSaveBtn(),
             onChange: () => handleTextChange(textarea),
             onSelect: showSelectedExcerpt,
             onShare: (excerpt, anchor) => window.openSelectionComposer?.('share', excerpt, anchor),
@@ -1225,7 +1228,8 @@
         const saveBtn = document.getElementById('ed-save-btn');
         const resetBtn = document.getElementById('ed-reset-btn');
 
-        if (saveBtn) saveBtn.disabled = !(hasContent && (isModified || comment.length > 0));
+        const imageBusy = document.getElementById('ed-main-textarea')?.__cnetpEditor?.hasPendingImages();
+        if (saveBtn) saveBtn.disabled = imageBusy || !(hasContent && (isModified || comment.length > 0));
         if (resetBtn) resetBtn.disabled = !(isModified || comment.length > 0);
     }
 
@@ -1241,6 +1245,10 @@
     }
 
     async function saveEditorVersion(btn) {
+        if (document.getElementById('ed-main-textarea')?.__cnetpEditor?.hasPendingImages()) {
+            window.showAppToast?.("Patientez pendant le téléversement de l’image.", 'info');
+            return;
+        }
         if (!editorState.document) {
             if(window.showAppToast) window.showAppToast("Aucun document sélectionné pour la sauvegarde.", "error");
             return;

@@ -76,3 +76,6 @@ private/report_sources/
 /USERS_TEST_COMITES.txt
 /db.sqlite3.bak
 /flutter_app/test/*_temp_test.dart
+
+# Illustrations privées des normes
+/private/norm_images/

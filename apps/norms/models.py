@@ -1,4 +1,5 @@
 import json
+import uuid
 import re
 import unicodedata
 
@@ -9,6 +10,7 @@ from django.utils import timezone
 from apps.core.models import BaseModel, User
 from apps.governance.models import CTM, WG
 from apps.experts.models import Expert
+from .image_assets import NormImageStorage, image_upload_to
 from .managers import LegacyNormeManager, LegacyVersionManager
 from .rich_text import (
     CONTENT_FORMAT_CHOICES,
@@ -701,3 +703,14 @@ def structured_content_summary(content, content_format=FORMAT_PLAIN):
         }
         for block in blocks
     ]
+
+
+class NormeImage(models.Model):
+    """Illustration conservée pour les versions successives de sa norme."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    norme = models.ForeignKey(Norme, on_delete=models.PROTECT, related_name='editor_images')
+    uploaded_by = models.ForeignKey(User, on_delete=models.PROTECT)
+    file = models.FileField(storage=NormImageStorage(), upload_to=image_upload_to)
+    width = models.PositiveIntegerField()
+    height = models.PositiveIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)

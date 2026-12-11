@@ -3,6 +3,8 @@ import re
 from dataclasses import dataclass
 from urllib.parse import urlsplit
 
+from .image_markup import parse_image
+
 
 FORMAT_PLAIN = 'plain'
 FORMAT_MARKDOWN = 'md'
@@ -37,6 +39,7 @@ class RichBlock:
     html: str
     plain: str
     level: int | None = None
+    image: dict | None = None
 
     def pdf_html(self):
         return self.html
@@ -228,6 +231,22 @@ def _blocks(markdown):
         if _RAW_HTML.search(stripped):
             raise _error('Le HTML brut n’est pas autorisé', markdown)
 
+        if stripped.startswith('!['):
+            try:
+                image = parse_image(stripped)
+            except ValueError as exc:
+                raise _error(str(exc)) from exc
+            alt = html.escape(image['alt'], quote=True)
+            url = image['url']
+            width = 320 * image['zoom'] / 100
+            markup = (f'<figure class="cnetp-figure" style="text-align:center">'
+                      f'<img src="{url}" alt="{alt}" style="width:{width:g}px;max-width:100%;'
+                      f'transform:translate({image["x"]}px,{image["y"]}px)"/>'
+                      f'<figcaption>{alt}</figcaption></figure>')
+            blocks.append(RichBlock('image', markup, image['alt'] or 'Illustration', image=image))
+            index += 1
+            continue
+
         heading = re.match(r'^(#{1,3})\s+(.+)$', stripped)
         list_item = re.match(r'^(?:(-)|(\d+)\.)\s+(.+)$', stripped)
         quote = re.match(r'^>\s?(.*)$', stripped)
@@ -293,7 +312,7 @@ def _blocks(markdown):
             current = lines[index].strip()
             if not current:
                 break
-            if re.match(r'^(#{1,3})\s+|^>\s?|^(?:-|\d+\.)\s+', current):
+            if current.startswith('![') or re.match(r'^(#{1,3})\s+|^>\s?|^(?:-|\d+\.)\s+', current):
                 break
             paragraph.append((current, index + 1))
             index += 1
@@ -348,7 +367,7 @@ def to_html(content, content_format=FORMAT_MARKDOWN):
             output.append(
                 f'<h{block.level}>{block.html}</h{block.level}>'
             )
-        elif block.kind in {'ordered_list', 'unordered_list', 'quote'}:
+        elif block.kind in {'ordered_list', 'unordered_list', 'quote', 'image'}:
             output.append(block.html)
         else:
             output.append(f'<p>{block.html}</p>')

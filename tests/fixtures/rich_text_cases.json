@@ -58,5 +58,17 @@
     "content_format": "md",
     "source": "[Texte]{couleur=verte}",
     "error": true
+  },
+  {
+    "name": "illustration_privee_avec_reglages",
+    "content_format": "md",
+    "source": "Avant\n![Schéma](/api/v1/norms/1/images/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/){zoom=125|x=-15|y=10}\nAprès",
+    "plain": "Avant\n\nSchéma\n\nAprès"
+  },
+  {
+    "name": "image_externe_interdite",
+    "content_format": "md",
+    "source": "![Schéma](https://example.org/image.png){zoom=100|x=0|y=0}",
+    "error": true
   }
 ]

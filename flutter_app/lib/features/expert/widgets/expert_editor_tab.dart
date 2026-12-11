@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/api/api_client.dart';
 import '../../../core/rich_text/cnetp_markdown.dart';
 import 'cnetp_rich_toolbar.dart';
+import 'cnetp_image_embed.dart';
 import 'expert_messaging.dart';
 import 'expert_module.dart' show expertDownload;
 import 'expert_resources.dart';
@@ -820,6 +821,7 @@ class _ExpertEditorTabState extends State<ExpertEditorTab> {
       customStyles: cnetpQuillStyles(p, compact: compact),
       customStyleBuilder: cnetpStyleBuilder(p),
       onLaunchUrl: _openLink,
+      embedBuilders: const [CnetpImageEmbed()],
       customShortcuts: cnetpShortcuts(),
       customActions: cnetpActions(context, _formatter),
       contextMenuBuilder: (context, state) => cnetpContextMenu(

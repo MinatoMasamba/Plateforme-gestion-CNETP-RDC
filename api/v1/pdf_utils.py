@@ -13,7 +13,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import cm
 from reportlab.lib.utils import ImageReader
 from reportlab.platypus import (
-    HRFlowable, Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+    Flowable, HRFlowable, Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 )
 
 from apps.norms.rich_text import FORMAT_MARKDOWN, pdf_blocks
@@ -274,7 +274,43 @@ def _make_norm_footer(norme, qr_bytes):
 
 # ─── Génération PDF d'une norme (fidèle à la page de lecture CTC) ────────────
 
-def _rich_pdf_elements(block, styles):
+class _NormIllustration(Flowable):
+    """Image locale uniquement, sans requête HTTP lors de la génération PDF."""
+    def __init__(self, data, settings):
+        super().__init__()
+        self.image = ImageReader(io.BytesIO(data))
+        self.settings = settings
+
+    def wrap(self, availWidth, availHeight):
+        iw, ih = self.image.getSize()
+        self.width = availWidth
+        self.draw_width = min(240 * self.settings['zoom'] / 100, availWidth)
+        self.draw_height = self.draw_width * ih / iw
+        if self.draw_height > 400:
+            self.draw_width *= 400 / self.draw_height
+            self.draw_height = 400
+        self.height = self.draw_height + max(0, self.settings['y'] * .75) + 12
+        return self.width, self.height
+
+    def draw(self):
+        x = (self.width - self.draw_width) / 2 + self.settings['x'] * .75
+        y = max(0, self.settings['y'] * .75) - self.settings['y'] * .75
+        self.canv.drawImage(self.image, x, y, self.draw_width, self.draw_height, mask='auto')
+
+
+def _rich_pdf_elements(block, styles, norme=None):
+    if block.kind == 'image':
+        from apps.norms.models import NormeImage
+        asset = NormeImage.objects.filter(norme=norme, pk=block.image['id']).first()
+        if asset is None or block.image['norme'] != norme.pk:
+            raise ValueError('Illustration étrangère ou introuvable dans ce document.')
+        with asset.file.open('rb') as stream:
+            figure = _NormIllustration(stream.read(), block.image)
+        elements = [figure]
+        if block.image['alt']:
+            elements.append(Paragraph(_esc(block.image['alt']), styles['BodySmall']))
+        return elements + [Spacer(1, 0.12 * cm)]
+
     if block.kind == 'heading':
         style = styles["DocH1"] if block.level == 1 else styles["DocH2"]
         return [
@@ -358,7 +394,7 @@ def generate_norm_pdf(norme, version=None):
         and version.content_format == FORMAT_MARKDOWN
     ):
         for block in pdf_blocks(version.content, version.content_format):
-            elements.extend(_rich_pdf_elements(block, styles))
+            elements.extend(_rich_pdf_elements(block, styles, norme))
     elif version and version.content:
         for block in version.get_structured_content():
             title = (block.get("title") or "").strip()

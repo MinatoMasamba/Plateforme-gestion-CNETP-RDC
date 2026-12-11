@@ -34,6 +34,7 @@ from ..permissions import (
     has_active_assignment, user_ctm_scope,
 )
 from ..pdf_utils import generate_norm_pdf
+from .image_views import NormImageActions
 
 
 class NormeLocked(APIException):
@@ -42,7 +43,7 @@ class NormeLocked(APIException):
     default_code = 'norme_locked'
 
 
-class NormeViewSet(viewsets.ModelViewSet):
+class NormeViewSet(NormImageActions, viewsets.ModelViewSet):
     """ViewSet complet pour les normes"""
     queryset = Norme.objects.select_related(
         'ctm', 'wg', 'created_by', 'updated_by'

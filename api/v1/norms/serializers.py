@@ -254,7 +254,10 @@ class NormeVersionCreateSerializer(serializers.Serializer):
     def validate(self, attrs):
         try:
             validate(attrs['content'], attrs['content_format'])
-        except RichTextValidationError as exc:
+            if attrs['content_format'] == 'md':
+                from apps.norms.image_assets import validate_image_references
+                validate_image_references(attrs['content'], self.context.get('norme'))
+        except (RichTextValidationError, ValueError) as exc:
             raise serializers.ValidationError({'content': str(exc)}) from exc
         return attrs
 

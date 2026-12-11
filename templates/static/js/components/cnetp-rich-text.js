@@ -186,6 +186,26 @@
         }
     }
 
+    var IMAGE_MARKUP = /^!\[((?:\\.|[^\]\\\n])*)\]\(\/api\/v1\/norms\/([1-9][0-9]*)\/images\/([0-9a-f]{32})\/\)\{zoom=([0-9]+)\|x=(-?[0-9]+)\|y=(-?[0-9]+)\}$/;
+
+    function parseImage(source) {
+        var match = IMAGE_MARKUP.exec(source);
+        if (!match) fail('Illustration invalide : utilisez le bouton Image ou le collage.');
+        var value = { alt: match[1].replace(/\\(.)/g, '$1'), norme: Number(match[2]), id: match[3],
+            zoom: Number(match[4]), x: Number(match[5]), y: Number(match[6]) };
+        if (value.zoom < 25 || value.zoom > 200 || Math.abs(value.x) > 200 || Math.abs(value.y) > 200) fail('Réglage image hors limites');
+        value.url = '/api/v1/norms/' + value.norme + '/images/' + value.id + '/';
+        return value;
+    }
+
+    function serializeImage(value) {
+        var alt = String(value.alt || '').replace(/[\\\[\]<]/g, '\\$&').replace(/[\r\n]/g, ' ');
+        var source = '![' + alt + '](/api/v1/norms/' + value.norme + '/images/' + value.id + '/)'
+            + '{zoom=' + value.zoom + '|x=' + value.x + '|y=' + value.y + '}';
+        parseImage(source);
+        return source;
+    }
+
     function plainOf(runs) {
         return runs.map(function (run) { return run.text; }).join('');
     }
@@ -203,6 +223,10 @@
             var stripped = raw.trim();
             var number = index + 1;
             if (!stripped) return { kind: 'empty', runs: [] };
+            if (stripped.startsWith('![')) {
+                var image = parseImage(stripped);
+                return { kind: 'image', image: image, runs: [{ text: image.alt || 'Illustration', attrs: {} }] };
+            }
             var heading = HEADING.exec(stripped);
             if (heading) return { kind: 'heading', level: heading[1].length, runs: inlineLine(heading[2], number) };
             var item = LIST.exec(stripped);
@@ -233,7 +257,7 @@
         while (index < lines.length) {
             var line = lines[index];
             if (line.kind === 'empty') { index++; continue; }
-            if (line.kind === 'heading') { blocks.push(plainOf(line.runs)); index++; continue; }
+            if (line.kind === 'heading' || line.kind === 'image') { blocks.push(plainOf(line.runs)); index++; continue; }
             var group = [];
             var kind = line.kind;
             while (index < lines.length && lines[index].kind === kind) {
@@ -267,6 +291,10 @@
         }
         var ops = [];
         lines.forEach(function (line) {
+            if (line.kind === 'image') {
+                ops.push({ insert: { cnetpImage: line.image } }, { insert: '\n' });
+                return;
+            }
             line.runs.forEach(function (run) {
                 if (!run.text) return;
                 var op = { insert: run.text };
@@ -352,11 +380,27 @@
             runs.forEach(function (run) {
                 if (!run.text) return;
                 var last = merged[merged.length - 1];
-                if (last && sameAttrs(last.attrs, run.attrs)) last.text += run.text;
-                else merged.push({ text: run.text, attrs: run.attrs });
+                if (last && !last.image && !run.image && sameAttrs(last.attrs, run.attrs)) last.text += run.text;
+                else merged.push({ text: run.text, attrs: run.attrs, image: run.image });
             });
+            // Une illustration reste un bloc autonome, même insérée dans un titre ou une liste.
+            if (merged.some(function (run) { return !!run.image; })) {
+                var fragment = [];
+                function flushFragment() {
+                    if (fragment.length) output.push(fragment.join(''));
+                    fragment = [];
+                }
+                merged.forEach(function (run) {
+                    if (run.image) { flushFragment(); output.push(serializeImage(run.image)); }
+                    else fragment.push(serializeRun(run.text, run.attrs));
+                });
+                flushFragment();
+                ordered = 0;
+                runs = [];
+                return;
+            }
             var plain = plainOf(merged);
-            var line = merged.map(function (run) { return serializeRun(run.text, run.attrs); }).join('');
+            var line = merged.map(function (run) { return run.image ? serializeImage(run.image) : serializeRun(run.text, run.attrs); }).join('');
             var header = attrs.header;
             var list = attrs.list;
             ordered = list === 'ordered' ? ordered + 1 : 0;
@@ -383,6 +427,11 @@
         }
 
         (ops || []).forEach(function (op) {
+            if (op && op.insert && op.insert.cnetpImage) {
+                var image = op.insert.cnetpImage;
+                if (!image.pending) runs.push({ text: '\ufffc', attrs: {}, image: image });
+                return;
+            }
             if (!op || typeof op.insert !== 'string') return;
             var attrs = op.attributes || {};
             var parts = op.insert.split('\n');
@@ -414,6 +463,8 @@
         toDelta: toDelta,
         fromDelta: fromDelta,
         normalize: normalize,
+        parseImage: parseImage,
+        serializeImage: serializeImage,
     };
 
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -455,6 +506,7 @@
         + '<button type="button" data-rt="ordered" title="Liste numérotée" class="' + BUTTON + '">1. ≡</button>'
         + '<button type="button" data-rt="blockquote" title="Citation" class="' + BUTTON + '">❝</button>'
         + '<button type="button" data-rt="link" title="Lien (Ctrl+K)" class="' + BUTTON + '">🔗</button>'
+        + '<button type="button" data-rt="image" title="Insérer une image (ou coller avec Ctrl+V)" class="' + BUTTON + '"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> Image</button>'
         + '<span class="cnetp-rt-sep"></span>'
         + '<button type="button" data-rt="clean" title="Effacer la mise en forme" class="' + BUTTON + '">⌫ Effacer</button>';
 
@@ -495,11 +547,13 @@
         textarea.style.display = 'none';
         textarea.__cnetpRich = true;
 
+        if (root.CnetpEditorImages) root.CnetpEditorImages.register(root.Quill);
         var quill = new root.Quill(host, {
             placeholder: textarea.getAttribute('placeholder') || '',
             formats: ['header', 'bold', 'italic', 'underline', 'list', 'blockquote',
-                'link', 'size', 'color', 'background'],
+                'link', 'size', 'color', 'background', 'cnetpImage'],
             modules: {
+                history: { userOnly: true },
                 keyboard: {
                     bindings: {
                         cnetpLink: { key: 'K', shortKey: true, handler: function () { openLink(); return false; } },
@@ -536,7 +590,7 @@
         });
 
         quill.on('text-change', function () {
-            if (loading) return;
+            if (loading || wrapper.dataset.uploading === 'true') return;
             nativeValue.set.call(textarea, source());
             if (options.onChange) options.onChange(textarea.value);
         });
@@ -668,7 +722,9 @@
             if (!target || target.tagName === 'SELECT') return;
             event.preventDefault();
             var name = target.dataset.rt;
-            if (name === 'bullet' || name === 'ordered') {
+            if (name === 'image') {
+                if (imageTools) imageTools.pick();
+            } else if (name === 'bullet' || name === 'ordered') {
                 currentRange();
                 if (quill.getFormat().list !== name) quill.format('blockquote', false, 'user');
                 toggle('list', name);
@@ -726,6 +782,16 @@
             }
         });
 
+        var imageTools = root.CnetpEditorImages ? root.CnetpEditorImages.attach({
+            quill: quill, wrapper: wrapper, host: host, options: options,
+            changed: function () {
+                if (wrapper.dataset.uploading !== 'true') {
+                    nativeValue.set.call(textarea, source());
+                    if (options.onChange) options.onChange(textarea.value);
+                }
+            },
+        }) : null;
+
         load(nativeValue.get.call(textarea), options.formatFor ? options.formatFor(nativeValue.get.call(textarea)) : FORMAT_MD);
         refreshToolbar();
 
@@ -733,9 +799,11 @@
             quill: quill,
             source: source,
             plainText: plainText,
+            hasPendingImages: function () { return wrapper.dataset.uploading === 'true'; },
             load: load,
             setReadOnly: function (readOnly) {
                 quill.enable(!readOnly);
+                if (imageTools) imageTools.close();
                 wrapper.classList.toggle('is-readonly', !!readOnly);
             },
         };

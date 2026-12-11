@@ -34,6 +34,23 @@ void main() {
     }
   });
 
+  test('une illustration conserve ses réglages même insérée dans un titre', () {
+    final source =
+        '![Coupe](/api/v1/norms/7/images/${'a' * 32}/){zoom=125|x=-15|y=10}';
+    final image = cnetpParseImage(source);
+    final saved = cnetpFromDelta([
+      {
+        'insert': {'cnetpImage': image},
+      },
+      {
+        'insert': '\n',
+        'attributes': {'header': 2},
+      },
+    ]);
+    expect(saved, source);
+    expect(() => cnetpValidate(saved), returnsNormally);
+  });
+
   test('les styles hors palette et les liens dangereux sont ignorés', () {
     final markdown = cnetpFromDelta([
       {

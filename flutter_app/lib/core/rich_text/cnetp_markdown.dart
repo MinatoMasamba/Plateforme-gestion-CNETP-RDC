@@ -41,13 +41,50 @@ class _Inline {
 }
 
 class _Line {
-  _Line(this.kind, this.runs, {this.level, this.marker = ''});
+  _Line(this.kind, this.runs, {this.level, this.marker = '', this.image});
   final String kind; // empty, heading, bullet, ordered, quote, paragraph
   final List<_Run> runs;
   final int? level;
+  final Map<String, dynamic>? image;
   final String marker;
 
   String get plain => runs.map((run) => run.text).join();
+}
+
+final _imageLine = RegExp(
+  r'^!\[((?:\\.|[^\]\\\n])*)\]\(/api/v1/norms/([1-9][0-9]*)/images/([0-9a-f]{32})/\)'
+  r'\{zoom=([0-9]+)\|x=(-?[0-9]+)\|y=(-?[0-9]+)\}$',
+);
+
+Map<String, dynamic> cnetpParseImage(String source) {
+  final match = _imageLine.firstMatch(source);
+  if (match == null) throw CnetpRichTextException('Illustration invalide');
+  final zoom = int.parse(match[4]!);
+  final x = int.parse(match[5]!);
+  final y = int.parse(match[6]!);
+  if (zoom < 25 || zoom > 200 || x.abs() > 200 || y.abs() > 200) {
+    throw CnetpRichTextException('Réglage image hors limites');
+  }
+  return {
+    'alt': match[1]!.replaceAllMapped(RegExp(r'\\(.)'), (m) => m[1]!),
+    'norme': int.parse(match[2]!),
+    'id': match[3]!,
+    'zoom': zoom,
+    'x': x,
+    'y': y,
+    'url': '/api/v1/norms/${match[2]}/images/${match[3]}/',
+  };
+}
+
+String cnetpImageMarkup(Map image) {
+  final alt = '${image['alt'] ?? ''}'
+      .replaceAllMapped(RegExp(r'[\\\[\]<]'), (m) => '\\${m[0]}')
+      .replaceAll(RegExp(r'[\r\n]'), ' ');
+  final source =
+      '![$alt](/api/v1/norms/${image['norme']}/images/${image['id']}/)'
+      '{zoom=${image['zoom']}|x=${image['x']}|y=${image['y']}}';
+  cnetpParseImage(source);
+  return source;
 }
 
 final _rawHtml = RegExp(r'(?<!\\)<\s*/?\s*[a-zA-Z!]');
@@ -274,6 +311,19 @@ List<_Line> _parseLines(String source, String format) {
       result.add(_Line('empty', []));
       continue;
     }
+    if (stripped.startsWith('![')) {
+      final image = cnetpParseImage(stripped);
+      result.add(
+        _Line('image', [
+          _Run(
+            (image['alt'] as String).isEmpty
+                ? 'Illustration'
+                : image['alt'] as String,
+          ),
+        ], image: image),
+      );
+      continue;
+    }
     final heading = _headingLine.firstMatch(stripped);
     if (heading != null) {
       result.add(
@@ -324,7 +374,7 @@ String cnetpToPlain(String source, [String format = cnetpFormatMarkdown]) {
       index++;
       continue;
     }
-    if (line.kind == 'heading') {
+    if (line.kind == 'heading' || line.kind == 'image') {
       blocks.add(line.plain);
       index++;
       continue;
@@ -359,6 +409,13 @@ List<Map<String, dynamic>> cnetpToDelta(
   }
   final ops = <Map<String, dynamic>>[];
   for (final line in lines) {
+    if (line.image != null) {
+      ops.add({
+        'insert': {'cnetpImage': line.image},
+      });
+      ops.add({'insert': '\n'});
+      continue;
+    }
     for (final run in line.runs) {
       if (run.text.isEmpty) continue;
       ops.add({
@@ -421,6 +478,9 @@ String? _key(Map<String, String> map, dynamic value) {
 }
 
 String _serializeRun(String text, Map attrs) {
+  if (attrs['cnetpImage'] is Map) {
+    return cnetpImageMarkup(attrs['cnetpImage'] as Map);
+  }
   var value = _escape(text);
   if (attrs['underline'] == true) value = '++$value++';
   if (attrs['italic'] == true) value = '*$value*';
@@ -469,6 +529,26 @@ String cnetpFromDelta(List<dynamic> ops) {
         merged.add(run);
       }
     }
+    if (merged.any((run) => run.attrs['cnetpImage'] is Map)) {
+      final fragment = StringBuffer();
+      void flush() {
+        if (fragment.isNotEmpty) output.add(fragment.toString());
+        fragment.clear();
+      }
+
+      for (final run in merged) {
+        if (run.attrs['cnetpImage'] is Map) {
+          flush();
+          output.add(cnetpImageMarkup(run.attrs['cnetpImage'] as Map));
+        } else {
+          fragment.write(_serializeRun(run.text, run.attrs));
+        }
+      }
+      flush();
+      runs = [];
+      ordered = 0;
+      return;
+    }
     final plain = merged.map((run) => run.text).join();
     var inline = merged.map((run) => _serializeRun(run.text, run.attrs)).join();
     final header = attrs['header'];
@@ -502,6 +582,10 @@ String cnetpFromDelta(List<dynamic> ops) {
     if (raw is! Map) continue;
     final insert = raw['insert'];
     final attrs = (raw['attributes'] as Map?) ?? const {};
+    if (insert is Map && insert['cnetpImage'] is Map) {
+      runs.add(_Run('\ufffc', {'cnetpImage': insert['cnetpImage']}));
+      continue;
+    }
     if (insert is! String) continue;
     final parts = insert.split('\n');
     for (var i = 0; i < parts.length; i++) {
