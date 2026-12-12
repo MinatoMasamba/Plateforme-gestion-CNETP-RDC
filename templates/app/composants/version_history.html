@@ -1,6 +1,39 @@
+{% load static %}
 <div id="module-history" class="module-container flex-col flex-1 h-full w-full">
     <div class="nvh-host"><div id="app-version-history">Sélectionnez un document pour consulter ses versions.</div></div>
 </div>
+<div id="module-notes" class="module-container flex-col flex-1 h-full w-full min-h-0">
+    <section class="tn-workbench" id="technical-notes-workbench" aria-label="Notes techniques">
+        <header class="tn-context"><div><small>NORME</small><h2 data-tn-norm-title>Sélectionnez une norme dans le menu des documents.</h2></div><span data-tn-version></span></header>
+        <div class="tn-mobile-switch" role="tablist" aria-label="Panneaux"><button type="button" data-tn-panel="notes" aria-selected="true">Notes</button><button type="button" data-tn-panel="document" aria-selected="false">Norme</button></div>
+        <div class="tn-panels">
+            <section class="tn-pane tn-notes-pane" data-tn-notes-pane>
+                <div class="tn-pane-head"><div><h3>Notes techniques</h3><p data-tn-summary>Chargement des contributions…</p><details class="tn-meeting-points" data-tn-meeting-points hidden><summary>Points à discuter en réunion</summary><ul></ul></details></div><button type="button" data-tn-refresh aria-label="Actualiser les notes">Actualiser</button></div>
+                <div class="tn-filters"><input type="search" data-tn-search placeholder="Rechercher auteur, section ou contenu" aria-label="Rechercher une note"><select data-tn-filter aria-label="Filtrer les notes"><option value="ALL">Toutes</option><option value="PENDING">Non traitées</option><option value="DONE">Traitées</option><option value="RAS">RAS</option></select></div>
+                <button type="button" class="tn-add-note" data-tn-add-note hidden>＋ Ajouter une note technique</button>
+                <form class="tn-submit-form" data-tn-submit-form hidden>
+                    <div class="tn-form-row"><label>Type<select name="kind"><option value="OBSERVATION">Observation</option><option value="RECOMMENDATION">Recommandation</option><option value="PROPOSITION_ADAPTATION">Proposition d’adaptation</option><option value="DEMANDE_CLARIFICATION">Demande de clarification</option><option value="RAS">RAS</option></select></label><label>Référence de clause<input name="clause_reference" maxlength="250"></label></div>
+                    <p data-tn-selected-excerpt>Portée : document entier, sauf si un passage est sélectionné.</p>
+                    <label>Votre note<textarea name="content" rows="3" maxlength="30000" required></textarea></label>
+                    <label>Justification technique<textarea name="justification" rows="2" maxlength="20000" required></textarea></label>
+                    <label>Références documentaires<textarea name="references_text" rows="2" placeholder="Une référence par ligne"></textarea></label>
+                    <label class="tn-whole-document"><input type="checkbox" name="whole_document"> Cette note concerne l’ensemble de la norme</label>
+                    <div class="tn-form-actions"><button type="button" data-tn-note-cancel>Annuler</button><button type="submit">Transmettre la note</button></div>
+                </form>
+                <div class="tn-note-list" data-tn-list tabindex="0" aria-label="Liste des notes"></div>
+                <article class="tn-note-detail" data-tn-detail aria-live="polite"><p>Sélectionnez une note pour lire son contenu.</p></article>
+                <footer class="tn-sticky-actions"><button type="button" data-tn-edit hidden>✎ Passer en édition</button><span data-tn-rights></span></footer>
+            </section>
+            <section class="tn-pane tn-document-pane" data-tn-document-pane>
+                <div class="tn-pane-head"><div><h3>Document normatif</h3><p data-tn-anchor-message>Sélectionnez une note pour localiser le passage concerné.</p><button type="button" data-tn-source-version hidden>Ouvrir la version d’origine</button></div><div class="tn-edit-actions"><button type="button" data-tn-compare hidden>Comparer avec la précédente</button><span data-tn-edit-actions hidden><button type="button" data-tn-cancel>Annuler</button><button type="button" data-tn-save>Enregistrer une nouvelle version</button></span></div></div>
+                <div class="tn-document-scroll" data-tn-document tabindex="0" aria-label="Contenu de la norme"></div>
+            </section>
+        </div>
+    </section>
+</div>
+<link rel="stylesheet" href="{% static 'css/technical-notes-workbench.css' %}?v=20261212-1">
+<link rel="stylesheet" href="{% static 'css/technical-notes-anchor.css' %}?v=20261212-1">
+<script src="{% static 'js/components/cnetp-technical-notes.js' %}?v=20261212-1"></script>
 <script>
     // Utilisé aussi par les notifications du shell Expert.
     function escapeHtml(value = '') {

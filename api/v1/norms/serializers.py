@@ -68,13 +68,14 @@ class NormeVersionSerializer(serializers.ModelSerializer):
     content_plain = serializers.SerializerMethodField()
     content_html = serializers.SerializerMethodField()
     content_metrics = serializers.SerializerMethodField()
+    technical_note_ids = serializers.PrimaryKeyRelatedField(source='technical_notes', many=True, read_only=True)
 
     class Meta:
         model = NormeVersion
         fields = [
             'id', 'norme', 'version_number', 'title', 'content',
             'content_format', 'content_plain', 'content_html',
-            'content_metrics',
+            'content_metrics', 'technical_note_ids',
             'document', 'summary', 'is_draft', 'version_author',
             'author_name', 'author_email', 'created_at', 'changes',
             'structured_content', 'content_blocks'
@@ -145,6 +146,7 @@ class NormeDetailSerializer(serializers.ModelSerializer):
     latest_version = serializers.SerializerMethodField()
     version_count = serializers.SerializerMethodField()
     structured_summary = serializers.SerializerMethodField()
+    editorial_capabilities = serializers.SerializerMethodField()
 
     class Meta:
         model = Norme
@@ -160,7 +162,7 @@ class NormeDetailSerializer(serializers.ModelSerializer):
             'adoption_date', 'homologation_date',
             'publication_date', 'jo_reference', 'jo_file',
             'current_version', 'tags', 'is_public',
-            'latest_version', 'version_count', 'structured_summary', 'created_at', 'updated_at'
+            'latest_version', 'version_count', 'structured_summary', 'created_at', 'updated_at', 'editorial_capabilities'
         ]
         read_only_fields = ['id', 'ctm_name', 'wg_name', 'created_at', 'updated_at']
 
@@ -168,6 +170,11 @@ class NormeDetailSerializer(serializers.ModelSerializer):
         latest = obj.get_latest_version()
         if latest:
             return NormeVersionSerializer(latest).data
+
+    def get_editorial_capabilities(self, obj):
+        from apps.norms.editorial import editorial_capabilities
+        request = self.context.get('request')
+        return editorial_capabilities(request.user if request else None, obj)
         return None
 
     def get_version_count(self, obj):
@@ -208,6 +215,8 @@ class NormeCreateUpdateSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 "Le groupe de travail doit appartenir au comité technique sélectionné."
             )
+        if ctm.scope_mode == 'EXERCISE' and data.get('is_public'):
+            raise serializers.ValidationError({'is_public': 'Un exercice reste dans son espace temporaire et ne peut pas être diffusé comme norme officielle.'})
         return data
 
     def validate_reference_number(self, value):
@@ -254,9 +263,15 @@ class NormeVersionCreateSerializer(serializers.Serializer):
         default=FORMAT_PLAIN,
     )
     comment = serializers.CharField(required=False, allow_blank=True)
+    base_version = serializers.IntegerField(required=False, allow_null=True, min_value=1)
     document = serializers.FileField(required=False, allow_null=True)
+    technical_note_ids = serializers.ListField(child=serializers.IntegerField(min_value=1), required=False, default=list, max_length=1000)
 
     def validate(self, attrs):
+        from apps.norms.models import NormeTechnicalNote
+        ids = set(attrs.get('technical_note_ids', []))
+        if ids and NormeTechnicalNote.objects.filter(norme=self.context.get('norme'), pk__in=ids).count() != len(ids):
+            raise serializers.ValidationError({'technical_note_ids': 'Les notes de consolidation doivent appartenir à ce dossier.'})
         try:
             validate(attrs['content'], attrs['content_format'])
             if attrs['content_format'] == 'md':
@@ -272,12 +287,20 @@ class NormeVersionCreateSerializer(serializers.Serializer):
         norme = self.context.get('norme')
         if not norme:
             raise serializers.ValidationError("Norme not provided in context")
+        from apps.norms.editorial import lock_operational_scope, require_secretary
+        norme = Norme.objects.select_for_update().select_related('ctm', 'wg').get(pk=norme.pk)
+        lock_operational_scope(norme)
+        require_secretary(self.context['request'].user, norme)
 
         # Calculer le prochain numéro de version
         latest = norme.versions.order_by('-version_number').first()
+        expected_base = validated_data.pop('base_version', None)
+        if expected_base is not None and (latest.pk if latest else None) != expected_base:
+            raise serializers.ValidationError({'base_version': 'La norme a évolué depuis le chargement. Rechargez la version avant de sauvegarder.'})
         next_version_number = (latest.version_number + 1) if latest else 1
 
         summary = validated_data.pop('comment', '')
+        note_ids = validated_data.pop('technical_note_ids', [])
 
         # 1. Créer la nouvelle version
         new_version = NormeVersion.objects.create(
@@ -289,6 +312,7 @@ class NormeVersionCreateSerializer(serializers.Serializer):
             summary=summary,
             **validated_data
         )
+        new_version.technical_notes.set(note_ids)
 
         norme.refresh_current_version(new_version, save=True)
         NormeContentBlock.objects.filter(version=new_version).delete()

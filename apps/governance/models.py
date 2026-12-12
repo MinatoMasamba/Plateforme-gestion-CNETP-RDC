@@ -8,10 +8,15 @@ from django.utils import timezone
 class CTM(BaseModel):
     """Comité Technique Miroir (8 CTM au total)"""
     name = models.CharField(max_length=200, unique=True)
-    number = models.PositiveIntegerField(unique=True, validators=[MinValueValidator(1), MaxValueValidator(8)])
+    number = models.PositiveIntegerField(unique=True, validators=[MinValueValidator(1)])
     description = models.TextField()
     iso_reference = models.CharField(max_length=50, blank=True, help_text="Ex: ISO/TC 58")
     arso_reference = models.CharField(max_length=50, blank=True)
+    scope_mode = models.CharField(max_length=12, choices=[('PERMANENT', 'Permanente'), ('MISSION', 'Mission temporaire'), ('EXERCISE', 'Exercice temporaire')], default='PERMANENT')
+    opens_at = models.DateTimeField(null=True, blank=True)
+    closes_at = models.DateTimeField(null=True, blank=True)
+    closed_at = models.DateTimeField(null=True, blank=True, editable=False)
+    closure_reason = models.TextField(blank=True)
     
     # Leadership
     scientific_president = models.ForeignKey(
@@ -43,6 +48,25 @@ class CTM(BaseModel):
     
     def __str__(self):
         return f"CTM {self.number} - {self.name}"
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        super().clean()
+        if self.pk:
+            previous = type(self).objects.filter(pk=self.pk).first()
+            if previous and previous.scope_mode != 'PERMANENT' and previous.closes_at and previous.closes_at <= timezone.now():
+                protected = ('name', 'description', 'number', 'scope_mode', 'opens_at', 'closes_at', 'scientific_president_id', 'secretary_id', 'rapporteur_id')
+                if any(getattr(previous, field) != getattr(self, field) for field in protected):
+                    raise ValidationError('Une SC temporaire échue est conservée pour analyse ; créez une nouvelle mission pour poursuivre les travaux.')
+        if self.scope_mode != 'PERMANENT':
+            if not self.closes_at:
+                raise ValidationError({'closes_at': 'Une échéance est obligatoire pour une SC temporaire.'})
+            if self.opens_at and self.closes_at <= self.opens_at:
+                raise ValidationError({'closes_at': 'La fermeture doit suivre la date de début.'})
+        elif self.opens_at or self.closes_at:
+            raise ValidationError('Les dates de fonctionnement sont réservées aux SC temporaires.')
+        if self.scope_mode == 'PERMANENT' and self.number and self.number > 8:
+            raise ValidationError({'number': 'Les codes hors du catalogue permanent sont réservés aux SC temporaires.'})
     
     def get_member_count(self):
         return self.affectations.filter(affectation__is_primary=True).distinct('affectation__expert').count()
@@ -92,6 +116,16 @@ class WG(BaseModel):
         from .catalogue import SC_CATALOGUE
         entry = SC_CATALOGUE.get(self.ctm.number)
         return f'T{entry[1]}-GT{self.number}' if entry else f'WG {self.ctm.number}.{self.number}'
+
+
+class TemporarySCArchive(models.Model):
+    from .temporary_sc import TemporarySCStorage
+    ctm = models.OneToOneField(CTM, on_delete=models.PROTECT, related_name='closure_archive')
+    bundle = models.FileField(storage=TemporarySCStorage(), upload_to='archives/')
+    created_at = models.DateTimeField(auto_now_add=True)
+    manifest_sha256 = models.CharField(max_length=64)
+    record_count = models.PositiveIntegerField(default=0)
+    warnings = models.JSONField(default=list)
 
 
 class ActiveAffectationManager(models.Manager):

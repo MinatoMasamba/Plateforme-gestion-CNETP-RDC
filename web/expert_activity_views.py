@@ -222,6 +222,8 @@ def _back():
 def comment_update(request, pk):
     expert = _expert_or_denied(request)
     comment = get_object_or_404(NormeComment, pk=pk)
+    from apps.governance.temporary_sc import ensure_operational
+    ensure_operational(comment.norme.ctm)
     if comment.author_id != expert.pk:
         raise PermissionDenied("Cette intervention ne vous appartient pas.")
     body = request.POST.get('body', '').strip()
@@ -241,6 +243,8 @@ def comment_update(request, pk):
 def comment_delete(request, pk):
     expert = _expert_or_denied(request)
     comment = get_object_or_404(NormeComment, pk=pk)
+    from apps.governance.temporary_sc import ensure_operational
+    ensure_operational(comment.norme.ctm)
     if comment.author_id != expert.pk:
         raise PermissionDenied("Cette intervention ne vous appartient pas.")
     comment.delete()
@@ -254,6 +258,8 @@ def comment_delete(request, pk):
 def vote_update(request, pk):
     expert = _expert_or_denied(request)
     vote = get_object_or_404(NormeVote, pk=pk)
+    from apps.governance.temporary_sc import ensure_operational
+    ensure_operational(vote.norme.ctm)
     if vote.voter_id != expert.pk:
         raise PermissionDenied("Ce vote ne vous appartient pas.")
     choice = request.POST.get('vote', '')
@@ -274,6 +280,8 @@ def vote_update(request, pk):
 def vote_delete(request, pk):
     expert = _expert_or_denied(request)
     vote = get_object_or_404(NormeVote, pk=pk)
+    from apps.governance.temporary_sc import ensure_operational
+    ensure_operational(vote.norme.ctm)
     if vote.voter_id != expert.pk:
         raise PermissionDenied("Ce vote ne vous appartient pas.")
     vote.delete()
@@ -286,6 +294,9 @@ def vote_delete(request, pk):
 @csrf_protect
 def note_update(request, pk):
     note = get_object_or_404(Message, pk=pk)
+    from apps.governance.temporary_sc import ensure_operational
+    if note.source_document_id:
+        ensure_operational(note.source_document.ctm)
     if note.sender_id != request.user.pk or not note.is_technical_note:
         raise PermissionDenied("Cette note technique ne vous appartient pas.")
     content = request.POST.get('content', '').strip()
@@ -303,6 +314,9 @@ def note_update(request, pk):
 @csrf_protect
 def note_delete(request, pk):
     note = get_object_or_404(Message, pk=pk)
+    from apps.governance.temporary_sc import ensure_operational
+    if note.source_document_id:
+        ensure_operational(note.source_document.ctm)
     if note.sender_id != request.user.pk or not note.is_technical_note:
         raise PermissionDenied("Cette note technique ne vous appartient pas.")
     note.delete()
@@ -315,6 +329,8 @@ def note_delete(request, pk):
 @csrf_protect
 def norm_delete(request, pk):
     norme = get_object_or_404(Norme.all_objects, pk=pk)
+    from apps.governance.temporary_sc import ensure_operational
+    ensure_operational(norme.ctm)
     if norme.created_by_id != request.user.pk:
         raise PermissionDenied("Vous ne pouvez supprimer que les normes que vous avez créées.")
     if not _can_delete_norm(norme, request.user):

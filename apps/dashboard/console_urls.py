@@ -4,10 +4,13 @@ from apps.messaging import communication_views as communications
 
 from . import console_views as views
 from .conference_views import conferences
+from .temporary_sc_views import temporary_sc, temporary_sc_archive
 
 app_name = 'console'
 
 urlpatterns = [
+    path('sc-temporaires/', temporary_sc, name='temporary_sc'),
+    path('sc-temporaires/<int:pk>/archive/', temporary_sc_archive, name='temporary_sc_archive'),
     path('conferences/', conferences, name='conferences'),
     path('', views.home, name='home'),
     path('telechargements/', views.downloads, name='downloads'),
@@ -56,6 +59,7 @@ urlpatterns = [
     path('communications/<uuid:reference>/envoyer/', communications.communication_send, name='communication_send'),
     path('communications/<uuid:reference>/relancer/', communications.communication_retry, name='communication_retry'),
     path('communications/<uuid:reference>/supprimer/', communications.communication_delete, name='communication_delete'),
+    path('experts/activite/', views.expert_activity, name='expert_activity'),
     path('utilisateurs/', views.users, name='users'),
     path('utilisateurs/creer/', views.user_create, name='user_create'),
     path('utilisateurs/<int:pk>/', views.user_detail, name='user_detail'),

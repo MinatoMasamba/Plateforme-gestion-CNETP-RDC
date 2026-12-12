@@ -5,9 +5,12 @@
 
 #workspace-splash-overlay.is-hidden{opacity:0;pointer-events:none} #workspace-splash-overlay .ws-track{width:160px} #workspace-splash-overlay .ws-footer small{display:block} #workspace-splash-percent{display:block;margin-top:8px;font-size:12px;color:#60738b;font-variant-numeric:tabular-nums}
 
+/* Secours CSS si le script est indisponible : l’application reste accessible. */
+#workspace-splash-overlay{animation:ws-unblock 0s linear 12s forwards}
+@keyframes ws-unblock{to{opacity:0;visibility:hidden;pointer-events:none}}
 </style>
 <div id="workspace-splash-overlay" aria-hidden="true" data-state="playing">
 <main class="ws-splash" id="workspace-opening-visual" aria-label="Écran de lancement CNE-ITP"><div class="ws-grid"></div><div class="ws-content"><div class="ws-mark"><svg class="ws-orbit" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="100" transform="rotate(-90 50 50)"/></svg><img alt="Logo de la CNE-ITP" src="{% static 'img/logo-cne-itp-splash.png' %}"></div><div class="ws-eyebrow">RÉPUBLIQUE DÉMOCRATIQUE DU CONGO</div><h1>CNE-ITP</h1><p class="ws-name">Commission nationale d’élaboration des normes de construction des infrastructures et travaux publics</p><div class="ws-accent"><span></span><span></span><span></span></div></div><div class="ws-footer"><div class="ws-track"><i></i></div><small id="workspace-splash-status">INITIALISATION</small><span id="workspace-splash-percent">0 %</span></div></main>
 </div>
-<script src="{% static 'js/workspace-splash.js' %}?v=20261209-7s-progress-2"></script>
+<script src="{% static 'js/workspace-splash.js' %}?v=20261212-failsafe-1" defer></script>
 <noscript><style>#workspace-splash-overlay{display:none}</style></noscript>

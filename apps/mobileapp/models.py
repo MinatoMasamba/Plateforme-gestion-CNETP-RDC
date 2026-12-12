@@ -187,6 +187,7 @@ class Notification(BaseModel):
         ('NORM_PUBLISHED', 'Norme publiée'),
         ('NORM_UPDATE', 'Mise à jour de norme'),
         ('NORM_AMENDED', 'Norme modifiée'),
+        ('TECHNICAL_NOTE', 'Nouvelle note technique'),
         ('EXPERT_INVITE', 'Invitation expert'),
         ('EXPERT_ADDED_TO_WG', 'Ajouté à un groupe de travail'),
         ('REUNION_INVITE', 'Invitation à réunion'),

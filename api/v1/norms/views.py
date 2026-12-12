@@ -14,7 +14,7 @@ from rest_framework import viewsets, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
-from rest_framework.exceptions import APIException, PermissionDenied
+from rest_framework.exceptions import APIException, PermissionDenied, ValidationError
 from django.http import FileResponse, Http404
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter, OrderingFilter
@@ -23,6 +23,7 @@ from apps.norms.models import Norme, NormeVersion, ChangementVersion, NormeVote,
 from apps.norms.notifications import notify_working_group_norm_event
 from apps.norms.diff_utils import build_inline_diff_segments
 from apps.experts.models import Expert
+from apps.governance.models import WG
 from .serializers import (
     NormeBasicSerializer, NormeDetailSerializer, NormeCreateUpdateSerializer,
     NormeStatusUpdateSerializer, NormeVersionSerializer, NormeVersionCreateSerializer,
@@ -35,6 +36,8 @@ from ..permissions import (
 )
 from ..pdf_utils import generate_norm_pdf
 from .image_views import NormImageActions
+from .editorial_views import NormEditorialActions
+from apps.norms.editorial import require_secretary
 
 
 class NormeLocked(APIException):
@@ -43,7 +46,9 @@ class NormeLocked(APIException):
     default_code = 'norme_locked'
 
 
-class NormeViewSet(NormImageActions, viewsets.ModelViewSet):
+
+
+class NormeViewSet(NormEditorialActions, NormImageActions, viewsets.ModelViewSet):
     """ViewSet complet pour les normes"""
     queryset = Norme.objects.select_related(
         'ctm', 'wg', 'created_by', 'updated_by'
@@ -58,6 +63,26 @@ class NormeViewSet(NormImageActions, viewsets.ModelViewSet):
     TEXT_EXTENSIONS = {'.txt', '.md', '.json'}
     WORD_XML_NS = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
     LOCK_DURATION_MINUTES = 30
+
+    @action(detail=False, methods=['get'], url_path='stored-file')
+    def stored_file(self, request):
+        from django.db.models import Q
+        name = request.query_params.get('path', '')
+        norme = self.get_queryset().filter(Q(current_version=name) | Q(jo_file=name) | Q(versions__document=name)).distinct().first() if name else None
+        if not norme:
+            raise Http404('Pièce introuvable dans votre périmètre.')
+        candidates = [norme.current_version, norme.jo_file]
+        candidates.extend(version.document for version in norme.versions.filter(document=name))
+        file = next((value for value in candidates if value and value.name == name), None)
+        if not file:
+            raise Http404('Pièce introuvable.')
+        try:
+            response = FileResponse(file.open('rb'), as_attachment=True, filename=name.rsplit('/', 1)[-1])
+        except OSError:
+            raise Http404('La pièce conservée est indisponible.')
+        response['Cache-Control'] = 'private, no-store'
+        response['X-Content-Type-Options'] = 'nosniff'
+        return response
 
     @action(detail=True, methods=['get'], url_path='jo-file')
     def jo_file(self, request, pk=None):
@@ -93,6 +118,13 @@ class NormeViewSet(NormImageActions, viewsets.ModelViewSet):
         if not scope:
             return qs.none()
         return qs.filter(ctm_id__in=scope)
+
+    def get_object(self):
+        obj = super().get_object()
+        if self.request.method not in ('GET', 'HEAD', 'OPTIONS'):
+            from apps.governance.temporary_sc import ensure_operational
+            ensure_operational(obj.ctm)
+        return obj
 
     def _is_lock_active(self, norme):
         if not norme.locked_by or not norme.lock_timeout:
@@ -171,12 +203,50 @@ class NormeViewSet(NormImageActions, viewsets.ModelViewSet):
     def perform_update(self, serializer):
         """Associer l'utilisateur actuel à la modification"""
         norme = serializer.instance
+        require_secretary(self.request.user, norme)
         self._check_edit_lock(norme, self.request.user)
         serializer.save(updated_by=self.request.user)
 
     def perform_destroy(self, instance):
+        require_secretary(self.request.user, instance)
         self._check_edit_lock(instance, self.request.user)
         instance.delete()
+
+    @action(detail=True, methods=['post'], url_path='assign-to-wg')
+    def assign_to_wg(self, request, pk=None):
+        """Réaffecter une norme à un autre WG de sa sous-commission."""
+        from django.core.exceptions import ValidationError as DjangoValidationError
+
+        norme = self.get_object()
+        target_wg_id = request.data.get('wg')
+        if target_wg_id in (None, ''):
+            raise ValidationError({'wg': 'Choisissez le groupe de travail de destination.'})
+
+        target_wg = WG.objects.filter(pk=target_wg_id, ctm_id=norme.ctm_id).first()
+        if target_wg is None:
+            raise ValidationError({'wg': 'Le groupe de destination doit appartenir à la même sous-commission que la norme.'})
+        if norme.status in ('PUBLISHED', 'ARCHIVED'):
+            raise ValidationError({'detail': 'Une norme publiée ou archivée ne peut plus être déplacée.'})
+        if norme.wg_id == target_wg.pk:
+            return Response(NormeDetailSerializer(norme, context={'request': request}).data)
+
+        self._check_edit_lock(norme, request.user)
+        expert = getattr(request.user, 'expert_profile', None)
+        privileged = bool(
+            request.user.is_superuser
+            or getattr(request.user, 'is_staff', False)
+            or getattr(request.user, 'is_ctc_staff', False)
+        )
+        if not privileged:
+            source_allowed = has_active_assignment(expert, norme.ctm_id, norme.wg_id)
+            target_allowed = has_active_assignment(expert, norme.ctm_id, target_wg.pk)
+            if not (source_allowed or target_allowed):
+                raise PermissionDenied("Vous devez être affecté au WG source ou au WG de destination.")
+
+        norme.wg = target_wg
+        norme.updated_by = request.user
+        norme.save(update_fields=['wg', 'updated_by', 'updated_at'])
+        return Response(NormeDetailSerializer(norme, context={'request': request}).data)
 
     def get_serializer_class(self):
         """Retourner le serializer approprié selon l'action"""
@@ -194,6 +264,8 @@ class NormeViewSet(NormImageActions, viewsets.ModelViewSet):
 
     def get_permissions(self):
         """Permissions granulaires"""
+        if self.action in ('create_version', 'lock_norme', 'unlock_norme', 'rollback_version', 'update', 'partial_update', 'destroy'):
+            return [IsAuthenticated(), IsExpertOfCTM()]
         if self.action in [
             'create', 'update', 'partial_update', 'destroy', 'rollback_version',
         ]:
@@ -373,6 +445,7 @@ class NormeViewSet(NormImageActions, viewsets.ModelViewSet):
     def create_version(self, request, pk=None):
         """Créer une nouvelle version d'une norme"""
         norme = self.get_object()
+        require_secretary(request.user, norme)
         self._check_edit_lock(norme, request.user)
 
         # Vérifier les permissions
@@ -408,6 +481,7 @@ class NormeViewSet(NormImageActions, viewsets.ModelViewSet):
     def lock_norme(self, request, pk=None):
         """Verrouiller une norme pour l'édition collaborative."""
         norme = self.get_object()
+        require_secretary(request.user, norme)
         if self._is_locked_by_other_user(norme, request.user):
             return Response(
                 {
@@ -623,6 +697,7 @@ class NormeViewSet(NormImageActions, viewsets.ModelViewSet):
     def rollback_version(self, request, pk=None):
         """Restaure une version précédente en créant une nouvelle version."""
         norme = self.get_object()
+        require_secretary(request.user, norme)
         self._check_edit_lock(norme, request.user)
         version_number_to_restore = request.data.get('version_number')
 
@@ -686,6 +761,8 @@ class NormeViewSet(NormImageActions, viewsets.ModelViewSet):
     def publish_to_jo(self, request, pk=None):
         """Publier une norme au Journal Officiel"""
         norme = self.get_object()
+        if norme.ctm_id and norme.ctm.scope_mode == 'EXERCISE':
+            raise PermissionDenied('Un exercice ne peut pas faire l’objet d’une publication officielle.')
 
         # Vérifier que l'utilisateur est ministre ou CTC
         if not (request.user.is_minister or request.user.is_ctc_staff):

@@ -60,6 +60,7 @@ class _ExpertEditorTabState extends State<ExpertEditorTab> {
   bool _right = true, _voteOpen = true, _saving = false, _voting = false;
   bool _analyzing = false, _sharing = false, _downloading = false;
   bool _layoutInitialized = false, _outlineOpen = false;
+  bool _postingNote = false;
   int _generation = 0, _aiRequest = 0;
 
   /// Source Markdown CNE-ITP courante, dérivée du document Quill.
@@ -77,6 +78,8 @@ class _ExpertEditorTabState extends State<ExpertEditorTab> {
   Map<String, ExpertDraft> get _drafts => widget.drafts ?? _localDrafts;
   bool get _dirty => _source != _base || _comment.text.isNotEmpty;
   bool get _closed => ['PUBLISHED', 'ARCHIVED'].contains(widget.doc?['status']);
+  bool get _canWrite =>
+      widget.doc?['editorial_capabilities']?['can_write'] == true;
   bool get _compact => MediaQuery.sizeOf(context).width < 700;
 
   @override
@@ -267,9 +270,11 @@ class _ExpertEditorTabState extends State<ExpertEditorTab> {
   Future<void> _save() async {
     final id = _id;
     if (id == null || _saving) return;
-    if (_closed || _compact) {
+    if (!_canWrite || _closed || _compact) {
       _notify(
-        _closed
+        !_canWrite
+            ? 'La rédaction est réservée au secrétaire désigné du GT. Déposez une note technique pour contribuer.'
+            : _closed
             ? 'Cette norme est publiée ou archivée : elle est en lecture seule.'
             : 'La rédaction est disponible uniquement sur la version ordinateur.',
       );
@@ -307,6 +312,108 @@ class _ExpertEditorTabState extends State<ExpertEditorTab> {
       if (mounted && generation == _generation) _notify(expertError(error));
     } finally {
       if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _submitTechnicalNote() async {
+    if (_id == null || _postingNote) return;
+    final id = _id;
+    final baseVersion = widget.doc?['latest_version']?['id'];
+    final content = TextEditingController();
+    final clause = TextEditingController();
+    var kind = 'OBSERVATION';
+    final values = await showDialog<Map<String, dynamic>>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Note technique du GT'),
+        content: SizedBox(
+          width: 520,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  'Votre avis est conservé avec son auteur et la version examinée. Il ne modifie pas la norme.',
+                ),
+                const SizedBox(height: 16),
+                DropdownButtonFormField<String>(
+                  initialValue: kind,
+                  decoration: const InputDecoration(labelText: 'Type d’avis'),
+                  items: const [
+                    DropdownMenuItem(
+                      value: 'OBSERVATION',
+                      child: Text('Observation'),
+                    ),
+                    DropdownMenuItem(
+                      value: 'RECOMMENDATION',
+                      child: Text('Recommandation'),
+                    ),
+                    DropdownMenuItem(
+                      value: 'RAS',
+                      child: Text('RAS — rien à signaler'),
+                    ),
+                  ],
+                  onChanged: (value) {
+                    kind = value ?? 'OBSERVATION';
+                  },
+                ),
+                TextField(
+                  controller: clause,
+                  maxLength: 250,
+                  decoration: const InputDecoration(
+                    labelText: 'Clause / référence (facultatif)',
+                  ),
+                ),
+                TextField(
+                  controller: content,
+                  minLines: 4,
+                  maxLines: 8,
+                  maxLength: 30000,
+                  decoration: const InputDecoration(
+                    labelText: 'Avis et références',
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () {
+              if (kind != 'RAS' && content.text.trim().isEmpty) {
+                _notify('Décrivez votre observation ou recommandation.');
+                return;
+              }
+              Navigator.pop(dialogContext, {
+                'kind': kind,
+                'content': content.text.trim(),
+                'clause_reference': clause.text.trim(),
+                'base_version': baseVersion,
+              });
+            },
+            child: const Text('Déposer mon avis'),
+          ),
+        ],
+      ),
+    );
+    content.dispose();
+    clause.dispose();
+    if (values == null || !mounted) return;
+    setState(() => _postingNote = true);
+    try {
+      await ApiClient.dio.post(
+        '/api/v1/norms/$id/technical-notes/',
+        data: values,
+      );
+      _notify('Note technique déposée. Le texte de la norme reste inchangé.');
+    } catch (error) {
+      _notify(expertError(error));
+    } finally {
+      if (mounted) setState(() => _postingNote = false);
     }
   }
 
@@ -699,6 +806,7 @@ class _ExpertEditorTabState extends State<ExpertEditorTab> {
 
   Widget _versionActions() {
     final canSave =
+        _canWrite &&
         !_saving &&
         !widget.loading &&
         _dirty &&
@@ -720,6 +828,18 @@ class _ExpertEditorTabState extends State<ExpertEditorTab> {
             : (_compact ? 'Enregistrer' : 'Sauvegarder la version'),
       ),
     );
+    if (!_canWrite) {
+      return FilledButton.icon(
+        key: const ValueKey('norm-technical-note'),
+        onPressed:
+            widget.doc?['editorial_capabilities']?['can_submit_note'] == true &&
+                !_postingNote
+            ? _submitTechnicalNote
+            : null,
+        icon: const Icon(Icons.note_add_outlined),
+        label: Text(_postingNote ? 'Dépôt…' : 'Déposer une note technique'),
+      );
+    }
     if (_compact) {
       return Row(
         children: [
@@ -753,7 +873,8 @@ class _ExpertEditorTabState extends State<ExpertEditorTab> {
   Widget build(BuildContext context) {
     final p = ExpertTheme.of(context);
     final compact = _compact;
-    _documentController.readOnly = widget.loading || _closed || compact;
+    _documentController.readOnly =
+        widget.loading || !_canWrite || _closed || compact;
     final baseTheme = Theme.of(context);
     final controls = ButtonStyle(
       minimumSize: const WidgetStatePropertyAll(Size(40, 40)),

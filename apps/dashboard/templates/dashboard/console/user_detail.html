@@ -4,6 +4,11 @@
 <a href="{% url 'console:users' %}" class="console-btn">
     <i data-lucide="arrow-left"></i> Utilisateurs
 </a>
+{% if expert %}
+<a href="{% url 'console:expert_activity' %}?q={{ object.username|urlencode }}" class="console-btn">
+    <i data-lucide="activity"></i> Activité
+</a>
+{% endif %}
 {% if can_edit %}
 <a href="{{ edit_url }}" class="console-btn console-btn-primary">
     <i data-lucide="pencil"></i> Modifier

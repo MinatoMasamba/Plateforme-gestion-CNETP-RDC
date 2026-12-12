@@ -9,7 +9,10 @@ def join_availability(reunion, participant, *, now=None):
     now = now or timezone.now()
     opens_at = reunion.date - timedelta(minutes=int(getattr(settings, 'REUNION_JOIN_WINDOW_MINUTES', 15)))
     result = {'can_join': False, 'reason': '', 'opens_at': opens_at.isoformat() if reunion.mode == 'SALLE' else None}
-    if reunion.mode != 'SALLE':
+    from apps.governance.temporary_sc import operational
+    if not operational(reunion.ctm or (reunion.wg.ctm if reunion.wg_id else None), now=now):
+        result['reason'] = 'La SC temporaire est fermée ou n’a pas encore ouvert.'
+    elif reunion.mode != 'SALLE':
         result['reason'] = 'Cette réunion ne dispose pas de salle sur la plateforme.'
     elif participant is None:
         result['reason'] = 'Une invitation à cette réunion est nécessaire pour rejoindre la salle.'

@@ -116,6 +116,7 @@ class _Adapter implements HttpClientAdapter {
 
 Map<String, dynamic> _doc(int id) => {
   'id': id,
+  'editorial_capabilities': {'can_write': true, 'can_submit_note': true},
   'title': 'Norme $id',
   'ctm': 1,
   'ctm_name': 'CTM Qualité',

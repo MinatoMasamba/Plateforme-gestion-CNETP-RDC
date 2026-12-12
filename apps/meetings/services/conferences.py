@@ -14,6 +14,8 @@ from .livekit import LiveKitNotConfigured, ensure_room_name, is_configured
 
 
 def access_for(conference, user):
+    from apps.governance.temporary_sc import ensure_operational
+    ensure_operational(conference.reunion.ctm or (conference.reunion.wg.ctm if conference.reunion.wg_id else None))
     if not user.is_authenticated or not user.is_active:
         raise PermissionDenied('Une connexion active est nécessaire.')
     access = conference.accesses.select_related('user').filter(user=user, revoque=False).first()
@@ -28,7 +30,7 @@ def availability(conference, access):
     # Une ouverture explicite avance l'accès sans modifier la date programmée.
     if meeting.status == 'IN_PROGRESS' and meeting.ouverture_salle:
         meeting = SimpleNamespace(date=min(meeting.date, meeting.ouverture_salle), mode=meeting.mode,
-            status=meeting.status, cloture_salle=meeting.cloture_salle)
+            status=meeting.status, cloture_salle=meeting.cloture_salle, ctm=meeting.ctm, wg=meeting.wg, wg_id=meeting.wg_id)
     return join_availability(meeting, participant or SimpleNamespace(exclu_jusqua=None))
 
 

@@ -17,6 +17,8 @@
     <script src="{% static 'js/theme.js' %}"></script>
     <link rel="stylesheet" href="{% static 'css/institutional-ui.css' %}?v=20261103-7">
     <link rel="stylesheet" href="{% static 'css/ctc-supervision.css' %}?v=20261031-recette-1">
+    <link rel="stylesheet" href="{% static 'css/task-planning-workspace.css' %}?v=20261211-1">
+    <script defer src="{% static 'js/task-planning-workspace.js' %}?v=20261211-1"></script>
     <link rel="stylesheet" href="{% static 'css/reception-workspace.css' %}?v=20261101-3">
     {% if st_post_code == 'ST-V3-11' or st_post_code == 'ST-V3-10' or st_post_code == 'ST-V3-13' or st_post_code == 'ST-V3-14' %}
     <link rel="stylesheet" href="{% static 'css/ged-workspace.css' %}?v=20261107-catalogue-2">
@@ -176,43 +178,43 @@
 <div id="view-consolidation" class="view-container hidden">{% include "ctc/app/components/consolidation_view.html" %}</div>
 {% endif %}
                 {% if not st_matrix_v3 or "planning" in st_allowed_views %}
-<div id="view-planning" class="view-container hidden">{% include "ctc/app/components/space_module_placeholder.html" with module_title="Plan de travail du ST" module_note="Le plan de travail du pôle 1 sera développé dans le lot Planification." %}</div>
+<div id="view-planning" class="view-container hidden">{% include "ctc/app/components/task_planning_workspace.html" with planning_mode="planning" planning_title="Plan de travail" planning_description="Vos tâches attribuées, leurs échéances et les dossiers associés." %}</div>
 {% endif %}
                 {% if not st_matrix_v3 or "deliverables" in st_allowed_views %}
-<div id="view-deliverables" class="view-container hidden">{% include "ctc/app/components/space_module_placeholder.html" with module_title="Suivi des livrables" module_note="Le suivi des livrables des sept sous-commissions sera développé dans le lot Planification." %}</div>
+<div id="view-deliverables" class="view-container hidden">{% include "ctc/app/components/task_planning_workspace.html" with planning_mode="deliverables" planning_title="Suivi des livrables" planning_description="Livrables attendus pour vos tâches attribuées et état de leur revue." %}</div>
 {% endif %}
                 {% if not st_matrix_v3 or "alerts" in st_allowed_views %}
-<div id="view-alerts" class="view-container hidden">{% include "ctc/app/components/space_module_placeholder.html" with module_title="Alertes et relances" module_note="Les relances automatiques et proposées seront développées dans le lot Planification." %}</div>
+<div id="view-alerts" class="view-container hidden">{% include "ctc/app/components/task_planning_workspace.html" with planning_mode="alerts" planning_title="Échéances et relances proposées" planning_description="Repérez les tâches attribuées en retard ou à échéance proche. Cette vue ne déclenche aucun envoi automatique." %}</div>
 {% endif %}
                 {% if not st_matrix_v3 or "exams" in st_allowed_views %}
-<div id="view-exams" class="view-container hidden">{% include "ctc/app/components/space_module_placeholder.html" with module_title="Pilotage des examens" module_note="L’affectation nominative des examens sera développée dans le lot Planification." %}</div>
+<div id="view-exams" class="view-container hidden">{% include "ctc/app/components/exams_workspace.html" %}</div>
 {% endif %}
                 {% if not st_matrix_v3 or "legal" in st_allowed_views %}
 <div id="view-legal" class="view-container hidden">{% include "ctc/app/components/legal_view.html" %}</div>
 {% endif %}
                 {% if not st_matrix_v3 or "contributions" in st_allowed_views %}
-<div id="view-contributions" class="view-container hidden">{% include "ctc/app/components/space_module_placeholder.html" with module_title="Cotisations et jetons de présence" module_note="Le calcul des jetons reste configurable et provisoire jusqu’à validation de la règle officielle." %}</div>
+<div id="view-contributions" class="view-container hidden">{% include "ctc/app/components/contributions_workspace.html" %}</div>
 {% endif %}
                 {% if not st_matrix_v3 or "expenses" in st_allowed_views %}
-<div id="view-expenses" class="view-container hidden">{% include "ctc/app/components/space_module_placeholder.html" with module_title="Engagements et dépenses" module_note="Les engagements et dépenses réels seront raccordés au registre financier du pôle 3." %}</div>
+<div id="view-expenses" class="view-container hidden">{% include "ctc/app/components/financial_module.html" with finance_title="Engagements et dépenses" finance_description="Saisir et corriger une écriture sourcée ; sa confirmation reste indépendante." %}</div>
 {% endif %}
                 {% if not st_matrix_v3 or "statements" in st_allowed_views %}
-<div id="view-statements" class="view-container hidden">{% include "ctc/app/components/space_module_placeholder.html" with module_title="États à confirmer" module_note="Les états financiers préparés par les chargés seront soumis à la confirmation des co-chefs dans le lot Pôle 3." %}</div>
+<div id="view-statements" class="view-container hidden">{% include "ctc/app/components/financial_module.html" with finance_title="États financiers à confirmer" finance_description="Consulter les versions financières préparées et confirmer ou retourner selon votre mandat." %}</div>
 {% endif %}
                 {% if not st_matrix_v3 or "accounts" in st_allowed_views %}
-<div id="view-accounts" class="view-container hidden">{% include "ctc/app/components/space_module_placeholder.html" with module_title="Comptes et accès" module_note="La gestion des comptes, pôles et sous-rôles sera développée dans le lot Pôle 4." %}</div>
+<div id="view-accounts" class="view-container hidden">{% include "ctc/app/components/accounts_workspace.html" %}</div>
 {% endif %}
                 {% if not st_matrix_v3 or "backups" in st_allowed_views %}
-<div id="view-backups" class="view-container hidden">{% include "ctc/app/components/space_module_placeholder.html" with module_title="Sauvegardes et incidents" module_note="Le registre des sauvegardes, tests de restauration et incidents sera développé dans le lot Pôle 4." %}</div>
+<div id="view-backups" class="view-container hidden">{% include "ctc/app/components/backup_workspace.html" %}</div>
 {% endif %}
                 {% if not st_matrix_v3 or "training" in st_allowed_views %}
-<div id="view-training" class="view-container hidden">{% include "ctc/app/components/space_module_placeholder.html" with module_title="Formation" module_note="Les sessions, présences et évaluations de formation seront développées dans le lot Pôle 4." %}</div>
+<div id="view-training" class="view-container hidden">{% include "ctc/app/components/module_status_workspace.html" with module_title="Formation" module_note="Aucun registre des sessions, présences ou évaluations n’est raccordé à ce poste." %}</div>
 {% endif %}
                 {% if not st_matrix_v3 or "communication" in st_allowed_views %}
 <div id="view-communication" class="view-container hidden">{% include "ctc/app/components/communication_workspace.html" %}</div>
 {% endif %}
                 {% if not st_matrix_v3 or "usagers" in st_allowed_views %}
-<div id="view-usagers" class="view-container hidden">{% include "ctc/app/components/space_module_placeholder.html" with module_title="Relations usagers" module_note="La boîte des demandes d’usagers sera développée dans le lot Pôle 4." %}</div>
+<div id="view-usagers" class="view-container hidden">{% include "ctc/app/components/module_status_workspace.html" with module_title="Relations usagers" module_note="Aucune boîte de demandes usagers avec suivi de statut et réponse n’est raccordée à ce poste." %}</div>
 {% endif %}
                 {% if not st_matrix_v3 or "dashboard" in st_allowed_views %}
 <div id="view-dashboard" class="view-container">

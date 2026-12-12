@@ -1,0 +1,3 @@
+::highlight(tn-anchor){background:#e7f6fc;text-decoration:underline;text-decoration-color:#8bd1e6;text-decoration-thickness:2px}
+.dark ::highlight(tn-anchor){background:#123647;text-decoration-color:#39a8cb}
+.tn-diff-insert{background:#e0f2fe;color:#075985}.tn-diff-delete{background:#fee2e2;color:#991b1b;text-decoration:line-through}.dark .tn-diff-insert{background:#193f65;color:#abd8ff}.dark .tn-diff-delete{background:#592e31;color:#ffb5b1}

@@ -1,0 +1,5 @@
+<section class="task-planning" aria-labelledby="accounts-title">
+  <header class="task-planning__header"><div><p class="task-planning__eyebrow">Accès et habilitations</p><h2 id="accounts-title">Comptes et accès</h2><p>Votre accès actuel est déterminé par le compte actif et, pour ST v3, par le mandat en vigueur.</p></div></header>
+  <article class="task-planning__card"><h3>Votre périmètre courant</h3><div class="task-planning__meta"><span>Compte : {{ request.user.get_full_name|default:request.user.username }}</span><span>Poste : {{ poste.title|default:'Adhésion CTC historique' }}</span><span>Référentiel : {% if st_matrix_v3 %}ST v3{% else %}CTC historique{% endif %}</span></div><p class="task-planning__muted">Les changements de poste, de mandat et de rôle doivent provenir d’une décision d’habilitation enregistrée. Cet écran n’accorde ni ne retire de droits.</p></article>
+  <p class="task-planning__notice" role="status">Aucune administration de comptes n’est activée dans ce module. Les accès effectifs restent contrôlés sur le serveur.</p>
+</section>

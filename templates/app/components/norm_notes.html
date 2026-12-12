@@ -1,0 +1,17 @@
+<section id="norm-notes" class="norm-notes" aria-labelledby="norm-notes-title">
+  <header><div><span class="norm-notes-kicker">Contribution scientifique</span><h3 id="norm-notes-title">Notes techniques du GT</h3><p id="norm-editor-rights">Choisissez une norme pour consulter les droits et déposer un avis.</p></div><button type="button" data-notes-refresh>Actualiser</button></header>
+  <p id="norm-notes-summary" role="status" aria-live="polite"></p>
+  <form id="norm-note-form" hidden>
+    <div class="norm-note-fields"><label>Type d’avis<select name="kind"><option value="OBSERVATION">Observation</option><option value="RECOMMENDATION">Recommandation</option><option value="RAS">RAS — rien à signaler</option></select></label><label>Clause ou référence<input name="clause_reference" maxlength="250" placeholder="Ex. Article 4.2 · facultatif"></label></div>
+    <label>Votre avis<textarea name="content" rows="4" maxlength="30000" placeholder="Observation argumentée, recommandation et sources…"></textarea></label>
+    <p>Votre avis est daté et rattaché à la version examinée. Il ne modifie pas le texte de la norme. Une fois déposé, il est conservé avec son auteur.</p>
+    <button type="submit">Déposer ma note technique</button>
+  </form>
+  <div id="norm-notes-list" aria-live="polite"></div>
+  <section id="norm-inea-panel" hidden aria-labelledby="norm-inea-title"><h4 id="norm-inea-title">INEA · préparation et relecture</h4><p>Préparer une trame à partir des notes et réunions enregistrées. La relecture ne modifie pas la norme et ne valide aucune décision.</p>
+    <div class="norm-note-fields"><label>Document à préparer<select id="norm-inea-purpose"><option value="CONSOLIDATION">Synthèse pour le secrétaire</option><option value="REPORT">Projet de rapport</option></select></label><button type="button" data-inea-prepare>Préparer la trame sourcée</button></div>
+    <label class="norm-inea-optin"><input id="norm-inea-use-ai" type="checkbox"> Utiliser le fournisseur IA institutionnel, s’il est activé</label>
+    <label>Brouillons enregistrés<select id="norm-inea-existing"><option value="">Choisir un brouillon…</option></select></label>
+    <div id="norm-inea-draft" hidden><p id="norm-inea-sources"></p><label>Brouillon à relire<textarea id="norm-inea-text" rows="12"></textarea></label><label>Commentaire de relecture<input id="norm-inea-comment" maxlength="5000" placeholder="Contrôles effectués ou motif de l’écartement"></label><div class="norm-inea-actions"><button type="button" data-inea-review="REVIEWED">Marquer comme relu</button><button type="button" data-inea-review="DISMISSED">Écarter le brouillon</button></div></div>
+  </section>
+</section>

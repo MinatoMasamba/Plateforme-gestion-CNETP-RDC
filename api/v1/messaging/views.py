@@ -25,6 +25,10 @@ class MessageViewSet(viewsets.ModelViewSet):
             return Message.objects.none()
 
         queryset = Message.objects.filter(Q(sender=user) | Q(recipient=user))
+        from apps.governance.models import CTM
+        from apps.governance.temporary_sc import operational_ctms
+        if not (user.is_staff or user.is_superuser):
+            queryset = queryset.filter(Q(source_document__isnull=True) | Q(source_document__ctm__in=operational_ctms(CTM.objects.all())))
 
         source_document_id = self.request.query_params.get('source_document_id')
         if source_document_id:
@@ -61,6 +65,14 @@ class MessageViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         sender = self.request.user
+        source = serializer.validated_data.get('source_document')
+        if source:
+            from apps.governance.temporary_sc import ensure_operational
+            from api.v1.permissions import user_ctm_scope
+            ensure_operational(source.ctm)
+            scope = user_ctm_scope(sender)
+            if scope is not None and source.ctm_id not in scope:
+                raise permissions.PermissionDenied('Ce document ne relève pas de votre périmètre.')
 
         if not hasattr(sender, 'expert_profile'):
             raise permissions.PermissionDenied("Seuls les experts peuvent envoyer des messages.")

@@ -1,0 +1,9 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/task-planning-workspace.css' %}?v=20261211-1">
+<section class="task-planning" data-backup-workspace data-available="{% if ctc_backup_available %}true{% else %}false{% endif %}" aria-labelledby="backup-title">
+  <header class="task-planning__header"><div><p class="task-planning__eyebrow">Continuité et exploitation</p><h2 id="backup-title">Sauvegardes et incidents</h2><p>Une sauvegarde de copie ne remplace pas un exercice de restauration applicative.</p></div>
+  {% if ctc_backup_available %}<button type="button" class="institutional-primary" data-backup-run>Créer une sauvegarde vérifiée</button>{% endif %}</header>
+  <p class="task-planning__notice" role="status" aria-live="polite" data-backup-status>{% if ctc_backup_available %}Le serveur vérifiera la copie de la base et des stockages pris en charge.{% else %}Action réservée au poste IT autorisé et aux bases SQLite configurées.{% endif %}</p>
+  <article class="task-planning__card"><h3>Périmètre de l’action disponible</h3><p>La commande actuelle contrôle l’intégrité de la copie SQLite et des fichiers archivés. Elle ne confirme pas le redémarrage de l’application, les services externes ni la restauration PostgreSQL.</p></article>
+</section>
+<script defer src="{% static 'js/backup-workspace.js' %}?v=20261211-1"></script>

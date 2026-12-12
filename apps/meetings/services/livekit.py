@@ -28,6 +28,8 @@ def ensure_room_name(reunion):
 
 def generate_join_token(reunion, participant):
     """Générer un jeton LiveKit lié à l'identité de l'expert invité."""
+    from apps.governance.temporary_sc import ensure_operational
+    ensure_operational(reunion.ctm or (reunion.wg.ctm if reunion.wg_id else None))
     from apps.meetings.models import Conference
     conference = Conference.objects.filter(reunion=reunion).first()
     if conference:

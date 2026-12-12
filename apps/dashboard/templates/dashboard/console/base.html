@@ -95,6 +95,10 @@
                    title="Utilisateurs" class="console-nav-link{% if request.resolver_match.url_name == 'users' or request.resolver_match.url_name == 'user_detail' or request.resolver_match.url_name == 'user_create' or request.resolver_match.url_name == 'user_edit' or request.resolver_match.url_name == 'user_password' or request.resolver_match.url_name == 'user_deactivate' or request.resolver_match.url_name == 'user_reactivate' %} is-active{% endif %}">
                     <i data-lucide="users"></i><span>Utilisateurs</span>
                 </a>
+                <a href="{% url 'console:expert_activity' %}"
+                   title="Activité des experts" class="console-nav-link{% if request.resolver_match.url_name == 'expert_activity' %} is-active{% endif %}">
+                    <i data-lucide="activity"></i><span>Activité des experts</span>
+                </a>
                 <a href="{% url 'console:audit' %}"
                    title="Journal d’audit" class="console-nav-link{% if request.resolver_match.url_name == 'audit' %} is-active{% endif %}">
                     <i data-lucide="scroll-text"></i><span>Journal d’audit</span>
@@ -104,6 +108,7 @@
                 <a href="{% url 'console:conferences' %}" class="console-nav-link{% if request.resolver_match.url_name == 'conferences' %} is-active{% endif %}" title="Conférences inter-SC">
                     <i data-lucide="video"></i><span>Conférences inter-SC</span>
                 </a>
+                <a href="{% url 'console:temporary_sc' %}" class="console-nav-link{% if request.resolver_match.url_name == 'temporary_sc' %} is-active{% endif %}" title="SC temporaires"><i data-lucide="timer"></i><span>SC temporaires</span></a>
                 <a href="{% url 'console:model_list' 'norms' 'norme' %}" class="console-nav-link" title="Normes">
                     <i data-lucide="book-open"></i><span>Normes</span>
                 </a>

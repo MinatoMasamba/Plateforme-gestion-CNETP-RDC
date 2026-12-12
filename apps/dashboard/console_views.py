@@ -13,7 +13,7 @@ from django.core.cache import cache
 from django.core.exceptions import FieldError, PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db import models
-from django.db.models import Count, Q
+from django.db.models import Count, Max, Q, Sum
 from django.db.models.functions import TruncMonth
 from django.http import Http404
 from django.shortcuts import redirect, render
@@ -28,6 +28,16 @@ from apps.core.account_services import (
     reactivate_user,
 )
 from apps.core.models import AuditLog, User
+from apps.experts.models import ProfileUpdate
+from apps.governance.models import ActivitySession
+from apps.messaging.models import Message
+from apps.norms.models import (
+    Norme,
+    NormeComment,
+    NormeDocumentImport,
+    NormeVersion,
+    NormeVote,
+)
 
 from .console_audit import record_admin_action, record_user_action, recent_activity, snapshot
 from .console_changelist import ConsoleChangeList, canonical_filter_request, filter_groups
@@ -202,6 +212,159 @@ def _norm_chart():
     }
 
 
+def _activity_period_starts():
+    """Bornes locales du jour, de la semaine et du mois en cours."""
+    now = timezone.localtime()
+    today = now.date()
+    tz = timezone.get_current_timezone()
+    start_today = timezone.make_aware(datetime.combine(today, datetime.min.time()), tz)
+    start_week = timezone.make_aware(
+        datetime.combine(today - timedelta(days=today.weekday()), datetime.min.time()),
+        tz,
+    )
+    start_month = timezone.make_aware(
+        datetime.combine(today.replace(day=1), datetime.min.time()),
+        tz,
+    )
+    return start_today, start_week, start_month
+
+
+def _presence_map(user_ids, start):
+    if not user_ids:
+        return {}
+    rows = (
+        ActivitySession.objects
+        .filter(user_id__in=user_ids, last_seen_at__gte=start)
+        .values('user_id')
+        .annotate(seconds=Sum('active_seconds'))
+    )
+    return {row['user_id']: row['seconds'] or 0 for row in rows}
+
+
+def _count_map(queryset, field):
+    return dict(
+        queryset
+        .values(field)
+        .annotate(total=Count('pk'))
+        .values_list(field, 'total')
+    )
+
+
+def _expert_activity_data(expert_queryset, days=30):
+    """Consolide présence, productions, interventions et profils des experts."""
+    expert_queryset = expert_queryset.select_related('user', 'structure')
+    experts = list(expert_queryset)
+    expert_ids = [expert.pk for expert in experts]
+    user_ids = [expert.user_id for expert in experts]
+    start_today, start_week, start_month = _activity_period_starts()
+    range_start = timezone.now() - timedelta(days=days)
+
+    presence_today = _presence_map(user_ids, start_today)
+    presence_week = _presence_map(user_ids, start_week)
+    presence_month = _presence_map(user_ids, start_month)
+    editions = _count_map(
+        NormeVersion.all_objects.filter(
+            version_author_id__in=user_ids, created_at__gte=range_start,
+        ),
+        'version_author_id',
+    )
+    imports = _count_map(
+        NormeDocumentImport.objects.filter(
+            created_by_id__in=user_ids, imported_at__gte=range_start,
+        ),
+        'created_by_id',
+    )
+    creations = _count_map(
+        Norme.all_objects.filter(
+            created_by_id__in=user_ids, created_at__gte=range_start,
+        ),
+        'created_by_id',
+    )
+    comments = _count_map(
+        NormeComment.objects.filter(
+            author__user_id__in=user_ids, created_at__gte=range_start,
+        ),
+        'author__user_id',
+    )
+    votes = _count_map(
+        NormeVote.objects.filter(
+            voter__user_id__in=user_ids, vote_date__gte=range_start,
+        ),
+        'voter__user_id',
+    )
+    notes = _count_map(
+        Message.objects.filter(
+            sender_id__in=user_ids,
+            is_technical_note=True,
+            timestamp__gte=range_start,
+        ),
+        'sender_id',
+    )
+    last_seen = {
+        row['user_id']: row['last_seen']
+        for row in ActivitySession.objects
+        .filter(user_id__in=user_ids)
+        .values('user_id')
+        .annotate(last_seen=Max('last_seen_at'))
+    }
+    profile_status = dict(
+        ProfileUpdate.objects
+        .filter(expert_id__in=expert_ids)
+        .values_list('expert_id', 'status')
+    )
+    profile_labels = dict(ProfileUpdate.Status.choices)
+
+    rows = []
+    for expert in experts:
+        user_id = expert.user_id
+        rows.append({
+            'expert': expert,
+            'profile_status': profile_labels.get(
+                profile_status.get(expert.pk), 'Aucun dossier de mise à jour',
+            ),
+            'today_seconds': presence_today.get(user_id, 0),
+            'week_seconds': presence_week.get(user_id, 0),
+            'month_seconds': presence_month.get(user_id, 0),
+            'today_minutes': round(presence_today.get(user_id, 0) / 60),
+            'week_minutes': round(presence_week.get(user_id, 0) / 60),
+            'month_minutes': round(presence_month.get(user_id, 0) / 60),
+            'editions': editions.get(user_id, 0),
+            'imports': imports.get(user_id, 0),
+            'creations': creations.get(user_id, 0),
+            'comments': comments.get(user_id, 0),
+            'votes': votes.get(user_id, 0),
+            'notes': notes.get(user_id, 0),
+            'contributions': (
+                comments.get(user_id, 0) + votes.get(user_id, 0) + notes.get(user_id, 0)
+            ),
+            'last_seen': last_seen.get(user_id),
+        })
+    rows.sort(key=lambda row: (
+        -row['week_seconds'],
+        (row['expert'].user.get_full_name() or row['expert'].user.username).casefold(),
+    ))
+
+    overview = {
+        'experts': len(experts),
+        'connected_today': sum(1 for value in presence_today.values() if value),
+        'presence_today_seconds': sum(presence_today.values()),
+        'presence_week_seconds': sum(presence_week.values()),
+        'presence_month_seconds': sum(presence_month.values()),
+        'presence_today_minutes': round(sum(presence_today.values()) / 60),
+        'presence_week_minutes': round(sum(presence_week.values()) / 60),
+        'presence_month_minutes': round(sum(presence_month.values()) / 60),
+        'editions': sum(editions.values()),
+        'imports': sum(imports.values()),
+        'creations': sum(creations.values()),
+        'comments': sum(comments.values()),
+        'votes': sum(votes.values()),
+        'notes': sum(notes.values()),
+        'contributions': sum(comments.values()) + sum(votes.values()) + sum(notes.values()),
+        'days': days,
+    }
+    return rows, overview
+
+
 @console_required
 def home(request):
     UserModel = apps.get_model('core', 'User')
@@ -270,6 +433,9 @@ def home(request):
         },
         'norms': _norm_chart(),
     }
+    expert_activity_rows, expert_activity_overview = _expert_activity_data(
+        Expert.objects.all(), days=30,
+    )
     return render(request, 'dashboard/console/home.html', {
         'page_title': 'Console d’administration',
         'stats': stats,
@@ -277,6 +443,8 @@ def home(request):
         'apps': _app_stats(),
         'recent_activity': recent_activity(8),
         'chart_data': chart_data,
+        'expert_activity_overview': expert_activity_overview,
+        'expert_activity_rows': expert_activity_rows[:6],
         'quick_actions': [
             {'label': 'Créer un utilisateur', 'url': reverse('console:user_create'), 'icon': 'user-plus'},
             {'label': 'Créer un expert', 'url': reverse('console:model_create', args=['experts', 'expert']), 'icon': 'user-plus'},
@@ -284,6 +452,41 @@ def home(request):
             {'label': 'Consulter le journal', 'url': reverse('console:audit'), 'icon': 'history'},
         ],
     })
+
+
+@console_required
+def expert_activity(request):
+    """Audit nominatif de présence, production et profils des experts."""
+    Expert = apps.get_model('experts', 'Expert')
+    try:
+        days = int(request.GET.get('jours', '30'))
+    except (TypeError, ValueError):
+        days = 30
+    if days not in {7, 30, 90}:
+        days = 30
+    query = request.GET.get('q', '').strip()[:120]
+    queryset = Expert.objects.all()
+    if query:
+        queryset = queryset.filter(
+            Q(user__first_name__icontains=query)
+            | Q(user__last_name__icontains=query)
+            | Q(user__username__icontains=query)
+            | Q(user__email__icontains=query)
+            | Q(structure__name__icontains=query)
+            | Q(structure__acronym__icontains=query)
+        )
+    rows, overview = _expert_activity_data(queryset, days=days)
+    paginator = Paginator(rows, 30)
+    page_obj = paginator.get_page(request.GET.get('p'))
+    context = {
+        'page_title': 'Activité des experts',
+        'page_obj': page_obj,
+        'query': query,
+        'days': days,
+        'overview': overview,
+    }
+    context.update(_pagination_context(page_obj, request))
+    return render(request, 'dashboard/console/expert_activity.html', context)
 
 
 @console_required

@@ -40,11 +40,16 @@ for (const reduced of [false, true]) test(`seven seconds and a fully painted bar
   page.advance(7266); assert.equal(page.hidden(), true);
   page.advance(7666); assert.equal(page.removed(), true);
 });
-test('time in a hidden browser tab does not skip the opening', () => {
+test('a hidden tab cannot leave the workspace covered indefinitely', () => {
   const page = launch(); page.frame(0); page.frame(1000); page.visibility(true); page.frame(9000);
-  page.visibility(false); page.frame(10000); page.frame(15999);
-  assert.equal(page.hidden(), false); assert.ok(Number(page.progress()) < 1);
-  page.frame(16000); assert.equal(page.percent.textContent, '100 %');
+    page.advance(10650);
+    assert.equal(page.removed(), true);
+    assert.equal(page.percent.textContent, '100 %');
+});
+test('workspace is revealed even when no animation frame is delivered', () => {
+    const page = launch();
+    page.advance(10650);
+    assert.equal(page.removed(), true);
 });
 test('both application shells use one integrated opening, without a separate iframe', () => {
   for (const file of ['templates/app/app.html', 'templates/ctc/app/app.html']) assert.ok(fs.readFileSync(file, 'utf8').includes('includes/workspace_splash.html'));

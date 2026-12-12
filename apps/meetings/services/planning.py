@@ -46,10 +46,18 @@ def planning_scope(expert):
     if pilotage:
         global_types.update(('PILOTAGE', 'ASSEMBLEE'))
     codes.update(global_types)
+    from apps.governance.temporary_sc import operational_ctms
+    ctms = operational_ctms(ctms)
+    groups = groups.filter(ctm__in=operational_ctms(CTM.objects.all()))
     return {'ctms': ctms, 'groups': groups, 'types': codes, 'global_types': global_types}
 
 
 def can_plan_reunion(scope, kind, ctm_id=None, wg_id=None):
+    from apps.governance.temporary_sc import operational_ctms
+    if wg_id:
+        ctm_id = WG.objects.filter(pk=wg_id).values_list('ctm_id', flat=True).first()
+    if ctm_id and not operational_ctms(CTM.objects.filter(pk=ctm_id)).exists():
+        return False
     if kind not in scope['types']:
         return False
     if kind in scope['global_types']:

@@ -5,6 +5,7 @@ from django.utils.safestring import mark_safe
 from django.db.models import Count
 from .forms import CTCMembershipInlineFormSet
 from .models import (CTM, WG, Affectation, ComitePilotage, PilotageMembreship,
+    TemporarySCArchive,
     PosteNominatif, TechnicalCell, CTCMembership, PosteNominatifCTC,
     OriginStructure, ExecutiveLevel, CTCProcessus, NormeCadrage, Tache,
     ActivitySession, ActivityPulse, WorkExpectation, OffPlatformWork,
@@ -23,6 +24,22 @@ class WGInline(admin.TabularInline):
     model = WG
     extra = 0
     fields = ('name', 'number', 'president', 'rapporteur', 'secretary')
+
+
+@admin.register(TemporarySCArchive)
+class TemporarySCArchiveAdmin(admin.ModelAdmin):
+    fields = ('ctm', 'created_at', 'manifest_sha256', 'record_count', 'warnings')
+    readonly_fields = fields
+    list_display = ('ctm', 'created_at', 'record_count', 'manifest_sha256')
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
 @admin.register(CTM)
@@ -48,6 +65,10 @@ class CTMAdmin(admin.ModelAdmin):
                 'rapporteur',
                 'secretary',
             )
+        }),
+        ('Mission ou exercice temporaire', {
+            'fields': ('scope_mode', 'opens_at', 'closes_at', 'closure_reason'),
+            'description': 'Une SC temporaire exige une date de fermeture. Les travaux sont conservés après l’échéance.',
         }),
         ('Statistiques', {
             'fields': (

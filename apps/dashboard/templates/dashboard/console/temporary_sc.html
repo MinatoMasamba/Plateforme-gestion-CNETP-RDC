@@ -1,0 +1,11 @@
+{% extends 'dashboard/console/base.html' %}
+{% block subheading %}<p>Travaux ciblés et exercices à durée déterminée, avec conservation des données.</p>{% endblock %}
+{% block content %}
+<div class="console-grid console-grid-2">
+<section class="console-card"><h2>Créer un espace temporaire</h2><p>L’échéance bloque l’usage opérationnel. Les normes, avis, votes, réunions et traces sont conservés dans une archive privée pour analyse. Les exercices restent identifiés comme tels.</p>
+{% if can_create %}<form method="post" class="console-form">{% csrf_token %}{{ form.as_p }}<button type="submit" class="console-btn console-btn-primary">Créer la SC temporaire</button></form>{% endif %}
+<p>Les GT et affectations sont ensuite désignés dans l’administration. Aucune nomination ni invitation n’est créée automatiquement.</p></section>
+<section class="console-card"><h2>Missions et exercices</h2>{% for row in rows %}<article class="console-card"><h3>{{ row.sc.name }}</h3><p>{{ row.sc.get_scope_mode_display }} · CTM {{ row.sc.number }}</p><p>{{ row.sc.opens_at }} → {{ row.sc.closes_at }}</p><p>{% if row.sc.closed_at or row.expired %}Fermée{% if not row.archive %} · archivage en attente{% endif %}{% elif row.open %}Ouverte{% else %}À venir{% endif %}</p>
+<a class="console-btn" href="{% url 'console:model_detail' 'governance' 'ctm' row.sc.pk %}">Consulter les GT et affectations</a>
+{% if row.archive %}<p>{{ row.archive.record_count }} enregistrements archivés. {% if row.archive.warnings %}Des pièces étaient indisponibles : consulter les avertissements du manifeste.{% endif %}</p><a class="console-btn" href="{% url 'console:temporary_sc_archive' row.sc.pk %}">Télécharger l’archive d’analyse</a>{% endif %}</article>{% empty %}<p>Aucune SC temporaire.</p>{% endfor %}</section></div>
+{% endblock %}

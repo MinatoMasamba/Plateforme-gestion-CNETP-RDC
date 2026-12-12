@@ -31,6 +31,12 @@
    for(const segment of segments){const type=segment.type||'equal',text=String(segment.text||'');const last=result[result.length-1];if(last?.type===type)last.text+=text;else result.push({type,text});}
    return result;
   }
+  static renderVersion(version){
+   const content=make('div',undefined,'nvh-content nvh-rich-content');
+   if(typeof version.content_html==='string'&&version.content_html)content.innerHTML=version.content_html;
+   else content.textContent=(version.content_plain??version.content)||'Aucun texte disponible pour cette version. Consultez le document source.';
+   return content;
+  }
   async open(key,label='',selection={}){
    const request=++this.request;++this.comparison;
    this.initialSelection=selection;
@@ -51,12 +57,7 @@
   }
   message(box,text,error=false){box.replaceChildren(make(box.tagName==='OL'?'li':'p',text,'nvh-message'+(error?' nvh-error':'')));}
   versionContent(version){
-   const content=make('div',undefined,'nvh-content');
-   // HTML produit par le convertisseur strict de l’API, jamais le contenu brut saisi.
-   if(typeof version.content_html==='string' && version.content_html){
-    content.classList.add('nvh-rich-content');content.innerHTML=version.content_html;
-   }else content.textContent=(version.content_plain??version.content)||'Aucun texte disponible pour cette version. Consultez le document source.';
-   return content;
+   return NormVersionHistory.renderVersion(version);
   }
   appendRenderedVersion(viewer,version){
    if(!version.content_html)return;

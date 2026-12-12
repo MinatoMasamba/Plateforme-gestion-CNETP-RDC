@@ -1,0 +1,24 @@
+<section class="task-planning" data-task-planning data-mode="{{ planning_mode }}" aria-labelledby="task-planning-title" aria-busy="true">
+  <header class="task-planning__header">
+    <div><p class="task-planning__eyebrow">{{ st_space_label|default:'Coordination du Secrétariat technique' }} · {{ poste.title|default:pole_label }}</p>
+      <h2 id="task-planning-title">{{ planning_title }}</h2>
+      <p>{{ planning_description }}</p>
+    </div>
+    <button type="button" class="institutional-secondary" data-task-refresh>Actualiser</button>
+  </header>
+  <p class="task-planning__notice" data-task-notice role="status" aria-live="polite">Chargement de vos tâches officiellement attribuées…</p>
+  <div class="task-planning__summary" data-task-summary></div>
+  <div class="task-planning__filters" data-task-filters hidden>
+    <label>État
+      <select data-task-status aria-label="Filtrer les tâches par état">
+        <option value="all">Tous les états</option><option value="PLANNED">Planifiées</option>
+        <option value="IN_PROGRESS">En cours</option><option value="BLOCKED">Bloquées</option>
+        <option value="ON_HOLD">En attente</option><option value="COMPLETED">Terminées</option>
+      </select>
+    </label>
+    <label>Recherche
+      <input data-task-search type="search" placeholder="Tâche ou référence" aria-label="Rechercher une tâche">
+    </label>
+  </div>
+  <div class="task-planning__list" data-task-list></div>
+</section>

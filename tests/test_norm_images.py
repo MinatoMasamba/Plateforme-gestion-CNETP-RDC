@@ -23,12 +23,24 @@ def markup(asset, zoom=100, x=0, y=0):
 
 
 @pytest.fixture
-def editor(user_factory, settings, tmp_path):
+def editor(user_factory, expert_factory, settings, tmp_path):
     settings.NORM_IMAGES_ROOT = tmp_path / 'private-images'
     user = user_factory(is_staff=True, is_expert=True)
+    expert_factory(user=user)
     client = APIClient()
     client.force_authenticate(user)
     return client, user
+
+
+@pytest.fixture
+def norme_factory(norme_factory, editor):
+    """Ces cas positifs exercent l’éditeur en qualité de secrétaire désigné."""
+    def create(**kwargs):
+        norme = norme_factory(**kwargs)
+        norme.wg.secretary = editor[1].expert_profile
+        norme.wg.save(update_fields=['secretary'])
+        return norme
+    return create
 
 
 @pytest.mark.django_db(transaction=True)
@@ -86,7 +98,7 @@ def test_images_reject_invalid_uploads_and_terminal_documents(editor, norme_fact
         assert client.post(url, {'image': upload} if upload else {}, format='multipart').status_code == 400
     norme.status = 'PUBLISHED'
     norme.save(update_fields=['status'])
-    assert client.post(url, {'image': png()}, format='multipart').status_code == 400
+    assert client.post(url, {'image': png()}, format='multipart').status_code == 403
     assert not NormeImage.objects.exists()
 
 

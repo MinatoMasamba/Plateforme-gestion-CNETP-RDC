@@ -1,0 +1,162 @@
+{% extends "dashboard/console/base.html" %}
+
+{% block page_actions %}
+<a href="{% url 'console:users' %}" class="console-btn">
+    <i data-lucide="users"></i> Utilisateurs
+</a>
+<a href="{% url 'console:audit' %}" class="console-btn console-btn-primary">
+    <i data-lucide="scroll-text"></i> Journal d’audit
+</a>
+{% endblock %}
+
+{% block content %}
+<section class="console-stats" aria-label="Indicateurs d’activité des experts">
+    <div class="console-stat">
+        <div>
+            <div class="console-stat-label">Présence aujourd’hui</div>
+            <div class="console-stat-value">{{ overview.presence_today_minutes }} min</div>
+            <div class="console-stat-detail">{{ overview.connected_today }} expert(s) connecté(s)</div>
+        </div>
+        <span class="console-stat-icon"><i data-lucide="clock"></i></span>
+    </div>
+    <div class="console-stat">
+        <div>
+            <div class="console-stat-label">Présence cette semaine</div>
+            <div class="console-stat-value">{{ overview.presence_week_minutes }} min</div>
+            <div class="console-stat-detail">Depuis lundi</div>
+        </div>
+        <span class="console-stat-icon"><i data-lucide="calendar-days"></i></span>
+    </div>
+    <div class="console-stat">
+        <div>
+            <div class="console-stat-label">Présence ce mois</div>
+            <div class="console-stat-value">{{ overview.presence_month_minutes }} min</div>
+            <div class="console-stat-detail">Depuis le 1er du mois</div>
+        </div>
+        <span class="console-stat-icon"><i data-lucide="calendar-range"></i></span>
+    </div>
+    <div class="console-stat">
+        <div>
+            <div class="console-stat-label">Experts suivis</div>
+            <div class="console-stat-value">{{ overview.experts }}</div>
+            <div class="console-stat-detail">Profils experts enregistrés</div>
+        </div>
+        <span class="console-stat-icon"><i data-lucide="user-check"></i></span>
+    </div>
+</section>
+
+<section class="console-stats" aria-label="Production et contributions des experts">
+    <div class="console-stat">
+        <div>
+            <div class="console-stat-label">Éditions ({{ overview.days }} j)</div>
+            <div class="console-stat-value">{{ overview.editions }}</div>
+            <div class="console-stat-detail">Versions de normes</div>
+        </div>
+        <span class="console-stat-icon"><i data-lucide="file-pen-line"></i></span>
+    </div>
+    <div class="console-stat">
+        <div>
+            <div class="console-stat-label">Imports ({{ overview.days }} j)</div>
+            <div class="console-stat-value">{{ overview.imports }}</div>
+            <div class="console-stat-detail">Documents normatifs</div>
+        </div>
+        <span class="console-stat-icon"><i data-lucide="upload"></i></span>
+    </div>
+    <div class="console-stat">
+        <div>
+            <div class="console-stat-label">Normes créées ({{ overview.days }} j)</div>
+            <div class="console-stat-value">{{ overview.creations }}</div>
+            <div class="console-stat-detail">Créations attribuées</div>
+        </div>
+        <span class="console-stat-icon"><i data-lucide="file-plus"></i></span>
+    </div>
+    <div class="console-stat">
+        <div>
+            <div class="console-stat-label">Interventions ({{ overview.days }} j)</div>
+            <div class="console-stat-value">{{ overview.contributions }}</div>
+            <div class="console-stat-detail">{{ overview.comments }} notes · {{ overview.votes }} votes · {{ overview.notes }} notes techniques</div>
+        </div>
+        <span class="console-stat-icon"><i data-lucide="message-square"></i></span>
+    </div>
+</section>
+
+<div class="console-card" style="margin-bottom: 14px;">
+    <form method="get" class="console-toolbar" style="margin-bottom: 0;">
+        <div class="console-search">
+            <i data-lucide="search"></i>
+            <input type="search" name="q" value="{{ query }}" placeholder="Nom, e-mail, structure…" aria-label="Rechercher un expert">
+        </div>
+        <div class="console-filters">
+            <select name="jours" aria-label="Période des productions" style="min-width: 170px;">
+                <option value="7"{% if days == 7 %} selected{% endif %}>7 derniers jours</option>
+                <option value="30"{% if days == 30 %} selected{% endif %}>30 derniers jours</option>
+                <option value="90"{% if days == 90 %} selected{% endif %}>90 derniers jours</option>
+            </select>
+            <button type="submit" class="console-btn">Filtrer</button>
+            <a href="{% url 'console:expert_activity' %}" class="console-btn console-btn-ghost">Réinitialiser</a>
+        </div>
+    </form>
+</div>
+
+<div class="console-table-wrap">
+    <table class="console-table" style="min-width: 980px;">
+        <thead>
+            <tr>
+                <th>Expert</th>
+                <th>Profil</th>
+                <th>Présence jour</th>
+                <th>Semaine</th>
+                <th>Mois</th>
+                <th>Éditions</th>
+                <th>Imports</th>
+                <th>Créations</th>
+                <th>Contributions</th>
+                <th>Dernière activité</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in page_obj %}
+            <tr>
+                <td>
+                    <a href="{% url 'console:user_detail' row.expert.user_id %}">{{ row.expert.user.get_full_name|default:row.expert.user.username }}</a>
+                    <div class="console-muted console-small">{{ row.expert.structure.acronym|default:"—" }} · {{ row.expert.user.email|default:"—" }}</div>
+                </td>
+                <td>
+                    <span class="console-badge">{{ row.expert.get_status_display }}</span>
+                    <div class="console-muted console-small">{{ row.profile_status }}</div>
+                </td>
+                <td>{{ row.today_minutes }} min</td>
+                <td>{{ row.week_minutes }} min</td>
+                <td>{{ row.month_minutes }} min</td>
+                <td>{{ row.editions }}</td>
+                <td>{{ row.imports }}</td>
+                <td>{{ row.creations }}</td>
+                <td>
+                    <div class="console-badges">
+                        <span class="console-badge">{{ row.comments }} notes</span>
+                        <span class="console-badge">{{ row.votes }} votes</span>
+                        <span class="console-badge">{{ row.notes }} tech.</span>
+                    </div>
+                </td>
+                <td>
+                    {% if row.last_seen %}
+                    {{ row.last_seen|date:"d/m/Y H:i" }}
+                    {% else %}
+                    <span class="console-muted">Aucune session</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="10"><div class="console-empty">Aucun expert trouvé.</div></td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<p class="console-muted console-small" style="margin-top: 10px;">
+    Le temps de présence provient des sessions mesurées dans l’application ; il ne couvre pas le travail hors plateforme.
+    Les imports ne sont comptés que lorsqu’un compte est explicitement associé au document importé.
+</p>
+
+{% include "dashboard/console/partials/pagination.html" %}
+{% endblock %}

@@ -14,7 +14,9 @@ class NormImageActions:
     @action(detail=True, methods=['post'], url_path='images')
     def upload_image(self, request, pk=None):
         norme = self.get_object()
-        for permission in (IsExpertOrCTC(), IsExpertOfCTM()):
+        from apps.norms.editorial import require_secretary
+        require_secretary(request.user, norme)
+        for permission in (IsExpertOfCTM(),):
             if not permission.has_permission(request, self) or not permission.has_object_permission(request, self, norme):
                 raise PermissionDenied("Vous ne pouvez pas modifier ce document.")
         self._check_edit_lock(norme, request.user)

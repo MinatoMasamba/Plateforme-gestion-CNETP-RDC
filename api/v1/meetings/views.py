@@ -93,6 +93,9 @@ class ReunionViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         autoclose_overdue_room_meetings()
         qs = super().get_queryset()
+        from apps.governance.temporary_sc import operational_ctms
+        from apps.governance.models import CTM
+        qs = qs.filter(Q(ctm__isnull=True) | Q(ctm__in=operational_ctms(CTM.objects.all())))
         expert = Expert.objects.filter(user=self.request.user).first()
         if getattr(self, 'action', None) == 'invitation_candidates':
             return qs

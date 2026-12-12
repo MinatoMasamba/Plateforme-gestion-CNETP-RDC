@@ -107,6 +107,82 @@
     <section class="console-card">
         <div class="console-card-head">
             <div>
+                <h2>Activité des experts</h2>
+                <p>Présence en ligne, productions et interventions.</p>
+            </div>
+            <a href="{% url 'console:expert_activity' %}">Tout voir</a>
+        </div>
+        <div class="console-stats" style="grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-bottom: 12px;">
+            <div class="console-stat">
+                <div>
+                    <div class="console-stat-label">Aujourd’hui</div>
+                    <div class="console-stat-value">{{ expert_activity_overview.presence_today_minutes }} min</div>
+                    <div class="console-stat-detail">{{ expert_activity_overview.connected_today }} connecté(s)</div>
+                </div>
+            </div>
+            <div class="console-stat">
+                <div>
+                    <div class="console-stat-label">Cette semaine</div>
+                    <div class="console-stat-value">{{ expert_activity_overview.presence_week_minutes }} min</div>
+                    <div class="console-stat-detail">Depuis lundi</div>
+                </div>
+            </div>
+            <div class="console-stat">
+                <div>
+                    <div class="console-stat-label">Ce mois</div>
+                    <div class="console-stat-value">{{ expert_activity_overview.presence_month_minutes }} min</div>
+                    <div class="console-stat-detail">Depuis le 1er</div>
+                </div>
+            </div>
+            <div class="console-stat">
+                <div>
+                    <div class="console-stat-label">Éditions (30 j)</div>
+                    <div class="console-stat-value">{{ expert_activity_overview.editions }}</div>
+                    <div class="console-stat-detail">{{ expert_activity_overview.imports }} import(s)</div>
+                </div>
+            </div>
+        </div>
+        {% if expert_activity_rows %}
+        <div class="console-detail-list">
+            {% for row in expert_activity_rows %}
+            <a href="{% url 'console:user_detail' row.expert.user_id %}">
+                <span>
+                    <strong>{{ row.expert.user.get_full_name|default:row.expert.user.username|truncatechars:42 }}</strong>
+                    <span class="console-muted console-small">{{ row.today_minutes }} min aujourd’hui · {{ row.week_minutes }} min cette semaine</span>
+                </span>
+                <span class="count">{{ row.editions }} éd. · {{ row.contributions }} int.</span>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="console-empty">Aucune activité expert enregistrée.</div>
+        {% endif %}
+    </section>
+
+    <section class="console-card">
+        <div class="console-card-head">
+            <div>
+                <h2>Profils experts</h2>
+                <p>Suivi de la procédure de mise à jour.</p>
+            </div>
+            <a href="{% url 'console:model_list' 'experts' 'profileupdate' %}">Ouvrir</a>
+        </div>
+        <div class="console-detail-list">
+            <div><span>Dossiers experts</span><span class="count">{{ expert_activity_overview.experts }}</span></div>
+            <div><span>Normes créées (30 j)</span><span class="count">{{ expert_activity_overview.creations }}</span></div>
+            <div><span>Interventions (30 j)</span><span class="count">{{ expert_activity_overview.contributions }}</span></div>
+        </div>
+        <p class="console-muted console-small" style="margin-top: 10px;">
+            Le temps mesuré provient des sessions ouvertes dans l’application. Les imports ne sont attribués
+            qu’aux documents dont le compte créateur est enregistré.
+        </p>
+    </section>
+</div>
+
+<div class="console-grid console-grid-2" style="margin-top: 14px;">
+    <section class="console-card">
+        <div class="console-card-head">
+            <div>
                 <h2>Applications</h2>
                 <p>Accès rapide aux espaces de données.</p>
             </div>

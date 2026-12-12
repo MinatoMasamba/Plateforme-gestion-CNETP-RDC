@@ -1,8 +1,7 @@
 /* Registre financier ST : données persistées et contrôle indépendant. */
 (() => {
   'use strict';
-  function init() {
-    const root = document.querySelector('[data-finance-workspace]');
+  function init(root) {
     if (!root || root.dataset.ready === 'true') return;
     root.dataset.ready = 'true';
     const find = selector => root.querySelector(selector);
@@ -207,6 +206,7 @@
     if (view) new MutationObserver(activate).observe(view, { attributes: true, attributeFilter: ['class'] });
     activate();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  function initAll() { document.querySelectorAll('[data-finance-workspace]').forEach(init); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll);
+  else initAll();
 })();

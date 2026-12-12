@@ -5,6 +5,7 @@ from django.db import models as django_models
 from .models import (
     NormativeCodingRule, Norme, NormeVersion, ChangementVersion,
     NormeContentBlock, NormeDocumentImport, NormeCoding, NormeCodingEvent,
+    NormeTechnicalNote, NormeTechnicalNoteRevision, NormeAssistanceDraft,
 )
 
 
@@ -77,7 +78,16 @@ class NormeVersionInline(admin.TabularInline):
     model = NormeVersion
     extra = 0
     fields = ("version_number", "title", "version_author", "is_draft", "created_at")
-    readonly_fields = ("created_at",)
+    readonly_fields = fields
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
 class ChangementVersionInline(admin.TabularInline):
@@ -127,6 +137,18 @@ class NormeVersionAdmin(NormsModelAdmin):
     list_filter = ("is_draft", "version_author", "created_at")
     inlines = (ChangementVersionInline,)
 
+    def get_readonly_fields(self, request, obj=None):
+        return [field.name for field in self.model._meta.fields]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
 
 class ChangementVersionAdmin(NormsModelAdmin):
     list_display = ("version", "section", "change_type", "previous_version")
@@ -140,7 +162,8 @@ class ChangementVersionAdmin(NormsModelAdmin):
     list_filter = ("change_type",)
 
 
-class NormeContentBlockAdmin(NormsModelAdmin):
+class NormeContentBlockAdmin(NormeVersionAdmin):
+    inlines = ()
     list_display = ("version", "kind", "code", "title", "position")
     search_fields = ("version__norme__reference_number", "title", "code", "body")
     list_filter = ("kind", "version")
@@ -184,6 +207,25 @@ admin.site.register(NormeDocumentImport, NormeDocumentImportAdmin)
 admin.site.register(NormativeCodingRule, NormsModelAdmin)
 admin.site.register(NormeCoding, NormeCodingAdmin)
 admin.site.register(NormeCodingEvent, NormeCodingEventAdmin)
+
+
+class EditorialEvidenceAdmin(admin.ModelAdmin):
+    def get_readonly_fields(self, request, obj=None):
+        return [field.name for field in self.model._meta.fields]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+admin.site.register(NormeTechnicalNote, EditorialEvidenceAdmin)
+admin.site.register(NormeTechnicalNoteRevision, EditorialEvidenceAdmin)
+admin.site.register(NormeAssistanceDraft, EditorialEvidenceAdmin)
 
 from django.apps import apps as django_apps
 

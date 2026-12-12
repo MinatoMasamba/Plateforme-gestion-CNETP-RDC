@@ -11,6 +11,7 @@ from apps.core.models import BaseModel, User
 from apps.governance.models import CTM, WG
 from apps.experts.models import Expert
 from .image_assets import NormImageStorage, image_upload_to
+from .document_storage import NormDocumentStorage, version_upload_to, jo_upload_to
 from .managers import LegacyNormeManager, LegacyVersionManager
 from .rich_text import (
     CONTENT_FORMAT_CHOICES,
@@ -114,11 +115,11 @@ class Norme(BaseModel):
     # Publication Journal Officiel
     publication_date = models.DateField(null=True, blank=True)
     jo_reference = models.CharField(max_length=100, blank=True, help_text="Référence au Journal Officiel")
-    jo_file = models.FileField(upload_to='norms/jo/', null=True, blank=True, help_text="Scan de la publication au JO")
+    jo_file = models.FileField(storage=NormDocumentStorage(), upload_to=jo_upload_to, null=True, blank=True, help_text="Scan de la publication au JO")
     
     # Attachments
     current_version = models.FileField(
-        upload_to='norms/versions/',
+        storage=NormDocumentStorage(), upload_to=version_upload_to,
         null=True,
         blank=True,
         help_text="Dernière version du document"
@@ -218,6 +219,8 @@ class Norme(BaseModel):
     def can_transition_to(self, new_status):
         if self.circuit_version != 'LEGACY':
             return False
+        if self.ctm_id and self.ctm.scope_mode == 'EXERCISE' and new_status in ('ADOPTED', 'HOMOLOGATED', 'PUBLISHED'):
+            return False
         return new_status in self.workflow_transitions().get(self.status, [])
 
     def transition_to(self, new_status, save=True):
@@ -242,7 +245,8 @@ class NormeVersion(BaseModel):
         choices=CONTENT_FORMAT_CHOICES,
         default=FORMAT_PLAIN,
     )
-    document = models.FileField(upload_to='norms/versions/', null=True, blank=True)
+    document = models.FileField(storage=NormDocumentStorage(), upload_to=version_upload_to, null=True, blank=True)
+    technical_notes = models.ManyToManyField('norms.NormeTechnicalNote', blank=True, related_name='consolidated_versions')
     
     # Metadata
     summary = models.TextField(blank=True, help_text="Résumé des changements")
@@ -703,6 +707,80 @@ def structured_content_summary(content, content_format=FORMAT_PLAIN):
         }
         for block in blocks
     ]
+
+
+class NormeTechnicalNote(models.Model):
+    """Avis scientifique individuel figé, avec réponse distincte du secrétaire."""
+    KIND_CHOICES = [('OBSERVATION', 'Observation'), ('RECOMMENDATION', 'Recommandation'),
+                    ('PROPOSITION_ADAPTATION', 'Proposition d’adaptation'),
+                    ('DEMANDE_CLARIFICATION', 'Demande de clarification'), ('RAS', 'RAS')]
+    RESOLUTION_CHOICES = [('PENDING', 'À examiner'), ('RETAINED', 'Retenue'),
+                          ('PARTIAL', 'Partiellement retenue'), ('NOT_RETAINED', 'Non retenue'),
+                          ('DISCUSSION', 'À discuter en réunion')]
+    norme = models.ForeignKey(Norme, on_delete=models.PROTECT, related_name='technical_notes')
+    version = models.ForeignKey(NormeVersion, on_delete=models.PROTECT, null=True, blank=True)
+    author = models.ForeignKey(Expert, on_delete=models.PROTECT, related_name='normative_notes')
+    kind = models.CharField(max_length=32, choices=KIND_CHOICES)
+    clause_reference = models.CharField(max_length=250, blank=True)
+    content = models.TextField()
+    justification = models.TextField(blank=True)
+    references = models.JSONField(default=list, blank=True)
+    anchor = models.JSONField(default=dict, blank=True)
+    source_snapshot = models.JSONField(default=dict)
+    submitted_at = models.DateTimeField(default=timezone.now, editable=False)
+    resolution = models.CharField(max_length=20, choices=RESOLUTION_CHOICES, default='PENDING')
+    response = models.TextField(blank=True)
+    reviewed_by = models.ForeignKey(User, on_delete=models.PROTECT, null=True, blank=True, related_name='+')
+    reviewed_at = models.DateTimeField(null=True, blank=True)
+    revision = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['submitted_at', 'pk']
+
+    def save(self, *args, **kwargs):
+        if self.pk:
+            old = type(self).objects.get(pk=self.pk)
+            protected = ('norme_id', 'version_id', 'author_id', 'kind', 'content', 'clause_reference',
+                         'justification', 'references', 'anchor', 'submitted_at', 'source_snapshot')
+            if any(getattr(old, key) != getattr(self, key) for key in protected):
+                raise ValidationError('Une note déposée est conservée ; déposez un nouvel avis pour la compléter.')
+        super().save(*args, **kwargs)
+
+
+class NormeTechnicalNoteRevision(models.Model):
+    """Append-only correction history for an already submitted technical note."""
+    note = models.ForeignKey(NormeTechnicalNote, on_delete=models.PROTECT, related_name='corrections')
+    author = models.ForeignKey(User, on_delete=models.PROTECT, related_name='+')
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+    previous_content = models.TextField()
+    corrected_content = models.TextField()
+    reason = models.TextField()
+
+    class Meta:
+        ordering = ['created_at', 'pk']
+
+    def save(self, *args, **kwargs):
+        if self.pk:
+            raise ValidationError('Une révision de note est append-only.')
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValidationError('Une révision de note ne peut pas être supprimée.')
+
+
+class NormeAssistanceDraft(models.Model):
+    norme = models.ForeignKey(Norme, on_delete=models.PROTECT, related_name='assistance_drafts')
+    author = models.ForeignKey(User, on_delete=models.PROTECT, related_name='+')
+    purpose = models.CharField(max_length=30, choices=[('CONSOLIDATION', 'Synthèse des notes'), ('REPORT', 'Projet de rapport')])
+    content = models.TextField()
+    sources = models.JSONField(default=dict)
+    source_digest = models.CharField(max_length=64)
+    generated_with_ai = models.BooleanField(default=False)
+    status = models.CharField(max_length=15, choices=[('DRAFT', 'À relire'), ('REVIEWED', 'Relu par un habilité'), ('DISMISSED', 'Écarté')], default='DRAFT')
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+    reviewed_by = models.ForeignKey(User, on_delete=models.PROTECT, null=True, blank=True, related_name='+')
+    reviewed_at = models.DateTimeField(null=True, blank=True)
+    review_comment = models.TextField(blank=True)
 
 
 class NormeImage(models.Model):

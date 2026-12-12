@@ -46,7 +46,7 @@ def test_norms_admin_add_and_change_forms_render(client, user_factory, norme_fac
         reverse('admin:norms_norme_changelist'),
         reverse('admin:norms_norme_add'),
         reverse('admin:norms_norme_change', args=[norme.pk]),
-        reverse('admin:norms_normeversion_add'),
         reverse('admin:norms_normecomment_add'),
     ]:
         assert client.get(url).status_code == 200, url
+    assert client.get(reverse('admin:norms_normeversion_add')).status_code == 403

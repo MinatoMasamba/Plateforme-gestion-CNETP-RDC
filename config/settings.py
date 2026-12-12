@@ -337,6 +337,10 @@ CELERY_TASK_ALWAYS_EAGER = config('CELERY_TASK_ALWAYS_EAGER', default=not bool(C
 
 # Tâches périodiques (Celery Beat). Nécessite un broker (Redis).
 CELERY_BEAT_SCHEDULE = {
+    'fermeture-sc-temporaires': {
+        'task': 'apps.governance.tasks.close_expired_temporary_sc',
+        'schedule': 60,
+    },
     'rappels-reunions-experts': {
         'task': 'apps.meetings.tasks.send_meeting_reminders',
         'schedule': 60,
@@ -354,6 +358,11 @@ CELERY_BEAT_SCHEDULE = {
         'schedule': config('EMAIL_AGENT_POLL_INTERVAL', default=60, cast=int),
     },
 }
+
+# Activation explicite du pilote INEA externe après configuration des données/fournisseur.
+# Phase ultérieure : aucun panneau ni endpoint INEA actif sans activation explicite.
+INEA_ENABLED = False
+INEA_EXTERNAL_AI_ENABLED = config('INEA_EXTERNAL_AI_ENABLED', default=False, cast=bool)
 
 # Email Configuration
 EMAIL_BACKEND = config('EMAIL_BACKEND', default='django.core.mail.backends.console.EmailBackend')

@@ -79,3 +79,5 @@ private/report_sources/
 
 # Illustrations privées des normes
 /private/norm_images/
+/.temporary_sc_archives/
+/.temporary_sc_work/

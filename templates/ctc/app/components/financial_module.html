@@ -8,8 +8,8 @@
     <header class="finance-heading">
         <div>
             <p class="premium-eyebrow">CNE-ITP · Pôle juridique, administratif et financier</p>
-            <h2>Budget et comptabilité</h2>
-            <p class="mt-2">Préparer les engagements et dépenses, puis suivre leur contrôle indépendant.</p>
+            <h2>{{ finance_title|default:'Budget et comptabilité' }}</h2>
+            <p class="mt-2">{{ finance_description|default:'Préparer les engagements et dépenses, puis suivre leur contrôle indépendant.' }}</p>
         </div>
         <div class="finance-actions">
             <button type="button" class="institutional-secondary" data-finance-refresh>Actualiser</button>

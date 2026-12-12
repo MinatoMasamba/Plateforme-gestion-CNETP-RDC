@@ -170,20 +170,27 @@ def user_ctm_scope(user):
             return None
     except Exception:
         pass
-    scope = set(expert.governance_affectations.filter(
-        status='ACTIVE',
-    ).values_list('ctm_id', flat=True))
+    from apps.norms.editorial import current_assignments
+    scope = set(current_assignments(expert).values_list('ctm_id', flat=True))
     scope.discard(None)
-    return scope
+    from apps.governance.models import CTM, WG
+    from django.db.models import Q
+    from apps.governance.temporary_sc import operational_ctms
+    scope.update(CTM.objects.filter(Q(scientific_president=expert) | Q(secretary=expert) | Q(rapporteur=expert)).values_list('pk', flat=True))
+    scope.update(WG.objects.filter(Q(president=expert) | Q(secretary=expert) | Q(rapporteur=expert)).values_list('ctm_id', flat=True))
+    return set(operational_ctms(CTM.objects.filter(pk__in=scope)).values_list('pk', flat=True))
 
 
 def has_active_assignment(expert, ctm_id, wg_id=None):
     """Confirmer qu'un expert actif possède une affectation officielle."""
     if expert is None or expert.status != 'ACTIVE' or not ctm_id:
         return False
-    assignments = expert.governance_affectations.filter(
-        ctm_id=ctm_id, status='ACTIVE',
-    )
+    from apps.norms.editorial import current_assignments
+    from apps.governance.models import CTM
+    from apps.governance.temporary_sc import operational_ctms
+    if not operational_ctms(CTM.objects.filter(pk=ctm_id)).exists():
+        return False
+    assignments = current_assignments(expert).filter(ctm_id=ctm_id)
     if wg_id:
         assignments = assignments.filter(wg_id=wg_id)
     return assignments.exists()
@@ -192,6 +199,9 @@ def has_active_assignment(expert, ctm_id, wg_id=None):
 def is_active_meeting_participant(expert, reunion):
     """Require a live invitation and an active expert account."""
     if expert is None or expert.status != 'ACTIVE' or reunion is None:
+        return False
+    from apps.governance.temporary_sc import operational
+    if not operational(reunion.ctm or (reunion.wg.ctm if reunion.wg_id else None)):
         return False
     from apps.meetings.models import ReunionParticipant
 

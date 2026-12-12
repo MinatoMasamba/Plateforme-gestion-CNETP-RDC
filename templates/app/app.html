@@ -443,6 +443,9 @@
             <i data-lucide="history" class="h-5 w-5"></i>
             <span class="text-[9.5px] font-bold uppercase tracking-wide">Historique</span>
         </button>
+        <button onclick="loadModule('notes')" data-bottom-tab="notes" class="bottom-tab flex-1 flex flex-col items-center justify-center gap-1 py-2.5 text-slate-400">
+            <i data-lucide="message-square-text" class="h-5 w-5"></i><span class="text-[9.5px] font-bold uppercase tracking-wide">Notes</span>
+        </button>
         <button onclick="loadModule('experts')" data-bottom-tab="experts" class="bottom-tab flex-1 flex flex-col items-center justify-center gap-1 py-2.5 text-slate-400">
             <i data-lucide="users" class="h-5 w-5"></i>
             <span class="text-[9.5px] font-bold uppercase tracking-wide">Groupes</span>
@@ -488,6 +491,7 @@
             <div class="expert-nav-heading">Travail</div>
             <button class="expert-nav-button" data-expert-nav="editor" title="Éditeur de Normes" onclick="loadModule('editor')"><i data-lucide="file-text"></i><span class="expert-nav-label">Éditeur de Normes</span></button>
             <button class="expert-nav-button" data-expert-nav="history" title="Historique" onclick="loadModule('history')"><i data-lucide="history"></i><span class="expert-nav-label">Historique</span></button>
+            <button class="expert-nav-button" data-expert-nav="notes" title="Notes techniques" onclick="loadModule('notes')"><i data-lucide="message-square-text"></i><span class="expert-nav-label">Notes techniques</span></button>
             <button class="expert-nav-button" data-expert-nav="experts" title="Experts et Groupes" onclick="loadModule('experts')"><i data-lucide="users"></i><span class="expert-nav-label">Experts &amp; Groupes</span></button>
             <div class="expert-nav-heading">Supervision</div>
             <button class="expert-nav-button" data-expert-nav="meetings" title="Réunions et Votes" onclick="loadModule('meetings')"><i data-lucide="vote"></i><span class="expert-nav-label">Réunions &amp; Votes</span></button>
@@ -571,6 +575,12 @@
 
                 <button onclick="loadModule('history')" id="btn-history" data-module="1" class="tab-btn hidden md:flex h-14 px-3.5 text-[10px] md:text-[10.5px] font-bold tracking-wider uppercase transition-all items-center gap-2 border-b-2 border-transparent text-slate-400 hover:text-white hover:bg-white/5">
                     <i data-lucide="history" class="h-4 w-4"></i> HISTORIQUE
+                </button>
+                <button onclick="loadModule('notes')" id="btn-notes" data-module="1" class="tab-btn hidden md:flex h-14 px-3.5 text-[10px] md:text-[10.5px] font-bold tracking-wider uppercase transition-all items-center gap-2 border-b-2 border-transparent text-slate-400 hover:text-white hover:bg-white/5">
+                    <i data-lucide="message-square-text" class="h-4 w-4"></i> NOTES TECHNIQUES
+                </button>
+                <button onclick="loadModule('notes')" id="btn-notes" data-module="1" class="tab-btn hidden md:flex h-14 px-3.5 text-[10px] md:text-[10.5px] font-bold tracking-wider uppercase transition-all items-center gap-2 border-b-2 border-transparent text-slate-400 hover:text-white hover:bg-white/5">
+                    <i data-lucide="message-square-text" class="h-4 w-4"></i> NOTES TECHNIQUES
                 </button>
 
                 <button onclick="loadModule('experts')" id="btn-experts" data-module="1" class="tab-btn hidden md:flex h-14 px-3.5 text-[10px] md:text-[10.5px] font-bold tracking-wider uppercase transition-all items-center gap-2 border-b-2 border-transparent text-slate-400 hover:text-white hover:bg-white/5">
@@ -1157,7 +1167,7 @@
             onChange: () => handleTextChange(textarea),
             onSelect: showSelectedExcerpt,
             onShare: (excerpt, anchor) => window.openSelectionComposer?.('share', excerpt, anchor),
-            onNote: (excerpt, anchor) => window.openSelectionComposer?.('note', excerpt, anchor),
+            onNote: (excerpt, anchor) => window.CnetpNormNotes?.openFromSelection(excerpt, anchor),
         });
         if (!editor) return;
         window.getEditorSelectionContext = () => ({
@@ -1168,7 +1178,7 @@
         });
         // Édition réservée à la version ordinateur ; le mobile lit le texte mis en forme.
         const mobile = window.matchMedia('(max-width: 699px)');
-        const syncReadOnly = () => editor.setReadOnly(mobile.matches);
+        const syncReadOnly = () => editor.setReadOnly(mobile.matches || editorState.document?.editorial_capabilities?.can_write !== true);
         syncReadOnly();
         mobile.addEventListener('change', syncReadOnly);
     }
@@ -1237,7 +1247,7 @@
         const resetBtn = document.getElementById('ed-reset-btn');
 
         const imageBusy = document.getElementById('ed-main-textarea')?.__cnetpEditor?.hasPendingImages();
-        if (saveBtn) saveBtn.disabled = editorState.isSaving || imageBusy || !(hasContent && (isModified || comment.length > 0));
+        if (saveBtn) saveBtn.disabled = editorState.document?.editorial_capabilities?.can_write !== true || editorState.isSaving || imageBusy || !(hasContent && (isModified || comment.length > 0));
         if (resetBtn) resetBtn.disabled = !(isModified || comment.length > 0);
     }
 
@@ -1278,6 +1288,7 @@
         }
 
         const payload = {
+            technical_note_ids: window.CnetpNormNotes?.getConsolidationSources?.() || [],
             title: editorState.document.title,
             content: editorState.text,
             content_format: window.CnetpRichText ? 'md' : getDocumentFormat(editorState.document),
@@ -2627,7 +2638,7 @@
         const ctmName = ctmId ? expState.ctms.find(c => c.id == ctmId)?.name || 'Inconnu' : 'la Commission CNE-ITP RDC';
         document.getElementById('ctm-indicators-title').textContent = `de ${ctmName}`;
 
-        window.safeCreateIcons();
+        window.safeCreateIcons?.();
     }
 
     function switchExpertView(mode, render = true) {
@@ -5649,6 +5660,7 @@
         NORM_PUBLISHED: { icon: 'badge-check', color: 'emerald' },
         NORM_UPDATE: { icon: 'file-edit', color: 'blue' },
         NORM_AMENDED: { icon: 'file-edit', color: 'blue' },
+        TECHNICAL_NOTE: { icon: 'message-square-text', color: 'cyan' },
         AMENDMENT: { icon: 'file-edit', color: 'blue' },
         EXPERT_INVITE: { icon: 'user-plus', color: 'amber' },
         EXPERT_ADDED_TO_WG: { icon: 'users', color: 'amber' },
@@ -5693,6 +5705,9 @@
             case 'NORM_AMENDED':
             case 'AMENDMENT':
                 if (data.norm_id) openNormReader(data.norm_id);
+                break;
+            case 'TECHNICAL_NOTE':
+                if (data.norme_id && data.note_id) openTechnicalNoteTarget(data.norme_id, data.note_id, data.version);
                 break;
             case 'VOTE_OPEN':
             case 'VOTE_REMINDER':
@@ -7800,9 +7815,15 @@
                     const sharedDocMatch = sidebarState.documents.find(doc => String(doc.id) === String(sharedNormeId));
                     if (sharedDocMatch) {
                         sidebarState.selectedDocId = sharedNormeId;
-                        await loadModule('editor');
-                        await loadDocumentDetails(sharedNormeId);
-                        await applySharedNormeVersion(sharedNormeId);
+                        const params = new URLSearchParams(window.location.search);
+                        if (params.get('tab') === 'notes' && params.get('note_id')) {
+                            await loadDocumentDetails(sharedNormeId);
+                            await openTechnicalNoteTarget(sharedNormeId, params.get('note_id'), params.get('version'));
+                        } else {
+                            await loadModule('editor');
+                            await loadDocumentDetails(sharedNormeId);
+                            await applySharedNormeVersion(sharedNormeId);
+                        }
                     } else {
                         window.showAppToast?.('Cette norme n’est pas disponible dans votre espace de travail.', 'warning');
                     }
@@ -7871,6 +7892,7 @@
                 }
 
                 if (window.showAppToast) window.showAppToast(`Norme chargée : ${doc.reference_number}`);
+                window.dispatchEvent(new CustomEvent('norme:loaded', {detail:doc}));
             } catch (error) {
                 console.error("Error loading document details:", error);
                 if (window.showAppToast) window.showAppToast("Erreur lors du chargement des détails.", "error");
@@ -8161,6 +8183,7 @@
             if (type === 'doc') {
                 sidebarState.selectedDocId = id;
                 if (sidebarState.activeTab === 'history') initHistoryModule(id);
+                if (sidebarState.activeTab === 'notes' && typeof initTechnicalNotesModule === 'function') initTechnicalNotesModule(id);
                 loadDocumentDetails(id);
             }
             if (type === 'wg') {
@@ -8292,9 +8315,9 @@
         // =========================================================================
         // 5. LOGIQUE DES ONGLETS AJAX ET INITIALISATION
         // =========================================================================
-        const loadedModules = new Set(['editor','history','experts','meetings','financial','validation','legistique','profil','activities','notifications','manage-experts','pending-experts','norm-reader','meeting-reader','norm-vote']);
+        const loadedModules = new Set(['editor','history','notes','experts','meetings','financial','validation','legistique','profil','activities','notifications','manage-experts','pending-experts','norm-reader','meeting-reader','norm-vote']);
 
-        const primaryModules = new Set(['editor','history','experts','meetings','profil','activities']);
+        const primaryModules = new Set(['editor','history','notes','experts','meetings','profil','activities']);
         const moduleHistoryStack = [];
 
         function goBackModule() {
@@ -8357,6 +8380,9 @@
                 if (moduleId === 'history' && sidebarState.selectedDocId && typeof initHistoryModule === 'function') {
                     initHistoryModule(sidebarState.selectedDocId);
                 }
+                if (moduleId === 'notes' && sidebarState.selectedDocId && typeof initTechnicalNotesModule === 'function') {
+                    initTechnicalNotesModule(sidebarState.selectedDocId);
+                }
                 if (moduleId === 'validation' && typeof loadValidationWorkspace === 'function') {
                     loadValidationWorkspace();
                 }
@@ -8400,6 +8426,9 @@
                     }
                     if (moduleId === 'history' && sidebarState.selectedDocId && typeof initHistoryModule === 'function') {
                         initHistoryModule(sidebarState.selectedDocId);
+                    }
+                    if (moduleId === 'notes' && sidebarState.selectedDocId && typeof initTechnicalNotesModule === 'function') {
+                        initTechnicalNotesModule(sidebarState.selectedDocId);
                     }
                 }, { errorMessage: "Impossible de charger ce module. Vérifiez votre connexion." });
             } catch (error) {

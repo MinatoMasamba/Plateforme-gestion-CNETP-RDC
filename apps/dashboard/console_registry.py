@@ -11,6 +11,12 @@ from apps.governance.phoenix_admin import PhoenixReadOnlyAdmin
 from .console_permissions import local_app_labels
 
 READ_ONLY_MODELS = {
+    'norms.normeversion',
+    'norms.normecontentblock',
+    'norms.normetechnicalnote',
+    'norms.normetechnicalnoterevision',
+    'norms.normeassistancedraft',
+    'governance.temporaryscarchive',
     'core.auditlog',
     'core.audittextchange',
     'core.passwordresetcode',

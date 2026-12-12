@@ -1,0 +1,9 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/task-planning-workspace.css' %}?v=20261211-1">
+<section class="task-planning" data-contributions data-authorized="{% if st_matrix_v3 and ctc_pole == 'ST-P3' %}true{% else %}false{% endif %}" aria-labelledby="contributions-title">
+  <header class="task-planning__header"><div><p class="task-planning__eyebrow">Pôle juridique, administratif et financier</p><h2 id="contributions-title">Cotisations et jetons de présence</h2><p>Consultation des agrégats historiques, sans calcul automatique ni décision de paiement.</p></div><button type="button" class="institutional-secondary" data-contributions-refresh>Actualiser</button></header>
+  <p class="task-planning__notice" role="status" aria-live="polite" data-contributions-status>{% if st_matrix_v3 and ctc_pole == 'ST-P3' %}Chargement des montants historiques autorisés…{% else %}La consultation des agrégats financiers exige un mandat actif du pôle 3.{% endif %}</p>
+  <div class="task-planning__summary" data-contributions-values></div>
+  <p class="task-planning__empty">Les règles de cotisation, de calcul des jetons, de contestation et de confirmation doivent être approuvées avant toute écriture ou présentation comme état officiel.</p>
+</section>
+<script defer src="{% static 'js/contributions-workspace.js' %}?v=20261211-1"></script>

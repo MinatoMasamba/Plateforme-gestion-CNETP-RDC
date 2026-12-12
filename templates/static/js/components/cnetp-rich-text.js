@@ -765,7 +765,7 @@
             } else if (name === 'note') {
                 var selection = savedRange;
                 if (selection && selection.length && options.onNote) {
-                    options.onNote(quill.getText(selection.index, selection.length).trim(), selection);
+                    options.onNote(quill.getText(selection.index, selection.length), selection);
                 }
             } else {
                 toggle(name, true);

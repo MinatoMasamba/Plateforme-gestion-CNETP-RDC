@@ -1,0 +1,8 @@
+<section class="task-planning" aria-labelledby="exams-title">
+  <header class="task-planning__header"><div><p class="task-planning__eyebrow">Examens CTC · périmètre de votre poste</p><h2 id="exams-title">Examens attribués</h2><p>Les décisions restent prises par le titulaire de chaque examen et sont vérifiées au niveau du dossier.</p></div><a class="institutional-secondary" href="#assignations">Ouvrir mes assignations</a></header>
+  <p class="task-planning__notice" role="status">La file ci-dessous est limitée aux examens dont votre compte est titulaire. La réattribution nominative et le pilotage collectif ne sont pas activés ici.</p>
+  <div class="task-planning__list">
+    {% for review in my_pending_reviews %}<article class="task-planning__card"><header><div><h3>{{ review.norme.title }}</h3><span class="task-planning__muted">{{ review.norme.reference_number }}</span></div><span class="task-planning__badge">À traiter</span></header><p>{% if ctc_sub_role == 'planification_recons' %}{{ review.get_planner_status_display }}{% elif ctc_sub_role == 'scientifique_inbtp' %}{{ review.get_scientist_status_display }}{% else %}{{ review.get_status_display }}{% endif %}</p><a class="task-planning__link" href="{% url 'web:ctc_norme_read' review.norme_id %}">Ouvrir le dossier et rendre l’avis</a></article>
+    {% empty %}<p class="task-planning__empty">Aucun examen en attente attribué à votre compte.</p>{% endfor %}
+  </div>
+</section>
