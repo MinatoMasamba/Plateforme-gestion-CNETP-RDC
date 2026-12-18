@@ -1,6 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
+  const scopeKind = document.body.dataset.scopeKind;
   const state = {norms: [], selected: null, version: null, chart: 'pie', history: false};
   const states = ['En cours', 'Terminé', 'En retard'];
   const colors = {'En cours': '#8eb3eb', 'Terminé': '#9cd5c8', 'En retard': '#ebd2a4'};
@@ -24,7 +25,7 @@
   };
   function scopeUrl(id) {
     const next = new URLSearchParams();
-    next.set('sc', id);
+    next.set(scopeKind, id);
     return `${location.pathname}?${next}`;
   }
   $('scope-select').addEventListener('change', (event) => {
@@ -32,14 +33,14 @@
   });
   $('ctm-select')?.addEventListener('change', (event) => {
     const next = new URLSearchParams(location.search);
-    next.set('sc', $('scope-select').value);
+    next.set(scopeKind, $('scope-select').value);
     next.delete('norme'); next.delete('wg');
     if (event.target.value) next.set('ctm', event.target.value); else next.delete('ctm');
     location.assign(`${location.pathname}?${next}`);
   });
   $('wg-select')?.addEventListener('change', (event) => {
     const next = new URLSearchParams(location.search);
-    next.set('sc', $('scope-select').value);
+    next.set(scopeKind, $('scope-select').value);
     next.delete('norme');
     if (event.target.value) next.set('wg', event.target.value); else next.delete('wg');
     location.assign(`${location.pathname}?${next}`);
@@ -78,7 +79,7 @@
     const total = norm.rows.reduce((sum, row) => sum + row.total, 0);
     const done = norm.rows.reduce((sum, row) => sum + row.done, 0);
     $('chart-summary').textContent = `${done} tâche${done > 1 ? 's' : ''} terminée${done > 1 ? 's' : ''} sur ${total} affectée${total > 1 ? 's' : ''}`;
-    if (!norm.rows.length) { chart.append(element('p', 'empty', 'Aucune performance configurée pour cette norme.')); return; }
+    if (!norm.rows.length) { chart.append(element('p', 'empty', 'Aucune tâche affectée à un expert pour cette norme.')); return; }
     if (state.chart === 'bar') {
       const bars = element('div', 'president-bars');
       const max = Math.max(...norm.rows.map(row => row.total), 1);
@@ -198,6 +199,13 @@
     $('performance-code').textContent = state.selected.code;
     renderNorms(); renderChart(); renderRows(); renderReader();
   }
+  function renderOverview() {
+    const tasks = state.norms.flatMap(norm => norm.rows.flatMap(row => [{total: row.total, done: row.done, id: row.id}]));
+    $('overview-norms').textContent = state.norms.length;
+    $('overview-tasks').textContent = tasks.reduce((sum, row) => sum + row.total, 0);
+    $('overview-done').textContent = tasks.reduce((sum, row) => sum + row.done, 0);
+    $('overview-experts').textContent = new Set(tasks.map(row => row.id)).size;
+  }
   $('chart-pie').addEventListener('click', () => { state.chart = 'pie'; $('chart-pie').classList.add('active'); $('chart-bar').classList.remove('active'); $('chart-pie').setAttribute('aria-pressed', 'true'); $('chart-bar').setAttribute('aria-pressed', 'false'); renderChart(); });
   $('chart-bar').addEventListener('click', () => { state.chart = 'bar'; $('chart-bar').classList.add('active'); $('chart-pie').classList.remove('active'); $('chart-bar').setAttribute('aria-pressed', 'true'); $('chart-pie').setAttribute('aria-pressed', 'false'); renderChart(); });
   $('expert-search').addEventListener('input', renderRows);
@@ -207,6 +215,6 @@
   $('method-button').addEventListener('click', () => $('method-dialog').showModal());
   fetch(`${document.body.dataset.source}${location.search}`, {credentials: 'same-origin', headers: {'Accept': 'application/json'}})
     .then(response => { if (!response.ok) throw new Error(`Erreur ${response.status}`); return response.json(); })
-    .then(data => { state.norms = data.norms; const selected = state.norms.find(item => item.id === Number(params.get('norme'))) || state.norms[0]; if (selected) selectNorm(selected.id); else renderNorms(); })
+    .then(data => { state.norms = data.norms; renderOverview(); const selected = state.norms.find(item => item.id === Number(params.get('norme'))) || state.norms[0]; if (selected) selectNorm(selected.id); else renderNorms(); })
     .catch(() => { $('page-error').textContent = 'Impossible de charger les normes de ce périmètre.'; $('page-error').hidden = false; });
 })();

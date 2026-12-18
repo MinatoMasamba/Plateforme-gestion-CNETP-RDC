@@ -1,4 +1,10 @@
-{% if st_post_code == 'ST-V3-11' %}
+{% if st_post_code == 'ST-V3-07' %}
+{% include "ctc/app/components/logistics_home.html" %}
+{% elif st_post_code == 'ST-V3-08' %}
+{% include "ctc/app/components/planning_supervisor_home.html" %}
+{% elif st_space == 'ST-P1' %}
+{% include "ctc/app/components/planning_home.html" %}
+{% elif st_post_code == 'ST-V3-11' %}
 {% include "ctc/app/components/ged_workspace.html" %}
 {% elif st_is_supervisor %}
 {% comment %}Tableau de bord générique d'un espace : chef (vue pôle) ou membre.{% endcomment %}
@@ -18,6 +24,7 @@
             </p>
         </div>
         <div class="flex flex-wrap gap-2">
+            {% if st_space == 'ST' and 'statistiques' in st_allowed_views %}<a href="#statistiques" class="st-action-link text-xs">Supervision des SC / CTM</a>{% endif %}
             <a href="#tracabilite" class="st-action-link text-xs">Audit de l’espace</a>
             <a href="#assignations" class="st-action-link text-xs">Mes demandes</a>
         </div>
@@ -26,28 +33,36 @@
     <nav class="st-workspace-tools" aria-label="Outils de supervision">
         {% for tool in st_workspace_tools %}<a href="#{{ tool.view }}" class="st-tool-card"><i data-lucide="{{ tool.icon }}"></i><span>{{ tool.label }}</span><span aria-hidden="true">→</span></a>{% endfor %}
     </nav>
-    <div class="st-space-kpis">
-        <a href="{% if "dossiers" in st_allowed_views %}#dossiers{% else %}#assignations{% endif %}" class="st-space-kpi premium-glass">
-            <span class="premium-kpi__label">{% if st_is_supervisor %}Dossiers suivis{% else %}Dossiers du poste{% endif %}</span>
-            <strong class="premium-kpi__value">{{ st_space_dashboard.kpis.dossiers }}</strong>
-            <span class="premium-kpi__hint">Ouvrir le circuit</span>
+    {% if st_workday.alerts %}
+    <section class="st-priority-strip" aria-label="Priorités du poste">
+        <strong>{{ st_workday.alerts|length }} point{{ st_workday.alerts|length|pluralize }} d’attention</strong>
+        {% for alert in st_workday.alerts|slice:':2' %}
+        <a href="{{ alert.url }}">{{ alert.reference }} · {{ alert.title }} <span>Ouvrir →</span></a>
+        {% endfor %}
+    </section>
+    {% endif %}
+    <section class="dashboard-metrics" aria-label="Indicateurs du pôle">
+        <a href="{% if "dossiers" in st_allowed_views %}#dossiers{% else %}#assignations{% endif %}" class="dashboard-tile institutional-focus">
+            <span class="dashboard-tile__label">{% if st_is_supervisor %}Dossiers suivis{% else %}Dossiers du poste{% endif %}</span>
+            <strong class="dashboard-tile__value">{{ st_space_dashboard.kpis.dossiers }}</strong>
+            <span class="dashboard-tile__detail">Voir les dossiers</span>
         </a>
-        <a href="#assignations" class="st-space-kpi premium-glass">
-            <span class="premium-kpi__label">Tâches en cours</span>
-            <strong class="premium-kpi__value">{{ st_space_dashboard.kpis.tasks }}</strong>
-            <span class="premium-kpi__hint">{{ st_space_dashboard.kpis.overdue }} en retard · {{ st_space_dashboard.kpis.blocked }} bloquée(s)</span>
+        <a href="#assignations" class="dashboard-tile institutional-focus">
+            <span class="dashboard-tile__label">Tâches en cours</span>
+            <strong class="dashboard-tile__value">{{ st_space_dashboard.kpis.tasks }}</strong>
+            <span class="dashboard-tile__detail">{{ st_space_dashboard.kpis.overdue }} en retard · {{ st_space_dashboard.kpis.blocked }} tâche{{ st_space_dashboard.kpis.blocked|pluralize }} bloquée{{ st_space_dashboard.kpis.blocked|pluralize }}</span>
         </a>
-        <a href="{% if 'ptn' in st_allowed_views %}#ptn{% else %}#travaux{% endif %}" class="st-space-kpi premium-glass">
-            <span class="premium-kpi__label">{% if st_space == 'ST-P2' %}Fiches PTN{% else %}Travaux enregistrés{% endif %}</span>
-            <strong class="premium-kpi__value">{{ st_space_dashboard.kpis.records }}</strong>
-            <span class="premium-kpi__hint">{{ st_space_dashboard.kpis.confirmed }} confirmé(s)</span>
+        <a href="{% if 'ptn' in st_allowed_views %}#ptn{% else %}#travaux{% endif %}" class="dashboard-tile institutional-focus">
+            <span class="dashboard-tile__label">{% if st_space == 'ST-P2' %}Fiches PTN{% else %}Travaux enregistrés{% endif %}</span>
+            <strong class="dashboard-tile__value">{{ st_space_dashboard.kpis.records }}</strong>
+            <span class="dashboard-tile__detail">{{ st_space_dashboard.kpis.confirmed }} confirmation{{ st_space_dashboard.kpis.confirmed|pluralize }}</span>
         </a>
-        <a href="#reunions" class="st-space-kpi premium-glass">
-            <span class="premium-kpi__label">Réunions à venir</span>
-            <strong class="premium-kpi__value">{{ st_space_dashboard.kpis.meetings }}</strong>
-            <span class="premium-kpi__hint">{{ st_space_dashboard.kpis.members }} membre(s) dans le pôle</span>
+        <a href="#reunions" class="dashboard-tile institutional-focus">
+            <span class="dashboard-tile__label">Réunions à venir</span>
+            <strong class="dashboard-tile__value">{{ st_space_dashboard.kpis.meetings }}</strong>
+            <span class="dashboard-tile__detail">{{ st_space_dashboard.kpis.members }} membre{{ st_space_dashboard.kpis.members|pluralize }} dans le pôle</span>
         </a>
-    </div>
+    </section>
 
     <div>
         <div class="space-y-5">

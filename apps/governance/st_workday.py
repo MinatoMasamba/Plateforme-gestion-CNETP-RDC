@@ -87,8 +87,10 @@ def build_workday(expert, context):
     number = _post_number(context)
     head = bool(context.get('st_is_supervisor', context.get('st_is_pole_head')))
     now = timezone.now()
+    today = timezone.localdate(now)
     week_end = now + timedelta(days=7)
     todo, waiting, deadlines, recent = [], [], [], []
+    planning_priorities = []
 
     processus_qs = _visible_processus(expert, context)
     for processus in processus_qs[:80]:
@@ -161,7 +163,7 @@ def build_workday(expert, context):
 
     tasks = visible_tasks(expert, context).filter(
         status__in=['PLANNED', 'IN_PROGRESS', 'BLOCKED', 'ON_HOLD'],
-    ).select_related('norme').order_by('due_date', 'pk')
+    ).select_related('norme', 'assigned_to__user').order_by('due_date', 'pk')
     for task in tasks:
         due = task.due_date
         item = _item(
@@ -174,13 +176,20 @@ def build_workday(expert, context):
             due=due,
             tone='danger' if task.status == 'BLOCKED' else 'info',
         )
-        if due and due < timezone.localdate():
+        if number == 8 and (task.status == 'BLOCKED' or (due and due <= today + timedelta(days=7))):
+            rank = 0 if task.status == 'BLOCKED' else 1 if due < today else 2
+            planning_priorities.append((rank, due or today + timedelta(days=8), {
+                **item,
+                'owner': task.assigned_to.full_name if task.assigned_to_id else '',
+                'late': bool(due and due < today),
+            }))
+        if due and due < today:
             deadlines.append(item)
         elif task.assigned_to_id == expert.pk or task.backup_assignee_id == expert.pk or head:
             todo.append(item)
         else:
             waiting.append(item)
-        if due and timezone.localdate() <= due <= week_end.date():
+        if due and today <= due <= week_end.date():
             deadlines.append(item)
 
     for reunion in visible_meetings(expert, context).filter(date__gte=now, date__lte=week_end):
@@ -212,6 +221,10 @@ def build_workday(expert, context):
     blocked = [item for item in todo if 'Bloquée' in item['status'] or item['tone'] == 'danger']
     alerts.extend({**item, 'severity': 'danger'} for item in blocked[:5])
 
+    priority_items = [item for _, _, item in sorted(planning_priorities, key=lambda row: row[:2])]
+    if number == 8:
+        priority_items.extend(item for item in todo if item['kind'] == 'Dossier')
+
     return {
         'blocks': {
             'todo': todo[:12],
@@ -226,6 +239,8 @@ def build_workday(expert, context):
             'recent': len(recent),
         },
         'alerts': alerts[:8],
+        'planning_priorities': priority_items[:12],
+        'planning_priority_count': len(priority_items),
         'generated_at': now,
     }
 

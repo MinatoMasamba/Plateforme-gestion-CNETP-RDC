@@ -1,5 +1,5 @@
 {% load static %}
-<link rel="stylesheet" href="{% static 'css/communication-workspace.css' %}?v=20261125-1">
+<link rel="stylesheet" href="{% static 'css/communication-workspace.css' %}?v=20261214-2">
 <section class="comm-workspace" data-communication-workspace data-current-user="{{ request.user.pk }}" aria-labelledby="comm-title">
   <header class="comm-header">
     <div><p class="premium-eyebrow">Communication institutionnelle</p><h2 id="comm-title" class="premium-page-title">Envois aux SC et GT</h2><p class="comm-muted">Préparer une transmission et suivre séparément son dépôt, son envoi par e-mail et sa lecture.</p></div>
@@ -31,8 +31,11 @@
         <form class="comm-filters" data-comm-search-form role="search">
           <label class="comm-field"><span class="comm-sr-only">Rechercher dans les envois</span><input type="search" data-comm-search placeholder="Rechercher un objet ou un message" maxlength="250"></label>
           <label class="comm-field"><span class="comm-sr-only">Sens des envois</span><select data-comm-direction><option value="all">Envoyés et reçus</option><option value="sent">Envoyés</option><option value="received">Reçus</option></select></label>
+          <label class="comm-field">Du<input type="date" data-comm-from aria-label="Transmissions à partir du"></label>
+          <label class="comm-field">Au<input type="date" data-comm-to aria-label="Transmissions jusqu’au"></label>
           <button type="submit" class="comm-button">Rechercher</button>
         </form>
+        <div class="comm-history-tools"><p data-comm-source hidden></p><button type="button" class="comm-button" data-comm-export disabled>Exporter cette page en CSV</button></div>
         <div class="comm-list" data-comm-list aria-live="polite"><p class="comm-empty">Chargement de l’historique…</p></div>
         <nav class="comm-pagination" aria-label="Pages de l’historique"><button type="button" class="comm-button" data-comm-previous disabled>Précédent</button><span data-comm-page></span><button type="button" class="comm-button" data-comm-next disabled>Suivant</button></nav>
       </section>
@@ -49,4 +52,4 @@
     </div>
   </div>
 </section>
-<script defer src="{% static 'js/communication-workspace.js' %}?v=20261125-1"></script>
+<script defer src="{% static 'js/communication-workspace.js' %}?v=20261214-2"></script>

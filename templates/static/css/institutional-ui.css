@@ -31,6 +31,16 @@ html.dark {
 .institutional-page { background: var(--ui-page); color: var(--ui-text); font-family: Inter, system-ui, sans-serif; }
 .institutional-card { background: var(--ui-card); border: 1px solid var(--ui-border); border-radius: 20px; box-shadow: var(--ui-shadow); }
 .institutional-muted { color: var(--ui-muted); }
+.dashboard-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.dashboard-tile { display: flex; min-width: 0; flex-direction: column; gap: .25rem; padding: .875rem 1rem; border: 1px solid var(--ui-border); border-radius: .875rem; background: var(--ui-card); color: var(--ui-text); text-align: start; overflow-wrap: anywhere; }
+.dashboard-tile:is(a, button):hover { border-color: var(--ui-accent); }
+.dashboard-tile__label { color: var(--ui-text); font-size: .875rem; font-weight: 650; line-height: 1.35; }
+.dashboard-tile__value { color: var(--ui-text); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 720; font-variant-numeric: tabular-nums; letter-spacing: -.035em; line-height: 1.15; }
+.dashboard-tile__detail { color: var(--ui-muted); font-size: .8125rem; line-height: 1.45; }
+.dashboard-tile__unavailable { font-size: 1rem; letter-spacing: normal; }
+.dashboard-control { min-height: 44px; }
+@media (max-width: 767px) { .dashboard-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 360px) { .dashboard-metrics { grid-template-columns: minmax(0, 1fr); } }
 .institutional-primary { background: #2563eb; color: #fff; border-radius: 14px; transition: background .2s ease, transform .2s ease; }
 .institutional-primary:hover { background: #1d4ed8; }
 .institutional-primary:active { transform: translateY(1px); }
@@ -101,6 +111,60 @@ body.cnetp-premium main { background: var(--ui-page); }
   .institutional-table--stacked td { display: flex; justify-content: space-between; gap: 1rem; border: 0; padding: .35rem .75rem; }
   .institutional-table--stacked td::before { content: attr(data-label); color: var(--ui-muted); font-weight: 700; }
 }
+
+/* =========================================================================
+   CONTRASTE ET ACCESSIBILITÉ — surfaces Pilotage (web)
+   Corrige les textes de statut et de marque sur fonds clairs, et les
+   variantes sombres qui conservaient un gris trop faible.
+   ========================================================================= */
+.pilotage-contrast .text-slate-400,
+.pilotage-contrast .text-slate-500 { color: #475569 !important; }
+.pilotage-contrast .text-violet-400,
+.pilotage-contrast .text-violet-500 { color: #6d28d9 !important; }
+.pilotage-contrast .text-blue-400 { color: #1d4ed8 !important; }
+.pilotage-contrast .text-sky-400,
+.pilotage-contrast .text-sky-500 { color: #0369a1 !important; }
+.pilotage-contrast .text-emerald-400,
+.pilotage-contrast .text-emerald-500 { color: #047857 !important; }
+.pilotage-contrast .text-amber-400,
+.pilotage-contrast .text-amber-500 { color: #b45309 !important; }
+.pilotage-contrast .text-red-400,
+.pilotage-contrast .text-red-500 { color: #b91c1c !important; }
+.pilotage-contrast [class~="text-[#0095c9]"] { color: #0369a1 !important; }
+
+html.dark .pilotage-contrast .text-slate-400 { color: #94a3b8 !important; }
+html.dark .pilotage-contrast .text-slate-500,
+html.dark .pilotage-contrast .text-slate-600 { color: #cbd5e1 !important; }
+html.dark .pilotage-contrast .text-slate-700 { color: #e2e8f0 !important; }
+html.dark .pilotage-contrast .text-slate-800 { color: #f1f5f9 !important; }
+html.dark .pilotage-contrast .text-violet-400,
+html.dark .pilotage-contrast .text-violet-500 { color: #c4b5fd !important; }
+html.dark .pilotage-contrast .text-blue-400 { color: #60a5fa !important; }
+html.dark .pilotage-contrast .text-sky-400,
+html.dark .pilotage-contrast .text-sky-500 { color: #7dd3fc !important; }
+html.dark .pilotage-contrast .text-emerald-400,
+html.dark .pilotage-contrast .text-emerald-500 { color: #34d399 !important; }
+html.dark .pilotage-contrast .text-amber-400,
+html.dark .pilotage-contrast .text-amber-500 { color: #fbbf24 !important; }
+html.dark .pilotage-contrast .text-red-400,
+html.dark .pilotage-contrast .text-red-500 { color: #f87171 !important; }
+html.dark .pilotage-contrast [class~="text-[#0095c9]"] { color: #67d3f0 !important; }
+
+.pilotage-contrast a:focus-visible,
+.pilotage-contrast button:focus-visible,
+.pilotage-contrast input:focus-visible,
+.pilotage-contrast select:focus-visible,
+.pilotage-contrast textarea:focus-visible,
+.pilotage-contrast summary:focus-visible {
+  outline: 3px solid #0369a1;
+  outline-offset: 2px;
+}
+html.dark .pilotage-contrast a:focus-visible,
+html.dark .pilotage-contrast button:focus-visible,
+html.dark .pilotage-contrast input:focus-visible,
+html.dark .pilotage-contrast select:focus-visible,
+html.dark .pilotage-contrast textarea:focus-visible,
+html.dark .pilotage-contrast summary:focus-visible { outline-color: #7dd3fc; }
 
 /* =========================================================================
    SOFT GLASSMORPHISM — composants inspirés des maquettes (Payrix / Pulse)
@@ -342,3 +406,11 @@ body.cnetp-premium main { background: var(--ui-page); }
   .cnetp-sidebar.is-rail .sidebar-nav-btn:hover i,
   .cnetp-sidebar.is-rail .sidebar-nav-btn:focus-visible i { transform: none; }
 }
+
+.pilotage-contrast aside nav > a,
+.pilotage-contrast .sidebar-nav-btn { min-height: 2.75rem; }
+
+html.dark .logo-blue { color: #93c5fd !important; }
+
+.pilotage-contrast ::placeholder { color: #64748b !important; opacity: 1; }
+html.dark .pilotage-contrast ::placeholder { color: #94a3b8 !important; opacity: 1; }

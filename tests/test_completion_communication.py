@@ -1,8 +1,10 @@
 """Parcours API utilisés par le module de communication du poste ST19."""
 import uuid
+from datetime import timedelta
 
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.utils import timezone
 
 from apps.messaging.dispatch_models import InstitutionalDispatch, DispatchRecipient
 from apps.mobileapp.models import Notification
@@ -35,6 +37,22 @@ def test_st19_composes_sc_dispatch_with_actual_target_and_reuses_request_key(set
     assert row['subject'] == payload['subject'] and row['recipient_count'] == 1
     assert row['read_count'] == 0 and row['recipients'][0]['email_status'] == 'PENDING'
     assert row['recipients'][0]['email_sent_at'] is None
+
+
+def test_st19_history_period_keeps_server_visibility(setup_dispatch, client):
+    env = setup_dispatch
+    recipient = env['expert']('periode-destinataire')
+    env['assign'](recipient)
+    client.force_login(env['sender'](19))
+    sent = client.post('/api/v1/communications/', {'subject': 'Période vérifiée', 'body': 'Suivi.', 'sc_id': env['sc'].pk})
+    assert sent.status_code == 201
+    today = timezone.localdate().isoformat()
+    yesterday = (timezone.localdate() - timedelta(days=1)).isoformat()
+    assert client.get(f'/api/v1/communications/?date_from={today}&date_to={today}').json()['count'] == 1
+    assert client.get(f'/api/v1/communications/?date_to={yesterday}').json()['count'] == 0
+    assert client.get(f'/api/v1/communications/?date_from={today}&date_to={yesterday}').status_code == 400
+    client.force_login(env['expert']('periode-exterieur').user)
+    assert client.get(f'/api/v1/communications/?date_from={today}').json()['count'] == 0
 
 
 def test_st19_can_retransmit_an_accessible_attachment_without_expanding_scope(setup_dispatch, client):

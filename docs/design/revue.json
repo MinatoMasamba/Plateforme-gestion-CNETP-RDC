@@ -1,0 +1,23 @@
+{
+  "mission": null,
+  "iteration": 1,
+  "observations": [
+    {
+      "surface": null,
+      "role": null,
+      "format": null,
+      "etat": null,
+      "action_testee": null,
+      "attendu": null,
+      "observe": null,
+      "capture_avant": null,
+      "correction": null,
+      "capture_apres": null,
+      "inspection_visuelle": false,
+      "verdict": "non_verifie"
+    }
+  ],
+  "tests_executes": [],
+  "limites": [],
+  "verdict": "non_verifie"
+}

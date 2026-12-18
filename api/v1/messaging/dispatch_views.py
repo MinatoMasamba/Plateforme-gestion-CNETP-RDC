@@ -1,5 +1,6 @@
 """API d’envoi et d’historique SC/GT ; fichiers privés et périmètres contrôlés."""
 import uuid
+from datetime import date
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.models import Q
@@ -63,6 +64,20 @@ class InstitutionalDispatchViewSet(viewsets.ViewSet):
 
     def list(self, request):
         qs = visible_dispatches(request.user)
+        period = {}
+        for parameter in ('date_from', 'date_to'):
+            value = request.query_params.get(parameter)
+            if value:
+                try:
+                    period[parameter] = date.fromisoformat(value)
+                except ValueError:
+                    raise ValidationError('Période au format AAAA-MM-JJ attendue.')
+        if period.get('date_from') and period.get('date_to') and period['date_from'] > period['date_to']:
+            raise ValidationError('La date de fin doit suivre la date de début.')
+        if period.get('date_from'):
+            qs = qs.filter(created_at__date__gte=period['date_from'])
+        if period.get('date_to'):
+            qs = qs.filter(created_at__date__lte=period['date_to'])
         direction = request.query_params.get('direction')
         if direction == 'sent':
             qs = qs.filter(sender=request.user)

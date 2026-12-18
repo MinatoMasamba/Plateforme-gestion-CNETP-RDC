@@ -36,6 +36,7 @@
     <button type="button" class="sidebar-nav-btn" data-sidebar-view="ged_versions_todo" title="Versions à traiter"><i data-lucide="layers" class="h-4 w-4 shrink-0"></i><span>Versions à traiter</span><span class="sidebar-nav-badge" data-sidebar-badge="versions" hidden>0</span></button>
     <button type="button" class="sidebar-nav-btn" data-sidebar-view="ged_anomalies" title="Anomalies"><i data-lucide="file-warning" class="h-4 w-4 shrink-0"></i><span>Anomalies</span><span class="sidebar-nav-badge is-danger" data-sidebar-badge="anomalies" hidden>0</span></button>
     <h2 class="cnetp-sidebar__heading mt-3">Référentiel GED</h2>
+    <button type="button" class="sidebar-nav-btn" data-sidebar-view="dossiers" title="Catalogue des normes"><i data-lucide="book-open" class="h-4 w-4 shrink-0"></i><span>Catalogue des normes</span></button>
     <button type="button" class="sidebar-nav-btn" data-sidebar-view="ged" title="Documents GED"><i data-lucide="library" class="h-4 w-4 shrink-0"></i><span>Documents GED</span></button>
     <button type="button" class="sidebar-nav-btn" data-sidebar-view="codification" title="Codification"><i data-lucide="scan-line" class="h-4 w-4 shrink-0"></i><span>Codification</span></button>
     <button type="button" class="sidebar-nav-btn" data-sidebar-view="versions" title="Historique des versions"><i data-lucide="list-tree" class="h-4 w-4 shrink-0"></i><span>Historique des versions</span></button>
@@ -160,6 +161,14 @@
   renderSidebarContent();
 
   function isDesktop() { return window.matchMedia('(min-width: 768px)').matches; }
+  function appearanceScale() {
+    if (!document.documentElement) return 1;
+    const value = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--app-font-scale'));
+    return Number.isFinite(value) && value > 0 ? value : 1;
+  }
+  function scaledSidebarWidth(width) {
+    return Math.round(Math.min(width * appearanceScale(), window.innerWidth * 0.6));
+  }
 
   function collapseSidebarRail() {
     const aside = document.getElementById('main-sidebar-aside');
@@ -177,7 +186,7 @@
     if (!aside) return;
     aside.classList.remove('is-rail', 'is-closed');
     const width = Math.max(220, parseFloat(localStorage.getItem('ctc-sidebar-width')) || 256);
-    aside.style.setProperty('--ctc-sidebar-w', width + 'px');
+    aside.style.setProperty('--ctc-sidebar-w', scaledSidebarWidth(width) + 'px');
     const toggle = document.getElementById('sidebar-toggle-btn');
     if (toggle) { toggle.setAttribute('aria-expanded', 'true'); toggle.title = 'Réduire le menu'; }
     document.getElementById('sidebar-reopen-btn')?.classList.add('hidden');
@@ -204,11 +213,18 @@
       const closed = !railEnabled && width < 40;
       aside.classList.toggle('is-closed', closed);
       aside.classList.remove('is-rail');
-      aside.style.setProperty('--ctc-sidebar-w', (closed ? 0 : width) + 'px');
+      aside.style.setProperty('--ctc-sidebar-w', (closed ? 0 : scaledSidebarWidth(width)) + 'px');
       if (reopen) reopen.classList.toggle('hidden', !closed);
       if (!closed) localStorage.setItem(KEY, width);
       localStorage.setItem('ctc-sidebar-rail-v2', '0');
     }
+
+    function refreshSidebarWidth() {
+      if (aside.classList.contains('is-rail') || aside.classList.contains('is-closed')) return;
+      aside.style.setProperty('--ctc-sidebar-w', scaledSidebarWidth(width) + 'px');
+    }
+    document.addEventListener('cnetp:appearance', refreshSidebarWidth);
+    window.addEventListener('resize', refreshSidebarWidth);
 
     window.reopenSidebar = function () {
       if (railEnabled) { expandSidebarRail(); return; }

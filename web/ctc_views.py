@@ -12,6 +12,7 @@ les modules de son pôle.
   Profil 3 — Pôle Logistique, Comm. & Ext.     (4 postes)
   Profil 4 — Bureau Appui Technique Numérique  (6 postes)
 """
+import json
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views import View
@@ -23,6 +24,8 @@ from django.http import HttpResponse, JsonResponse
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.utils import timezone
 from django.utils.dateparse import parse_date
+from django.utils.http import content_disposition_header
+from django.views.decorators.cache import never_cache
 from django.conf import settings
 from django.urls import reverse
 
@@ -39,7 +42,9 @@ from apps.validation.models import (
     ISOReview, EcologicalReview, EconomicReview,
     ScheduleReview, IndustrialConsultation, LegisticReview,
 )
-from apps.norms.models import Norme, NormeComment, NormeVersion
+from apps.norms.models import Norme, NormeVersion, NormeReadVisit
+from apps.norms.read_tracking import record_read_visit
+from apps.norms.diff_utils import build_inline_diff_segments
 from apps.public.models import PublicAmendement
 
 
@@ -457,6 +462,10 @@ def get_ctc_context(expert: Expert) -> dict | None:
                 {'view': 'parametres', 'label': 'Paramètres', 'icon': 'settings'},
             ],
         }
+        if not any(item['view'] == 'dossiers' for item in sidebar_nav_config['principal']):
+            sidebar_nav_config['outils'].append({
+                'view': 'dossiers', 'label': 'Catalogue des normes', 'icon': 'book-open',
+            })
         ctx['sidebar_nav_config'] = sidebar_nav_config
 
     return ctx
@@ -665,12 +674,11 @@ def _ctc_shared_context(expert: Expert) -> dict | None:
         with_display_status(_processus)
     catalogue_normes = (
         Norme.all_objects
+        .filter(intake_status='ACCEPTED')
         .select_related('ctm')
         .prefetch_related('organisation_bindings__sc')
         .order_by('reference_number', 'pk')
     )
-    if ctx.get('st_matrix_v3'):
-        catalogue_normes = catalogue_normes.filter(pk__in=dossiers.values('norme_id'))
     sc_tasks = list(Tache.objects.filter(target_sc__isnull=False, assigned_to__isnull=True)
                     .select_related('norme', 'target_sc').order_by('target_sc__code', 'norme__reference_number'))
     ctc_assigned = list(Tache.objects.filter(target_sc__isnull=False, assigned_to__isnull=False)
@@ -737,14 +745,28 @@ def _ctc_shared_context(expert: Expert) -> dict | None:
     from apps.meetings.models import Reunion
     matrix_rows = [dict(number=n, pole=POLES[p], title=t, role=r, name=name, origin=o, head=h)
                    for n, p, t, r, name, o, h in POSTS]
+    matrix_pole_count = len({p for _n, p, _t, _r, _name, _o, _h in POSTS}) - 1
+    matrix_head_count = sum(1 for row in POSTS if row[-1])
     now = timezone.now()
     if ctx.get('st_matrix_v3'):
         from apps.governance.st_permissions import visible_meetings
         meeting_qs = visible_meetings(expert, ctx)
     else:
         meeting_qs = Reunion.objects.all()
-    upcoming_meetings = list(meeting_qs.filter(status__in=('PLANNED', 'IN_PROGRESS')).select_related(
-        'organisateur__user', 'ctm', 'wg').order_by('date')[:12])
+    upcoming_query = meeting_qs.filter(status__in=('PLANNED', 'IN_PROGRESS'))
+    if ctx.get('st_post_code') == 'ST-V3-07':
+        from django.db.models import Q
+
+        upcoming_query = upcoming_query.filter(Q(status='IN_PROGRESS') | Q(date__gte=now))
+    upcoming_meetings = list(upcoming_query.select_related('organisateur__user', 'ctm', 'wg').order_by('date')[:12])
+    if ctx.get('st_post_code') == 'ST-V3-07':
+        from apps.meetings.models import ReunionParticipant
+
+        invited_meetings = set(ReunionParticipant.objects.filter(
+            expert=expert, reunion_id__in=[meeting.pk for meeting in upcoming_meetings],
+        ).values_list('reunion_id', flat=True))
+        for meeting in upcoming_meetings:
+            meeting.logistics_can_open = meeting.organisateur_id == expert.pk or meeting.pk in invited_meetings
     is_st_space = ctx.get('st_space') == 'ST'
     is_p2_space = ctx.get('st_space') == 'ST-P2'
     indexation_queue = [
@@ -779,10 +801,10 @@ def _ctc_shared_context(expert: Expert) -> dict | None:
         if p.current_stage == 'MULTI_REVIEW' and not p.consolidation_completed_at
     ][:30] if (is_p2_space and ctx.get('st_is_pole_head')) else []
     ged_versions = list(
-        NormeVersion.all_objects.select_related('norme', 'version_author').order_by('-created_at')[:100]
+        NormeVersion.all_objects.filter(norme__intake_status='ACCEPTED').select_related('norme', 'version_author').order_by('-created_at')[:100]
     ) if is_p2_space else []
     codification_norms = list(
-        Norme.all_objects.select_related('ctm').order_by('reference_number')[:150]
+        Norme.all_objects.filter(intake_status='ACCEPTED').select_related('ctm').order_by('reference_number')[:150]
     ) if is_p2_space else []
     reception_dossiers = []
     post6_dashboard = {}
@@ -823,6 +845,10 @@ def _ctc_shared_context(expert: Expert) -> dict | None:
             p.reception_ged_count = len(p.ged_files.all())
             version = next(iter(p.norme.versions.all()), None)
             p.reception_version = f'v{version.version_number}' if version else '—'
+            p.reception_can_attach_report = bool(
+                reception and reception.state == 'ENREGISTREE' and not p.sc_report_received_at
+            )
+        reception_dossiers.sort(key=lambda dossier: dossier.reception_state == 'done')
     # Enquête publique nationale (Art. 12) — données réelles
     public_inquiry_qs = PublicAmendement.objects.select_related('norme')
     public_inquiry_stats = {
@@ -838,7 +864,7 @@ def _ctc_shared_context(expert: Expert) -> dict | None:
     return {
         'post6_dashboard': post6_dashboard,
         'reception_dossiers': reception_dossiers,
-        'reception_pending_count': sum(not p.received_at for p in reception_dossiers),
+        'reception_pending_count': sum(p.reception_state == 'pending' for p in reception_dossiers),
         'reception_done_count': sum(bool(p.received_at) for p in reception_dossiers),
         'reception_draft_count': sum(p.reception_state == 'draft' for p in reception_dossiers),
         'reception_anomaly_count': sum(p.reception_state == 'anomaly' for p in reception_dossiers),
@@ -853,6 +879,8 @@ def _ctc_shared_context(expert: Expert) -> dict | None:
         'ptn_records': ptn_records,
         'st_space_records': st_space_records,
         'st_matrix_rows': matrix_rows,
+        'st_matrix_pole_count': matrix_pole_count,
+        'st_matrix_head_count': matrix_head_count,
         'expert': expert,
         'ctms_list': ctms_list,
         'my_ctc_requests': my_ctc_requests,
@@ -873,7 +901,7 @@ def _ctc_shared_context(expert: Expert) -> dict | None:
         'dashboard_dossiers_count': dossiers.count(),
         'dashboard_assignations_count': len(assignation_tasks),
         'homologated_norms': Norme.all_objects.filter(status__in=['HOMOLOGATED', 'PUBLISHED']).order_by('-homologation_date', 'reference_number'),
-        'archived_norms': Norme.all_objects.filter(status='ARCHIVED').order_by('-updated_at', 'reference_number'),
+        'archived_norms': Norme.all_objects.filter(status='ARCHIVED', intake_status='ACCEPTED').order_by('-updated_at', 'reference_number'),
         'ctc_ctx_json': ctc_ctx_json,
         'sidebar_pole': POLES.get(ctx.get('ctc_pole')) or _SIDEBAR_POLE_MAP.get(ctx.get('ctc_pole'), ''),
         'global_instruction': global_instruction,
@@ -949,7 +977,7 @@ class CTCCtmDetailView(View):
             'president__user', 'rapporteur__user', 'secretary__user'
         ).order_by('number'):
             tasks = list(Tache.objects.filter(working_group=wg).select_related('norme').order_by('due_date', 'titre'))
-            norms = list(Norme.all_objects.filter(wg=wg).order_by('title'))
+            norms = list(Norme.all_objects.filter(wg=wg, intake_status='ACCEPTED').order_by('title'))
             performance = _performance(tasks)
             wgs_with_stats.append({
                 'wg': wg,
@@ -1704,77 +1732,112 @@ class CTCValidationActionView(View):
 # ─────────────────────────────────────────────────────────────────────────────
 
 @method_decorator(login_required(login_url='/se-connecter/'), name='dispatch')
+@method_decorator(never_cache, name='dispatch')
 class CTCNormeReadView(View):
-    """
-    Page de lecture d'une norme reçue par la CTC.
-    Affiche le texte, les versions et le contexte du dossier sans permettre d'édition.
-    """
+    """Lecture et comparaison transversales du catalogue pour les membres CTC/ST."""
 
     template_name = 'ctc/app/norme_read.html'
 
-    def get(self, request, pk):
-        expert = Expert.objects.filter(user=request.user).select_related('structure').first()
+    def reader(self, request):
+        expert = Expert.objects.filter(user=request.user, user__is_active=True).select_related('structure').first()
+        mandate = active_st_mandate(expert) if expert else None
+        if not expert or not (mandate or CTCMembership.objects.filter(expert=expert).exists()):
+            return None, None
+        return expert, mandate
+
+    def post(self, request, pk):
+        """Crédite uniquement les intervalles réellement mesurés dans le lecteur ouvert."""
+        expert, _ = self.reader(request)
         if not expert:
-            messages.warning(request, "Votre compte expert n'est pas encore activé.")
-            return redirect('web:home')
+            return JsonResponse({'detail': 'Accès refusé.'}, status=403)
+        norme = Norme.all_objects.filter(pk=pk, intake_status='ACCEPTED').first()
+        if not norme:
+            return JsonResponse({'detail': 'Norme introuvable.'}, status=404)
+        try:
+            payload = json.loads(request.body or '{}')
+            visit = record_read_visit(user=request.user, norme=norme,
+                visit_id=payload.get('visit_id'), visible=payload['visible'])
+        except (KeyError, TypeError, ValueError, json.JSONDecodeError):
+            return JsonResponse({'detail': 'Données de lecture invalides.'}, status=400)
+        return JsonResponse({'read': visit.read_at is not None, 'active_seconds': visit.active_seconds})
 
-        membership = CTCMembership.objects.filter(expert=expert).first()
-        if not membership and not active_st_mandate(expert):
-            messages.info(request, "Accès réservé aux membres de la CTC.")
-            return redirect('web:app')
-
-        mandate = active_st_mandate(expert)
-        if mandate:
-            from apps.governance.st_matrix import mandate_capabilities
-            from apps.governance.st_spaces import space_context
-            from apps.governance.st_permissions import visible_processus
-            ctx = {**mandate_capabilities(mandate), **space_context(mandate.poste),
-                   'poste': mandate.poste, 'ctc_pole': mandate.poste.organe.code}
-            if not visible_processus(expert, ctx).filter(norme_id=pk).exists():
-                return HttpResponse('Ce dossier ne relève pas de votre poste.', status=403)
-
+    def get(self, request, pk):
+        expert, mandate = self.reader(request)
+        if not expert:
+            return HttpResponse('La consultation des normes est réservée aux membres du CTC.', status=403)
         norme = get_object_or_404(
             Norme.all_objects.select_related('ctm', 'wg'),
-            pk=pk,
-        )
-        if norme.circuit_version != 'LEGACY':
-            return HttpResponse('Utiliser le circuit Phoenix pour ce dossier.', status=403)
-        processus = (
-            CTCProcessus.objects
-            .filter(norme=norme)
-            .select_related('received_by', 'received_by__structure')
-            .first()
+            pk=pk, intake_status='ACCEPTED',
         )
         versions = (
             NormeVersion.all_objects.filter(norme=norme)
             .select_related('version_author')
-            .order_by('-version_number')[:8]
+            .order_by('-version_number')
         )
-        latest_version = versions[0] if versions else None
-        if request.GET.get('version'):
-            latest_version = get_object_or_404(
-                NormeVersion.all_objects.select_related('version_author'),
-                norme=norme, pk=request.GET['version'] if request.GET['version'].isdigit() else 0,
-            )
-        comments = (
-            NormeComment.objects
-            .filter(norme=norme)
-            .select_related('author', 'author__structure')
-            .order_by('-created_at')[:10]
-        )
+        if request.GET.get('history') == 'versions':
+            return JsonResponse({'results': [{
+                'id': item.pk,
+                'version_number': item.version_number,
+                'version_author': item.version_author_id,
+                'author_name': item.version_author.get_full_name() if item.version_author else '',
+                'created_at': item.created_at.isoformat(),
+                'summary': item.summary,
+                'content_plain': item.content_plain,
+            } for item in versions]})
+        if request.GET.get('history') == 'diff':
+            try:
+                source = versions.get(pk=int(request.GET.get('source', '')))
+                target = versions.get(pk=int(request.GET.get('target', '')))
+            except (ValueError, NormeVersion.DoesNotExist):
+                return JsonResponse({'detail': 'Choisissez deux versions de cette norme.'}, status=404)
+            return JsonResponse({
+                'diff_segments': build_inline_diff_segments(source.content_plain, target.content_plain),
+            })
 
+        selected = request.GET.get('version')
+        latest_version = (
+            get_object_or_404(versions, pk=selected if selected.isdecimal() else 0)
+            if selected else versions.first()
+        )
+        if request.GET.get('download') == 'pdf':
+            from api.v1.pdf_utils import generate_norm_pdf
+            response = HttpResponse(generate_norm_pdf(norme, latest_version), content_type='application/pdf')
+            response['Content-Disposition'] = content_disposition_header(
+                True, f'{norme.reference_number}.pdf',
+            )
+            return response
+
+        from apps.governance.st_permissions import visible_processus
         from apps.governance.ctc_review_panel import panel_for
-        review_panel = panel_for(expert, norme, processus, get_ctc_context(expert) or {})
-        return render(request, self.template_name, {
+        ctx = get_ctc_context(expert) or {}
+        processes = visible_processus(expert, ctx) if mandate else CTCProcessus.objects.all()
+        processus = processes.filter(norme=norme).first() if norme.circuit_version == 'LEGACY' else None
+        review_panel = panel_for(expert, norme, processus, ctx)
+        show_readers = not mandate or processus is not None
+        readers = []
+        seen_users = set()
+        visits = NormeReadVisit.objects.filter(norme=norme, read_at__isnull=False)
+        if not show_readers:
+            visits = visits.filter(user=request.user)
+        for visit in visits.select_related('user').order_by('read_at'):
+            if visit.user_id not in seen_users:
+                readers.append({'name': visit.user.get_full_name() or visit.user.username, 'read_at': visit.read_at})
+                seen_users.add(visit.user_id)
+        embedded = request.GET.get('embedded') == '1'
+        response = render(request, self.template_name, {
+            'embedded': embedded,
             'review_panel': review_panel,
             'expert': expert,
             'norme': norme,
             'processus': processus,
             'latest_version': latest_version,
-            'ged_entry': getattr(latest_version,'ged_indexation',None) if latest_version else None,
-            'versions': versions,
-            'comments': comments,
+            'ged_entry': getattr(latest_version, 'ged_indexation', None) if latest_version and processus else None,
+            'readers': readers,
+            'show_readers': show_readers,
         })
+        if embedded or (mandate and mandate.poste.code == 'ST-V3-06'):
+            response['X-Frame-Options'] = 'SAMEORIGIN'
+        return response
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1784,7 +1847,7 @@ class CTCNormeReadView(View):
 @login_required(login_url='/se-connecter/')
 def ctc_norme_qr_view(request, pk):
     """Génère un QR code PNG encodant le lien de lecture + la référence de la norme."""
-    norme = get_object_or_404(Norme, pk=pk)
+    norme = get_object_or_404(Norme.all_objects, pk=pk, intake_status='ACCEPTED')
     base = (settings.SITE_URL or '').rstrip('/')
     payload = f"{base}/ctc/norme/{norme.id}/lecture/ | {norme.reference_number}"
 

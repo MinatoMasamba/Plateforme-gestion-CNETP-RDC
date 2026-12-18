@@ -1,0 +1,13 @@
+<div class="ctc-profile-cv-upload">
+    <label class="ctc-profile-cv-picker" for="{{ widget.attrs.id }}">
+        <span class="ctc-profile-cv-choose"><i data-lucide="upload" aria-hidden="true"></i> {% if widget.is_initial %}Remplacer le CV{% else %}Ajouter un CV{% endif %}</span>
+        <input type="{{ widget.type }}" name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %}>
+    </label>
+    <span id="profile-cv-filename" class="ctc-profile-cv-filename" aria-live="polite"></span>
+</div>
+{% if widget.is_initial and not widget.required %}
+<label class="ctc-profile-cv-clear" for="{{ widget.checkbox_id }}">
+    <input type="checkbox" name="{{ widget.checkbox_name }}" id="{{ widget.checkbox_id }}"{% if widget.attrs.disabled %} disabled{% endif %}{% if widget.attrs.checked %} checked{% endif %}>
+    Retirer le CV à l’enregistrement
+</label>
+{% endif %}

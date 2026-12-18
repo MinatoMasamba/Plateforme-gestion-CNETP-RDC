@@ -4,33 +4,53 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Organisation CNE-ITP</title>
 <script src="{% static 'js/theme.js' %}"></script>
-<link rel="stylesheet" href="{% static 'css/institutional-ui.css' %}?v=20261015-3">
+<link rel="stylesheet" href="{% static 'css/institutional-ui.css' %}?v=20261214-1">
 <script src="{% static 'vendor/tailwindcss.js' %}"></script>
 <script>tailwind.config={darkMode:'class'};</script>
 <style>
     [data-org-section][hidden]{display:none!important}
-    .org-nav{display:block;padding:.75rem 1rem;border-left:3px solid transparent;font-size:.8rem;color:#64748b}
-    .dark .org-nav{color:#94a3b8}
+    .org-nav{display:flex;align-items:center;min-height:44px;padding:.75rem 1rem;border-left:3px solid transparent;font-size:.8rem;color:#475569}
+    .dark .org-nav{color:#cbd5e1}
     .org-nav:hover{background:rgba(148,163,184,.08)}
-    .org-nav[aria-current=page]{color:#0095c9;border-color:#0095c9;background:rgba(0,149,201,.08);font-weight:600}
-    .org-nav:focus-visible{outline:2px solid #0095c9;outline-offset:-2px}
+    .org-nav[aria-current=page]{color:#0369a1;border-color:#0369a1;background:rgba(3,105,161,.08);font-weight:600}
+    .dark .org-nav[aria-current=page]{color:#7dd3fc;border-color:#7dd3fc;background:rgba(125,211,252,.12)}
+    .org-nav:focus-visible{outline:2px solid #0369a1;outline-offset:-2px}
+    .dark .org-nav:focus-visible{outline-color:#7dd3fc}
     .org-table{width:100%;text-align:left;font-size:.8rem;border-collapse:collapse}
-    .org-table th{font-size:.7rem;font-weight:600;color:#64748b;padding:.85rem .8rem;border-bottom:1px solid rgba(148,163,184,.3)}
+    .org-table th{font-size:.7rem;font-weight:600;color:#475569;padding:.85rem .8rem;border-bottom:1px solid rgba(148,163,184,.3)}
+    .dark .org-table th{color:#cbd5e1}
     .org-table td{padding:1rem .8rem;vertical-align:top;border-bottom:1px solid rgba(148,163,184,.15)}
-    .org-link{color:#0095c9;font-size:.75rem;font-weight:600}
+    .org-link{display:inline-flex;align-items:center;color:#0369a1;font-size:.75rem;font-weight:600;min-height:2.75rem}
+    .dark .org-link{color:#7dd3fc}
     .org-link:hover{text-decoration:underline}
+    .org-scroll{overflow-x:auto}
+    .org-scroll:focus-visible{outline:3px solid #0369a1;outline-offset:2px}
+    .dark .org-scroll:focus-visible{outline-color:#7dd3fc}
     .org-toolbar{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;align-items:center}
+    @media (max-width:640px){
+        .org-link{min-height:2.75rem}
+        .org-table.institutional-table--stacked thead{display:none}
+        .org-table.institutional-table--stacked tr{display:block;border-bottom:1px solid rgba(148,163,184,.2);padding:.5rem 0}
+        .org-table.institutional-table--stacked td{display:flex;justify-content:space-between;gap:1rem;border:0;padding:.5rem .8rem}
+        .org-table.institutional-table--stacked td::before{content:attr(data-label);color:#475569;font-weight:700}
+        .dark .org-table.institutional-table--stacked td::before{color:#cbd5e1}
+        .org-table.institutional-table--stacked td.org-empty{display:block;text-align:center;color:#475569;padding:1rem .8rem}
+        .dark .org-table.institutional-table--stacked td.org-empty{color:#cbd5e1}
+        .org-table.institutional-table--stacked td.org-empty::before{content:none}
+    }
 </style>
 </head>
-<body class="cnetp-premium h-screen flex flex-col overflow-hidden bg-slate-50 dark:bg-[#06060c] text-slate-800 dark:text-slate-200">
+<body class="cnetp-premium pilotage-contrast h-screen flex flex-col overflow-hidden bg-slate-50 dark:bg-[#06060c] text-slate-800 dark:text-slate-200">
 <div class="shrink-0">
     <div class="h-1.5 flex" aria-hidden="true"><div class="flex-1 bg-[#0095c9]"></div><div class="flex-1 bg-[#fff24b]"></div><div class="flex-1 bg-[#db3832]"></div></div>
     <header class="flex items-center justify-between gap-3 border-b border-slate-200 dark:border-white/10 bg-white dark:bg-black px-5 py-3">
-        <div class="flex items-center gap-4 min-w-0">
+        <div class="flex min-w-0 items-center gap-3">
             <a href="{% url 'web:pilotage_directoire_app' %}" class="org-link shrink-0">← Bureau Directoire</a>
-            {% include "composants/logo_block.html" with size=40 on_dark=False %}
+            <div class="hidden min-w-0 sm:block">
+                {% include "composants/logo_block.html" with size=40 on_dark=False %}
+            </div>
         </div>
-        <div class="flex items-center gap-3 shrink-0">
+        <div class="flex shrink-0 items-center gap-2 sm:gap-3">
             <span class="text-xs text-slate-500">{{ version.get_status_display|default:"Préparation" }}</span>
             {% include 'pilotage/composants/theme_toggle.html' %}
         </div>
@@ -53,7 +73,7 @@
     </aside>
     <div class="flex flex-1 flex-col min-w-0 min-h-0">
         <label class="md:hidden flex items-center gap-3 px-4 py-3 border-b border-slate-200 dark:border-white/10 text-xs">
-            <span>Rubrique</span><select id="organisation-mobile-section" class="flex-1 min-w-0 border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 p-2">
+            <span>Rubrique</span><select id="organisation-mobile-section" class="flex-1 min-w-0 min-h-11 border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 p-2">
                 <option value="copil">COPIL</option><option value="st">Secrétariat technique</option><option value="sc">Sous-commissions</option><option value="journal">Journal</option>
             </select>
         </label>
@@ -87,16 +107,16 @@
                 {% for sc in sc_list %}<div class="institutional-card space-y-4 p-5" data-organe-id="{{ sc.pk }}">
                     <div class="org-toolbar justify-between"><div><h3 class="font-semibold">{{ sc.code }} — {{ sc.official_name|default:sc.name }}</h3><p class="text-xs text-slate-500 mt-1">{{ sc.get_status_display }}</p></div>{% if can_manage %}<div class="org-toolbar"><a class="org-link" href="{% url 'web:phoenix_config_edit' 'organe' sc.pk %}">Modifier</a><a class="org-link" href="{% url 'web:phoenix_config_create' 'poste' %}?organe={{ sc.pk }}">Ajouter un poste</a><a class="org-link" href="{% url 'web:phoenix_config_create' 'gt' %}?sc={{ sc.pk }}">Ajouter un groupe de travail</a></div>{% endif %}</div>
                     <p class="text-sm text-slate-500">{{ sc.domain }}</p>
-                    <div class="overflow-x-auto"><table class="org-table"><caption class="text-left text-sm font-semibold py-3">Experts affectés dans cette édition · {{ sc.migrated_experts|length }} <span class="ml-3 text-slate-500 font-normal">Propositions pour le bureau · {{ sc.proposed_bureau_count }}</span></caption><thead><tr><th>Expert</th><th>Structure</th><th>Statut</th></tr></thead><tbody>{% for assignment in sc.migrated_experts %}<tr data-expert-assignment-id="{{ assignment.pk }}"><td class="font-semibold">{{ assignment.expert.full_name|default:assignment.expert.user.username }}</td><td>{{ assignment.expert.structure.acronym|default:assignment.expert.structure.name }}</td><td><span class="text-emerald-600 font-semibold">Affecté</span></td></tr>{% empty %}<tr><td colspan="3" class="text-slate-500">Aucune affectation dans cette édition. Les titulaires proposés apparaissent dans les postes du bureau ci-dessous. Les affectations historiques ne sont pas reprises automatiquement.</td></tr>{% endfor %}</tbody></table></div>
+                    <div class="org-scroll" tabindex="0" role="region" aria-label="Experts affectés"><table class="org-table institutional-table--stacked"><caption class="text-left text-sm font-semibold py-3">Experts affectés dans cette édition · {{ sc.migrated_experts|length }} <span class="ml-3 text-slate-500 font-normal">Propositions pour le bureau · {{ sc.proposed_bureau_count }}</span></caption><thead><tr><th>Expert</th><th>Structure</th><th>Statut</th></tr></thead><tbody>{% for assignment in sc.migrated_experts %}<tr data-expert-assignment-id="{{ assignment.pk }}"><td class="font-semibold" data-label="Expert">{{ assignment.expert.full_name|default:assignment.expert.user.username }}</td><td data-label="Structure">{{ assignment.expert.structure.acronym|default:assignment.expert.structure.name }}</td><td data-label="Statut"><span class="text-emerald-600 font-semibold">Affecté</span></td></tr>{% empty %}<tr><td class="org-empty text-slate-500" colspan="3">Aucune affectation dans cette édition. Les titulaires proposés apparaissent dans les postes du bureau ci-dessous. Les affectations historiques ne sont pas reprises automatiquement.</td></tr>{% endfor %}</tbody></table></div>
                     {% include 'pilotage/composants/organisation_posts.html' with posts=sc.postes.all %}
-                    <div class="overflow-x-auto"><table class="org-table"><caption class="text-left text-sm font-semibold py-3">Groupes de travail</caption><thead><tr><th>Groupe et mission</th><th>Activité</th>{% if can_manage %}<th>Gestion</th>{% endif %}</tr></thead><tbody>{% for group in sc.groupes.all %}<tr><td><strong>{{ group.code }} — {{ group.name }}</strong><p class="mt-1 text-xs text-slate-500">{{ group.mission }}</p></td><td>{{ group.get_activity_display }}</td>{% if can_manage %}<td><a class="org-link" href="{% url 'web:phoenix_config_edit' 'gt' group.pk %}">Modifier</a><a class="org-link block mt-2" href="{% url 'web:phoenix_config_create' 'mandat' %}?groupe={{ group.pk }}">Nommer</a></td>{% endif %}</tr>{% empty %}<tr><td colspan="3" class="text-slate-500">Aucun groupe de travail cible enregistré.</td></tr>{% endfor %}</tbody></table></div>
+                    <div class="org-scroll" tabindex="0" role="region" aria-label="Groupes de travail"><table class="org-table institutional-table--stacked"><caption class="text-left text-sm font-semibold py-3">Groupes de travail</caption><thead><tr><th>Groupe et mission</th><th>Activité</th>{% if can_manage %}<th>Gestion</th>{% endif %}</tr></thead><tbody>{% for group in sc.groupes.all %}<tr><td data-label="Groupe et mission"><div><strong>{{ group.code }} — {{ group.name }}</strong><p class="mt-1 text-xs text-slate-500">{{ group.mission }}</p></div></td><td data-label="Activité">{{ group.get_activity_display }}</td>{% if can_manage %}<td data-label="Gestion"><div class="flex flex-wrap gap-x-3 gap-y-1"><a class="org-link" href="{% url 'web:phoenix_config_edit' 'gt' group.pk %}">Modifier</a><a class="org-link" href="{% url 'web:phoenix_config_create' 'mandat' %}?groupe={{ group.pk }}">Nommer</a></div></td>{% endif %}</tr>{% empty %}<tr><td class="org-empty text-slate-500" colspan="3">Aucun groupe de travail cible enregistré.</td></tr>{% endfor %}</tbody></table></div>
                 </div>{% empty %}<p class="text-sm text-slate-500">Aucune sous-commission enregistrée.</p>{% endfor %}
-                <div class="overflow-x-auto pt-5 border-t border-slate-200 dark:border-white/10"><table class="org-table"><caption class="text-left text-sm font-semibold py-3">Experts à orienter · {{ pending_experts|length }}</caption><thead><tr><th>Expert</th><th>Structure</th><th>Action requise</th></tr></thead><tbody>{% for assignment in pending_experts %}<tr><td class="font-semibold">{{ assignment.expert.full_name|default:assignment.expert.user.username }}</td><td>{{ assignment.expert.structure.acronym|default:assignment.expert.structure.name }}</td><td>{{ assignment.ui_reason }}</td></tr>{% empty %}<tr><td colspan="3" class="text-slate-500">Aucune orientation individuelle en attente.</td></tr>{% endfor %}</tbody></table></div>
+                <div class="org-scroll pt-5 border-t border-slate-200 dark:border-white/10" tabindex="0" role="region" aria-label="Experts à orienter"><table class="org-table institutional-table--stacked"><caption class="text-left text-sm font-semibold py-3">Experts à orienter · {{ pending_experts|length }}</caption><thead><tr><th>Expert</th><th>Structure</th><th>Action requise</th></tr></thead><tbody>{% for assignment in pending_experts %}<tr><td class="font-semibold" data-label="Expert">{{ assignment.expert.full_name|default:assignment.expert.user.username }}</td><td data-label="Structure">{{ assignment.expert.structure.acronym|default:assignment.expert.structure.name }}</td><td data-label="Action requise">{{ assignment.ui_reason }}</td></tr>{% empty %}<tr><td class="org-empty text-slate-500" colspan="3">Aucune orientation individuelle en attente.</td></tr>{% endfor %}</tbody></table></div>
             </section>
             <section id="journal" data-org-section="journal" hidden class="space-y-6">
                 <h2 class="text-lg font-semibold">Journal de préparation</h2>
-                {% if can_manage %}<form method="post" action="{% url 'web:phoenix_organisation' %}#journal" class="space-y-3 border-b border-slate-200 dark:border-white/10 pb-6">{% csrf_token %}<input type="hidden" name="operation" value="note"><label for="preparation-note" class="text-sm font-semibold">Ajouter une note</label><textarea id="preparation-note" name="reason" rows="3" maxlength="5000" required class="block w-full border border-slate-200 dark:border-white/10 bg-transparent p-3 text-sm"></textarea><button class="px-4 py-2 bg-[#0095c9] text-white text-sm font-semibold">Enregistrer la note</button></form>{% endif %}
-                <div class="overflow-x-auto"><table class="org-table"><thead><tr><th scope="col">Date</th><th scope="col">Auteur</th><th scope="col">Opération</th><th scope="col">Motif</th></tr></thead><tbody>{% for entry in journal %}<tr><td class="whitespace-nowrap">{{ entry.created_at|date:"d/m/Y à H:i:s" }}</td><td>{{ entry.actor_name|default:"Non enregistré" }}</td><td>{{ entry.operation_label }}</td><td class="whitespace-pre-wrap">{{ entry.reason }}</td></tr>{% empty %}<tr><td colspan="4">Aucune opération enregistrée.</td></tr>{% endfor %}</tbody></table></div>
+                {% if can_manage %}<form method="post" action="{% url 'web:phoenix_organisation' %}#journal" class="space-y-3 border-b border-slate-200 dark:border-white/10 pb-6">{% csrf_token %}<input type="hidden" name="operation" value="note"><label for="preparation-note" class="text-sm font-semibold">Ajouter une note</label><textarea id="preparation-note" name="reason" rows="3" maxlength="5000" required class="block w-full border border-slate-200 dark:border-white/10 bg-transparent p-3 text-sm"></textarea><button class="min-h-11 px-4 py-2 bg-[#0369a1] text-white text-sm font-semibold">Enregistrer la note</button></form>{% endif %}
+                <div class="org-scroll" tabindex="0" role="region" aria-label="Journal de préparation"><table class="org-table institutional-table--stacked"><thead><tr><th scope="col">Date</th><th scope="col">Auteur</th><th scope="col">Opération</th><th scope="col">Motif</th></tr></thead><tbody>{% for entry in journal %}<tr><td class="whitespace-nowrap" data-label="Date">{{ entry.created_at|date:"d/m/Y à H:i:s" }}</td><td data-label="Auteur">{{ entry.actor_name|default:"Non enregistré" }}</td><td data-label="Opération">{{ entry.operation_label }}</td><td data-label="Motif"><span class="whitespace-pre-wrap text-right">{{ entry.reason }}</span></td></tr>{% empty %}<tr><td class="org-empty" colspan="4">Aucune opération enregistrée.</td></tr>{% endfor %}</tbody></table></div>
             </section>
             <footer class="border-t border-slate-200 dark:border-white/10 pt-5 text-xs text-slate-500">Structure {{ version.get_status_display|lower }}<p class="mt-2">Document de référence : {{ version.source_document }}</p></footer>
             {% else %}<p class="text-sm text-slate-500">Le référentiel CNE-ITP n’est pas encore chargé.</p>{% endif %}

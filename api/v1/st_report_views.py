@@ -74,6 +74,15 @@ class STReportViewSet(viewsets.ViewSet):
         serializer.is_valid(raise_exception=True)
         return Response(report_data(save_report(request.user, serializer.validated_data, pk), request.user))
 
+    @action(detail=False, methods=['get'], url_path='metrics')
+    def metrics(self, request):
+        from apps.governance.st_post_metrics import post_metrics
+        return Response(post_metrics(
+            request.user,
+            period_start=request.query_params.get('period_start'),
+            period_end=request.query_params.get('period_end'),
+        ))
+
     @action(detail=False, methods=['get', 'post'])
     def templates(self, request):
         actor_mandate(request.user)

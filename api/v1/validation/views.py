@@ -284,7 +284,7 @@ class LegisticReviewViewSet(viewsets.ModelViewSet):
         }
 
     def _sync_vote_progression(self):
-        candidates = Norme.objects.filter(status__in=['DRAFT', 'INTERNAL_REVIEW', 'CTM_REVIEW']).prefetch_related('votes')
+        candidates = Norme.objects.filter(intake_status='ACCEPTED', status__in=['DRAFT', 'INTERNAL_REVIEW', 'CTM_REVIEW']).prefetch_related('votes')
         promoted = []
         with transaction.atomic():
             for norme in candidates:
@@ -296,7 +296,7 @@ class LegisticReviewViewSet(viewsets.ModelViewSet):
     def workspace(self, request):
         """Données serveur pour Processus ISO + Portail Public des Normes."""
         promoted = []  # Une consultation ne déclenche pas de transition métier.
-        normes = Norme.objects.select_related(
+        normes = Norme.objects.filter(intake_status='ACCEPTED').select_related(
             'ctm', 'wg', 'ctc_processus',
         ).prefetch_related('votes')
         scope = user_ctm_scope(request.user)

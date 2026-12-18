@@ -1,13 +1,185 @@
-<section class="p-4 md:p-8 space-y-5">
-  <header><p class="text-xs uppercase tracking-widest text-slate-500">CNE-ITP · Secrétariat technique</p>
-    <h1 class="text-2xl font-bold">Coordination et quatre pôles</h1>
-    <p class="text-sm text-slate-500 mt-2">Matrice v3 retenue le 31 octobre 2026 · Communiqué n° 003/CNE-ITP/ST/2026</p>
-  </header>
-  <p class="rounded-xl p-4 border border-sky-300 bg-sky-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200">19 titulaires nommés. Ce référentiel décrit les postes ; l’accès aux fonctions dépend d’un mandat confirmé. Les compétences d’examen mobilisées à la demande sont distinctes des postes permanents.</p>
-  <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
-    <table class="w-full text-sm text-left"><thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-3">N°</th><th class="p-3">Rattachement</th><th class="p-3">Poste</th><th class="p-3">Titulaire nommé</th><th class="p-3">Institution d’origine</th></tr></thead>
-      <tbody>{% for row in st_matrix_rows %}<tr class="border-t border-slate-200 dark:border-slate-700"><td class="p-3">{{ row.number }}</td><td class="p-3">{{ row.pole }}</td><td class="p-3">{{ row.title }}{% if row.head %}<span class="block text-xs text-sky-600">{% if row.number == 13 or row.number == 14 %}Co-chef de pôle{% else %}Chef de pôle{% endif %}</span>{% endif %}</td><td class="p-3 font-semibold">{{ row.name }}</td><td class="p-3">{{ row.origin }}</td></tr>{% endfor %}</tbody>
-    </table>
+{% regroup st_matrix_rows by pole as st_matrix_poles %}
+<section class="ctc-module" data-st-matrix aria-labelledby="st-matrix-title">
+  <div class="ctc-module__head">
+    <div>
+      <p class="ctc-eyebrow">CNE-ITP · Secrétariat technique</p>
+      <h2 id="st-matrix-title" class="ctc-page-title">Organisation du Secrétariat technique</h2>
+      <p class="ctc-subtitle">Matrice v3 retenue le 31 octobre 2026 · Communiqué n° 003/CNE-ITP/ST/2026. L’accès aux fonctions dépend d’un mandat confirmé.</p>
+    </div>
+    <span class="ctc-badge ctc-badge--info">Référentiel v3</span>
   </div>
-  <p class="text-sm text-slate-500">Le titre « 12 postes » de l’annexe n’est pas retenu : la matrice reprend ses 19 lignes. Le chef de pôle Logistique est rattaché à la coordination.</p>
+
+  <div class="ctc-metrics">
+    <div class="ctc-metric">
+      <span class="ctc-metric__icon"><i data-lucide="users-round" aria-hidden="true"></i></span>
+      <div><strong>{{ st_matrix_rows|length }}</strong><p>Postes nommés</p></div>
+    </div>
+    <div class="ctc-metric ctc-metric--success">
+      <span class="ctc-metric__icon"><i data-lucide="layers" aria-hidden="true"></i></span>
+      <div><strong>{{ st_matrix_pole_count|add:1 }}</strong><p>Espaces de travail</p></div>
+    </div>
+    <div class="ctc-metric ctc-metric--warning">
+      <span class="ctc-metric__icon"><i data-lucide="badge-check" aria-hidden="true"></i></span>
+      <div><strong>{{ st_matrix_head_count }}</strong><p>Chefs de pôle</p></div>
+    </div>
+    <div class="ctc-metric ctc-metric--neutral">
+      <span class="ctc-metric__icon"><i data-lucide="network" aria-hidden="true"></i></span>
+      <div><strong>{{ st_matrix_pole_count }}</strong><p>Pôles techniques</p></div>
+    </div>
+  </div>
+
+  <div class="ctc-card">
+    <div class="ctc-card__head">
+      <div>
+        <h3>Postes et titulaires</h3>
+        <p class="ctc-subtitle">Recherchez un titulaire, un poste ou une institution, puis filtrez par rattachement.</p>
+      </div>
+      <span class="ctc-badge ctc-badge--neutral" role="status" aria-live="polite" data-st-count>{{ st_matrix_rows|length }} postes</span>
+    </div>
+
+    <div class="ctc-toolbar">
+      <label class="ctc-search">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <input type="search" data-st-search placeholder="Rechercher un nom, un poste, une institution…" aria-label="Rechercher dans l’organisation du ST">
+      </label>
+      <label class="ctc-select">Rattachement
+        <select data-st-pole>
+          <option value="">Tous les espaces</option>
+          {% for group in st_matrix_poles %}<option value="{{ group.grouper }}">{{ group.grouper }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="ctc-select">Rôle
+        <select data-st-role>
+          <option value="">Tous les rôles</option>
+          <option value="head">Chefs de pôle</option>
+          <option value="member">Membres</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="ctc-table-wrap">
+      <table class="ctc-table">
+        <thead><tr><th>N°</th><th>Poste</th><th>Titulaire nommé</th><th>Institution d’origine</th></tr></thead>
+        <tbody>
+          {% for group in st_matrix_poles %}
+          <tr class="st-matrix-group" data-st-group data-pole="{{ group.grouper }}">
+            <td colspan="4">
+              <div class="st-matrix-group__inner">
+                <strong>{{ group.grouper }}</strong>
+                <span>{{ group.list|length }} poste{{ group.list|length|pluralize }}</span>
+              </div>
+            </td>
+          </tr>
+          {% for row in group.list %}
+          <tr data-st-row data-pole="{{ row.pole }}" data-role="{% if row.head %}head{% else %}member{% endif %}" data-search="{{ row.number }} {{ row.title|lower }} {{ row.name|lower }} {{ row.origin|lower }} {{ row.pole|lower }}">
+            <td data-label="N°"><span class="st-matrix-number">{{ row.number }}</span></td>
+            <td data-label="Poste">
+              <span class="st-matrix-post">
+                <span>{{ row.title }}</span>
+                {% if row.head %}<span class="ctc-badge ctc-badge--info">{% if row.number == 13 or row.number == 14 %}Co-chef de pôle{% else %}Chef de pôle{% endif %}</span>{% endif %}
+              </span>
+            </td>
+            <td data-label="Titulaire"><button type="button" class="ctc-link st-matrix-holder" data-st-person="{{ row.number }}" data-detail-url="{% url 'web:ctc_st_post_detail' row.number %}" aria-haspopup="dialog" title="Ouvrir la fiche du titulaire">{{ row.name }}</button></td>
+            <td data-label="Institution"><span class="st-matrix-origin">{{ row.origin }}</span></td>
+          </tr>
+          {% endfor %}
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="ctc-empty" data-st-empty hidden>Aucun poste ne correspond à ces filtres. <button type="button" class="ctc-link" data-st-clear>Réinitialiser les filtres</button></p>
+    </div>
+  </div>
+
+  <p class="ctc-note"><i data-lucide="info" aria-hidden="true"></i><span>Le titre « 12 postes » de l’annexe n’est pas retenu : la matrice reprend ses 19 lignes. Le chef de pôle Logistique est rattaché à la coordination.</span></p>
+
+  <div class="ctc-drawer" data-st-org-drawer hidden>
+    <div class="ctc-drawer__panel st-org-detail-panel" role="dialog" aria-modal="true" aria-labelledby="st-org-detail-title">
+      <button type="button" class="ctc-drawer__close" data-st-org-close aria-label="Fermer la fiche">✕</button>
+      <div data-st-org-content aria-live="polite"></div>
+    </div>
+  </div>
 </section>
+<script>
+(() => {
+  const root = document.querySelector('[data-st-matrix]');
+  if (!root) return;
+  const rows = Array.from(root.querySelectorAll('[data-st-row]'));
+  const groups = Array.from(root.querySelectorAll('[data-st-group]'));
+  const search = root.querySelector('[data-st-search]');
+  const pole = root.querySelector('[data-st-pole]');
+  const role = root.querySelector('[data-st-role]');
+  const count = root.querySelector('[data-st-count]');
+  const empty = root.querySelector('[data-st-empty]');
+  const clear = root.querySelector('[data-st-clear]');
+  function apply() {
+    const query = search.value.trim().toLocaleLowerCase();
+    let visible = 0;
+    const activePoles = new Set();
+    rows.forEach(row => {
+      const ok = (!query || row.dataset.search.includes(query))
+        && (!pole.value || row.dataset.pole === pole.value)
+        && (!role.value || row.dataset.role === role.value);
+      row.hidden = !ok;
+      if (ok) { visible++; activePoles.add(row.dataset.pole); }
+    });
+    groups.forEach(group => { group.hidden = !activePoles.has(group.dataset.pole); });
+    if (count) count.textContent = visible + (visible > 1 ? ' postes' : ' poste');
+    if (empty) empty.hidden = visible > 0;
+  }
+  [search, pole, role].forEach(control => {
+    control.addEventListener('input', apply);
+    control.addEventListener('change', apply);
+  });
+  clear?.addEventListener('click', () => {
+    search.value = ''; pole.value = ''; role.value = '';
+    apply(); search.focus();
+  });
+  apply();
+
+  const drawer = root.querySelector('[data-st-org-drawer]');
+  document.body.appendChild(drawer);
+  const panel = drawer.querySelector('.ctc-drawer__panel');
+  const content = drawer.querySelector('[data-st-org-content]');
+  const closeButton = drawer.querySelector('[data-st-org-close]');
+  let controller, opener;
+  function close() {
+    if (controller) controller.abort();
+    drawer.hidden = true;
+    if (opener) opener.focus();
+  }
+  async function open(button) {
+    if (controller) controller.abort();
+    const request = new AbortController(); controller = request;
+    opener = button; drawer.hidden = false; panel.scrollTop = 0;
+    content.textContent = 'Chargement de la fiche…';
+    closeButton.focus();
+    const timer = setTimeout(() => request.abort(), 15000);
+    try {
+      const response = await fetch(button.dataset.detailUrl, {signal: request.signal, credentials: 'same-origin'});
+      if (!response.ok || response.redirected) throw new Error('Accès indisponible');
+      const html = await response.text();
+      if (controller === request && !drawer.hidden) {
+        content.innerHTML = html;
+        if (window.lucide) window.lucide.createIcons({attrs: {'aria-hidden': 'true'}});
+      }
+    } catch (error) {
+      if (controller === request && !drawer.hidden) content.textContent = 'Impossible de charger la fiche. Fermez-la puis cliquez sur le titulaire pour réessayer.';
+    } finally { clearTimeout(timer); }
+  }
+  root.querySelectorAll('[data-st-person]').forEach(button => button.addEventListener('click', () => open(button)));
+  rows.forEach(row => row.addEventListener('click', event => {
+    if (!event.target.closest('a, button, input, select')) open(row.querySelector('[data-st-person]'));
+  }));
+  closeButton.addEventListener('click', close);
+  drawer.addEventListener('click', event => { if (event.target === drawer) close(); });
+  drawer.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { event.preventDefault(); close(); }
+    if (event.key === 'Tab') {
+      const controls = Array.from(drawer.querySelectorAll('button, a[href]'));
+      const first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>

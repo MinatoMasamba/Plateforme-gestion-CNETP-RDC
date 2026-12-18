@@ -1,0 +1,63 @@
+<section class="planning-supervisor" aria-labelledby="st-planning-title">
+    <header class="planning-supervisor__header">
+        <h2 id="st-planning-title">Planification et suivi</h2>
+        <a class="planning-supervisor__link" href="#planning">Mon plan de travail</a>
+    </header>
+
+    <dl class="planning-supervisor__totals" aria-label="Synthèse du pôle">
+        <div{% if st_space_dashboard.kpis.overdue %} class="st-planning__late"{% endif %}><dt>En retard</dt><dd>{{ st_space_dashboard.kpis.overdue }}</dd></div>
+        <div{% if st_space_dashboard.kpis.blocked %} class="st-planning__late"{% endif %}><dt>Tâches bloquées</dt><dd>{{ st_space_dashboard.kpis.blocked }}</dd></div>
+        <div><dt>Tâches ouvertes</dt><dd>{{ st_space_dashboard.kpis.tasks }}</dd></div>
+        <div><dt>Dossiers suivis</dt><dd>{{ st_space_dashboard.kpis.dossiers }}</dd></div>
+    </dl>
+
+    {% with priorities=st_workday.planning_priorities recent_dossiers=st_workday.blocks.waiting|slice:":3" %}
+    <section class="planning-supervisor__panel"{% if priorities or recent_dossiers %} data-rx-zoom="Priorités du pôle"{% endif %} aria-labelledby="planning-priorities-title">
+        <header>
+            <h3 id="planning-priorities-title">Priorités du pôle</h3>
+            {% if st_workday.planning_priority_count %}<span class="institutional-badge">{{ st_workday.planning_priority_count }}</span>{% endif %}
+        </header>
+        {% if not priorities %}
+        <p class="planning-supervisor__empty">Aucun blocage, retard ou échéance à sept jours signalé.</p>
+        {% if recent_dossiers %}<h4 class="planning-supervisor__subheading">Derniers dossiers suivis</h4>{% endif %}
+        {% endif %}
+        {% with items=priorities|default:recent_dossiers %}
+        {% if items %}
+        <ul class="planning-supervisor__rows">
+            {% for item in items %}
+            <li>
+                <div class="planning-supervisor__subject">
+                    <a href="{{ item.url }}">{{ item.title }}</a>
+                    <small>{{ item.reference }}{% if item.owner %} · {{ item.owner }}{% endif %}</small>
+                </div>
+                <div class="planning-supervisor__state">
+                    <span class="ctc-badge ctc-badge--{{ item.tone }}">{{ item.status }}</span>
+                    {% if item.due %}<time{% if item.late %} class="st-planning__late"{% endif %} datetime="{{ item.due|date:'Y-m-d' }}">{% if item.late %}En retard · {% endif %}{{ item.due|date:'d/m/Y' }}</time>{% endif %}
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endwith %}
+        {% if st_workday.planning_priority_count > 12 %}<p class="planning-supervisor__empty">12 priorités affichées sur {{ st_workday.planning_priority_count }}.</p>{% endif %}
+        <nav class="planning-supervisor__tools" aria-label="Outils de suivi">
+            <a class="planning-supervisor__link" href="#dossiers">Dossiers normatifs</a>
+            <a class="planning-supervisor__link" href="#assignations">Tâches du pôle</a>
+            <a class="planning-supervisor__link" href="#deliverables">Mes livrables</a>
+        </nav>
+    </section>
+    {% endwith %}
+
+    {% if st_space_dashboard.distribution %}
+    <section class="planning-supervisor__stages" aria-labelledby="planning-stages-title" data-rx-zoom="État des dossiers">
+        <header>
+            <h3 id="planning-stages-title">État des dossiers</h3>
+        </header>
+        <dl>
+            {% for item in st_space_dashboard.distribution %}
+            <div><dt>{{ item.label }}</dt><dd>{{ item.count }}</dd></div>
+            {% endfor %}
+        </dl>
+    </section>
+    {% endif %}
+</section>

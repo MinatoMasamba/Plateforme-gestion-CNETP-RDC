@@ -10,15 +10,30 @@ def current_assignments(expert):
     ).filter(Q(effective_to__isnull=True) | Q(effective_to__gte=today))
 
 
+def notes_workspace_access(user):
+    """Le suivi est réservé aux bureaux désignés et à la supervision."""
+    if not user or not user.is_authenticated or not user.is_active:
+        return False
+    expert = getattr(user, 'expert_profile', None)
+    if not expert or expert.status != 'ACTIVE':
+        return False
+    from apps.governance.models import CTM, WG
+    from apps.governance.temporary_sc import operational_ctms
+    scopes = operational_ctms(CTM.objects.all())
+    return WG.objects.filter(ctm__in=scopes, secretary=expert).exists()
+
+
 def editorial_capabilities(user, norme):
     from django.conf import settings
     result = dict(can_write=False, can_submit_note=False, can_read_notes=False,
-                  can_review_notes=False, can_prepare_report=False, can_follow_up=False,
+                  can_review_notes=False, can_prepare_report=False, can_follow_up=False, can_manage_notes=False,
+                  read_only_reason='La rédaction est indisponible pour ce compte ou ce circuit.',
                   can_use_inea=bool(getattr(settings, 'INEA_ENABLED', False)))
     if not user or not user.is_authenticated or not user.is_active or norme.circuit_version != 'LEGACY':
         return result
     from apps.governance.temporary_sc import operational
     if not operational(norme.ctm):
+        result['read_only_reason'] = 'Cette SC temporaire est fermée ou n’a pas encore ouvert.'
         return result
     expert = getattr(user, 'expert_profile', None)
     active = bool(expert and expert.status == 'ACTIVE')
@@ -33,13 +48,26 @@ def editorial_capabilities(user, norme):
     oversight = bool(user.is_superuser or user.is_staff or is_ctc_coordinator(user))
     result.update(
         can_write=secretary and drafting,
-        can_submit_note=(member or group_bureau or sc_bureau) and open_for_notes,
+        can_submit_note=(member or group_bureau) and open_for_notes,
         can_read_notes=member or group_bureau or sc_bureau or oversight,
         can_review_notes=secretary and open_for_notes,
         can_prepare_report=secretary or bool(active and (
             (group and group.rapporteur_id == expert.pk) or (sc and sc.rapporteur_id == expert.pk))),
         can_follow_up=group_bureau or sc_bureau or oversight,
+        can_manage_notes=secretary,
     )
+    group_label = f'GT {sc.number}.{group.number} — {group.name}' if sc and group else 'GT non renseigné'
+    if result['can_write']:
+        result['read_only_reason'] = ''
+    elif not active:
+        result['read_only_reason'] = 'Votre profil expert doit être actif pour rédiger une norme.'
+    elif secretary:
+        result['read_only_reason'] = f'Lecture seule : la norme est en phase « {norme.get_status_display()} ». La rédaction n’est pas ouverte à cette étape.'
+    elif not group or not group.secretary_id:
+        result['read_only_reason'] = f'Lecture seule · {group_label}. Aucun secrétaire n’est désigné pour ce GT.'
+    else:
+        writer = group.secretary.user.get_full_name() or group.secretary.user.username
+        result['read_only_reason'] = f'Lecture seule · {group_label}. La rédaction est réservée à {writer}, secrétaire désigné de ce GT.'
     return result
 
 

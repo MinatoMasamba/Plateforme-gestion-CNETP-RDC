@@ -1,0 +1,23 @@
+<section class="st-planning__queue"{% if zoom and items %} data-rx-zoom="{{ heading }}"{% endif %}>
+    <header><h3>{{ heading }}</h3><span class="institutional-badge">{{ count }}</span></header>
+    {% for item in items %}
+    <div class="st-planning__row">
+        <div class="st-planning__row-meta">
+            <span>{{ item.reference }}</span>
+            {% if item.due %}
+            {% now "Ymd" as today %}
+            <time datetime="{{ item.due|date:'Y-m-d' }}" {% if item.due|date:"Ymd" < today %}class="st-planning__late"{% endif %}>{% if item.due|date:"Ymd" < today %}En retard · {% endif %}{{ item.due|date:"d/m/Y" }}</time>
+            {% endif %}
+        </div>
+        {% if item.url|slice:":1" != '#' or item.url == '#assignations' and 'assignations' in st_allowed_views or item.url == '#reunions' and 'reunions' in st_allowed_views or item.url == '#tracabilite' and 'tracabilite' in st_allowed_views or item.url == '#dossiers' and 'dossiers' in st_allowed_views %}
+        <a href="{{ item.url }}">{{ item.title }}</a>
+        {% else %}
+        <strong>{{ item.title }}</strong>
+        {% endif %}
+        <span class="ctc-badge ctc-badge--{{ item.tone }}">{{ item.status }}</span>
+    </div>
+    {% empty %}
+    <p class="st-planning__empty">{{ empty }}</p>
+    {% endfor %}
+    {% if count > 12 %}<p class="st-planning__empty">12 éléments affichés sur {{ count }}.</p>{% endif %}
+</section>

@@ -42,19 +42,6 @@ def save_report(user, data, report_id=None):
     title = str(data.get('title', '')).strip()
     if not title or len(title) > 250:
         raise ValidationError('Titre requis, limité à 250 caractères.')
-    sections = data.get('sections')
-    template = None
-    if data.get('template_id'):
-        template = get_object_or_404(STReportTemplate, pk=data['template_id'])
-    if sections is None and template:
-        sections = copy.deepcopy(template.sections)
-    validate_report_sections(sections)
-    from .st_report_documents import accessible_sources, validate_document
-    previous = report.versions.order_by('-number').first() if report else None
-    source_id = data.get('source_id', previous.source_id if previous else template.source_id if template else None)
-    source = get_object_or_404(accessible_sources(user), pk=source_id) if source_id else None
-    defaults = previous.document if previous else template.document if template else {}
-    document = validate_document(copy.deepcopy(data.get('document', defaults)), source)
     start, end = data.get('period_start'), data.get('period_end')
     try:
         start = date.fromisoformat(start) if isinstance(start, str) else start
@@ -63,6 +50,23 @@ def save_report(user, data, report_id=None):
         raise ValidationError('Dates au format AAAA-MM-JJ attendues.')
     if start and end and start > end:
         raise ValidationError('La fin de période doit suivre le début.')
+    sections = data.get('sections')
+    template = None
+    if data.get('template_id'):
+        template = get_object_or_404(STReportTemplate, pk=data['template_id'])
+    if sections is None:
+        if template:
+            sections = copy.deepcopy(template.sections)
+        else:
+            from .st_post_metrics import suggested_sections
+            sections = suggested_sections(user, start, end)
+    validate_report_sections(sections)
+    from .st_report_documents import accessible_sources, validate_document
+    previous = report.versions.order_by('-number').first() if report else None
+    source_id = data.get('source_id', previous.source_id if previous else template.source_id if template else None)
+    source = get_object_or_404(accessible_sources(user), pk=source_id) if source_id else None
+    defaults = previous.document if previous else template.document if template else {}
+    document = validate_document(copy.deepcopy(data.get('document', defaults)), source)
     if not report:
         report = STReport.objects.create(owner=user, pole_code=mandate.poste.organe.code, template=template,
             reference='RAP-ST-' + uuid.uuid4().hex[:12].upper())

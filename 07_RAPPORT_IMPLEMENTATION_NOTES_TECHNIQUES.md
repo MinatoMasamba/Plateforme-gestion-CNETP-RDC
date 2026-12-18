@@ -12,10 +12,15 @@
 
 - `manage.py check` : réussi.
 - `makemigrations --check --dry-run` : aucune migration manquante après génération de la migration d’ancrage.
-- Tests ciblés et recette navigateur : résultats à renseigner après exécution finale.
+- `node --check` sur le module des notes et le rendu d’historique : réussi.
+- Recette navigateur sur base SQLite temporaire : transmission immédiate, notification ciblée, ouverture directe, sélection et restauration après actualisation, traitement, édition secrétaire, création d’une nouvelle version liée, comparaison avec la précédente et consultation mobile ; résultat PASS (3 notes, 2 versions, 17 enregistrements d’archive de recette).
+- `tests/test_editorial_workflow.py` : 13 tests passés, avec base de test isolée sous `/tmp/cnetp_test/`.
+- Captures de recette : `reports/editorial_workflow/` (desktop secrétaire, vues mobile Notes/Norme, espace temporaire d’administration).
 
 ## Limites à consigner après recette
 
 - Une ancienne note sans ancrage structuré n’est jamais surlignée ; sa clause et son extrait historique restent consultables.
 - Le surlignage multi-bloc dépend de l’API CSS Custom Highlights du navigateur. Si elle est indisponible ou si les positions ne correspondent pas exactement, l’interface signale l’absence de localisation certaine.
 - Aucun déploiement en production n’a été effectué.
+
+La recette ne démontre pas la parité Flutter et n’a pas utilisé les données officielles. INEA reste exposé côté backend uniquement ; aucune interface INEA n’est ajoutée à `/app/`.

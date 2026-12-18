@@ -118,6 +118,7 @@
   const submit = dialog.querySelector('.cnetp-selection-submit');
   let activeMode = 'share';
   let activeSelection = null;
+  let activeContext = null;
 
   closeBtn.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
@@ -133,10 +134,13 @@
     const context = selectionContext();
     if (!context.documentId) return;
     try {
-      const response = await window.fetchWithTimeout(`/api/v1/messages/?source_document_id=${encodeURIComponent(context.documentId)}&technical_notes=1`, {headers:{'X-Requested-With':'XMLHttpRequest'}});
-      if (!response.ok) return;
-      const payload = await response.json();
-      const notes = Array.isArray(payload) ? payload : (payload.results || []);
+      const responses = await Promise.allSettled([
+        window.fetchWithTimeout(`/api/v1/messages/?source_document_id=${encodeURIComponent(context.documentId)}&technical_notes=1`),
+        window.fetchWithTimeout(`/api/v1/norms/${encodeURIComponent(context.documentId)}/technical-notes/`),
+      ]);
+      const notes=[];
+      for(const row of responses){if(row.status!=='fulfilled'||!row.value.ok)continue;const payload=await row.value.json();notes.push(...(Array.isArray(payload)?payload:payload.results || []).map(note=>({...note,clause_excerpt:note.clause_excerpt || note.anchor?.excerpt || ''})));}
+      if(selectionContext().documentId!==context.documentId)return;
       let panel = document.getElementById('cnetp-technical-notes');
       if (!panel) {
         panel = document.createElement('section'); panel.id = 'cnetp-technical-notes'; panel.className = 'cnetp-tech-notes';
@@ -150,6 +154,8 @@
     activeMode = mode;
     activeSelection = Object.assign({excerpt}, anchor || selectionContext().anchor || {});
     const context = selectionContext();
+    activeContext = {...context};
+    if(mode==='note' && (!context.documentId || !String(excerpt || '').trim()))return;
     dialog.querySelector('.cnetp-selection-excerpt').textContent = excerpt;
     dialog.querySelector('#cnetp-selection-reference').textContent = `${context.reference || 'Norme'} · sélection ancrée`;
     dialog.querySelector('#cnetp-selection-title').textContent = mode === 'note' ? 'Ajouter une note technique' : 'Partager la sélection';
@@ -164,7 +170,7 @@
   };
 
   submit.addEventListener('click', async () => {
-    const context = selectionContext();
+    const context = activeContext || selectionContext();
     const comment = textArea.value.trim();
     const file = fileInput.files[0];
     if (!comment && activeMode === 'note') { textArea.focus(); return; }
@@ -177,13 +183,15 @@
         });
       } else {
         const form = new FormData();
-        form.append('content', comment); form.append('is_technical_note', 'true'); form.append('clause_code', context.reference || 'Norme');
-        form.append('clause_excerpt', activeSelection.excerpt || '');
-        if (context.documentId) form.append('source_document', String(context.documentId));
-        if (activeSelection.index != null) form.append('selection_start', String(activeSelection.index));
-        if (activeSelection.index != null && activeSelection.length != null) form.append('selection_end', String(activeSelection.index + activeSelection.length));
+        const excerpt=String(activeSelection.excerpt || ''),start=Number(activeSelection.index || 0);
+        form.append('content',comment);form.append('kind','OBSERVATION');
+        form.append('base_version',context.versionId == null ? '' : String(context.versionId));
+        form.append('anchor',JSON.stringify({scope:'SELECTION',excerpt,start,end:start+excerpt.length,version_id:context.versionId}));
         if (file) form.append('attachment', file);
-        await postMessage(form);
+        const response=await window.fetchWithTimeout(`/api/v1/norms/${context.documentId}/technical-notes/`,{method:'POST',headers:{'X-CSRFToken':csrf()},body:form});
+        const result=await response.json();
+        if(!response.ok)throw new Error(result.detail || Object.values(result).flat().join(' ') || 'Enregistrement impossible.');
+        window.dispatchEvent(new CustomEvent('technical-note:created',{detail:{normeId:context.documentId,noteId:result.id}}));
         await refreshTechnicalNotes();
       }
       dialog.close();
@@ -201,5 +209,6 @@
   });
   observer.observe(container, {childList: true});
   polishMessages();
+  window.addEventListener('norme:loaded',refreshTechnicalNotes);
   setTimeout(refreshTechnicalNotes, 600);
 })();

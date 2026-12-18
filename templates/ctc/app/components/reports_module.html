@@ -162,8 +162,11 @@
   el('st-report-preview-overlay').addEventListener('click', event => { if (event.target === el('st-report-preview-overlay')) el('st-report-preview-overlay').classList.add('hidden'); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') el('st-report-preview-overlay').classList.add('hidden'); });
   el('st-report-blank').addEventListener('click', async () => {
-    await window.stReportsInit(); el('st-report-template').value = '';
-    newReportForm([{title: 'Objet', content: ''}], '');
+    try {
+      await window.stReportsInit(); el('st-report-template').value = '';
+      const data = await api('/api/v1/st/reports/metrics/');
+      newReportForm(data.sections && data.sections.length ? data.sections : [{title: 'Objet', content: ''}], '');
+    } catch (error) { alert(error.message, true); }
   });
   el('st-report-import').addEventListener('click', () => el('st-report-import-file').click());
   el('st-report-import-file').addEventListener('change', async () => {

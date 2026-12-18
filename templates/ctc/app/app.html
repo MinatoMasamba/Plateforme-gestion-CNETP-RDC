@@ -15,11 +15,20 @@
     {% include 'includes/brand_icons.html' %}
 
     <script src="{% static 'js/theme.js' %}"></script>
-    <link rel="stylesheet" href="{% static 'css/institutional-ui.css' %}?v=20261103-7">
-    <link rel="stylesheet" href="{% static 'css/ctc-supervision.css' %}?v=20261031-recette-1">
-    <link rel="stylesheet" href="{% static 'css/task-planning-workspace.css' %}?v=20261211-1">
-    <script defer src="{% static 'js/task-planning-workspace.js' %}?v=20261211-1"></script>
-    <link rel="stylesheet" href="{% static 'css/reception-workspace.css' %}?v=20261101-3">
+    <link rel="stylesheet" href="{% static 'css/institutional-ui.css' %}?v=20261215-dashboard">
+    <link rel="stylesheet" href="{% static 'css/cnetp-appearance.css' %}?v=20261214-1">
+    <link rel="stylesheet" href="{% static 'css/ctc-appearance.css' %}?v=20261214-1">
+    <script defer src="{% static 'js/components/cnetp-appearance.js' %}?v=20261214-3"></script>
+    <link rel="stylesheet" href="{% static 'css/ctc-supervision.css' %}?v=20261215-dashboard-1">
+    <link rel="stylesheet" href="{% static 'css/task-planning-workspace.css' %}?v=20261214-4">
+    {% if st_space == 'ST-P1' or st_post_code == 'ST-V3-07' %}<link rel="stylesheet" href="{% static 'css/st-planning.css' %}?v=20261214-9">{% endif %}
+    <script defer src="{% static 'js/task-planning-workspace.js' %}?v=20261214-5"></script>
+    <link rel="stylesheet" href="{% static 'css/reception-workspace.css' %}?v=20261214-6">
+    <script defer src="{% static 'js/ctc-reading.js' %}?v=20261214-5"></script>
+    {% if not st_matrix_v3 or st_is_supervisor and 'statistiques' in st_allowed_views %}
+    <link rel="stylesheet" href="{% static 'css/ctc-sc-supervision.css' %}?v=20261214-2">
+    <script defer src="{% static 'js/ctc-sc-supervision.js' %}?v=20261214-1"></script>
+    {% endif %}
     {% if st_post_code == 'ST-V3-11' or st_post_code == 'ST-V3-10' or st_post_code == 'ST-V3-13' or st_post_code == 'ST-V3-14' %}
     <link rel="stylesheet" href="{% static 'css/ged-workspace.css' %}?v=20261107-catalogue-2">
     {% endif %}
@@ -27,7 +36,7 @@
     <script defer src="{% static 'vendor/echarts.min.js' %}"></script>
     <link rel="stylesheet" href="{% static 'css/norm-version-history.css' %}?v=20261212-images-3">
     <script defer src="{% static 'js/norm-version-history.js' %}?v=20261212-images-3"></script>
-    <script defer src="{% static 'js/ged-workspace.js' %}?v=20261107-catalogue-2"></script>
+    <script defer src="{% static 'js/ged-workspace.js' %}?v=20261214-norme"></script>
     {% endif %}
     {% if st_post_code == 'ST-V3-13' or st_post_code == 'ST-V3-14' %}
     <link rel="stylesheet" href="{% static 'css/legal-workspace.css' %}?v=20261101-2">
@@ -54,7 +63,14 @@
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        html {
+            --app-base-scale: .9;
+            --app-font-scale: 1;
+            font-size: calc(100% * var(--app-base-scale) * var(--app-font-scale, 1));
+        }
         body { font-family: 'Inter', sans-serif; }
+        #main-viewport-content :where(h1, h2, h3, h4, h5, h6) { text-wrap: balance; }
+        #main-viewport-content :where(p, li) { text-wrap: pretty; }
         .scrollbar-none::-webkit-scrollbar { display: none; }
         .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
         @keyframes slideIn { from { transform: translateY(15px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
@@ -79,30 +95,13 @@
         }
         #topbar-ia-slot #ia-agent-toggle-btn button i { height: 1rem; width: 1rem; }
         @media (max-width: 767px) {
-            #main-viewport-content h2 { font-size: 1.25rem !important; line-height: 1.35 !important; }
-            #main-viewport-content h3 { font-size: 0.98rem !important; line-height: 1.35 !important; }
-            #main-viewport-content h4 { font-size: 0.92rem !important; line-height: 1.35 !important; }
-            #main-viewport-content p,
-            #main-viewport-content li,
-            #main-viewport-content label,
-            #main-viewport-content button,
-            #main-viewport-content input,
-            #main-viewport-content select {
-                font-size: 0.82rem !important;
-            }
-            #main-viewport-content .text-xs {
-                font-size: 0.7rem !important;
-            }
-            #main-viewport-content .text-sm {
-                font-size: 0.8rem !important;
-            }
             #main-viewport-content .p-6 {
                 padding: 1rem !important;
             }
         }
     </style>
 </head>
-<body class="cnetp-premium h-screen w-screen flex flex-col overflow-hidden bg-slate-50 text-slate-800 dark:bg-[#020204] dark:text-slate-300 transition-colors duration-300">
+<body data-appearance-user="{{ request.user.pk }}" data-appearance-surface="ctc" class="cnetp-premium h-screen w-screen flex flex-col overflow-hidden bg-slate-50 text-slate-800 dark:bg-[#020204] dark:text-slate-300 transition-colors duration-300">
     {% include "includes/workspace_splash.html" %}
     <div id="pwa-install-banner" class="fixed bottom-4 left-4 right-4 z-[60] hidden">
         <div class="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white/95 shadow-2xl backdrop-blur px-4 py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -138,6 +137,14 @@
 
         <main id="ctc-main" class="flex-1 overflow-y-auto w-full relative z-10 bg-slate-50/50 dark:bg-[#020204]/40">
             <div id="main-viewport-content" class="w-full h-full">
+                <section class="ctc-norm-card" data-ctc-norm-card aria-labelledby="ctc-norm-card-title" hidden>
+                    <header class="ctc-norm-card__header">
+                        <button type="button" class="rx-secondary" data-ctc-norm-back><i data-lucide="arrow-left" aria-hidden="true"></i> Retour</button>
+                        <h2 id="ctc-norm-card-title">Lecture de la norme</h2>
+                    </header>
+                    <p class="ctc-norm-card__status" data-ctc-norm-status role="status" hidden></p>
+                    <iframe title="Lecture de la norme" data-ctc-norm-frame hidden></iframe>
+                </section>
                 <div id="view-aide" class="view-container hidden">{% include "ctc/app/components/help_view.html" %}</div>
                 <div id="view-notifications" class="view-container hidden">{% include "ctc/app/components/notifications_view.html" %}</div>
                 {% if st_matrix_v3 %}<div id="view-travaux" class="view-container hidden">{% include "ctc/app/components/space_records.html" %}</div>{% endif %}
@@ -414,8 +421,14 @@
                 if (fallback !== viewId) window.switchView(fallback);
                 return;
             }
+            window.ctcReading?.closeNorme(false);
             if (window.stGEDActivate) window.stGEDActivate(viewId, target);
             const current = document.querySelector('.view-container:not(.hidden)');
+            if (current !== target) {
+                window.ctcReading?.closeAll();
+                const planner = current?.querySelector('#app-meeting-dialog[open]');
+                if (planner) planner.querySelector('[data-meeting-close-planner]')?.click();
+            }
             document.querySelectorAll('.view-container').forEach(el => el.classList.add('hidden'));
             target.classList.remove('hidden');
             if (current !== target) {

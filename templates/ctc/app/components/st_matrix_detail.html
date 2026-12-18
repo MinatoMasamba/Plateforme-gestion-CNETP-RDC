@@ -1,0 +1,112 @@
+<div class="st-org-detail">
+  <header class="st-org-detail__head">
+    <span class="st-org-detail__avatar" aria-hidden="true">{{ target.full_name|default:nominated_name|slice:":1" }}</span>
+    <div class="st-org-detail__identity">
+      <p class="ctc-eyebrow">Fiche du titulaire · {{ code }}</p>
+      <h2 id="st-org-detail-title" class="ctc-page-title">{{ target.full_name|default:nominated_name }}</h2>
+      <p class="ctc-subtitle">{{ title }} · {{ pole }}</p>
+    </div>
+    {% if target %}<span class="ctc-badge ctc-badge--success">Compte rattaché</span>{% else %}<span class="ctc-badge ctc-badge--warning">Compte non rattaché</span>{% endif %}
+  </header>
+
+  {% if target %}
+  <div class="ctc-metrics st-org-detail__metrics">
+    <div class="ctc-metric"><span class="ctc-metric__icon"><i data-lucide="list-checks" aria-hidden="true"></i></span><div><strong>{{ task_total }}</strong><p>Tâches affectées</p></div></div>
+    <div class="ctc-metric ctc-metric--warning"><span class="ctc-metric__icon"><i data-lucide="scale" aria-hidden="true"></i></span><div><strong>{{ weight_total }}</strong><p>Pondération cumulée</p></div></div>
+    <div class="ctc-metric ctc-metric--success"><span class="ctc-metric__icon"><i data-lucide="trending-up" aria-hidden="true"></i></span><div><strong>{{ weighted_progress }} %</strong><p>Avancement pondéré</p></div></div>
+    <div class="ctc-metric ctc-metric--neutral"><span class="ctc-metric__icon"><i data-lucide="clock-3" aria-hidden="true"></i></span><div><strong>{{ active_display }}</strong><p>Temps actif</p></div></div>
+  </div>
+  {% endif %}
+
+  <section class="ctc-card">
+    <div class="ctc-card__head"><h3>Poste et mandat</h3><span class="ctc-badge ctc-badge--info">{{ role }}</span></div>
+    <dl class="ctc-detail st-org-detail__facts">
+      <div><dt>Poste</dt><dd>{{ title }}</dd></div>
+      <div><dt>Rattachement</dt><dd>{{ pole }}</dd></div>
+      <div><dt>Rôle</dt><dd>{{ role }}</dd></div>
+      <div><dt>Institution d’origine</dt><dd>{{ origin }}</dd></div>
+      <div><dt>Titulaire nommé au référentiel</dt><dd>{{ nominated_name }}</dd></div>
+      {% if mandate %}
+      <div><dt>Mandat</dt><dd>{{ mandate.get_capacity_display }} · {{ mandate.get_status_display }}{% if mandate.appointment_reference %}<small>{{ mandate.appointment_reference }}</small>{% endif %}{% if mandate.start_date %}<small>Depuis le {{ mandate.start_date|date:'d/m/Y' }}{% if mandate.end_date %} · jusqu’au {{ mandate.end_date|date:'d/m/Y' }}{% endif %}</small>{% endif %}</dd></div>
+      {% else %}
+      <div><dt>Mandat</dt><dd>Aucun mandat actif enregistré pour ce poste.</dd></div>
+      {% endif %}
+    </dl>
+  </section>
+
+  {% if target %}
+  <section class="ctc-card">
+    <div class="ctc-card__head"><h3>Profil et structure</h3><span class="ctc-badge {% if target.status == 'ACTIVE' %}ctc-badge--success{% else %}ctc-badge--neutral{% endif %}">{{ target.get_status_display }}</span></div>
+    <dl class="ctc-detail st-org-detail__facts">
+      <div><dt>Email</dt><dd>{{ target.user.email|default:'Non renseigné' }}</dd></div>
+      <div><dt>Téléphone</dt><dd>{{ target.user.phone|default:'Non renseigné' }}</dd></div>
+      <div><dt>WhatsApp</dt><dd>{{ target.whatsapp_number|default:'Non renseigné' }}</dd></div>
+      <div><dt>Structure</dt><dd>{{ target.structure.name|default:'Non renseignée' }}{% if target.structure.acronym %}<small>{{ target.structure.acronym }}</small>{% endif %}</dd></div>
+      <div><dt>Sous-commission principale</dt><dd>{{ target.ctm.name|default:'Non renseignée' }}</dd></div>
+      <div><dt>Nomination</dt><dd>{{ target.appointment_decree_number|default:'Référence non renseignée' }}{% if target.appointment_date %}<small>{{ target.appointment_date|date:'d/m/Y' }}</small>{% endif %}</dd></div>
+      <div><dt>Dernière connexion</dt><dd>{{ target.user.last_login|date:'d/m/Y H:i'|default:'Non enregistrée' }}</dd></div>
+      <div><dt>Spécialités</dt><dd>{{ target.specialties|default:'Non renseignées'|linebreaksbr }}</dd></div>
+      {% if memberships %}
+      <div><dt>Adhésions CTC</dt><dd>{% for membership in memberships %}{{ membership.ctc.name }}{% if membership.role %} · {{ membership.get_role_display }}{% endif %}{% if not forloop.last %}<br>{% endif %}{% endfor %}</dd></div>
+      {% endif %}
+      {% if cv_available %}<div><dt>CV</dt><dd><a class="ctc-link" href="{% url 'web:ctc_expert_cv' target.pk %}" target="_blank" rel="noopener">Ouvrir le CV ↗</a></dd></div>{% endif %}
+    </dl>
+  </section>
+
+  <section class="ctc-card">
+    <div class="ctc-card__head"><h3>Charge et pondération</h3><span class="ctc-badge ctc-badge--neutral">{{ task_total }} tâche{{ task_total|pluralize }}</span></div>
+    <div class="st-org-weights">
+      <div><span>Pondération cumulée</span><strong>{{ weight_total }} points</strong></div>
+      <div><span>Poids moyen</span><strong>{{ average_weight }}</strong></div>
+      <div><span>Avancement pondéré</span><strong>{{ weighted_progress }} %</strong></div>
+      <div><span>En retard</span><strong class="{% if task_overdue %}ctc-text-warning{% endif %}">{{ task_overdue }}</strong></div>
+    </div>
+    <div class="st-org-progress" role="progressbar" aria-label="Avancement pondéré" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ weighted_progress }}"><span style="width: {{ weighted_progress }}%"></span></div>
+    <p class="ctc-note"><i data-lucide="info" aria-hidden="true"></i><span>La pondération reprend le poids de chaque tâche affectée ; l’avancement est calculé au prorata de ces poids.</span></p>
+  </section>
+
+  <section class="ctc-card">
+    <div class="ctc-card__head"><h3>Travail attribué</h3><span class="ctc-badge ctc-badge--neutral">{{ task_open }} en cours · {{ task_completed }} terminée{{ task_completed|pluralize }}</span></div>
+    <ul class="st-org-tasks">
+      {% for task in tasks %}
+      <li>
+        <div class="st-org-tasks__main">
+          <strong>{{ task.titre }}</strong>
+          <span>{% if task.norme %}{{ task.norme.reference_number }} · {% endif %}{{ task.get_status_display }}</span>
+        </div>
+        <div class="st-org-tasks__meta">
+          <span>{{ task.progress }} %</span>
+          <span>Poids {{ task.weight }}</span>
+          {% if task.due_date %}<span>Échéance {{ task.due_date|date:'d/m/Y' }}</span>{% endif %}
+        </div>
+      </li>
+      {% empty %}
+      <li class="ctc-muted">Aucune tâche affectée à ce titulaire.</li>
+      {% endfor %}
+    </ul>
+    {% if task_total > tasks|length %}<p class="ctc-note"><i data-lucide="list" aria-hidden="true"></i><span>{{ tasks|length }} tâche{{ tasks|length|pluralize }} affichée{{ tasks|length|pluralize }} sur {{ task_total }}. Utilisez le plan de travail pour la liste complète.</span></p>{% endif %}
+  </section>
+
+  <section class="ctc-card">
+    <div class="ctc-card__head"><h3>Statistiques d’activité</h3></div>
+    <div class="st-org-stats">
+      <div><span>Sessions actives</span><strong>{{ session_count }}</strong></div>
+      <div><span>Temps actif mesuré</span><strong>{{ active_display }}</strong></div>
+      <div><span>Présences cumulées</span><strong>{{ presence_count }}</strong></div>
+      <div><span>Rapports enregistrés</span><strong>{{ report_count }}</strong></div>
+      <div><span>Documents GED déposés</span><strong>{{ ged_file_count }}</strong></div>
+      <div><span>Versions de normes éditées</span><strong>{{ edition_count }}</strong></div>
+    </div>
+    <p class="ctc-note"><i data-lucide="shield-check" aria-hidden="true"></i><span>Consultation tracée dans le journal d’audit. Les données absentes ne sont pas extrapolées.</span></p>
+  </section>
+  {% else %}
+  <div class="ctc-card">
+    <h3>Aucun compte utilisateur rattaché</h3>
+    <p class="ctc-subtitle">Le référentiel nomme ce titulaire, mais aucun mandat actif ne le relie à un compte de la plateforme. Les informations de profil, de travail, de pondération et de statistiques seront disponibles dès qu’un mandat confirmé sera enregistré.</p>
+    <dl class="ctc-detail st-org-detail__facts">
+      <div><dt>Titulaire nommé</dt><dd>{{ nominated_name }}</dd></div>
+      <div><dt>Institution d’origine</dt><dd>{{ origin }}</dd></div>
+    </dl>
+  </div>
+  {% endif %}
+</div>

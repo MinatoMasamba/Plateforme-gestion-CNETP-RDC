@@ -1,0 +1,31 @@
+{% load meeting_access %}
+<section class="st-planning__queue st-logistics__agenda" data-rx-zoom="{{ agenda_title }}">
+    <header><h3>{{ agenda_title }}</h3></header>
+    {% for reunion in meetings %}
+    <article class="st-logistics__meeting" {% if not compact and reunion.logistics_can_open %}data-rx-zoom="Ordre du jour · {{ reunion.titre }}" data-rx-title="Ordre du jour"{% endif %}>
+        <header>
+            <div>
+                <p class="st-planning__muted"><time datetime="{{ reunion.date|date:'c' }}">{{ reunion.date|date:"d/m/Y à H:i" }}</time> · {{ reunion.get_type_display }}</p>
+                <h4>{{ reunion.titre }}</h4>
+            </div>
+        </header>
+        <p class="st-planning__muted">{{ reunion.get_mode_display }}{% if reunion.lieu %} · {{ reunion.lieu }}{% endif %}</p>
+        <span class="institutional-badge">{{ reunion.get_status_display }}</span>
+        {% if not compact and reunion.logistics_can_open %}
+            {% if reunion.ordre_jour %}<p class="st-logistics__agenda-text">{{ reunion.ordre_jour }}</p>{% else %}<p class="st-planning__muted">Ordre du jour à renseigner.</p>{% endif %}
+        {% endif %}
+        <div class="st-planning__links">
+            {% if reunion.logistics_can_open %}
+            <a class="institutional-secondary" href="{% url 'web:meeting_details' reunion.pk %}?retour=ctc">Ouvrir la fiche</a>
+            {% with availability=reunion|meeting_join_availability:request.user %}
+            {% if availability.can_join %}<a class="institutional-primary" href="{% url 'web:meeting_room' reunion.pk %}">Rejoindre</a>{% endif %}
+            {% endwith %}
+            {% else %}
+            <p class="st-planning__muted">Fiche réservée à l’organisateur et aux personnes invitées.</p>
+            {% endif %}
+        </div>
+    </article>
+    {% empty %}
+    <p class="st-planning__empty">Aucune séance en cours ou à venir dans votre périmètre.</p>
+    {% endfor %}
+</section>

@@ -1,0 +1,23 @@
+[
+  {
+    "state": "playing",
+    "overlay": true,
+    "visible": true,
+    "scenario": "normal",
+    "errors": []
+  },
+  {
+    "state": "playing",
+    "overlay": true,
+    "visible": true,
+    "scenario": "frames-stopped",
+    "errors": []
+  },
+  {
+    "state": null,
+    "overlay": true,
+    "visible": true,
+    "scenario": "script-unavailable",
+    "errors": []
+  }
+]

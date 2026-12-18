@@ -1,0 +1,23 @@
+[mcp_servers.playwright]
+command = "node"
+args = ["tools/design-mcp/node_modules/@playwright/mcp/cli.js", "--browser", "chrome", "--headless", "--isolated"]
+cwd = "."
+
+[mcp_servers.playwright.tools.browser_navigate]
+approval_mode = "approve"
+
+[mcp_servers.playwright.tools.browser_resize]
+approval_mode = "approve"
+
+[mcp_servers.shadcn]
+command = "node"
+args = ["tools/design-mcp/node_modules/shadcn/dist/index.js", "mcp"]
+cwd = "."
+
+[mcp_servers.context7]
+command = "node"
+args = ["tools/design-mcp/node_modules/@upstash/context7-mcp/dist/index.js"]
+cwd = "."
+
+[mcp_servers.figma]
+url = "https://mcp.figma.com/mcp"

@@ -1,0 +1,17 @@
+<section id="profile-appearance-preferences" class="appearance-settings" aria-labelledby="appearance-title">
+    <div class="appearance-heading"><i data-lucide="sliders-horizontal" aria-hidden="true"></i><div>{% if appearance_ctc %}<h3 id="appearance-title">Confort et couleurs</h3>{% else %}<h5 id="appearance-title">Confort et couleurs</h5>{% endif %}<p>Réglages appliqués immédiatement, mémorisés dans ce navigateur.</p></div></div>
+    <label class="appearance-field" for="appearance-text-size"><span>Taille des textes</span>
+        <select id="appearance-text-size"><option value="90">Petite · 90 %</option><option value="100" selected>Standard · 100 %</option><option value="110">Confort · 110 %</option><option value="125">Grande · 125 %</option><option value="150">Très grande · 150 %</option><option value="200">Maximum · 200 %</option></select>
+    </label>
+    <fieldset class="appearance-palettes"><legend>Palette de couleurs</legend>
+        <label><input type="radio" name="appearance-palette" value="institutional" checked><span style="--swatch:#007ca8"></span>Institutionnelle</label>
+        <label><input type="radio" name="appearance-palette" value="forest"><span style="--swatch:#047857"></span>Forêt</label>
+        <label><input type="radio" name="appearance-palette" value="violet"><span style="--swatch:#6d28d9"></span>Violette</label>
+        <label><input type="radio" name="appearance-palette" value="slate"><span style="--swatch:#475569"></span>Ardoise</label>
+    </fieldset>
+    <div class="appearance-borders"><label class="appearance-auto"><input type="checkbox" id="appearance-border-auto" checked> Bordures automatiques selon le thème</label>
+        <label class="appearance-color" for="appearance-border-color">Couleur des bordures <input type="color" id="appearance-border-color" value="#94a3b8" disabled></label>
+    </div>
+    <div class="appearance-preview"><strong>Aperçu de votre espace</strong><p>Des textes lisibles et des repères adaptés à vos préférences.</p><span>Votre palette</span></div>
+    <footer><button id="appearance-reset" type="button">Réglages par défaut</button><span id="appearance-status" role="status" aria-live="polite"></span></footer>
+</section>

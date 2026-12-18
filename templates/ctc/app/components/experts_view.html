@@ -25,7 +25,7 @@
       <label class="ctc-search"><i data-lucide="search" aria-hidden="true"></i><input type="search" data-experts-search placeholder="Rechercher un nom, un email, une structure…"></label>
       <label class="ctc-select">Affectation<select data-experts-affectation>
         <option value="">Toutes</option>
-        <option value="validée">Affectation validée</option>
+        <option value="validée">Affectation enregistrée</option>
         <option value="à examiner">Affectation proposée</option>
         <option value="choix">Choix exprimé</option>
         <option value="aucune">Non affectée</option>
@@ -70,15 +70,15 @@
   </div>
 
   <div class="ctc-card">
-    <div class="ctc-card__head"><h3>Sous-commissions · effectifs et responsabilités</h3><p class="ctc-subtitle">Postes de coordination et postes non pourvus, issus du référentiel courant.</p></div>
+    <div class="ctc-card__head"><h3>Sous-commissions · effectifs et responsabilités</h3><p class="ctc-subtitle">Experts rattachés, groupes de travail et mandats des postes dans le référentiel affiché.</p></div>
     <div class="ctc-sc-grid">
       {% for sc in expert_directory.scs %}
       <article class="ctc-sc-card">
         <div class="ctc-sc-card__head"><span class="ctc-badge ctc-badge--info">{{ sc.code }}</span><strong>{{ sc.name }}</strong></div>
-        <div class="ctc-sc-card__meta"><span>{{ sc.experts }} expert{{ sc.experts|pluralize }}</span><span>{{ sc.gt_count }} GT</span><span class="{% if sc.vacant %}ctc-text-warning{% else %}ctc-muted{% endif %}">{{ sc.vacant }} poste{{ sc.vacant|pluralize }} vacant{{ sc.vacant|pluralize }}</span></div>
+        <div class="ctc-sc-card__meta"><span>{{ sc.experts }} expert{{ sc.experts|pluralize }}</span><span>{{ sc.gt_count }} GT</span>{% if sc.posts %}<span class="{% if sc.vacant %}ctc-text-warning{% else %}ctc-muted{% endif %}">{{ sc.vacant }} poste{{ sc.vacant|pluralize }} sans mandat actif</span>{% endif %}</div>
         <ul class="ctc-sc-card__posts">
           {% for post in sc.posts %}
-          <li><span>{{ post.title }}</span>{% if post.holder %}<strong>{{ post.holder }}</strong>{% else %}<em class="ctc-muted">Titulaire à confirmer</em>{% endif %}</li>
+          <li><span>{{ post.title }}</span>{% if post.holder %}<strong>{{ post.holder }}</strong>{% else %}<em class="ctc-muted">Aucun mandat actif</em>{% endif %}</li>
           {% empty %}<li class="ctc-muted">Aucun poste enregistré.</li>{% endfor %}
         </ul>
       </article>

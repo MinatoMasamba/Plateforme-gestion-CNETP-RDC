@@ -40,10 +40,10 @@
             <table class="institutional-table w-full text-left text-sm">
                 <thead><tr><th class="p-3">Référence</th><th class="p-3">Titre</th><th class="p-3">Groupe de travail</th><th class="p-3">Statut</th><th class="p-3">Sous-commission</th><th class="p-3">Dossier</th></tr></thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
-                    {% for norme in catalogue_normes %}<tr>
+                    {% for norme in catalogue_normes %}<tr data-catalogue-row data-title="{{ norme.reference_number|lower }} {{ norme.title|lower }}">
                         <td class="p-3 font-mono font-semibold">{{ norme.reference_number }}</td>
                         <td class="p-3">{{ norme.title }}</td>
-                        <td class="p-3">{{ norme.wg.catalogue_code }} · {{ norme.wg.name }}</td>
+                        <td class="p-3">{% if norme.wg_id %}{{ norme.wg.catalogue_code }} · {{ norme.wg.name }}{% else %}—{% endif %}</td>
                         <td class="p-3">{{ norme.get_status_display }}</td>
                         <td class="p-3">
                             {% if norme.circuit_version == 'LEGACY' and norme.ctm %}CTM {{ norme.ctm.number }} · {{ norme.ctm.name }}{% endif %}
@@ -53,6 +53,7 @@
                         </td>
                         <td class="p-3"><a class="font-semibold text-blue-700 underline dark:text-blue-300" href="{% url 'web:ctc_norme_read' norme.pk %}">Lire</a></td>
                     </tr>{% empty %}<tr><td colspan="6" class="p-3 text-slate-500">Aucune norme enregistrée.</td></tr>{% endfor %}
+                    <tr id="catalogue-empty-row" class="hidden"><td colspan="6" class="p-3 text-slate-500">Aucune norme ne correspond à cette recherche.</td></tr>
                 </tbody>
             </table>
         </div>
@@ -92,7 +93,7 @@
                 <tbody id="dossiers-table-body" class="divide-y divide-slate-100 dark:divide-white/5">
                     {% for p in dossiers %}
                     <tr class="dossier-row hover:bg-slate-50/50 dark:hover:bg-white/[0.02] transition-colors cursor-pointer"
-                        onclick="openNormeRead('{% url 'web:ctc_norme_read' p.norme.id %}')"
+                        data-ctc-norm-row
                         data-title="{{ p.norme.title|lower }} {{ p.norme.reference_number|lower }}"
                         data-etape="{{ p.current_stage }}">
                         <td data-label="Référence" class="px-6 py-4">
@@ -145,8 +146,7 @@
                         <td data-label="Action" class="px-6 py-4">
                             <div class="flex items-center gap-3">
                                 <a href="{% url 'web:ctc_norme_read' p.norme.id %}"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
+                                   data-ctc-norm-link
                                    class="flex items-center gap-1 text-blue-600 font-bold hover:text-blue-800 dark:text-blue-500 dark:hover:text-blue-400 transition cursor-pointer">
                                     <span>Lire</span>
                                     <i data-lucide="book-open" class="w-4 h-4"></i>
@@ -222,6 +222,11 @@
 <script>
     function handleDossierFilterChange() {
         const search = document.getElementById('dossier-search-input').value.trim().toLowerCase();
+        const catalogueRows = [...document.querySelectorAll('[data-catalogue-row]')];
+        catalogueRows.forEach(row => row.classList.toggle('hidden', !row.dataset.title.includes(search)));
+        document.getElementById('catalogue-empty-row')?.classList.toggle(
+            'hidden', !catalogueRows.length || catalogueRows.some(row => !row.classList.contains('hidden')),
+        );
         const stepFilter = document.getElementById('dossier-step-filter').value;
         let visibleCount = 0;
 
@@ -235,15 +240,6 @@
 
         const emptyRow = document.getElementById('dossiers-empty-row');
         if (emptyRow) emptyRow.classList.toggle('hidden', visibleCount > 0);
-    }
-
-    function handleOpenDossier(url) {
-        window.open(url, '_blank', 'noopener,noreferrer');
-    }
-
-    function openNormeRead(url) {
-        if (!url) return;
-        window.open(url, '_blank', 'noopener,noreferrer');
     }
 
     function handleReceptionAction(processusId, action, btn) {

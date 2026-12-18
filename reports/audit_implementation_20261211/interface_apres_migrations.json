@@ -1,0 +1,165 @@
+{
+  "scope": "Rendu Django sur copie de la base migree, sans navigateur ni modification des droits",
+  "profils": [
+    {
+      "pole": "numerique",
+      "role": "sig_beau",
+      "http": 200,
+      "modules_a_venir_rendus": [],
+      "st_matrix_v3": false,
+      "vues_autorisees": [],
+      "menu": [
+        "Tableau de bord",
+        "Dossiers normatifs",
+        "Mes Assignations",
+        "Demandes à Traiter",
+        "Organisation du ST",
+        "Archives",
+        "Paramètres",
+        "Suivi statistique",
+        "Experts et affectations",
+        "Traçabilité",
+        "Homologations",
+        "Instruction",
+        "Réunions"
+      ]
+    },
+    {
+      "pole": "analyse",
+      "role": "scientifique_inbtp",
+      "http": 200,
+      "modules_a_venir_rendus": [],
+      "st_matrix_v3": false,
+      "vues_autorisees": [],
+      "menu": [
+        "Tableau de bord",
+        "Dossiers normatifs",
+        "Mes Assignations",
+        "Demandes à Traiter",
+        "Organisation du ST",
+        "Archives",
+        "Paramètres",
+        "Suivi statistique",
+        "Experts et affectations",
+        "Traçabilité",
+        "Homologations",
+        "Instruction",
+        "Réunions"
+      ]
+    },
+    {
+      "pole": "direction",
+      "role": "assistant_executif",
+      "http": 200,
+      "modules_a_venir_rendus": [],
+      "st_matrix_v3": false,
+      "vues_autorisees": [],
+      "menu": [
+        "Tableau de bord",
+        "Assistant Exécutif",
+        "Mes Assignations",
+        "Organisation du ST",
+        "Archives",
+        "Paramètres",
+        "Suivi statistique",
+        "Experts et affectations",
+        "Traçabilité",
+        "Homologations",
+        "Instruction",
+        "Réunions"
+      ]
+    },
+    {
+      "pole": "logistique",
+      "role": "communicateur",
+      "http": 200,
+      "modules_a_venir_rendus": [],
+      "st_matrix_v3": false,
+      "vues_autorisees": [],
+      "menu": [
+        "Tableau de bord",
+        "Dossiers normatifs",
+        "Mes Assignations",
+        "Demandes à Traiter",
+        "Organisation du ST",
+        "Archives",
+        "Paramètres",
+        "Suivi statistique",
+        "Experts et affectations",
+        "Traçabilité",
+        "Homologations",
+        "Instruction",
+        "Réunions"
+      ]
+    },
+    {
+      "pole": "ST-P2",
+      "role": "chef_documentation",
+      "http": 200,
+      "modules_a_venir_rendus": [],
+      "st_matrix_v3": true,
+      "vues_autorisees": [
+        "aide",
+        "assignations",
+        "codification",
+        "consolidation",
+        "dossiers",
+        "espace_p2",
+        "ged",
+        "ged_activity",
+        "ged_anomalies",
+        "ged_versions_todo",
+        "indexation",
+        "matrice_st",
+        "notifications",
+        "parametres",
+        "ptn",
+        "rapports",
+        "reunions",
+        "tracabilite",
+        "travaux",
+        "versions"
+      ],
+      "menu": [
+        "Tableau de bord",
+        "Dossiers à indexer",
+        "Bibliothèque (GED)",
+        "Registre des PTN",
+        "Consolidation des avis",
+        "Organisation du ST",
+        "Paramètres"
+      ]
+    },
+    {
+      "pole": "ST",
+      "role": "assistant_executif",
+      "http": 200,
+      "modules_a_venir_rendus": [],
+      "st_matrix_v3": true,
+      "vues_autorisees": [
+        "aide",
+        "assignations",
+        "assistant_executif",
+        "ctc_requests",
+        "dossiers",
+        "matrice_st",
+        "notifications",
+        "parametres",
+        "rapports",
+        "reunions",
+        "tracabilite",
+        "travaux"
+      ],
+      "menu": [
+        "Réception norme",
+        "Mes travaux",
+        "Demande et traitement",
+        "Circuit des normes",
+        "Rapport",
+        "Réunions",
+        "Organisation du ST",
+        "Paramètres"
+      ]
+    }
+  ]
+}

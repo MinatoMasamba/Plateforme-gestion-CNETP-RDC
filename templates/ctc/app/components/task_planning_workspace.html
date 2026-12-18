@@ -1,13 +1,12 @@
-<section class="task-planning" data-task-planning data-mode="{{ planning_mode }}" aria-labelledby="task-planning-title" aria-busy="true">
+<section class="task-planning" data-task-planning data-mode="{{ planning_mode }}"{% if st_space == 'ST-P1' %} data-task-reading{% endif %} aria-labelledby="task-planning-{{ planning_mode }}-title" aria-busy="true">
   <header class="task-planning__header">
     <div><p class="task-planning__eyebrow">{{ st_space_label|default:'Coordination du Secrétariat technique' }} · {{ poste.title|default:pole_label }}</p>
-      <h2 id="task-planning-title">{{ planning_title }}</h2>
+      <h2 id="task-planning-{{ planning_mode }}-title">{{ planning_title }}</h2>
       <p>{{ planning_description }}</p>
     </div>
     <button type="button" class="institutional-secondary" data-task-refresh>Actualiser</button>
   </header>
   <p class="task-planning__notice" data-task-notice role="status" aria-live="polite">Chargement de vos tâches officiellement attribuées…</p>
-  <div class="task-planning__summary" data-task-summary></div>
   <div class="task-planning__filters" data-task-filters hidden>
     <label>État
       <select data-task-status aria-label="Filtrer les tâches par état">
@@ -19,6 +18,15 @@
     <label>Recherche
       <input data-task-search type="search" placeholder="Tâche ou référence" aria-label="Rechercher une tâche">
     </label>
+    <label>Du
+      <input data-task-from type="date" aria-label="Échéance à partir du">
+    </label>
+    <label>Au
+      <input data-task-to type="date" aria-label="Échéance jusqu’au">
+    </label>
+    <button type="button" class="institutional-secondary" data-task-export>Exporter les tâches visibles en CSV</button>
   </div>
+  <div class="task-planning__summary" data-task-summary></div>
+  <p class="task-planning__source" data-task-source hidden></p>
   <div class="task-planning__list" data-task-list></div>
 </section>

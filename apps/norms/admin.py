@@ -6,6 +6,7 @@ from .models import (
     NormativeCodingRule, Norme, NormeVersion, ChangementVersion,
     NormeContentBlock, NormeDocumentImport, NormeCoding, NormeCodingEvent,
     NormeTechnicalNote, NormeTechnicalNoteRevision, NormeAssistanceDraft,
+    NormeReadVisit,
 )
 
 
@@ -210,6 +211,9 @@ admin.site.register(NormeCodingEvent, NormeCodingEventAdmin)
 
 
 class EditorialEvidenceAdmin(admin.ModelAdmin):
+    def get_fields(self, request, obj=None):
+        return [field.name for field in self.model._meta.fields if field.name != 'attachment']
+
     def get_readonly_fields(self, request, obj=None):
         return [field.name for field in self.model._meta.fields]
 
@@ -226,6 +230,26 @@ class EditorialEvidenceAdmin(admin.ModelAdmin):
 admin.site.register(NormeTechnicalNote, EditorialEvidenceAdmin)
 admin.site.register(NormeTechnicalNoteRevision, EditorialEvidenceAdmin)
 admin.site.register(NormeAssistanceDraft, EditorialEvidenceAdmin)
+
+
+@admin.register(NormeReadVisit)
+class NormeReadVisitAdmin(EditorialEvidenceAdmin):
+    list_display = ('personne', 'norme', 'duree_active', 'read_at')
+    list_filter = ('read_at',)
+    search_fields = ('user__username', 'user__first_name', 'user__last_name', 'norme__reference_number', 'norme__title')
+    ordering = ('-read_at',)
+    list_select_related = ('user', 'norme')
+
+    @admin.display(description='Personne', ordering='user__username')
+    def personne(self, obj):
+        return obj.user.get_full_name() or obj.user.username
+
+    @admin.display(description='Durée active')
+    def duree_active(self, obj):
+        return f'{obj.active_seconds} s'
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).filter(read_at__isnull=False)
 
 from django.apps import apps as django_apps
 

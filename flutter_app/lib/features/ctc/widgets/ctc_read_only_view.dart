@@ -189,7 +189,7 @@ class _CtcReadOnlyViewState extends State<CtcReadOnlyView> {
                 ),
                 const SizedBox(height: 12),
                 if (rows.isEmpty)
-                  const Text('Aucune donnée enregistrée pour cette recherche.')
+                  const Text('Aucun résultat pour cette recherche.')
                 else
                   for (final row in rows) ...[
                     SizedBox(

@@ -1,0 +1,8 @@
+<section id="module-directory" class="module-container expert-directory" aria-labelledby="directory-title" data-directory-kind="{{ directory_kind|default:'' }}">
+    <header class="directory-header">
+        <div><p class="directory-kicker">Espace de travail</p><h2 id="directory-title">{% if directory_kind == 'documents' %}Tous les documents{% else %}Tous les collaborateurs{% endif %}</h2><p id="directory-status" role="status" aria-live="polite">Chargement de la liste…</p></div>
+        <a href="{% url 'web:app' %}" class="directory-back">← Retour à l’espace</a>
+    </header>
+    <form id="directory-search-form" role="search" class="directory-search"><label for="directory-search">{% if directory_kind == 'documents' %}Rechercher une norme{% else %}Rechercher un expert{% endif %}</label><div><input id="directory-search" type="search" autocomplete="off" placeholder="{% if directory_kind == 'documents' %}Titre, référence, mot-clé…{% else %}Nom, prénom…{% endif %}"><button type="submit">Rechercher</button></div></form>
+    <div id="directory-scroll" tabindex="0" role="region" aria-label="Liste complète"><div id="directory-grid" class="directory-grid"></div><p id="directory-empty" hidden>Aucun résultat pour cette recherche.</p><div class="directory-more-wrap"><button id="directory-more" type="button" hidden>Afficher 25 autres</button></div></div>
+</section>

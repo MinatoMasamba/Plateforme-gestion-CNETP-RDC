@@ -1,0 +1,337 @@
+{% extends 'pilotage/activity/base.html' %}
+{% load static %}
+
+{% block subtitle %}Synthèse institutionnelle des six rubriques de pilotage : performance, production normative, présence, charge, compétences et conformité.{% endblock %}
+
+{% block activity_content %}
+<style>
+  .exec-kpi-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+  .exec-kpi { padding:1rem 1.05rem; min-height:112px; }
+  .exec-kpi strong { display:block; margin-top:.35rem; font-size:1.55rem; line-height:1.15; font-weight:900; letter-spacing:-.035em; color:#0f172a; }
+  .exec-kpi small { display:block; margin-top:.35rem; color:#64748b; font-size:.72rem; font-weight:600; }
+  .exec-kpi .exec-kpi-icon { display:inline-flex; width:2rem; height:2rem; align-items:center; justify-content:center; border-radius:.65rem; background:#e0f2fe; color:#0369a1; }
+  .exec-section { display:grid; gap:1rem; }
+  .exec-heading { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:.75rem; }
+  .exec-heading h2 { margin:.2rem 0 0; font-size:1.15rem; font-weight:900; color:#0f172a; }
+  .exec-heading p { margin:.2rem 0 0; max-width:62rem; color:#64748b; font-size:.83rem; line-height:1.45; }
+  .exec-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; }
+  .exec-grid--2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .exec-grid--3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .exec-grid--wide { grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); }
+  .exec-card { padding:1rem; min-width:0; }
+  .exec-card h3 { margin:0; color:#0f172a; font-size:.92rem; font-weight:900; }
+  .exec-card .exec-card-note { margin:.2rem 0 0; color:#64748b; font-size:.72rem; line-height:1.35; }
+  .exec-chart { width:100%; height:300px; margin-top:.75rem; }
+  .exec-chart--tall { height:430px; }
+  .exec-chart--compact { height:250px; }
+  .exec-table { width:100%; border-collapse:collapse; font-size:.78rem; }
+  .exec-table caption { text-align:left; color:#64748b; font-size:.72rem; font-weight:700; padding:.4rem 0 .5rem; }
+  .exec-table th { padding:.5rem .55rem; color:#64748b; font-size:.66rem; text-transform:uppercase; letter-spacing:.08em; text-align:left; border-bottom:1px solid #dbe4ec; white-space:nowrap; }
+  .exec-table td { padding:.55rem; border-bottom:1px solid #edf2f7; color:#334155; vertical-align:top; }
+  .exec-table tr:last-child td { border-bottom:0; }
+  .exec-table strong { color:#0f172a; }
+  .exec-scroll { overflow-x:auto; margin-top:.85rem; }
+  .exec-empty { display:flex; min-height:180px; align-items:center; justify-content:center; margin-top:.75rem; border:1px dashed #cbd5e1; border-radius:.85rem; padding:1rem; text-align:center; color:#64748b; font-size:.8rem; font-weight:600; }
+  .exec-alert-row { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.65rem; align-items:start; padding:.7rem 0; border-bottom:1px solid #edf2f7; }
+  .exec-alert-row:last-child { border-bottom:0; }
+  .exec-alert-row p { margin:0; font-size:.8rem; font-weight:700; color:#0f172a; }
+  .exec-alert-row small { display:block; margin-top:.15rem; color:#64748b; font-size:.7rem; }
+  .exec-pill { display:inline-flex; align-items:center; border-radius:999px; padding:.2rem .55rem; font-size:.65rem; font-weight:800; white-space:nowrap; }
+  .exec-pill--action { background:#fee2e2; color:#991b1b; }
+  .exec-pill--watch { background:#ffedd5; color:#9a3412; }
+  .exec-pill--ok { background:#dcfce7; color:#166534; }
+  .exec-pill--muted { background:#f1f5f9; color:#475569; }
+  .exec-note { border-left:3px solid #0095c9; border-radius:.5rem; background:#f0f9ff; padding:.75rem .9rem; color:#0c4a6e; font-size:.78rem; line-height:1.45; }
+  .exec-metric-row { display:flex; justify-content:space-between; gap:1rem; padding:.55rem 0; border-bottom:1px solid #edf2f7; font-size:.8rem; }
+  .exec-metric-row:last-child { border-bottom:0; }
+  .exec-metric-row strong { color:#0f172a; }
+  .dark .exec-kpi strong, .dark .exec-heading h2, .dark .exec-card h3, .dark .exec-table strong, .dark .exec-alert-row p, .dark .exec-metric-row strong { color:#f8fafc; }
+  .dark .exec-kpi small, .dark .exec-heading p, .dark .exec-card .exec-card-note, .dark .exec-table th, .dark .exec-table td, .dark .exec-alert-row small, .dark .exec-metric-row, .dark .exec-scroll { color:#94a3b8; }
+  .dark .exec-kpi .exec-kpi-icon { background:#17344c; color:#7dd3fc; }
+  .dark .exec-table th, .dark .exec-table td, .dark .exec-alert-row, .dark .exec-metric-row { border-color:#263449; }
+  .dark .exec-empty { border-color:#334155; color:#94a3b8; }
+  .dark .exec-note { border-left-color:#38bdf8; background:#0b2942; color:#bae6fd; }
+  @media (min-width:720px){ .exec-kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr));} }
+  @media (min-width:1180px){ .exec-kpi-grid{grid-template-columns:repeat(8,minmax(0,1fr));} .exec-grid--3{grid-template-columns:repeat(3,minmax(0,1fr));} }
+  @media (max-width:900px){ .exec-grid--2,.exec-grid--3,.exec-grid--wide{grid-template-columns:1fr;} .exec-chart{height:270px;} .exec-chart--tall{height:360px;} }
+  @media (max-width:640px){ .exec-alerts-table th:nth-child(3), .exec-alerts-table td:nth-child(3){display:none;} .exec-table th,.exec-table td{padding:.45rem .35rem;} }
+</style>
+
+<div data-executive-dashboard>
+  <div class="exec-kpi-grid" aria-label="Indicateurs clés du pilotage">
+    <article class="activity-card exec-kpi"><span class="exec-kpi-icon"><i data-lucide="gauge" class="h-4 w-4"></i></span><span class="activity-label">Score global</span><strong>{% if executive.overview.global_score is not None %}{{ executive.overview.global_score }} %{% else %}Non configuré{% endif %}</strong><small>Moyenne des indicateurs disponibles</small></article>
+    <article class="activity-card exec-kpi"><span class="exec-kpi-icon"><i data-lucide="list-checks" class="h-4 w-4"></i></span><span class="activity-label">Tâches ouvertes</span><strong>{{ executive.overview.open_tasks }}</strong><small>{{ executive.overview.completed_tasks }} complétée{{ executive.overview.completed_tasks|pluralize }}</small></article>
+    <article class="activity-card exec-kpi"><span class="exec-kpi-icon"><i data-lucide="alarm-clock" class="h-4 w-4"></i></span><span class="activity-label">En retard</span><strong>{{ executive.overview.late_tasks }}</strong><small>{{ executive.overview.blocked_tasks }} bloquée{{ executive.overview.blocked_tasks|pluralize }}</small></article>
+    <article class="activity-card exec-kpi"><span class="exec-kpi-icon"><i data-lucide="files" class="h-4 w-4"></i></span><span class="activity-label">Normes actives</span><strong>{{ executive.overview.norms_in_progress }}</strong><small>{{ executive.overview.norms_published }} publiée{{ executive.overview.norms_published|pluralize }} au JO</small></article>
+    <article class="activity-card exec-kpi"><span class="exec-kpi-icon"><i data-lucide="calendar-check-2" class="h-4 w-4"></i></span><span class="activity-label">Réunions tenues</span><strong>{{ executive.overview.meetings }}</strong><small>Sur la période analysée</small></article>
+    <article class="activity-card exec-kpi"><span class="exec-kpi-icon"><i data-lucide="users-round" class="h-4 w-4"></i></span><span class="activity-label">Présence moyenne</span><strong>{% if executive.overview.presence_rate is not None %}{{ executive.overview.presence_rate }} %{% else %}Non configuré{% endif %}</strong><small>Présents / présences enregistrées</small></article>
+    <article class="activity-card exec-kpi"><span class="exec-kpi-icon"><i data-lucide="shield-alert" class="h-4 w-4"></i></span><span class="activity-label">Alertes ouvertes</span><strong>{{ executive.overview.open_alerts }}</strong><small>Action requise ou à surveiller</small></article>
+    <article class="activity-card exec-kpi"><span class="exec-kpi-icon"><i data-lucide="user-check" class="h-4 w-4"></i></span><span class="activity-label">Experts actifs</span><strong>{{ executive.overview.experts }}</strong><small>{{ executive.overview.active_sc }} sous-commission{{ executive.overview.active_sc|pluralize }}</small></article>
+  </div>
+
+  <section class="exec-section" aria-labelledby="exec-ensemble-title">
+    <div class="exec-heading"><div><p class="activity-label text-sky-700">01 · Vue d’ensemble</p><h2 id="exec-ensemble-title">Performance institutionnelle consolidée</h2><p>Une lecture unique des cinq dimensions de suivi, sans masquer les indicateurs non configurés.</p></div></div>
+    <div class="exec-grid exec-grid--3">
+      <article class="activity-card exec-card"><h3>Atteinte globale</h3><p class="exec-card-note">Moyenne des dimensions disponibles sur la période.</p><div id="exec-gauge-chart" class="exec-chart exec-chart--compact" role="img" aria-label="Jauge du score global de performance"></div></article>
+      <article class="activity-card exec-card"><h3>Radar des cinq dimensions</h3><p class="exec-card-note">Production, qualité, complétude, avancement et engagement.</p><div id="exec-radar-chart" class="exec-chart exec-chart--compact" role="img" aria-label="Radar des cinq dimensions de performance"></div></article>
+      <article class="activity-card exec-card"><h3>État des tâches</h3><p class="exec-card-note">{{ executive.overview.task_count }} tâche{{ executive.overview.task_count|pluralize }} dans le périmètre.</p><div id="exec-task-donut" class="exec-chart exec-chart--compact" role="img" aria-label="Répartition des tâches par état"></div></article>
+    </div>
+    <details class="activity-card exec-card"><summary class="cursor-pointer text-sm font-bold text-slate-700 dark:text-slate-200">Voir les valeurs et la méthode</summary><div class="exec-scroll"><table class="exec-table"><caption>Dimensions de performance</caption><thead><tr><th>Dimension</th><th>Valeur</th><th>Source</th></tr></thead><tbody>{% for item in executive.overview.radar %}<tr><th scope="row">{{ item.label }}</th><td>{% if item.value is not None %}{{ item.value }} %{% else %}Non configuré{% endif %}</td><td>{{ item.key }}</td></tr>{% endfor %}</tbody></table></div><p class="exec-note mt-3">{{ executive.meta.data_note }}</p></details>
+  </section>
+
+  <section class="exec-section" aria-labelledby="exec-performance-title">
+    <div class="exec-heading"><div><p class="activity-label text-sky-700">02 · Performance</p><h2 id="exec-performance-title">Sous-commissions et experts</h2><p>Comparaison des productions, de la qualité et de l’avancement. La taille des bulles traduit le nombre de membres connus.</p></div></div>
+    <div class="exec-grid exec-grid--wide">
+      <article class="activity-card exec-card"><h3>Production et qualité par sous-commission</h3><p class="exec-card-note">Barres : production et qualité. Courbe : respect du planning.</p><div id="exec-performance-chart" class="exec-chart" role="img" aria-label="Production, qualité et avancement par sous-commission"></div></article>
+      <article class="activity-card exec-card"><h3>Charge et performance</h3><p class="exec-card-note">Tâches ouvertes en abscisse, production en ordonnée.</p><div id="exec-scatter-chart" class="exec-chart" role="img" aria-label="Nuage de points charge et performance des sous-commissions"></div></article>
+    </div>
+    <div class="activity-card exec-card"><div class="exec-scroll"><table class="exec-table"><caption>Performance des sous-commissions</caption><thead><tr><th>Sous-commission</th><th>Membres</th><th>Tâches ouvertes</th><th>En retard</th><th>Production</th><th>Qualité</th></tr></thead><tbody>{% for row in executive.performance.rows %}<tr><th scope="row"><strong>{{ row.code }}</strong><br><span class="text-xs text-slate-500">{{ row.name }}</span></th><td>{{ row.members }}</td><td>{{ row.open_tasks }}</td><td>{{ row.late_tasks }}</td><td>{% if row.production is not None %}{{ row.production }} %{% else %}—{% endif %}</td><td>{% if row.quality is not None %}{{ row.quality }} %{% else %}—{% endif %}</td></tr>{% empty %}<tr><td colspan="6">Aucune sous-commission configurée.</td></tr>{% endfor %}</tbody></table></div></div>
+    <div class="activity-card exec-card"><h3>Experts les plus sollicités</h3><div class="exec-scroll"><table class="exec-table"><caption>Charge et production par expert</caption><thead><tr><th>Expert</th><th>Structure</th><th>Tâches ouvertes</th><th>En retard</th><th>Production</th><th>Capacité hebdo.</th></tr></thead><tbody>{% for row in executive.performance.experts %}<tr><th scope="row"><strong>{{ row.name }}</strong><br><span class="text-xs text-slate-500">{{ row.sc|default:'Périmètre non rattaché' }}</span></th><td>{{ row.structure|default:'—' }}</td><td>{{ row.open_tasks }}</td><td>{{ row.late_tasks }}</td><td>{% if row.production is not None %}{{ row.production }} %{% else %}—{% endif %}</td><td>{% if row.capacity %}{{ row.capacity }} min{% else %}—{% endif %}</td></tr>{% empty %}<tr><td colspan="6">Aucune tâche nominative sur la période.</td></tr>{% endfor %}</tbody></table></div></div>
+  </section>
+
+  <section class="exec-section" aria-labelledby="exec-norms-title">
+    <div class="exec-heading"><div><p class="activity-label text-sky-700">03 · Production normative</p><h2 id="exec-norms-title">Livrables et jalons</h2><p>Pipeline des normes, chronogramme des dossiers actifs et rythme de création et de publication.</p></div></div>
+    <div class="exec-grid exec-grid--wide">
+      <article class="activity-card exec-card"><h3>Pipeline normatif</h3><p class="exec-card-note">Répartition des {{ executive.norms.pipeline_total }} dossier{{ executive.norms.pipeline_total|pluralize }} par étape.</p><div id="exec-pipeline-chart" class="exec-chart" role="img" aria-label="Pipeline des normes par étape"></div></article>
+      <article class="activity-card exec-card"><h3>Rythme de production</h3><p class="exec-card-note">Créations et publications au Journal Officiel.</p><div id="exec-norm-timeline-chart" class="exec-chart" role="img" aria-label="Créations et publications de normes par mois"></div></article>
+    </div>
+    <article class="activity-card exec-card"><h3>Diagramme de Gantt des livrables normatifs</h3><p class="exec-card-note">{{ executive.norms.active_count }} dossier{{ executive.norms.active_count|pluralize }} actif{{ executive.norms.active_count|pluralize }} · {{ executive.norms.late_count }} jalon{{ executive.norms.late_count|pluralize }} dépassé{{ executive.norms.late_count|pluralize }}.</p><div id="exec-gantt-chart" class="exec-chart exec-chart--tall" role="img" aria-label="Chronogramme des livrables normatifs"></div><p class="exec-note mt-3">La date de fin affichée est la dernière étape datée du dossier ; à défaut, une échéance indicative de 90 jours est utilisée. Elle ne remplace pas une échéance réglementaire.</p></article>
+    <div class="activity-card exec-card"><div class="exec-scroll"><table class="exec-table"><caption>Dossiers normatifs actifs</caption><thead><tr><th>Référence</th><th>Étape</th><th>Début</th><th>Fin retenue</th><th>Avancement</th></tr></thead><tbody>{% for row in executive.norms.gantt %}<tr><th scope="row"><strong>{{ row.reference }}</strong><br><span class="text-xs text-slate-500">{{ row.label|slice:'0:80' }}</span></th><td>{{ row.status_label }}</td><td>{{ row.start }}</td><td>{{ row.end }}{% if row.is_late %} <span class="exec-pill exec-pill--action">Dépassé</span>{% endif %}</td><td>{{ row.progress }} %</td></tr>{% empty %}<tr><td colspan="5">Aucun dossier normatif actif.</td></tr>{% endfor %}</tbody></table></div></div>
+  </section>
+
+  <section class="exec-section" aria-labelledby="exec-attendance-title">
+    <div class="exec-heading"><div><p class="activity-label text-sky-700">04 · Présence et assiduité</p><h2 id="exec-attendance-title">Participation aux réunions</h2><p>Présences enregistrées, seuils par type de réunion et quorum des procès-verbaux.</p></div></div>
+    <div class="exec-grid exec-grid--3">
+      <article class="activity-card exec-card"><h3>Répartition des présences</h3><p class="exec-card-note">Présents, excusés et absents.</p><div id="exec-attendance-donut" class="exec-chart exec-chart--compact" role="img" aria-label="Répartition des présences"></div></article>
+      <article class="activity-card exec-card"><h3>Taux par type de réunion</h3><p class="exec-card-note">Trait bleu : taux observé. Repère : seuil configuré.</p><div id="exec-threshold-chart" class="exec-chart exec-chart--compact" role="img" aria-label="Taux de présence et seuils par type de réunion"></div></article>
+      <article class="activity-card exec-card"><h3>Quorum</h3><p class="exec-card-note">Procès-verbaux de la période.</p><div class="exec-chart exec-chart--compact"><div class="exec-metric-row"><span>PV enregistrés</span><strong>{{ executive.compliance.quorum.total }}</strong></div><div class="exec-metric-row"><span>Quorum atteint</span><strong>{{ executive.compliance.quorum.reached }}</strong></div><div class="exec-metric-row"><span>Taux de quorum</span><strong>{% if executive.attendance.quorum_rate is not None %}{{ executive.attendance.quorum_rate }} %{% else %}Non configuré{% endif %}</strong></div></div></article>
+    </div>
+    <article class="activity-card exec-card"><h3>Carte de chaleur des présences</h3><p class="exec-card-note">Taux de présence par semaine et par type de réunion ; les cases vides ne sont pas inventées.</p><div id="exec-heatmap-chart" class="exec-chart" role="img" aria-label="Carte de chaleur des présences par semaine et type de réunion"></div></article>
+    <div class="activity-card exec-card"><div class="exec-scroll"><table class="exec-table"><caption>Dernières réunions</caption><thead><tr><th>Réunion</th><th>Type</th><th>Date</th><th>Statut</th><th>Présents</th></tr></thead><tbody>{% for row in executive.attendance.meetings %}<tr><th scope="row">{{ row.title }}</th><td>{{ row.type }}</td><td>{{ row.date }}</td><td>{{ row.status }}</td><td>{{ row.present }} / {{ row.total }}</td></tr>{% empty %}<tr><td colspan="5">Aucune réunion sur la période.</td></tr>{% endfor %}</tbody></table></div></div>
+  </section>
+
+  <section class="exec-section" aria-labelledby="exec-workload-title">
+    <div class="exec-heading"><div><p class="activity-label text-sky-700">05 · Charge et compétences</p><h2 id="exec-workload-title">Capacité et couverture</h2><p>Charge ouverte par sous-commission, capacité déclarée et distribution des spécialités.</p></div></div>
+    <div class="exec-grid exec-grid--wide">
+      <article class="activity-card exec-card"><h3>Charge ouverte par sous-commission</h3><p class="exec-card-note">Tâches ouvertes, dont tâches en retard.</p><div id="exec-load-chart" class="exec-chart" role="img" aria-label="Charge ouverte par sous-commission"></div></article>
+      <article class="activity-card exec-card"><h3>Charge planifiée et capacité</h3><p class="exec-card-note">Heures issues des efforts attendus et des objectifs hebdomadaires.</p><div id="exec-capacity-chart" class="exec-chart" role="img" aria-label="Charge planifiée et capacité par sous-commission"></div></article>
+    </div>
+    <div class="exec-grid exec-grid--wide">
+      <article class="activity-card exec-card"><h3>Spécialités déclarées</h3><p class="exec-card-note">Couverture : {{ executive.workload.specialty_coverage|default:'Non configuré' }}{% if executive.workload.specialty_coverage is not None %} %{% endif %} des experts actifs.</p><div id="exec-specialties-chart" class="exec-chart" role="img" aria-label="Spécialités déclarées par les experts"></div></article>
+      <article class="activity-card exec-card"><h3>Experts et charge</h3><div class="exec-scroll"><table class="exec-table"><caption>Charge nominative</caption><thead><tr><th>Expert</th><th>Tâches ouvertes</th><th>Poids</th><th>Capacité</th></tr></thead><tbody>{% for row in executive.workload.experts %}<tr><th scope="row">{{ row.name }}</th><td>{{ row.open_tasks }}</td><td>{{ row.weight }}</td><td>{% if row.capacity %}{{ row.capacity }} min/sem.{% else %}Non configuré{% endif %}</td></tr>{% empty %}<tr><td colspan="4">Aucune charge nominative.</td></tr>{% endfor %}</tbody></table></div></article>
+    </div>
+  </section>
+
+  <section class="exec-section" aria-labelledby="exec-compliance-title">
+    <div class="exec-heading"><div><p class="activity-label text-sky-700">06 · Conformité et alertes</p><h2 id="exec-compliance-title">Points de vigilance</h2><p>Respect des seuils, alertes ouvertes, blocages et conformité institutionnelle.</p></div></div>
+    <div class="exec-grid exec-grid--wide">
+      <article class="activity-card exec-card"><h3>Respect des seuils</h3><p class="exec-card-note">Barres : valeur observée. Repère : seuil de conformité.</p><div id="exec-compliance-chart" class="exec-chart" role="img" aria-label="Indicateurs de conformité et seuils"></div></article>
+      <article class="activity-card exec-card"><h3>Alertes et exceptions</h3><div class="exec-metric-row"><span>Action requise</span><strong>{{ executive.compliance.alerts_by_severity.action }}</strong></div><div class="exec-metric-row"><span>À surveiller</span><strong>{{ executive.compliance.alerts_by_severity.watch }}</strong></div><div class="exec-metric-row"><span>Exceptions de planning</span><strong>{{ executive.compliance.exceptions|length }}</strong></div><div class="exec-scroll"><table class="exec-table exec-alerts-table"><caption>Alertes les plus récentes</caption><thead><tr><th>Alerte</th><th>Gravité</th><th>Statut</th></tr></thead><tbody>{% for row in executive.compliance.alerts %}<tr><th scope="row"><strong>{{ row.message }}</strong><br><span class="text-xs text-slate-500">{{ row.expert|default:'Non nominatif' }}{% if row.norme %} · {{ row.norme }}{% endif %}</span></th><td><span class="exec-pill {% if row.severity == 'ACTION' %}exec-pill--action{% else %}exec-pill--watch{% endif %}">{{ row.severity_label }}</span></td><td>{{ row.status_label }}</td></tr>{% empty %}<tr><td colspan="3">Aucune alerte ouverte.</td></tr>{% endfor %}</tbody></table></div></article>
+    </div>
+    <div class="exec-grid exec-grid--2">
+      <article class="activity-card exec-card"><h3>Exceptions de planning</h3><div class="exec-scroll"><table class="exec-table"><caption>Tâches bloquées, en retard ou sans responsable</caption><thead><tr><th>Tâche</th><th>Type</th><th>Responsable</th><th>Échéance</th></tr></thead><tbody>{% for row in executive.compliance.exceptions %}<tr><th scope="row"><strong>{{ row.label }}</strong><br><span class="text-xs text-slate-500">{{ row.detail }}</span></th><td>{{ row.kind }}</td><td>{{ row.assigned_to|default:'Non assigné' }}</td><td>{{ row.due_date|default:'—' }}</td></tr>{% empty %}<tr><td colspan="4">Aucune exception de planning.</td></tr>{% endfor %}</tbody></table></div></article>
+      <article class="activity-card exec-card"><h3>Conflits d’intérêts</h3><div class="exec-empty" style="min-height:150px">Non configuré · aucun registre de conflits d’intérêts n’est disponible. Aucun indicateur n’est calculé à partir d’une donnée absente.</div></article>
+    </div>
+  </section>
+</div>
+
+{{ executive|json_script:'executive-dashboard-data' }}
+{% endblock %}
+
+{% block activity_scripts %}
+<script src="{% static 'vendor/echarts.min.js' %}"></script>
+<script>
+(() => {
+  const node = document.getElementById('executive-dashboard-data');
+  if (!node || !window.echarts) return;
+  const data = JSON.parse(node.textContent);
+  const dark = () => document.documentElement.classList.contains('dark');
+  const text = () => dark() ? '#cbd5e1' : '#475569';
+  const muted = () => dark() ? '#94a3b8' : '#64748b';
+  const grid = () => dark() ? '#263449' : '#e2e8f0';
+  const surface = () => dark() ? '#0f172a' : '#ffffff';
+  const charts = [];
+  const empty = (id, message) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = `<div class="exec-empty">${message}</div>`;
+  };
+  const mount = (id, option, hasData = true, message = 'Graphique non configuré pour cette période.') => {
+    if (!hasData) { empty(id, message); return; }
+    const el = document.getElementById(id);
+    if (!el) return;
+    const chart = echarts.init(el);
+    chart.setOption(option);
+    charts.push(chart);
+  };
+  const tooltip = () => ({ backgroundColor: surface(), borderColor: grid(), textStyle: { color: dark() ? '#f8fafc' : '#0f172a' } });
+  const axis = () => ({ axisLine: { lineStyle: { color: grid() } }, axisLabel: { color: text() }, splitLine: { lineStyle: { color: grid() } } });
+  const legend = () => ({ bottom: 0, textStyle: { color: text() } });
+
+  const score = data.overview.global_score;
+  mount('exec-gauge-chart', {
+    tooltip: tooltip(),
+    series: [{
+      type: 'gauge', startAngle: 220, endAngle: -40, min: 0, max: 100, radius: '92%',
+      progress: { show: true, width: 14, itemStyle: { color: '#0095c9' } },
+      axisLine: { lineStyle: { width: 14, color: [[1, grid()]] } },
+      axisTick: { show: false }, splitLine: { show: false }, axisLabel: { show: false },
+      pointer: { show: false }, anchor: { show: false },
+      title: { show: true, offsetCenter: [0, '30%'], color: muted(), fontSize: 12 },
+      detail: { offsetCenter: [0, '-4%'], fontSize: 30, fontWeight: 900, color: dark() ? '#f8fafc' : '#0f172a', formatter: value => value + ' %' },
+      data: [{ value: score ?? 0, name: score === null ? 'Non configuré' : 'Score global' }],
+    }],
+  }, score !== null);
+
+  const radarValues = data.overview.radar.map(item => item.value ?? 0);
+  const radarConfigured = data.overview.radar.some(item => item.value !== null);
+  mount('exec-radar-chart', {
+    tooltip: tooltip(),
+    radar: {
+      indicator: data.overview.radar.map(item => ({ name: item.label, max: 100 })),
+      radius: '62%', splitNumber: 4, axisName: { color: text(), fontSize: 10 },
+      splitLine: { lineStyle: { color: grid() } }, splitArea: { areaStyle: { color: ['transparent'] } }, axisLine: { lineStyle: { color: grid() } },
+    },
+    series: [{ type: 'radar', symbolSize: 5, data: [{ value: radarValues, name: 'Périmètre', areaStyle: { color: 'rgba(0,149,201,.22)' }, lineStyle: { color: '#0095c9' }, itemStyle: { color: '#0095c9' } }] }],
+  }, radarConfigured);
+
+  const donutTotal = data.overview.task_count;
+  mount('exec-task-donut', {
+    tooltip: tooltip(), legend: legend(),
+    title: { text: String(donutTotal), subtext: 'tâches', left: 'center', top: '38%', textStyle: { color: dark() ? '#f8fafc' : '#0f172a', fontSize: 24, fontWeight: 900 }, subtextStyle: { color: muted(), fontSize: 11 } },
+    series: [{ type: 'pie', radius: ['50%', '72%'], center: ['50%', '45%'], avoidLabelOverlap: true, label: { show: false }, itemStyle: { borderColor: surface(), borderWidth: 3 }, data: data.overview.donut.filter(item => item.value).map(item => ({ ...item, itemStyle: { color: item.color } })) }],
+  }, donutTotal > 0);
+
+  const performanceRows = data.performance.rows;
+  mount('exec-performance-chart', {
+    tooltip: { ...tooltip(), trigger: 'axis' }, legend: legend(),
+    grid: { left: 42, right: 18, top: 26, bottom: 48, containLabel: true },
+    xAxis: { type: 'category', data: performanceRows.map(row => row.code), ...axis() },
+    yAxis: { type: 'value', min: 0, max: 100, ...axis() },
+    series: [
+      { name: 'Production', type: 'bar', barMaxWidth: 28, itemStyle: { color: '#0095c9', borderRadius: [4, 4, 0, 0] }, data: performanceRows.map(row => row.production) },
+      { name: 'Qualité', type: 'bar', barMaxWidth: 28, itemStyle: { color: '#15803d', borderRadius: [4, 4, 0, 0] }, data: performanceRows.map(row => row.quality) },
+      { name: 'Avancement', type: 'line', smooth: true, symbolSize: 6, lineStyle: { width: 2, color: '#db3832' }, itemStyle: { color: '#db3832' }, data: performanceRows.map(row => row.advancement) },
+    ],
+  }, performanceRows.length > 0);
+
+  mount('exec-scatter-chart', {
+    tooltip: { ...tooltip(), formatter: params => `${params.data.name}<br>Tâches ouvertes : ${params.value[0]}<br>Production : ${params.value[1]} %<br>Membres : ${params.value[2]}` },
+    grid: { left: 42, right: 18, top: 26, bottom: 42, containLabel: true },
+    xAxis: { type: 'value', name: 'Tâches ouvertes', nameTextStyle: { color: muted() }, ...axis() },
+    yAxis: { type: 'value', name: 'Production (%)', min: 0, max: 100, nameTextStyle: { color: muted() }, ...axis() },
+    series: [{ type: 'scatter', data: data.performance.scatter.map(item => ({ name: item.name, value: item.value, symbolSize: Math.max(14, Math.min(46, 12 + item.value[2] * 4)), itemStyle: { color: item.late ? '#db3832' : '#0095c9', opacity: .82 } })) }],
+  }, data.performance.scatter.length > 0);
+
+  const pipeline = data.norms.pipeline.filter(row => row.value > 0);
+  mount('exec-pipeline-chart', {
+    tooltip: { ...tooltip(), trigger: 'axis', axisPointer: { type: 'shadow' } },
+    grid: { left: 96, right: 48, top: 14, bottom: 20, containLabel: true },
+    xAxis: { type: 'value', minInterval: 1, ...axis() },
+    yAxis: { type: 'category', data: pipeline.map(row => row.label), axisLabel: { color: text(), fontSize: 10, width: 90, overflow: 'truncate' }, axisLine: { lineStyle: { color: grid() } } },
+    series: [{ type: 'bar', barMaxWidth: 18, label: { show: true, position: 'right', color: text() }, data: pipeline.map(row => ({ value: row.value, itemStyle: { color: row.color, borderRadius: [0, 5, 5, 0] } })) }],
+  }, pipeline.length > 0);
+
+  mount('exec-norm-timeline-chart', {
+    tooltip: { ...tooltip(), trigger: 'axis' }, legend: legend(),
+    grid: { left: 38, right: 16, top: 26, bottom: 48, containLabel: true },
+    xAxis: { type: 'category', data: data.norms.timeline.labels, axisLabel: { color: text(), rotate: 25 }, axisLine: { lineStyle: { color: grid() } } },
+    yAxis: { type: 'value', minInterval: 1, ...axis() },
+    series: [
+      { name: 'Créées', type: 'bar', barMaxWidth: 24, itemStyle: { color: '#0095c9', borderRadius: [4, 4, 0, 0] }, data: data.norms.timeline.created },
+      { name: 'Publiées', type: 'bar', barMaxWidth: 24, itemStyle: { color: '#15803d', borderRadius: [4, 4, 0, 0] }, data: data.norms.timeline.published },
+    ],
+  }, data.norms.timeline.labels.length > 0);
+
+  const gantt = data.norms.gantt;
+  mount('exec-gantt-chart', {
+    tooltip: { ...tooltip(), formatter: params => { const row = gantt[params.dataIndex]; return `${row.reference}<br>${row.status_label}<br>${row.start} → ${row.end}<br>Avancement retenu : ${row.progress} %`; } },
+    grid: { left: 10, right: 30, top: 16, bottom: 42, containLabel: true },
+    xAxis: { type: 'time', axisLine: { lineStyle: { color: grid() } }, axisLabel: { color: text(), fontSize: 10, hideOverlap: true, formatter: value => { const d = new Date(value); return `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getFullYear()).slice(-2)}`; } }, splitLine: { lineStyle: { color: grid() } } },
+    yAxis: { type: 'category', data: gantt.map(row => row.reference), axisLabel: { color: text(), fontSize: 10, width: 100, overflow: 'truncate' }, axisLine: { lineStyle: { color: grid() } } },
+    series: [{
+      type: 'custom',
+      renderItem: (params, api) => {
+        const index = api.value(0);
+        const start = api.coord([api.value(1), index]);
+        const end = api.coord([api.value(2), index]);
+        const height = Math.max(10, api.size([0, 1])[1] * .52);
+        return { type: 'rect', shape: { x: start[0], y: start[1] - height / 2, width: Math.max(end[0] - start[0], 2), height, r: 4 }, style: { fill: gantt[index].color } };
+      },
+      encode: { x: [1, 2], y: 0 },
+      data: gantt.map((row, index) => ({ value: [index, Date.parse(row.start), Date.parse(row.end)], itemStyle: { color: row.color } })),
+    }],
+  }, gantt.length > 0, 'Aucun dossier normatif actif.');
+
+  const attendance = data.attendance.donut.filter(item => item.value);
+  mount('exec-attendance-donut', {
+    tooltip: tooltip(), legend: legend(),
+    series: [{ type: 'pie', radius: ['46%', '70%'], center: ['50%', '45%'], label: { show: false }, itemStyle: { borderColor: surface(), borderWidth: 3 }, data: attendance.map(item => ({ ...item, itemStyle: { color: item.color } })) }],
+  }, attendance.length > 0);
+
+  const thresholds = data.attendance.thresholds;
+  mount('exec-threshold-chart', {
+    tooltip: { ...tooltip(), trigger: 'axis', formatter: params => { const row = thresholds[params[0].dataIndex]; return `${row.label}<br>Taux : ${row.rate ?? 'Non configuré'} %<br>Seuil : ${row.threshold} %<br>Présences : ${row.total}`; } },
+    grid: { left: 70, right: 52, top: 18, bottom: 28, containLabel: true },
+    xAxis: { type: 'value', min: 0, max: 100, ...axis() },
+    yAxis: { type: 'category', data: thresholds.map(row => row.label), axisLabel: { color: text(), fontSize: 10, width: 80, overflow: 'truncate' }, axisLine: { lineStyle: { color: grid() } } },
+    series: [{ type: 'bar', barMaxWidth: 18, data: thresholds.map(row => ({ value: row.rate, itemStyle: { color: row.rate !== null && row.rate < row.threshold ? '#db3832' : '#0095c9', borderRadius: [0, 5, 5, 0] } })), markLine: { symbol: 'none', silent: true, label: { color: '#db3832', fontSize: 9, formatter: 'seuil {c} %' }, lineStyle: { color: '#db3832', type: 'dashed' }, data: thresholds.map(row => ({ xAxis: row.threshold, yAxis: row.label })) } }],
+  }, thresholds.some(row => row.rate !== null));
+
+  mount('exec-heatmap-chart', {
+    tooltip: { ...tooltip(), formatter: params => `${data.attendance.heatmap.weeks[params.value[0]]} · ${data.attendance.heatmap.types[params.value[1]]}<br>${params.value[2]} % de présence` },
+    grid: { left: 78, right: 22, top: 18, bottom: 52, containLabel: true },
+    xAxis: { type: 'category', data: data.attendance.heatmap.weeks, splitArea: { show: true }, axisLabel: { color: text(), fontSize: 10 }, axisLine: { lineStyle: { color: grid() } } },
+    yAxis: { type: 'category', data: data.attendance.heatmap.types, splitArea: { show: true }, axisLabel: { color: text(), fontSize: 10 }, axisLine: { lineStyle: { color: grid() } } },
+    visualMap: { min: 0, max: 100, calculable: true, orient: 'horizontal', left: 'center', bottom: 0, textStyle: { color: muted(), fontSize: 10 }, inRange: { color: ['#fee2e2', '#fef3c7', '#bbf7d0', '#15803d'] } },
+    series: [{ type: 'heatmap', data: data.attendance.heatmap.cells, label: { show: true, color: dark() ? '#f8fafc' : '#0f172a', fontSize: 9, formatter: params => params.value[2] === null ? '' : params.value[2] + ' %' }, itemStyle: { borderColor: surface(), borderWidth: 2 } }],
+  }, data.attendance.heatmap.cells.length > 0);
+
+  const load = data.workload.load;
+  mount('exec-load-chart', {
+    tooltip: { ...tooltip(), trigger: 'axis', axisPointer: { type: 'shadow' } },
+    grid: { left: 66, right: 22, top: 16, bottom: 28, containLabel: true },
+    xAxis: { type: 'value', minInterval: 1, ...axis() },
+    yAxis: { type: 'category', data: load.map(row => row.label), axisLabel: { color: text(), fontSize: 10, width: 80, overflow: 'truncate' }, axisLine: { lineStyle: { color: grid() } } },
+    legend: legend(),
+    series: [
+      { name: 'Ouvertes', type: 'bar', stack: 'total', barMaxWidth: 18, itemStyle: { color: '#0095c9' }, data: load.map(row => Math.max(0, row.open_tasks - row.late_tasks)) },
+      { name: 'En retard', type: 'bar', stack: 'total', barMaxWidth: 18, itemStyle: { color: '#db3832' }, data: load.map(row => row.late_tasks) },
+    ],
+  }, load.length > 0);
+
+  const capacity = data.workload.capacity;
+  mount('exec-capacity-chart', {
+    tooltip: { ...tooltip(), trigger: 'axis' }, legend: legend(),
+    grid: { left: 44, right: 18, top: 28, bottom: 52, containLabel: true },
+    xAxis: { type: 'category', data: capacity.map(row => row.label), axisLabel: { color: text(), fontSize: 10, rotate: 20 }, axisLine: { lineStyle: { color: grid() } } },
+    yAxis: { type: 'value', name: 'heures', nameTextStyle: { color: muted() }, ...axis() },
+    series: [
+      { name: 'Charge planifiée', type: 'bar', barMaxWidth: 24, itemStyle: { color: '#0095c9', borderRadius: [4, 4, 0, 0] }, data: capacity.map(row => row.planned_hours) },
+      { name: 'Capacité', type: 'bar', barMaxWidth: 24, itemStyle: { color: '#94a3b8', borderRadius: [4, 4, 0, 0] }, data: capacity.map(row => row.capacity_hours) },
+    ],
+  }, capacity.some(row => row.capacity_hours !== null), 'Capacité non configurée · aucun objectif hebdomadaire et aucune charge attendue renseignés.');
+
+  const specialties = data.workload.specialties;
+  mount('exec-specialties-chart', {
+    tooltip: { ...tooltip(), trigger: 'axis', axisPointer: { type: 'shadow' } },
+    grid: { left: 96, right: 28, top: 14, bottom: 20, containLabel: true },
+    xAxis: { type: 'value', minInterval: 1, ...axis() },
+    yAxis: { type: 'category', data: specialties.map(row => row.label), axisLabel: { color: text(), fontSize: 10, width: 92, overflow: 'truncate' }, axisLine: { lineStyle: { color: grid() } } },
+    series: [{ type: 'bar', barMaxWidth: 16, label: { show: true, position: 'right', color: text() }, itemStyle: { color: '#6366f1', borderRadius: [0, 5, 5, 0] }, data: specialties.map(row => row.value) }],
+  }, specialties.length > 0, 'Spécialités non renseignées · compléter les profils experts.');
+
+  const compliance = data.compliance.indicators;
+  mount('exec-compliance-chart', {
+    tooltip: { ...tooltip(), trigger: 'axis', formatter: params => { const row = compliance[params[0].dataIndex]; return `${row.label}<br>Valeur : ${row.value ?? 'Non configuré'} %<br>Seuil : ${row.threshold} %<br>Statut : ${row.status}`; } },
+    grid: { left: 122, right: 64, top: 18, bottom: 24, containLabel: true },
+    xAxis: { type: 'value', min: 0, max: 100, ...axis() },
+    yAxis: { type: 'category', data: compliance.map(row => row.label), axisLabel: { color: text(), fontSize: 10, width: 118, overflow: 'truncate' }, axisLine: { lineStyle: { color: grid() } } },
+    series: [{ type: 'bar', barMaxWidth: 18, data: compliance.map(row => ({ value: row.value, itemStyle: { color: row.status === 'conforme' ? '#15803d' : row.status === 'attention' ? '#db3832' : '#94a3b8', borderRadius: [0, 5, 5, 0] } })), markLine: { symbol: 'none', silent: true, label: { color: '#db3832', fontSize: 9, formatter: 'seuil {c} %' }, lineStyle: { color: '#db3832', type: 'dashed' }, data: compliance.map(row => ({ xAxis: row.threshold, yAxis: row.label })) } }],
+  }, compliance.some(row => row.value !== null));
+
+  const resize = () => charts.forEach(chart => chart.resize());
+  window.addEventListener('resize', resize);
+  document.querySelectorAll('[data-theme-toggle], button[onclick="toggleActivityTheme()"]').forEach(button => button.addEventListener('click', () => setTimeout(() => { charts.forEach(chart => chart.dispose()); window.location.reload(); }, 20)));
+})();
+</script>
+{% endblock %}

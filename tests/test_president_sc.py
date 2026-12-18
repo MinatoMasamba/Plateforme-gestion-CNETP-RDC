@@ -111,6 +111,58 @@ def test_norms_tasks_versions_and_historical_filters_stay_in_sc(client, expert_f
     assert client.get(reverse('web:president_sc_data'), {'sc': sc.pk + 999}).status_code == 403
 
 
+def test_wg_president_sees_only_their_group(client, expert_factory, user_factory, norme_factory, ctm_factory, wg_factory):
+    president = expert_factory()
+    visitor = expert_factory(user=user_factory(username='wg-visitor', email='wg-visitor@example.test'))
+    ctm = ctm_factory()
+    own = wg_factory(ctm=ctm, president=president)
+    other = wg_factory(ctm=ctm)
+    own_norm = norme_factory(ctm=ctm, wg=own, reference_number='NCD-WG-OWN')
+    norme_factory(ctm=ctm, wg=other, reference_number='NCD-WG-OTHER')
+    Tache.objects.create(working_group=own, norme=own_norm, titre='Relecture',
+                         assigned_to=visitor, status='IN_PROGRESS')
+
+    client.force_login(visitor.user)
+    assert client.get(reverse('web:president_wg')).status_code == 403
+    assert client.get(reverse('web:president_wg_data')).status_code == 403
+
+    client.force_login(president.user)
+    assert client.get(reverse('web:president_wg')).status_code == 200
+    assert 'Supervision de mon WG' in client.get(reverse('web:app')).content.decode()
+    data = client.get(reverse('web:president_wg_data')).json()
+    assert data['scope']['id'] == own.pk
+    assert [row['id'] for row in data['norms']] == [own_norm.pk]
+    assert data['norms'][0]['rows'][0]['name'] == (visitor.full_name or visitor.user.username)
+    assert client.get(reverse('web:president_wg_data'), {'wg': other.pk}).status_code == 403
+
+
+@pytest.mark.django_db(transaction=True)
+def test_wg_president_browser_dashboard(live_server, client, expert_factory, norme_factory, ctm_factory, wg_factory):
+    from urllib.parse import urlparse
+    from playwright.sync_api import sync_playwright
+
+    president = expert_factory()
+    ctm = ctm_factory()
+    wg = wg_factory(ctm=ctm, president=president)
+    norme_factory(ctm=ctm, wg=wg, title='Norme du WG', reference_number='NCD-WG-BROWSER')
+    client.force_login(president.user)
+    host = urlparse(live_server.url).hostname
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        for width, height in ((1440, 900), (390, 844)):
+            context = browser.new_context(viewport={'width': width, 'height': height})
+            context.add_cookies([{'name': 'sessionid', 'value': client.cookies['sessionid'].value,
+                                  'domain': host, 'path': '/'}])
+            page = context.new_page()
+            page.goto(f'{live_server.url}{reverse("web:president_wg")}', wait_until='domcontentloaded')
+            page.wait_for_function("() => document.querySelector('#overview-norms')?.textContent === '1'")
+            assert page.locator('#reader-title').inner_text() == 'Norme du WG'
+            assert page.locator('#overview-tasks').inner_text() == '0'
+            page.screenshot(path=f'/tmp/president-wg-{width}.png', full_page=True)
+            context.close()
+        browser.close()
+
+
 @pytest.mark.django_db(transaction=True)
 def test_president_browser_updates_reader_and_experts(live_server, client, expert_factory, norme_factory):
     from urllib.parse import urlparse
@@ -168,6 +220,8 @@ def test_president_browser_updates_reader_and_experts(live_server, client, exper
             page.wait_for_function(
                 "() => document.querySelector('#reader-title')?.textContent.trim() === 'Norme première'"
             )
+            assert page.locator('#overview-norms').inner_text() == '2'
+            assert page.get_by_text('Plus d’informations sur ma SC').is_visible()
             page.get_by_role('link', name='Norme seconde').first.click()
             page.wait_for_function(
                 "() => document.querySelector('#reader-title')?.textContent.trim() === 'Norme seconde'"

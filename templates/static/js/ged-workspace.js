@@ -423,7 +423,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   for(const [label,value] of rows){meta.append(E('dt',label),E('dd',value));}
   panel.append(meta);
   const actions=E('div',undefined,'ged-actions');
-  actions.append(link('Ouvrir le dossier normatif','/ctc/norme/'+p.norme_id+'/lecture/'));
+  const readNorm = link('Ouvrir le dossier normatif','/ctc/norme/'+p.norme_id+'/lecture/');
+  readNorm.removeAttribute('target');
+  actions.append(readNorm);
   if(p.report)actions.append(link('Rapport de revue',p.report.url));
   actions.append(link('Consulter le fichier',v.source.url));
   actions.append(button('Ouvrir la fiche',()=>{navigate('indexation');select(p.id);}));

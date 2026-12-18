@@ -11,7 +11,7 @@ from apps.core.models import BaseModel, User
 from apps.governance.models import CTM, WG
 from apps.experts.models import Expert
 from .image_assets import NormImageStorage, image_upload_to
-from .document_storage import NormDocumentStorage, version_upload_to, jo_upload_to
+from .document_storage import NormDocumentStorage, TechnicalNoteStorage, technical_note_upload_to, version_upload_to, jo_upload_to
 from .managers import LegacyNormeManager, LegacyVersionManager
 from .rich_text import (
     CONTENT_FORMAT_CHOICES,
@@ -101,6 +101,17 @@ class Norme(BaseModel):
         ('ARCHIVED', 'Archivé'),
     ]
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='DRAFT')
+    INTAKE_CHOICES = [
+        ('PENDING', 'En attente du secrétaire WG'),
+        ('ACCEPTED', 'Acceptée'),
+        ('REJECTED', 'Refusée'),
+    ]
+    intake_status = models.CharField(max_length=10, choices=INTAKE_CHOICES, default='ACCEPTED')
+    intake_reviewed_by = models.ForeignKey(
+        User, null=True, blank=True, on_delete=models.SET_NULL, related_name='reviewed_norm_intakes'
+    )
+    intake_reviewed_at = models.DateTimeField(null=True, blank=True)
+    intake_rejection_reason = models.TextField(blank=True)
     
     # Workflow dates
     start_date = models.DateField(auto_now_add=True)
@@ -723,6 +734,8 @@ class NormeTechnicalNote(models.Model):
     kind = models.CharField(max_length=32, choices=KIND_CHOICES)
     clause_reference = models.CharField(max_length=250, blank=True)
     content = models.TextField()
+    attachment = models.FileField(storage=TechnicalNoteStorage(), upload_to=technical_note_upload_to, blank=True, default='')
+    attachment_name = models.CharField(max_length=255, blank=True, default='')
     justification = models.TextField(blank=True)
     references = models.JSONField(default=list, blank=True)
     anchor = models.JSONField(default=dict, blank=True)
@@ -741,7 +754,7 @@ class NormeTechnicalNote(models.Model):
         if self.pk:
             old = type(self).objects.get(pk=self.pk)
             protected = ('norme_id', 'version_id', 'author_id', 'kind', 'content', 'clause_reference',
-                         'justification', 'references', 'anchor', 'submitted_at', 'source_snapshot')
+                         'justification', 'references', 'anchor', 'attachment', 'attachment_name', 'submitted_at', 'source_snapshot')
             if any(getattr(old, key) != getattr(self, key) for key in protected):
                 raise ValidationError('Une note déposée est conservée ; déposez un nouvel avis pour la compléter.')
         super().save(*args, **kwargs)
@@ -792,3 +805,21 @@ class NormeImage(models.Model):
     width = models.PositiveIntegerField()
     height = models.PositiveIntegerField()
     created_at = models.DateTimeField(auto_now_add=True)
+
+
+class NormeReadVisit(models.Model):
+    """Temps de premier plan mesuré sur une ouverture du lecteur CTC."""
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='norme_read_visits')
+    norme = models.ForeignKey(Norme, on_delete=models.CASCADE, related_name='read_visits')
+    visit_id = models.UUIDField(default=uuid.uuid4)
+    started_at = models.DateTimeField(default=timezone.now)
+    last_seen_at = models.DateTimeField(default=timezone.now)
+    active_seconds = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+    read_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['user', 'norme', 'visit_id'], name='norm_read_visit_unique')]
+        indexes = [models.Index(fields=['norme', 'read_at'], name='norm_read_norm_date_idx')]
+        verbose_name = 'lecture de norme confirmée'
+        verbose_name_plural = 'lectures de normes confirmées'

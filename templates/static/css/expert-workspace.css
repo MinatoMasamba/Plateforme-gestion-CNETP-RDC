@@ -206,3 +206,13 @@ html:not(.dark) #expert-web-nav .expert-nav-button.is-active { color: #fff; back
     #editor-left-col .cnetp-rt-toolbar .cnetp-rt-btn,
     #editor-left-col .cnetp-rt-toolbar .cnetp-rt-select { min-height: 38px; }
 }
+/* Les titres arrivent au bord inférieur de la marque, puis seule leur liste défile. */
+.sidebar-shelf{position:relative;min-width:0;isolation:isolate}
+.sidebar-shelf-heading{position:sticky;top:0;z-index:3;min-height:48px!important;margin:0!important;padding:8px!important;background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;align-items:center}
+.dark .sidebar-shelf-heading{background:#08090e;border-color:#ffffff12}
+.sidebar-shelf-list{max-height:max(180px,calc(var(--sidebar-scroll-height,80dvh) - 112px));overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:auto;scrollbar-width:thin;padding:8px 0;min-width:0}
+.sidebar-shelf-list:focus-visible{outline:2px solid #0095c9;outline-offset:-2px}
+.sidebar-shelf-footer{display:flex;justify-content:flex-end;padding:8px 2px;background:#f8fafc;border-top:1px solid #e2e8f0}.dark .sidebar-shelf-footer{background:#08090e;border-color:#ffffff12}
+.sidebar-library-more{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:30px;width:auto;padding:5px 11px;border-radius:6px;border:1px solid #262626;background:#111;color:#fff;font-size:11px;line-height:18px;font-weight:600;text-decoration:none;transition:background .16s,border-color .16s}
+.sidebar-library-more>span{font-size:14px;line-height:1;font-weight:400}.sidebar-library-more:hover{background:#292929;border-color:#475569}.sidebar-library-more:focus-visible{outline:2px solid #0095c9;outline-offset:3px}
+@media(pointer:coarse){.sidebar-library-more{min-height:40px;padding-inline:14px}}

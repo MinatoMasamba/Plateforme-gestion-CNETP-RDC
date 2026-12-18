@@ -251,7 +251,7 @@ class MobileCTCViewSet(viewsets.ViewSet):
         })
 
     def _norme_results(self, statuses):
-        rows = Norme.all_objects.filter(status__in=statuses).order_by('-updated_at', 'reference_number')
+        rows = Norme.all_objects.filter(status__in=statuses, intake_status='ACCEPTED').order_by('-updated_at', 'reference_number')
         return {
             'count': rows.count(),
             'results': [
@@ -286,6 +286,7 @@ class MobileCTCViewSet(viewsets.ViewSet):
             return error
         norms = (
             Norme.all_objects
+            .filter(intake_status='ACCEPTED')
             .select_related('ctm', 'wg')
             .order_by('reference_number')[:150]
         )

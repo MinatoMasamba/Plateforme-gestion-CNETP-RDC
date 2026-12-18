@@ -229,11 +229,65 @@ def _blocks(markdown):
                 f'{exc} (ligne {line_number})'
             ) from exc
 
+    def table_cells(line):
+        value = line.strip()
+        if value.startswith('|'):
+            value = value[1:]
+        if value.endswith('|'):
+            value = value[:-1]
+        cells, cell, escaped = [], [], False
+        for character in value:
+            if escaped:
+                cell.append('\\' + character)
+                escaped = False
+            elif character == '\\':
+                escaped = True
+            elif character == '|':
+                cells.append(''.join(cell).strip())
+                cell = []
+            else:
+                cell.append(character)
+        if escaped:
+            cell.append('\\')
+        cells.append(''.join(cell).strip())
+        return cells
+
+    def table_separator(line):
+        cells = table_cells(line)
+        return len(cells) > 1 and all(re.fullmatch(r':?-{3,}:?', cell) for cell in cells)
+
     while index < len(lines):
         raw = lines[index]
         stripped = raw.strip()
         if not stripped:
             index += 1
+            continue
+
+        if '|' in raw and index + 1 < len(lines) and table_separator(lines[index + 1]):
+            table_line = index + 1
+            rows = [table_cells(raw)]
+            width = len(rows[0])
+            index += 2
+            while index < len(lines) and '|' in lines[index]:
+                row = table_cells(lines[index])
+                rows.append((row + [''] * width)[:width])
+                index += 1
+            rendered_rows = []
+            plain_rows = []
+            for row_index, row in enumerate(rows):
+                cells = [inline(cell, table_line + row_index) for cell in row]
+                tag = 'th' if row_index == 0 else 'td'
+                rendered_rows.append('<tr>' + ''.join(
+                    f'<{tag} scope="col">{value[0]}</{tag}>' if row_index == 0
+                    else f'<{tag}>{value[0]}</{tag}>'
+                    for value in cells
+                ) + '</tr>')
+                plain_rows.append('\t'.join(value[1] for value in cells))
+            blocks.append(RichBlock(
+                'table',
+                '<table><thead>' + rendered_rows[0] + '</thead><tbody>' + ''.join(rendered_rows[1:]) + '</tbody></table>',
+                '\n'.join(plain_rows),
+            ))
             continue
 
         if _RAW_HTML.search(stripped):
@@ -375,7 +429,7 @@ def to_html(content, content_format=FORMAT_MARKDOWN):
             output.append(
                 f'<h{block.level}>{block.html}</h{block.level}>'
             )
-        elif block.kind in {'ordered_list', 'unordered_list', 'quote', 'image'}:
+        elif block.kind in {'ordered_list', 'unordered_list', 'quote', 'image', 'table'}:
             output.append(block.html)
         else:
             output.append(f'<p>{block.html}</p>')

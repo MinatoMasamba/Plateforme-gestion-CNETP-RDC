@@ -54,7 +54,10 @@ from .ctc_views import (
     ctc_copil_rapport,
 )
 from .ctc_settings_views import CTCNotificationSettingsView, CTCBackupView, CTCDriveSettingsView
-from .ctc_expert_views import expert_detail as ctc_expert_detail, expert_cv as ctc_expert_cv
+from .ctc_expert_views import (
+    expert_detail as ctc_expert_detail, expert_cv as ctc_expert_cv,
+    st_post_detail as ctc_st_post_detail,
+)
 from apps.ia_agent.views_web import PilotageIAConsoleView, RAGSourceDownloadView, RAGSourceView
 from .activity_views import (
     ActivityDashboardView, ActivityCurrentSubcommissionView,
@@ -76,10 +79,12 @@ from .expert_activity_views import (
     vote_delete as expert_activity_vote_delete,
     vote_update as expert_activity_vote_update,
 )
+from .norm_intake_views import norm_intake_queue, norm_intake_detail
 from .meeting_room_views import meeting_details, meeting_list, salle_reunion
 from . import conference_views
 from .pilotage_profile_views import pilotage_profile
-from .president_sc_views import president_sc_page, president_sc_data
+from .executive_views import ExecutiveDashboardView
+from .president_sc_views import president_sc_page, president_sc_data, president_wg_page, president_wg_data
 from .conseiller_views import conseiller_dashboard, ctc_observation
 from .conseiller_spaces_views import conseiller_space_avis, conseiller_spaces
 from .conseiller_analysis_views import (
@@ -145,6 +150,8 @@ urlpatterns = [
     path('', HomeView.as_view(), name='home'),
     path('sw.js', service_worker_view, name='service_worker'),
     path('app/', App.as_view(), name='app'),
+    path('app/documents/', App.as_view(directory_kind='documents'), name='expert_documents'),
+    path('app/collaborateurs/', App.as_view(directory_kind='experts'), name='expert_collaborators'),
     path('conferences/', conference_views.centre, name='conference_centre'),
     path('conferences/<int:pk>/', conference_views.room, name='conference_room'),
     path('conferences/<int:pk>/documents/<uuid:document_id>/', conference_views.document, name='conference_document'),
@@ -178,6 +185,7 @@ urlpatterns = [
 
     # ─── Comité de Pilotage Élargi ───────────────────────────────────────────
     path('pilotage/', PilotageDashboardView.as_view(), name='pilotage_dashboard'),
+    path('pilotage/executif/', ExecutiveDashboardView.as_view(), name='executive_dashboard'),
     path('pilotage/conseiller/', conseiller_dashboard, name='conseiller_dashboard'),
     path('pilotage/conseiller/espaces/', conseiller_spaces, name='conseiller_spaces'),
     path('pilotage/conseiller/espaces/avis/', conseiller_space_avis, name='conseiller_space_avis'),
@@ -200,6 +208,8 @@ urlpatterns = [
     path('pilotage/activites/', ActivityDashboardView.as_view(), name='activity_dashboard'),
     path('pilotage/presidence-sc/', president_sc_page, name='president_sc'),
     path('pilotage/presidence-sc/donnees/', president_sc_data, name='president_sc_data'),
+    path('pilotage/presidence-wg/', president_wg_page, name='president_wg'),
+    path('pilotage/presidence-wg/donnees/', president_wg_data, name='president_wg_data'),
     path('pilotage/sous-commissions/courantes/<int:pk>/activite/', ActivityCurrentSubcommissionView.as_view(), name='activity_current_subcommission'),
     path('pilotage/groupes-travail/<int:pk>/activite/', ActivityGroupView.as_view(), name='activity_group'),
     path('pilotage/groupes-travail/courants/<int:pk>/activite/', ActivityCurrentGroupView.as_view(), name='activity_current_group'),
@@ -236,6 +246,7 @@ urlpatterns = [
     path('ctc/experts/', CTCDashboardView.as_view(), name='ctc_experts'),
     path('ctc/experts/<int:pk>/fiche/', ctc_expert_detail, name='ctc_expert_detail'),
     path('ctc/experts/<int:pk>/cv/', ctc_expert_cv, name='ctc_expert_cv'),
+    path('ctc/organisation/<int:number>/', ctc_st_post_detail, name='ctc_st_post_detail'),
     path('ctc/parametres/notifications/', CTCNotificationSettingsView.as_view(), name='ctc_notification_settings'),
     path('ctc/parametres/sauvegarde/', CTCBackupView.as_view(), name='ctc_backup'),
     path('ctc/parametres/drive/', CTCDriveSettingsView.as_view(), name='ctc_drive_settings'),
@@ -259,6 +270,8 @@ urlpatterns = [
     path('api/activite/presence/', activity_heartbeat, name='activity_heartbeat'),
     path('profil/', ExpertProfileView.as_view(), name='expert_profile'),
     path('app/mes-activites/', ExpertActivityLibraryView.as_view(), name='expert_activity_library'),
+    path('app/normes-a-valider/', norm_intake_queue, name='norm_intake_queue'),
+    path('app/normes-a-valider/<int:pk>/', norm_intake_detail, name='norm_intake_detail'),
     path('profil/mes-activites/', RedirectView.as_view(pattern_name='web:expert_activity_library', permanent=False)),
     path('app/mes-activites/commentaire/<int:pk>/modifier/', expert_activity_comment_update, name='expert_activity_comment_update'),
     path('app/mes-activites/commentaire/<int:pk>/supprimer/', expert_activity_comment_delete, name='expert_activity_comment_delete'),

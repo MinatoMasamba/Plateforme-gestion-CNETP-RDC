@@ -14,7 +14,7 @@
     };
     const userId = Number(root.dataset.currentUser);
     const state = {ready: false, loading: null, canSend: false, offset: 0, count: 0,
-      rows: [], targets: [], reports: [], selected: null, requestKey: null, busy: false, listRequest: 0};
+      rows: [], targets: [], reports: [], selected: null, requestKey: null, busy: false, listRequest: 0, loadedAt: null};
     const stamp = value => {
       const date = value ? new Date(value) : null;
       return date && !Number.isNaN(date.getTime()) ? date.toLocaleString('fr-FR', {dateStyle: 'short', timeStyle: 'short'}) : 'Date indisponible';
@@ -107,16 +107,22 @@
       $('[data-comm-previous]').disabled = state.offset === 0;
       $('[data-comm-next]').disabled = state.offset + state.rows.length >= state.count;
       $('[data-comm-page]').textContent = state.count ? `${state.offset + 1}–${state.offset + state.rows.length} sur ${state.count}` : 'Aucun résultat';
+      $('[data-comm-export]').disabled = !state.rows.length;
     }
     async function loadHistory() {
       const sequence = ++state.listRequest;
       const query = new URLSearchParams({limit: '25', offset: String(state.offset), direction: $('[data-comm-direction]').value});
       if ($('[data-comm-search]').value.trim()) query.set('search', $('[data-comm-search]').value.trim());
+      if ($('[data-comm-from]').value) query.set('date_from', $('[data-comm-from]').value);
+      if ($('[data-comm-to]').value) query.set('date_to', $('[data-comm-to]').value);
       $('[data-comm-list]').setAttribute('aria-busy', 'true');
       try {
         const data = await request(`/api/v1/communications/?${query}`);
         if (sequence !== state.listRequest) return;
-        state.rows = data.results || []; state.count = data.count || 0;
+        state.rows = data.results || []; state.count = data.count || 0; state.loadedAt = new Date();
+        const source = $('[data-comm-source]');
+        source.textContent = `Source : transmissions accessibles · Actualisé le ${state.loadedAt.toLocaleString('fr-FR', {dateStyle: 'medium', timeStyle: 'short'})}`;
+        source.hidden = false;
         renderHistory(); populateDocuments();
       } finally {
         if (sequence === state.listRequest) $('[data-comm-list]').setAttribute('aria-busy', 'false');
@@ -261,6 +267,23 @@
     });
     $('[data-comm-search-form]').addEventListener('submit', event => { event.preventDefault(); state.offset = 0; operation($('[data-comm-search-form] button'), loadHistory); });
     $('[data-comm-direction]').addEventListener('change', () => { state.offset = 0; loadHistory().catch(error => notice(error.message, true)); });
+    for (const selector of ['[data-comm-from]', '[data-comm-to]']) $(selector).addEventListener('change', () => { state.offset = 0; loadHistory().catch(error => notice(error.message, true)); });
+    $('[data-comm-export]').addEventListener('click', () => {
+      if (!state.rows.length) return;
+      const columns = ['Date', 'Sens', 'Cible', 'Objet', 'Émetteur', 'Dépôts internes', 'Lectures confirmées', 'Échecs e-mail visibles', 'Source', 'Extraction'];
+      const quote = value => {
+        const valueText = String(value ?? '');
+        const safe = /^[\s]*[=+@-]/.test(valueText) ? "'" + valueText : valueText;
+        return `"${safe.replaceAll('"', '""')}"`;
+      };
+      const rows = state.rows.map(row => [row.created_at || '', row.sender_id === userId ? 'Envoyé' : 'Reçu', row.target.code,
+        row.subject, row.sender_name, row.recipient_count, row.read_count ?? 'Non vérifiable', counts(row).FAILED || 0,
+        'Transmissions accessibles au compte connecté', state.loadedAt?.toISOString() || '']);
+      const csv = '\ufeff' + [columns, ...rows].map(row => row.map(quote).join(';')).join('\r\n');
+      const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+      const link = document.createElement('a'); link.href = url; link.download = 'transmissions-ctc-page-visible.csv'; link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
     $('[data-comm-refresh]').addEventListener('click', event => operation(event.currentTarget, initialize));
     $('[data-comm-previous]').addEventListener('click', () => { state.offset = Math.max(0, state.offset - 25); loadHistory().catch(error => notice(error.message, true)); });
     $('[data-comm-next]').addEventListener('click', () => { state.offset += 25; loadHistory().catch(error => notice(error.message, true)); });

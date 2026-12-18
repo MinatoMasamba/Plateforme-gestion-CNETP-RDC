@@ -213,6 +213,32 @@
         return runs.map(function (run) { return run.text; }).join('');
     }
 
+    function tableCells(line) {
+        var value = String(line || '').trim();
+        if (value.charAt(0) === '|') value = value.slice(1);
+        if (value.charAt(value.length - 1) === '|') value = value.slice(0, -1);
+        var cells = [], cell = '', escaped = false;
+        for (var i = 0; i < value.length; i++) {
+            var char = value[i];
+            if (escaped) { cell += char; escaped = false; }
+            else if (char === '\\') escaped = true;
+            else if (char === '|') { cells.push(cell.trim()); cell = ''; }
+            else cell += char;
+        }
+        if (escaped) cell += '\\';
+        cells.push(cell.trim());
+        return cells;
+    }
+
+    function isTableSeparator(line) {
+        var cells = tableCells(line);
+        return cells.length > 1 && cells.every(function (cell) { return /^:?-{3,}:?$/.test(cell); });
+    }
+
+    function isTableRow(line) {
+        return String(line || '').indexOf('|') >= 0 && tableCells(line).length > 1;
+    }
+
     function parseLines(source, format) {
         var lines = splitLines(source || '');
         if (format === FORMAT_PLAIN) {
@@ -222,29 +248,47 @@
         }
         if (format !== FORMAT_MD) fail('Format de contenu inconnu : ' + format);
         if (RAW_HTML.test(source || '')) fail('Le HTML brut n’est pas autorisé');
-        return lines.map(function (raw, index) {
+        var parsed = [];
+        for (var cursor = 0; cursor < lines.length; cursor++) {
+            var raw = lines[cursor];
             var stripped = raw.trim();
-            var number = index + 1;
-            if (!stripped) return { kind: 'empty', runs: [] };
+            var number = cursor + 1;
+            if (isTableRow(raw) && cursor + 1 < lines.length && isTableSeparator(lines[cursor + 1])) {
+                var rows = [tableCells(raw)];
+                cursor += 2;
+                while (cursor < lines.length && isTableRow(lines[cursor])) rows.push(tableCells(lines[cursor++]));
+                cursor--;
+                var width = rows[0].length;
+                rows = rows.map(function (row) {
+                    while (row.length < width) row.push('');
+                    return row.slice(0, width);
+                });
+                parsed.push({ kind: 'table', rows: rows, runs: [] });
+                continue;
+            }
+            if (!stripped) { parsed.push({ kind: 'empty', runs: [] }); continue; }
             if (stripped.startsWith('![')) {
                 var image = parseImage(stripped);
-                return { kind: 'image', image: image, runs: [{ text: image.alt || 'Illustration', attrs: {} }] };
+                parsed.push({ kind: 'image', image: image, runs: [{ text: image.alt || 'Illustration', attrs: {} }] });
+                continue;
             }
             var heading = HEADING.exec(stripped);
-            if (heading) return { kind: 'heading', level: heading[1].length, runs: inlineLine(heading[2], number) };
+            if (heading) { parsed.push({ kind: 'heading', level: heading[1].length, runs: inlineLine(heading[2], number) }); continue; }
             var item = LIST.exec(stripped);
             if (item) {
                 var ordered = item[2] !== undefined;
-                return {
+                parsed.push({
                     kind: ordered ? 'ordered' : 'bullet',
                     marker: ordered ? item[2] + '.' : '-',
                     runs: inlineLine(item[3], number),
-                };
+                });
+                continue;
             }
             var quote = QUOTE.exec(stripped);
-            if (quote) return { kind: 'quote', runs: inlineLine(quote[1], number) };
-            return { kind: 'paragraph', runs: inlineLine(stripped, number) };
-        });
+            if (quote) parsed.push({ kind: 'quote', runs: inlineLine(quote[1], number) });
+            else parsed.push({ kind: 'paragraph', runs: inlineLine(stripped, number) });
+        }
+        return parsed;
     }
 
     function validate(source, format) {
@@ -294,6 +338,21 @@
         }
         var ops = [];
         lines.forEach(function (line) {
+            if (line.kind === 'table') {
+                line.rows.forEach(function (row, rowIndex) {
+                    var rowId = 'row-' + Math.random().toString(36).slice(2, 8) + '-' + rowIndex;
+                    row.forEach(function (cell) {
+                        inlineLine(cell, 1).forEach(function (run) {
+                            if (!run.text) return;
+                            var op = { insert: run.text };
+                            if (Object.keys(run.attrs).length) op.attributes = Object.assign({}, run.attrs);
+                            ops.push(op);
+                        });
+                        ops.push({ insert: '\n', attributes: { table: rowId } });
+                    });
+                });
+                return;
+            }
             if (line.kind === 'image') {
                 ops.push({ insert: { cnetpImage: line.image } }, { insert: '\n' });
                 return;
@@ -379,6 +438,30 @@
         var output = [];
         var runs = [];
         var ordered = 0;
+        var tableId = null;
+        var tableRows = [];
+        var tableRow = [];
+
+        function flushTableRow() {
+            if (tableRow.length) tableRows.push(tableRow);
+            tableRow = [];
+        }
+
+        function flushTable() {
+            flushTableRow();
+            if (!tableRows.length) { tableId = null; return; }
+            var width = Math.max.apply(null, tableRows.map(function (row) { return row.length; }));
+            while (tableRows.length && output.length && output[output.length - 1] !== '') output.push('');
+            output.push('| ' + tableRows[0].concat(new Array(Math.max(0, width - tableRows[0].length)).fill('')).map(function (cell) { return cell.replace(/\|/g, '\\|'); }).join(' | ') + ' |');
+            output.push('| ' + new Array(width).fill('---').join(' | ') + ' |');
+            tableRows.slice(1).forEach(function (row) {
+                while (row.length < width) row.push('');
+                output.push('| ' + row.map(function (cell) { return cell.replace(/\|/g, '\\|'); }).join(' | ') + ' |');
+            });
+            output.push('');
+            tableRows = [];
+            tableId = null;
+        }
 
         function closeLine(attrs) {
             var merged = [];
@@ -406,6 +489,13 @@
             }
             var plain = plainOf(merged);
             var line = merged.map(function (run) { return run.image ? serializeImage(run.image) : serializeRun(run.text, run.attrs); }).join('');
+            if (typeof attrs.table === 'string') {
+                if (tableId !== attrs.table) { flushTableRow(); tableId = attrs.table; }
+                tableRow.push(line.trim());
+                runs = [];
+                return;
+            }
+            flushTable();
             var header = attrs.header;
             var list = attrs.list;
             ordered = list === 'ordered' ? ordered + 1 : 0;
@@ -446,6 +536,7 @@
             });
         });
         if (runs.length) closeLine({});
+        flushTable();
         while (output.length && output[output.length - 1] === '') output.pop();
         return output.join('\n');
     }
@@ -510,6 +601,13 @@
         + '<button type="button" data-rt="bullet" title="Liste à puces" class="' + BUTTON + '">• ≡</button>'
         + '<button type="button" data-rt="ordered" title="Liste numérotée" class="' + BUTTON + '">1. ≡</button>'
         + '<button type="button" data-rt="blockquote" title="Citation" class="' + BUTTON + '">❝</button>'
+        + '<button type="button" data-rt="table" title="Insérer un tableau" aria-label="Insérer un tableau" aria-haspopup="dialog" class="' + BUTTON + ' cnetp-rt-icon-only"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></button>'
+        + '<span class="cnetp-rt-table-controls" data-table-controls aria-label="Actions sur les lignes et colonnes du tableau">'
+        + '<button type="button" data-rt="table-add-row" title="Ajouter une ligne sous la cellule" aria-label="Ajouter une ligne sous la cellule" class="' + BUTTON + ' cnetp-rt-icon-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H3zM3 9h18M9 4v13M15 4v13M12 20v-4m-2 2h4"/></svg></button>'
+        + '<button type="button" data-rt="table-add-column" title="Ajouter une colonne à droite" aria-label="Ajouter une colonne à droite" class="' + BUTTON + ' cnetp-rt-icon-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h14v13H3zM8 4v13M13 4v13M20 10v4m-2-2h4"/></svg></button>'
+        + '<button type="button" data-rt="table-delete-row" title="Supprimer la ligne actuelle" aria-label="Supprimer la ligne actuelle" class="' + BUTTON + ' cnetp-rt-icon-only cnetp-rt-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v15H3zM3 9h18M9 4v15M15 4v15M10 14h4"/></svg></button>'
+        + '<button type="button" data-rt="table-delete-column" title="Supprimer la colonne actuelle" aria-label="Supprimer la colonne actuelle" class="' + BUTTON + ' cnetp-rt-icon-only cnetp-rt-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v15H3zM8 4v15M20 10v4m-6-3v2"/></svg></button>'
+        + '</span>'
         + '<button type="button" data-rt="link" title="Lien (Ctrl+K)" class="' + BUTTON + '">🔗</button>'
         + '<button type="button" data-rt="image" title="Insérer une image (ou coller avec Ctrl+V)" class="' + BUTTON + '"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> Image</button>'
         + '<button type="button" data-rt="math" title="Caractères mathématiques" aria-label="Caractères mathématiques" aria-haspopup="dialog" class="' + BUTTON + '"><span aria-hidden="true" class="cnetp-math-toolbar-icon">∬</span> Maths</button>'
@@ -545,10 +643,35 @@
             + '<button type="button" data-link="remove" class="' + BUTTON + '">Retirer</button>'
             + '<button type="button" data-link="cancel" class="' + BUTTON + '">Annuler</button>'
             + '<button type="submit" class="' + BUTTON + ' cnetp-rt-primary">Appliquer</button></div>');
+        var tableDialog = el('dialog', 'cnetp-rt-table-dialog',
+            '<form method="dialog" class="cnetp-rt-table-form">'
+            + '<div class="cnetp-rt-table-heading"><span class="cnetp-rt-table-icon" aria-hidden="true">▦</span><div><h2 id="cnetp-table-title">Insérer un tableau</h2><p id="cnetp-table-description">Choisissez sa taille. Vous pourrez remplir les cellules dans le document.</p></div>'
+            + '<button type="button" data-table-close class="cnetp-rt-btn" aria-label="Fermer">×</button></div>'
+            + '<div class="cnetp-rt-table-fields"><label>Nombre de lignes<select name="rows" class="cnetp-rt-select"></select></label><label>Nombre de colonnes<select name="columns" class="cnetp-rt-select"></select></label></div>'
+            + '<p class="cnetp-rt-table-preview" data-table-preview aria-live="polite"></p>'
+            + '<div class="cnetp-rt-table-actions"><button type="button" data-table-cancel class="cnetp-rt-btn">Annuler</button><button type="button" data-table-insert class="cnetp-rt-btn cnetp-rt-primary">Insérer le tableau</button></div></form>');
+        var tableOpener = null;
+        var dialogPrefix = 'cnetp-table-' + Math.random().toString(36).slice(2, 9);
+        tableDialog.querySelector('#cnetp-table-title').id = dialogPrefix + '-title';
+        tableDialog.querySelector('#cnetp-table-description').id = dialogPrefix + '-description';
+        tableDialog.setAttribute('aria-labelledby', dialogPrefix + '-title');
+        tableDialog.setAttribute('aria-describedby', dialogPrefix + '-description');
+        tableDialog.querySelectorAll('select').forEach(function (select) {
+            var limit = select.name === 'rows' ? 20 : 12;
+            for (var value = 1; value <= limit; value++) {
+                var option = document.createElement('option');
+                option.value = String(value);
+                option.textContent = value + (value === 1 ? (select.name === 'rows' ? ' ligne' : ' colonne') : (select.name === 'rows' ? ' lignes' : ' colonnes'));
+                if (value === 3) option.selected = true;
+                select.appendChild(option);
+            }
+        });
+        tableDialog.querySelector('[data-table-preview]').textContent = '3 lignes × 3 colonnes';
         wrapper.appendChild(toolbar);
         wrapper.appendChild(host);
         wrapper.appendChild(mini);
         wrapper.appendChild(linkBox);
+        wrapper.appendChild(tableDialog);
         textarea.parentNode.insertBefore(wrapper, textarea);
         textarea.style.display = 'none';
         textarea.__cnetpRich = true;
@@ -556,10 +679,11 @@
         if (root.CnetpEditorImages) root.CnetpEditorImages.register(root.Quill);
         var quill = new root.Quill(host, {
             placeholder: textarea.getAttribute('placeholder') || '',
-            formats: ['header', 'bold', 'italic', 'underline', 'list', 'blockquote',
+            formats: ['header', 'bold', 'italic', 'underline', 'list', 'blockquote', 'table',
                 'link', 'size', 'color', 'background', 'script', 'cnetpImage'],
             modules: {
                 history: { userOnly: true },
+                table: true,
                 keyboard: {
                     bindings: {
                         cnetpLink: { key: 'K', shortKey: true, handler: function () { openLink(); return false; } },
@@ -604,6 +728,10 @@
         function refreshToolbar() {
             var range = quill.getSelection();
             var format = range ? quill.getFormat(range) : {};
+            toolbar.querySelectorAll('[data-table-controls] button').forEach(function (button) {
+                button.disabled = !format.table;
+                button.setAttribute('aria-disabled', format.table ? 'false' : 'true');
+            });
             toolbar.querySelectorAll('button[data-rt]').forEach(function (button) {
                 var name = button.dataset.rt;
                 var active = name === 'bullet' ? format.list === 'bullet'
@@ -622,11 +750,13 @@
         }
 
         function positionMini(range) {
-            if (!range || !range.length || !quill.isEnabled()) {
+            if (!range || !range.length) {
                 mini.classList.add('hidden');
                 return;
             }
             var bounds = quill.getBounds(range.index, range.length);
+            mini.querySelector('[data-rt="note"]').hidden = !options.onNote || (options.canNote && !options.canNote());
+            mini.querySelector('[data-rt="share"]').hidden = !options.onShare;
             var top = host.offsetTop + bounds.top - 44;
             mini.style.top = Math.max(top, host.offsetTop) + 'px';
             mini.style.left = Math.max(8, host.offsetLeft + bounds.left) + 'px';
@@ -644,6 +774,14 @@
             }
             refreshToolbar();
             positionMini(range);
+        });
+        // Une norme en lecture seule reste sélectionnable et annotable.
+        document.addEventListener('selectionchange', function () {
+            if (quill.isEnabled() || !wrapper.isConnected) return;
+            var selection = document.getSelection();
+            if (!selection?.rangeCount || !quill.root.contains(selection.anchorNode) || !quill.root.contains(selection.focusNode)) return;
+            var range = quill.getSelection();
+            if (range) { savedRange = range; positionMini(range); }
         });
         var boundsFrame = null;
         function alignMathBounds() {
@@ -737,8 +875,27 @@
             if (!target || target.tagName === 'SELECT') return;
             event.preventDefault();
             var name = target.dataset.rt;
+            if (!quill.isEnabled() && name !== 'note' && name !== 'share') return;
             if (name === 'math') {
                 if (mathTools) mathTools.open(currentRange());
+            } else if (name === 'table') {
+                savedRange = currentRange();
+                tableOpener = target;
+                tableDialog.showModal();
+                tableDialog.querySelector('[name="rows"]').focus();
+            } else if (name.indexOf('table-') === 0) {
+                currentRange();
+                var tableModule = quill.getModule('table');
+                var tableActions = {
+                    'table-add-row': 'insertRowBelow',
+                    'table-add-column': 'insertColumnRight',
+                    'table-delete-row': 'deleteRow',
+                    'table-delete-column': 'deleteColumn',
+                };
+                if (tableModule && typeof tableModule[tableActions[name]] === 'function') {
+                    tableModule[tableActions[name]]();
+                    quill.focus({ preventScroll: true });
+                }
             } else if (name === 'image') {
                 if (imageTools) imageTools.pick();
             } else if (name === 'bullet' || name === 'ordered') {
@@ -763,6 +920,7 @@
                     options.onShare(quill.getText(selection.index, selection.length).trim(), selection);
                 }
             } else if (name === 'note') {
+                if (options.canNote && !options.canNote()) return;
                 var selection = savedRange;
                 if (selection && selection.length && options.onNote) {
                     options.onNote(quill.getText(selection.index, selection.length), selection);
@@ -778,8 +936,45 @@
         });
         mini.addEventListener('mousedown', function (event) { event.preventDefault(); });
         toolbar.addEventListener('click', handle);
+        tableDialog.querySelectorAll('[data-table-close], [data-table-cancel]').forEach(function (button) {
+            button.addEventListener('click', function () { tableDialog.close(); });
+        });
+        tableDialog.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                event.stopPropagation();
+                tableDialog.close();
+                tableOpener?.focus({ preventScroll: true });
+            }
+        }, true);
+        tableDialog.addEventListener('click', function (event) {
+            if (event.target === tableDialog) tableDialog.close();
+        });
+        tableDialog.querySelectorAll('select').forEach(function (select) {
+            select.addEventListener('change', function () {
+                var rows = Number(tableDialog.querySelector('[name="rows"]').value);
+                var columns = Number(tableDialog.querySelector('[name="columns"]').value);
+                tableDialog.querySelector('[data-table-preview]').textContent = rows + (rows > 1 ? ' lignes' : ' ligne') + ' × ' + columns + (columns > 1 ? ' colonnes' : ' colonne');
+            });
+        });
+        tableDialog.querySelector('[data-table-insert]').addEventListener('click', function () {
+            var rows = Number(tableDialog.querySelector('[name="rows"]').value);
+            var columns = Number(tableDialog.querySelector('[name="columns"]').value);
+            var range = savedRange || { index: quill.getLength(), length: 0 };
+            tableDialog.close();
+            if (range.length) quill.deleteText(range.index, range.length, 'user');
+            quill.setSelection(range.index, 0, 'silent');
+            var tableModule = quill.getModule('table');
+            if (!tableModule || typeof tableModule.insertTable !== 'function') {
+                root.alert('L’insertion de tableaux n’est pas disponible dans cet éditeur.');
+                return;
+            }
+            tableModule.insertTable(rows, columns);
+            quill.focus({ preventScroll: true });
+        });
         mini.addEventListener('click', handle);
         toolbar.addEventListener('change', function (event) {
+            if (!quill.isEnabled()) return;
             var name = event.target.dataset.rt;
             currentRange();
             if (name === 'block') setBlock(event.target.value);

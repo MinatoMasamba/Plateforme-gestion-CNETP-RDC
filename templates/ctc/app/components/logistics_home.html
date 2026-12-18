@@ -1,0 +1,25 @@
+<section class="st-planning st-logistics" aria-labelledby="logistics-home-title">
+    <header class="st-planning__header">
+        <div>
+            <p class="st-planning__eyebrow">Poste 7 · {{ poste.title }}</p>
+            <h2 id="logistics-home-title">{{ st_workspace.title }}</h2>
+        </div>
+        <a class="institutional-primary st-planning__action" href="#reunions"><i data-lucide="calendar-days" aria-hidden="true"></i> Ouvrir les réunions</a>
+    </header>
+
+    {% include "ctc/app/components/logistics_agenda.html" with agenda_title="Prochaines séances" meetings=upcoming_meetings|slice:":3" compact=True %}
+
+    <nav class="st-planning__links" aria-label="Outils logistiques">
+        <a class="institutional-secondary" href="#experts"><i data-lucide="users" aria-hidden="true"></i> Annuaire</a>
+        <a class="institutional-secondary" href="#dossiers"><i data-lucide="folders" aria-hidden="true"></i> Dossiers normatifs</a>
+        <a class="institutional-secondary" href="{% url 'web:meeting_list' %}"><i data-lucide="history" aria-hidden="true"></i> Mes réunions et historique</a>
+    </nav>
+
+    <details class="st-planning__details">
+        <summary>Mes tâches et échéances{% if st_workday.counts.todo %} · {{ st_workday.counts.todo }} à traiter{% endif %}</summary>
+        <div class="st-planning__columns">
+            {% include "ctc/app/components/planning_queue.html" with heading="À traiter" items=st_workday.blocks.todo count=st_workday.counts.todo empty="Aucune tâche à traiter pour votre poste." %}
+            {% include "ctc/app/components/planning_queue.html" with heading="Échéances et retards" items=st_workday.blocks.deadlines count=st_workday.counts.deadlines empty="Aucune échéance proche ni retard dans votre périmètre." %}
+        </div>
+    </details>
+</section>

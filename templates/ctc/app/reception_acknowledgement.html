@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accusé de réception {{ receipt.reference }}</title>
+    <style>
+        body { margin:0 auto; max-width:46rem; padding:clamp(12px, 4vw, 32px); color:#14243a; font:1rem/1.5 system-ui,sans-serif; overflow-wrap:anywhere; }
+        header { border-top:4px solid #0095c9; padding-top:12px; }
+        h1 { font-size:clamp(1.25rem, 4vw, 1.65rem); margin:.4rem 0; }
+        dl { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 2fr); gap:.5rem .8rem; }
+        dt { font-weight:650; }
+        dd { margin:0; }
+        p { margin:.6rem 0; }
+        li { margin:.4rem 0; }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <p>CNE-ITP · Secrétariat technique</p>
+            <h1>Accusé de réception administrative</h1>
+            <p><strong>{{ receipt.reference }}</strong></p>
+        </header>
+        <p>{{ receipt.norme }} · {{ receipt.title }}</p>
+        <dl>
+            <dt>Sous-commission</dt><dd>{{ receipt.sc }}</dd>
+            <dt>Groupe de travail</dt><dd>{{ receipt.group }}</dd>
+            <dt>Vote favorable</dt><dd>{{ receipt.vote_percentage }} % · {{ vote_date|date:"d/m/Y" }}</dd>
+            <dt>Réception</dt><dd>{{ received_at|date:"d/m/Y H:i" }}</dd>
+            <dt>Agent</dt><dd>{{ receipt.agent }}</dd>
+            <dt>Expéditeur</dt><dd>{{ receipt.sender }}</dd>
+        </dl>
+        {% if receipt.pieces %}
+        <h2>Pièces à la réception</h2>
+        <ul>{% for piece in receipt.pieces %}<li>{{ piece.original_name }}</li>{% endfor %}</ul>
+        {% endif %}
+        <p>Cet accusé constate la réception administrative du dossier. L’indexation et la validation suivent leurs circuits respectifs.</p>
+    </main>
+</body>
+</html>

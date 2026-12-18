@@ -12,28 +12,26 @@
 {% endblock %}
 
 {% block content %}
-<section class="console-stats" aria-label="Indicateurs clés">
+<section class="dashboard-metrics" style="margin-bottom: 14px;" aria-label="Totaux de la plateforme">
     {% for stat in stats %}
-    <a href="{{ stat.url }}" class="console-stat">
-        <div>
-            <div class="console-stat-label">{{ stat.label }}</div>
-            <div class="console-stat-value">{{ stat.value }}</div>
-            <div class="console-stat-detail">{{ stat.detail }}</div>
-        </div>
-        <span class="console-stat-icon"><i data-lucide="{{ stat.icon }}"></i></span>
+    <a href="{{ stat.url }}" class="dashboard-tile institutional-focus">
+        <span class="dashboard-tile__label">{{ stat.label }}</span>
+        <strong class="dashboard-tile__value">{{ stat.value }}</strong>
+        <span class="dashboard-tile__detail">{{ stat.detail }}</span>
     </a>
     {% endfor %}
 </section>
 
 <div class="console-grid console-grid-2">
     <section class="console-card">
-        <div class="console-card-head">
+        <div class="console-card-head dashboard-chart-heading">
             <div>
                 <h2>Activité des 12 derniers mois</h2>
-                <p>Actions administratives et événements métier enregistrés.</p>
+                <p>Nombre d’actions administratives et d’événements métier par mois.</p>
             </div>
         </div>
-        <div id="console-chart-activity" class="console-chart" role="img" aria-label="Graphique de l’activité sur douze mois"></div>
+        <div id="console-chart-activity" class="console-chart" hidden aria-hidden="true"></div>
+        {% include "dashboard/console/partials/chart_values.html" with rows=activity_chart_rows caption="de l’activité mensuelle" row_heading="Mois" value_heading="Actions administratives" second_heading="Événements métier" only %}
     </section>
 
     <div class="console-stack">
@@ -41,7 +39,6 @@
             <div class="console-card-head">
                 <div>
                     <h2>À traiter</h2>
-                    <p>Points nécessitant une vérification.</p>
                 </div>
             </div>
             {% if alerts %}
@@ -65,7 +62,6 @@
             <div class="console-card-head">
                 <div>
                     <h2>Actions rapides</h2>
-                    <p>Accès directs aux opérations courantes.</p>
                 </div>
             </div>
             <div class="console-quick">
@@ -82,26 +78,53 @@
 
 <div class="console-grid console-grid-2" style="margin-top: 14px;">
     <section class="console-card">
-        <div class="console-card-head">
+        <div class="console-card-head dashboard-chart-heading">
             <div>
-                <h2>Répartition par application</h2>
-                <p>Volume d’enregistrements dans les applications locales.</p>
+                <h2>Enregistrements par application</h2>
+                <p>Toutes les données locales, sans filtre de période.</p>
             </div>
         </div>
-        <div id="console-chart-apps" class="console-chart console-chart-sm" role="img" aria-label="Graphique du volume par application"></div>
+        <div id="console-chart-apps" class="console-chart console-chart-sm" hidden aria-hidden="true"></div>
+        {% include "dashboard/console/partials/chart_values.html" with rows=app_chart_rows caption="par application" row_heading="Application" value_heading="Enregistrements" only %}
     </section>
 
     <section class="console-card">
-        <div class="console-card-head">
+        <div class="console-card-head dashboard-chart-heading">
             <div>
                 <h2>Statuts des normes</h2>
-                <p>Répartition du cycle de vie des normes.</p>
+                <p>Nombre de normes selon leur statut actuel.</p>
             </div>
-            <a href="{% url 'console:model_list' 'norms' 'norme' %}">Ouvrir</a>
+            <a href="{% url 'console:model_list' 'norms' 'norme' %}">Consulter les normes</a>
         </div>
-        <div id="console-chart-norms" class="console-chart console-chart-sm" role="img" aria-label="Graphique des statuts des normes"></div>
+        {% if norm_chart_rows %}
+        <div id="console-chart-norms" class="console-chart console-chart-sm" hidden aria-hidden="true"></div>
+        {% include "dashboard/console/partials/chart_values.html" with rows=norm_chart_rows caption="des statuts des normes" row_heading="Statut" value_heading="Normes" only %}
+        {% else %}
+        <p class="console-empty">Aucune norme enregistrée.</p>
+        {% endif %}
     </section>
 </div>
+
+<section class="console-card" style="margin-top: 14px;" aria-labelledby="norm-readings-home-title">
+    <div class="console-card-head">
+        <div>
+            <h2 id="norm-readings-home-title">Lectures mesurées des normes</h2>
+            <p>{{ norm_reading_count }} association{{ norm_reading_count|pluralize }} lecteur–norme avec au moins 60 secondes de consultation active. {{ norm_reading_norms }} norme{{ norm_reading_norms|pluralize }} concernée{{ norm_reading_norms|pluralize }}.</p>
+        </div>
+        <a href="{% url 'console:norm_readers' %}">Consulter les lecteurs</a>
+    </div>
+    {% if norm_reading_recent %}
+    <div class="console-detail-list">
+        {% for visit in norm_reading_recent %}
+        <a href="{% url 'console:norm_readers' %}?q={{ visit.norme.reference_number|urlencode }}">
+            <span><strong>{{ visit.norme.reference_number }} · {{ visit.user.get_full_name|default:visit.user.username }}</strong>
+                <span class="console-muted console-small">Seuil atteint le {{ visit.read_at|date:'d/m/Y à H:i' }}</span></span>
+            <span class="count">{{ visit.active_seconds }} s</span>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}<p class="console-empty">Aucune lecture de 60 secondes enregistrée.</p>{% endif %}
+</section>
 
 <div class="console-grid console-grid-2" style="margin-top: 14px;">
     <section class="console-card">

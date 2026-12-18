@@ -5,7 +5,9 @@ from django.template.loader import render_to_string
 from apps.governance.models import CTM, WG, CorrespondanceGroupe, GroupeCible, Organe, OrganisationVersion, Tache
 from apps.norms.models import Norme
 from django.urls import reverse
+from django.utils import timezone
 from web.ctc_statistics import build_ctc_statistics
+from datetime import timedelta
 
 
 class CTCStatisticsTests(TestCase):
@@ -52,10 +54,8 @@ class CTCStatisticsTests(TestCase):
         html = render_to_string('ctc/app/components/statistiques_view.html', {'ctc_statistics': result})
         self.assertIn(f'data-ctc-stat-target="wg-{group.pk}"', html)
         self.assertIn(f'data-ctc-stat-panel="wg-{group.pk}"', html)
-        self.assertIn(
-            f'href="{reverse("web:ctc_norme_read", args=[norme.pk])}" '
-            'target="_blank" rel="noopener noreferrer"', html,
-        )
+        self.assertIn(f'href="{reverse("web:ctc_norme_read", args=[norme.pk])}"', html)
+        self.assertNotIn('target="_blank"', html)
 
     def test_ctm_performance_excludes_other_ctm_tasks_and_keeps_empty_group_unconfigured(self):
         version = OrganisationVersion.objects.create(code='ctc-stat-test', name='Test', source_document='Test')
@@ -89,3 +89,21 @@ class CTCStatisticsTests(TestCase):
         self.assertNotIn('/pilotage/', html)
         restricted_html = render_to_string('ctc/app/components/statistiques_view.html', {'ctc_statistics': result, 'ctc_can_view_task_sources': False})
         self.assertNotIn('Travail A', restricted_html)
+
+    def test_comparison_deduplicates_a_task_with_two_explicit_links(self):
+        version = OrganisationVersion.objects.create(code='ctc-chart-links', name='Test', source_document='Test')
+        sc = Organe.objects.create(version=version, code='SC-BAT', name='Bâtiments', type='SC', source_reference='Test')
+        gt = GroupeCible.objects.create(sc=sc, code='GT-B', name='Groupe B',
+                                       activity='PRODUCTION', source_reference='Test')
+        ctm = CTM.objects.create(number=1, name='Bâtiments')
+        wg = WG.objects.create(ctm=ctm, name='Conception', number=1)
+        CorrespondanceGroupe.objects.create(version=version, wg=wg, sc=sc, gt=gt, status='VALIDATED',
+                                            source_reference='Test', domain='Test', decision_reference='Test')
+        Tache.objects.create(working_group=wg, target_group=gt, titre='Tâche en retard', weight=2,
+                            progress=0, due_date=timezone.localdate() - timedelta(days=1))
+        Tache.objects.create(working_group=wg, titre='Tâche terminée', weight=2, progress=100, status='COMPLETED')
+        Norme.objects.create(ctm=ctm, wg=wg, title='Norme de démonstration', reference_number='DEMO-SC-BAT')
+        row = build_ctc_statistics()['rows'][0]
+        assert (row['sc_code'], row['tome']) == ('SC-BAT', 6)
+        assert (row['norm_count'], row['task_count'], row['overdue_count']) == (1, 2, 1)
+        assert row['performance'] == row['groups'][0]['performance'] == 50

@@ -11,7 +11,7 @@
   @media (prefers-reduced-motion: reduce) { #view-parametres .ctc-setting-switch, #view-parametres .ctc-setting-switch::before { transition: none; } }
 </style>
 <section class="institutional-page mx-auto max-w-5xl space-y-5 p-4 sm:p-6" aria-labelledby="settings-title">
-  <div><p class="text-sm institutional-muted">Système</p><h2 id="settings-title" class="text-2xl font-bold">Paramètres</h2><p class="mt-1 text-sm institutional-muted">Les réglages actifs sont appliqués par le serveur. Les autres indiquent le service manquant.</p></div>
+  <div><p class="text-sm institutional-muted">Système</p><h2 id="settings-title" class="text-2xl font-bold">Paramètres</h2></div>
   <form id="ctc-settings-csrf" class="hidden">{% csrf_token %}</form>
   <p id="ctc-settings-feedback" class="hidden rounded-lg border px-4 py-3 text-sm" role="status" aria-live="polite"></p>
   <div class="institutional-card p-5">
@@ -21,6 +21,7 @@
       <button type="button" data-theme-toggle class="ctc-setting-switch" aria-pressed="false" aria-label="Activer le thème sombre"></button>
     </div>
   </div>
+  {% include "includes/appearance_preferences.html" with appearance_ctc=True %}
   <div class="institutional-card p-5">
     <h3 class="text-lg font-bold">Notifications</h3>
     <p class="mt-1 text-sm institutional-muted">Ces choix sont enregistrés dans votre compte et appliqués lors de l'envoi des notifications correspondantes.</p>

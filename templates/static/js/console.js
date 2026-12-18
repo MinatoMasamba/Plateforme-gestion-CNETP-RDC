@@ -234,13 +234,14 @@
 
         var activityElement = document.getElementById('console-chart-activity');
         if (activityElement && data.activity) {
+            activityElement.hidden = false;
             var activity = window.echarts.init(activityElement);
             activity.setOption(Object.assign({}, base, {
-                grid: { left: 34, right: 16, top: 32, bottom: 30 },
+                grid: { left: 44, right: 18, top: 38, bottom: 30 },
                 legend: {
                     top: 0,
                     right: 0,
-                    textStyle: { color: theme.muted, fontSize: 10 },
+                    textStyle: { color: theme.muted, fontSize: 12 },
                     itemWidth: 10,
                     itemHeight: 8
                 },
@@ -249,36 +250,34 @@
                     boundaryGap: false,
                     data: data.activity.labels,
                     axisLine: { lineStyle: { color: theme.grid } },
-                    axisLabel: { color: theme.muted, fontSize: 9 },
+                    axisLabel: { color: theme.muted, fontSize: 11, hideOverlap: true },
                     axisTick: { show: false }
                 },
                 yAxis: {
                     type: 'value',
+                    min: 0,
+                    minInterval: 1,
                     splitLine: { lineStyle: { color: theme.grid } },
-                    axisLabel: { color: theme.muted, fontSize: 9 }
+                    axisLabel: { color: theme.muted, fontSize: 11 }
                 },
                 series: [
                     {
                         name: 'Administration',
                         type: 'line',
-                        smooth: true,
                         symbol: 'circle',
                         symbolSize: 5,
                         data: data.activity.admin,
                         lineStyle: { width: 2.5, color: '#087fac' },
-                        itemStyle: { color: '#087fac' },
-                        areaStyle: { color: 'rgba(8,127,172,.12)' }
+                        itemStyle: { color: '#087fac' }
                     },
                     {
                         name: 'Métier',
                         type: 'line',
-                        smooth: true,
-                        symbol: 'circle',
+                        symbol: 'diamond',
                         symbolSize: 5,
                         data: data.activity.business,
-                        lineStyle: { width: 2.5, color: '#e6a43b' },
-                        itemStyle: { color: '#e6a43b' },
-                        areaStyle: { color: 'rgba(230,164,59,.10)' }
+                        lineStyle: { width: 2.5, type: 'dashed', color: '#a75509' },
+                        itemStyle: { color: '#a75509' }
                     }
                 ]
             }));
@@ -287,6 +286,7 @@
 
         var appsElement = document.getElementById('console-chart-apps');
         if (appsElement && data.apps) {
+            appsElement.hidden = false;
             var apps = window.echarts.init(appsElement);
             apps.setOption(Object.assign({}, base, {
                 grid: { left: 92, right: 22, top: 10, bottom: 22 },
@@ -320,29 +320,24 @@
 
         var normsElement = document.getElementById('console-chart-norms');
         if (normsElement && data.norms) {
+            normsElement.hidden = false;
             var norms = window.echarts.init(normsElement);
             norms.setOption(Object.assign({}, base, {
-                color: theme.palette,
-                tooltip: Object.assign({}, base.tooltip, { trigger: 'item' }),
-                legend: {
-                    orient: 'vertical',
-                    right: 0,
-                    top: 'middle',
-                    textStyle: { color: theme.muted, fontSize: 9 },
-                    itemWidth: 9,
-                    itemHeight: 9
+                grid: { left: 122, right: 40, top: 10, bottom: 24 },
+                xAxis: {
+                    type: 'value', min: 0, minInterval: 1,
+                    axisLabel: { color: theme.muted, fontSize: 11, hideOverlap: true },
+                    splitLine: { lineStyle: { color: theme.grid } }
+                },
+                yAxis: {
+                    type: 'category', inverse: true, data: data.norms.labels,
+                    axisLine: { show: false }, axisTick: { show: false },
+                    axisLabel: { color: theme.muted, fontSize: 11, width: 108, overflow: 'truncate' }
                 },
                 series: [{
-                    type: 'pie',
-                    radius: ['48%', '72%'],
-                    center: ['34%', '52%'],
-                    avoidLabelOverlap: true,
-                    itemStyle: { borderColor: 'transparent', borderWidth: 2 },
-                    label: { show: false },
-                    emphasis: { label: { show: true, fontSize: 11, fontWeight: 700 } },
-                    data: data.norms.labels.map(function (label, index) {
-                        return { name: label, value: data.norms.values[index] };
-                    })
+                    name: 'Normes', type: 'bar', data: data.norms.values, barMaxWidth: 20,
+                    itemStyle: { color: '#087fac' },
+                    label: { show: true, position: 'right', color: theme.muted, fontSize: 11 }
                 }]
             }));
             charts.push(norms);

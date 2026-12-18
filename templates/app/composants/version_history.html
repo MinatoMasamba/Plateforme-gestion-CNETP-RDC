@@ -4,13 +4,12 @@
 </div>
 <div id="module-notes" class="module-container flex-col flex-1 h-full w-full min-h-0">
     <section class="tn-workbench" id="technical-notes-workbench" aria-label="Notes techniques">
-        <header class="tn-context"><div><small>NORME</small><h2 data-tn-norm-title>Sélectionnez une norme dans le menu des documents.</h2></div><span data-tn-version></span></header>
+        <header class="tn-context"><div><small data-tn-context-label>NORME</small><h2 data-tn-norm-title>Sélectionnez une norme dans le menu des documents.</h2></div><span data-tn-version></span></header>
         <div class="tn-mobile-switch" role="tablist" aria-label="Panneaux"><button type="button" data-tn-panel="notes" aria-selected="true">Notes</button><button type="button" data-tn-panel="document" aria-selected="false">Norme</button></div>
         <div class="tn-panels">
             <section class="tn-pane tn-notes-pane" data-tn-notes-pane>
                 <div class="tn-pane-head"><div><h3>Notes techniques</h3><p data-tn-summary>Chargement des contributions…</p><details class="tn-meeting-points" data-tn-meeting-points hidden><summary>Points à discuter en réunion</summary><ul></ul></details></div><button type="button" data-tn-refresh aria-label="Actualiser les notes">Actualiser</button></div>
-                <div class="tn-filters"><input type="search" data-tn-search placeholder="Rechercher auteur, section ou contenu" aria-label="Rechercher une note"><select data-tn-filter aria-label="Filtrer les notes"><option value="ALL">Toutes</option><option value="PENDING">Non traitées</option><option value="DONE">Traitées</option><option value="RAS">RAS</option></select></div>
-                <button type="button" class="tn-add-note" data-tn-add-note hidden>＋ Ajouter une note technique</button>
+                <div class="tn-filters"><input type="search" data-tn-search placeholder="Rechercher norme, WG ou auteur" aria-label="Rechercher une note"><select data-tn-filter aria-label="Filtrer les notes"><option value="ALL">Toutes</option><option value="PENDING">Non traitées</option><option value="DONE">Traitées</option><option value="RAS">RAS</option></select></div>
                 <form class="tn-submit-form" data-tn-submit-form hidden>
                     <div class="tn-form-row"><label>Type<select name="kind"><option value="OBSERVATION">Observation</option><option value="RECOMMENDATION">Recommandation</option><option value="PROPOSITION_ADAPTATION">Proposition d’adaptation</option><option value="DEMANDE_CLARIFICATION">Demande de clarification</option><option value="RAS">RAS</option></select></label><label>Référence de clause<input name="clause_reference" maxlength="250"></label></div>
                     <p data-tn-selected-excerpt>Portée : document entier, sauf si un passage est sélectionné.</p>
@@ -31,16 +30,17 @@
         </div>
     </section>
 </div>
-<link rel="stylesheet" href="{% static 'css/technical-notes-workbench.css' %}?v=20261212-1">
+
+<link rel="stylesheet" href="{% static 'css/technical-notes-workbench-list.css' %}">
 <link rel="stylesheet" href="{% static 'css/technical-notes-anchor.css' %}?v=20261212-1">
-<script src="{% static 'js/components/cnetp-technical-notes.js' %}?v=20261212-1"></script>
+<script src="{% static 'js/components/cnetp-technical-notes-inbox.js' %}?v=20261217-2"></script>
 <script>
     // Utilisé aussi par les notifications du shell Expert.
     function escapeHtml(value = '') {
         return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
     let appHistoryViewer = null;
-    async function initHistoryModule(normeId) {
+    async function initHistoryModule(normeId, selection = {}) {
         if (!normeId) return;
         if (!appHistoryViewer) {
             appHistoryViewer = new NormVersionHistory(document.getElementById('app-version-history'), {
@@ -65,7 +65,7 @@
         }
         const doc = sidebarState.documents.find(item => String(item.id) === String(normeId));
         if (appHistoryViewer.key !== String(normeId)) document.querySelector('#module-history .nvh-host').scrollTop = 0;
-        await appHistoryViewer.open(normeId, doc ? `${doc.code} · ${doc.title}` : 'Historique du document');
+        await appHistoryViewer.open(normeId, doc ? `${doc.code} · ${doc.title}` : 'Historique du document', selection);
     }
     async function loadHistoryData(normeId = null) {
         return initHistoryModule(normeId || appHistoryViewer?.key || editorState.document?.id);

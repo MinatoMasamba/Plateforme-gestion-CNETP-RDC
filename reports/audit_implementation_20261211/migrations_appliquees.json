@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-11",
+  "database": "/home/minato/project/db.sqlite3",
+  "backup": "/home/minato/project/.local_backups/avant_migrations_20261211_023425/database.sqlite3",
+  "integrity_check": "ok",
+  "remaining_migrations_from_showmigrations": 0,
+  "migrations": [
+    {
+      "app": "norms",
+      "migration": "0016_normativecodingrule_normecoding_normecodingevent",
+      "applied": "2026-12-11 01:35:24.346964",
+      "mode": "migration appliquee"
+    },
+    {
+      "app": "governance",
+      "migration": "0053_ctc_correction_resume_and_sig_evidence",
+      "applied": "2026-12-11 01:35:53.215381",
+      "mode": "migration appliquee"
+    },
+    {
+      "app": "governance",
+      "migration": "0054_expertassignmentchange_and_more",
+      "applied": "2026-12-11 01:37:25.848054",
+      "mode": "migration appliquee"
+    },
+    {
+      "app": "experts",
+      "migration": "0009_expert_requested_ctm_expert_requested_wg",
+      "applied": "2026-12-11 01:38:34.343337",
+      "mode": "historique reconcilie, colonnes deja presentes"
+    },
+    {
+      "app": "norms",
+      "migration": "0017_normeimage",
+      "applied": "2026-12-11 01:39:00.978609",
+      "mode": "migration appliquee"
+    },
+    {
+      "app": "validation",
+      "migration": "0003_industrialconsultation_evidence",
+      "applied": "2026-12-11 01:39:02.102193",
+      "mode": "migration appliquee"
+    }
+  ],
+  "experts_counts": [
+    177,
+    0,
+    0
+  ],
+  "reconciliation_reason": "Colonnes bigint nullables, references et index deja conformes ; ancien historique experts.0009_expert_requested_affiliation conserve."
+}

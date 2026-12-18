@@ -1,4 +1,5 @@
 """Vues de la console d'administration."""
+import csv
 import json
 from datetime import date, datetime, timedelta
 
@@ -15,7 +16,7 @@ from django.core.paginator import Paginator
 from django.db import models
 from django.db.models import Count, Max, Q, Sum
 from django.db.models.functions import TruncMonth
-from django.http import Http404
+from django.http import Http404, HttpResponse, HttpResponseBadRequest
 from django.shortcuts import redirect, render
 from django.urls import NoReverseMatch, reverse
 from django.utils import timezone
@@ -37,6 +38,7 @@ from apps.norms.models import (
     NormeDocumentImport,
     NormeVersion,
     NormeVote,
+    NormeReadVisit,
 )
 
 from .console_audit import record_admin_action, record_user_action, recent_activity, snapshot
@@ -372,14 +374,14 @@ def home(request):
     Norme = apps.get_model('norms', 'Norme')
     stats = [
         {
-            'label': 'Utilisateurs',
+            'label': 'Comptes utilisateurs',
             'value': UserModel.objects.count(),
             'detail': f'{UserModel.objects.filter(is_active=True).count()} actifs',
             'icon': 'users',
             'url': reverse('console:users'),
         },
         {
-            'label': 'Experts',
+            'label': 'Fiches d’experts',
             'value': Expert.objects.count(),
             'detail': f'{Expert.objects.filter(status="ACTIVE").count()} actifs',
             'icon': 'user-check',
@@ -393,7 +395,7 @@ def home(request):
             'url': reverse('console:model_list', args=['norms', 'norme']),
         },
         {
-            'label': 'Journal',
+            'label': 'Entrées du journal',
             'value': LogEntry.objects.count() + AuditLog.objects.count(),
             'detail': 'actions enregistrées',
             'icon': 'history',
@@ -433,9 +435,12 @@ def home(request):
         },
         'norms': _norm_chart(),
     }
+    activity = chart_data['activity']
+    activity_chart_rows = list(zip(activity['labels'], activity['admin'], activity['business'], strict=True))
     expert_activity_rows, expert_activity_overview = _expert_activity_data(
         Expert.objects.all(), days=30,
     )
+    confirmed_readings = NormeReadVisit.objects.filter(read_at__isnull=False)
     return render(request, 'dashboard/console/home.html', {
         'page_title': 'Console d’administration',
         'stats': stats,
@@ -443,14 +448,71 @@ def home(request):
         'apps': _app_stats(),
         'recent_activity': recent_activity(8),
         'chart_data': chart_data,
+        'activity_chart_rows': activity_chart_rows,
+        'app_chart_rows': list(zip(chart_data['apps']['labels'], chart_data['apps']['values'], strict=True)),
+        'norm_chart_rows': list(zip(chart_data['norms']['labels'], chart_data['norms']['values'], strict=True)),
         'expert_activity_overview': expert_activity_overview,
         'expert_activity_rows': expert_activity_rows[:6],
+        'norm_reading_count': confirmed_readings.values('norme_id', 'user_id').distinct().count(),
+        'norm_reading_norms': confirmed_readings.values('norme_id').distinct().count(),
+        'norm_reading_recent': confirmed_readings.select_related('user', 'norme').order_by('-read_at')[:6],
         'quick_actions': [
             {'label': 'Créer un utilisateur', 'url': reverse('console:user_create'), 'icon': 'user-plus'},
             {'label': 'Créer un expert', 'url': reverse('console:model_create', args=['experts', 'expert']), 'icon': 'user-plus'},
             {'label': 'Créer une norme', 'url': reverse('console:model_create', args=['norms', 'norme']), 'icon': 'file-plus'},
             {'label': 'Consulter le journal', 'url': reverse('console:audit'), 'icon': 'history'},
         ],
+    })
+
+
+@console_required
+def norm_readers(request):
+    """Lecture seule des seuils atteints, avec export soumis aux mêmes filtres."""
+    queryset = NormeReadVisit.objects.filter(read_at__isnull=False).select_related('user', 'norme')
+    query = request.GET.get('q', '').strip()[:200]
+    if query:
+        queryset = queryset.filter(
+            Q(user__username__icontains=query) | Q(user__first_name__icontains=query) |
+            Q(user__last_name__icontains=query) | Q(norme__reference_number__icontains=query) |
+            Q(norme__title__icontains=query)
+        )
+    dates = {}
+    for parameter in ('date_from', 'date_to'):
+        value = request.GET.get(parameter, '')
+        if value:
+            try:
+                dates[parameter] = date.fromisoformat(value)
+            except ValueError:
+                return HttpResponseBadRequest('Période invalide (AAAA-MM-JJ attendu).')
+    if dates.get('date_from') and dates.get('date_to') and dates['date_from'] > dates['date_to']:
+        return HttpResponseBadRequest('La fin doit suivre le début.')
+    if dates.get('date_from'):
+        queryset = queryset.filter(read_at__date__gte=dates['date_from'])
+    if dates.get('date_to'):
+        queryset = queryset.filter(read_at__date__lte=dates['date_to'])
+    queryset = queryset.order_by('-read_at', '-pk')
+    if request.GET.get('export') == 'csv':
+        response = HttpResponse(content_type='text/csv; charset=utf-8')
+        response['Content-Disposition'] = 'attachment; filename="lectures-normes-confirmees.csv"'
+        response.write('\ufeff')
+        writer = csv.writer(response, delimiter=';')
+        writer.writerow(['Norme', 'Titre', 'Personne', 'Début de visite', 'Seuil atteint le', 'Secondes actives', 'Source'])
+        def safe(value):
+            value = str(value or '')
+            return "'" + value if value.lstrip().startswith(('=', '+', '-', '@')) else value
+        for visit in queryset.iterator(chunk_size=500):
+            writer.writerow([safe(visit.norme.reference_number), safe(visit.norme.title),
+                safe(visit.user.get_full_name() or visit.user.username),
+                visit.started_at.isoformat(), visit.read_at.isoformat(), visit.active_seconds,
+                'Lecteur de norme · 60 secondes actives'])
+        return response
+    page = Paginator(queryset, 25).get_page(request.GET.get('page'))
+    return render(request, 'dashboard/console/norm_readers.html', {
+        'page_title': 'Lectures mesurées des normes', 'page': page, 'query': query,
+        'date_from': request.GET.get('date_from', ''), 'date_to': request.GET.get('date_to', ''),
+        'total_readings': queryset.count(),
+        'total_norms': queryset.values('norme_id').distinct().count(),
+        'total_readers': queryset.values('user_id').distinct().count(),
     })
 
 

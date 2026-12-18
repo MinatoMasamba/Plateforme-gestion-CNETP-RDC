@@ -1,0 +1,20 @@
+<section class="st-planning st-logistics" aria-labelledby="logistics-meetings-title">
+    <header class="st-planning__header">
+        <div>
+            <p class="st-planning__eyebrow">Poste 7 · Logistique</p>
+            <h2 id="logistics-meetings-title">Réunions et convocations</h2>
+        </div>
+        <button type="button" data-meeting-open-planner hidden class="institutional-primary st-planning__action">
+            <i data-lucide="calendar-plus" aria-hidden="true"></i> Préparer une réunion
+        </button>
+    </header>
+    <nav class="st-planning__links" aria-label="Navigation des réunions">
+        <a href="{% url 'web:meeting_list' %}" class="institutional-secondary">Mes réunions et historique</a>
+        <a href="#coordination" class="institutional-secondary">Tableau de bord</a>
+    </nav>
+    <p data-meeting-planner-note hidden class="st-planning__empty" role="status"></p>
+    {% include "ctc/app/components/logistics_agenda.html" with agenda_title="En cours et à venir" meetings=upcoming_meetings %}
+    <dialog id="app-meeting-dialog" aria-labelledby="meeting-planner-title">
+        {% include "reunions/_planner.html" with meeting_dialog="app-meeting-dialog" %}
+    </dialog>
+</section>

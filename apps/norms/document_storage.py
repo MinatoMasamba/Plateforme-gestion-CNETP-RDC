@@ -1,5 +1,6 @@
 """Les pièces des SC temporaires restent hors de MEDIA_ROOT, même après fermeture."""
 from pathlib import Path
+import uuid
 from urllib.parse import quote
 
 from django.conf import settings
@@ -7,6 +8,27 @@ from django.core.files.storage import FileSystemStorage, Storage, default_storag
 from django.utils.deconstruct import deconstructible
 
 PREFIX = '_temporary_sc/'
+
+
+@deconstructible
+class TechnicalNoteStorage(FileSystemStorage):
+    def __init__(self):
+        super().__init__(file_permissions_mode=0o600, directory_permissions_mode=0o700)
+
+    @property
+    def base_location(self):
+        return str(getattr(settings, 'NORM_NOTES_ROOT', settings.BASE_DIR / 'private' / 'norm_notes'))
+
+    @property
+    def location(self):
+        return str(Path(self.base_location).resolve())
+
+    def url(self, name):
+        raise ValueError('Pièce privée : utiliser le téléchargement authentifié de la note.')
+
+
+def technical_note_upload_to(instance, filename):
+    return f'{instance.norme_id}/{uuid.uuid4().hex}{Path(filename).suffix.lower()}'
 
 
 def version_upload_to(instance, filename):

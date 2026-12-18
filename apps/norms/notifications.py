@@ -3,12 +3,44 @@
 import logging
 
 from django.conf import settings
+from django.db import transaction
 from django.urls import reverse
 
 from apps.experts.models import Expert
 from apps.mobileapp.signals import create_notification_for_user
 
 logger = logging.getLogger(__name__)
+
+
+def notify_norm_intake(norme, decision=None):
+    """Notifier le secrétaire à la soumission, puis le créateur après décision."""
+    review_url = f"{settings.SITE_URL.rstrip('/')}{reverse('web:norm_intake_detail', args=[norme.pk])}"
+    profile_url = f"{settings.SITE_URL.rstrip('/')}{reverse('web:expert_activity_library')}"
+    if decision is None:
+        secretary = norme.wg.secretary if norme.wg_id else None
+        if not secretary or not secretary.user_id:
+            logger.warning('Norme %s en attente sans secrétaire WG désigné.', norme.pk)
+            return
+        recipient = secretary.user
+        title = f"Norme à examiner — {norme.reference_number}"
+        body = (f"{norme.created_by.get_full_name() or norme.created_by.username} a soumis « {norme.title} » "
+                f"à votre groupe de travail. Ouvrez le contenu et choisissez Accepter ou Refuser : {review_url}")
+        url = review_url
+    else:
+        recipient = norme.created_by
+        if not recipient:
+            return
+        title = f"Norme {norme.get_intake_status_display().lower()} — {norme.reference_number}"
+        body = (f"La norme « {norme.title} » a été {norme.get_intake_status_display().lower()} "
+                f"par le secrétaire du groupe de travail. Consultez votre bibliothèque : {profile_url}")
+        if norme.intake_rejection_reason:
+            body += f"\nMotif : {norme.intake_rejection_reason}"
+        url = profile_url
+    data = {'norme_id': norme.pk, 'action_url': url, 'intake_status': norme.intake_status}
+    transaction.on_commit(lambda: create_notification_for_user(
+        recipient, title=title, body=body, notification_type='NORM_SUBMISSION',
+        priority='HIGH' if decision is None else 'NORMAL', data=data,
+    ))
 
 
 def _norm_working_group(norme, actor=None):

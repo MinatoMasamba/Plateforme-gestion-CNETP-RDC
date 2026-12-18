@@ -1,0 +1,33 @@
+{% load l10n %}
+<section class="sc-chart institutional-card" data-sc-chart data-rx-zoom="Comparaison des SC / CTM" aria-labelledby="sc-chart-title">
+    <header class="sc-chart__header">
+        <div>
+            <h3 id="sc-chart-title" tabindex="-1">Comparaison des SC / CTM</h3>
+            <p data-sc-metric-description>Normes rattachées aux groupes de travail de chaque SC.</p>
+        </div>
+    </header>
+    <fieldset class="sc-chart__metrics">
+        <legend class="sr-only">Mesure à afficher</legend>
+        <label><input type="radio" name="sc-chart-metric" value="norms" checked><span>Normes</span></label>
+        <label><input type="radio" name="sc-chart-metric" value="tasks"><span>Tâches</span></label>
+        <label><input type="radio" name="sc-chart-metric" value="overdue"><span>Retards</span></label>
+        <label><input type="radio" name="sc-chart-metric" value="progress"><span>Avancement</span></label>
+    </fieldset>
+    <ul class="sc-chart__rows" aria-label="Indicateurs par sous-commission">
+        {% for row in ctc_statistics.rows %}
+        <li>
+            <button type="button" class="sc-chart__row" data-ctc-stat-target="{{ row.id }}" data-sc-chart-row
+                    data-norms="{{ row.norm_count }}" data-tasks="{{ row.task_count }}" data-overdue="{{ row.overdue_count }}"
+                    data-progress="{% if row.performance is not None %}{{ row.performance|unlocalize }}{% endif %}">
+                <span class="sc-chart__identity"><strong>{{ row.sc_code }}</strong><span>{{ row.code }} · {{ row.name }}</span></span>
+                <span class="sc-chart__measure">
+                    <meter min="0" max="1" value="0" aria-hidden="true" hidden></meter>
+                    <strong data-sc-value>{{ row.norm_count }}</strong>
+                </span>
+                <span class="sc-chart__arrow" aria-hidden="true">›</span>
+            </button>
+        </li>
+        {% empty %}<li class="institutional-empty">Aucune sous-commission dans le référentiel disponible.</li>{% endfor %}
+    </ul>
+    <p data-sc-chart-scale class="sc-chart__note"></p>
+</section>

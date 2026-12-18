@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "scope": "secretary",
+  "sidebar_limit": 25,
+  "grid_columns": 3,
+  "readonly_selection": true,
+  "same_gt_notes": true,
+  "secretary_document_continuity": true,
+  "errors": []
+}

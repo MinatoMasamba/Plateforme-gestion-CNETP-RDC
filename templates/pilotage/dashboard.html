@@ -19,7 +19,7 @@
     <link rel="icon" type="image/png" sizes="512x512" href="{% static 'img/android-chrome-512x512.png' %}">
     <link rel="shortcut icon" href="{% static 'img/favicon-32x32.png' %}">
     <script src="{% static 'js/theme.js' %}"></script>
-    <link rel="stylesheet" href="{% static 'css/institutional-ui.css' %}?v=20261015-3">
+    <link rel="stylesheet" href="{% static 'css/institutional-ui.css' %}?v=20261215-dashboard">
     <script src="{% static 'vendor/tailwindcss.js' %}"></script>
     <script src="{% static 'vendor/lucide.js' %}"></script>
     <script src="{% static 'js/network-utils.js' %}"></script>
@@ -43,13 +43,16 @@
         .sidebar-nav-btn { transition: all .15s ease; }
         .sidebar-nav-active {
             background: linear-gradient(135deg, rgba(99,102,241,.16), rgba(99,102,241,.04)) !important;
-            color: #818cf8 !important;
+            color: #3730a3 !important;
             font-weight: 800;
             border-color: rgba(99,102,241,.3) !important;
         }
+        .dark .sidebar-nav-active {
+            color: #a5b4fc !important;
+        }
     </style>
 </head>
-<body class="cnetp-premium h-screen w-screen flex flex-col overflow-hidden bg-slate-50 dark:bg-[#06060c] text-slate-800 dark:text-slate-200">
+<body class="cnetp-premium pilotage-contrast h-screen w-screen flex flex-col overflow-hidden bg-slate-50 dark:bg-[#06060c] text-slate-800 dark:text-slate-200">
     <div id="pwa-install-banner" class="fixed bottom-3 left-3 right-3 z-[60] hidden">
         <div class="mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white/95 shadow-xl backdrop-blur px-3 py-2.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div class="min-w-0">
@@ -58,7 +61,7 @@
                 <div id="pwa-install-help" class="text-[11px] text-slate-500 mt-1"></div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <button id="pwa-install-btn" type="button" class="px-4 py-2 rounded-lg bg-[#0095c9] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#007ea8] transition-colors">
+                <button id="pwa-install-btn" type="button" class="min-h-11 px-4 py-2 rounded-lg bg-[#0369a1] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#075985] transition-colors">
                     Installer
                 </button>
                 <button id="pwa-install-close" type="button" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider hover:bg-slate-200 transition-colors">
@@ -95,20 +98,20 @@
                 </div>
             </div>
             {% if can_view_global_console or can_trigger_steps or can_acknowledge_reception or can_approve_requests %}
-            <button id="pilotage-mobile-menu-btn" onclick="togglePilotageSidebar()" title="Afficher/masquer le menu"
-                    class="p-1.5 -ml-1 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 text-slate-500 dark:text-slate-400 transition-colors">
+            <button id="pilotage-mobile-menu-btn" onclick="togglePilotageSidebar()" title="Afficher/masquer le menu" aria-label="Afficher ou masquer le menu"
+                    class="inline-flex min-h-11 min-w-11 -ml-1 items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 text-slate-500 dark:text-slate-400 transition-colors">
                 <i data-lucide="menu" class="w-4.5 h-4.5 sm:w-5 sm:h-5"></i>
             </button>
             {% endif %}
-            <a href="{% url 'web:app' %}" title="Retour à l'Espace de Travail"
-               class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white transition-colors">
+            <a href="{% url 'web:app' %}" title="Retour à l'Espace de Travail" aria-label="Retour à l'Espace de Travail"
+               class="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white transition-colors">
                 <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Espace de Travail</span>
             </a>
-            <span class="text-slate-300 dark:text-white/15 hidden sm:inline">|</span>
+            <span class="text-slate-300 dark:text-white/15 hidden sm:inline" aria-hidden="true">|</span>
             <h1 class="text-[12px] sm:text-sm font-extrabold tracking-tight text-slate-700 dark:text-white uppercase">
                 Pilotage CNE-ITP
             </h1>
-            <span class="text-[9px] font-bold px-2 py-0.5 rounded-full border hidden sm:inline-block
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border hidden sm:inline-block
                          bg-[#0095c9]/10 text-[#0095c9] border-[#0095c9]/30
                          dark:bg-[#0095c9]/10 dark:text-[#0095c9] dark:border-[#0095c9]/25
                          uppercase tracking-widest">
@@ -120,8 +123,8 @@
             <!-- Indicateur demandes en attente (Directoire uniquement) -->
             {% if can_approve_requests and pending_requests_count > 0 %}
             <button onclick="switchPilotagePanel('panel-requests')"
-                    title="{{ pending_requests_count }} demande{{ pending_requests_count|pluralize }} en attente"
-                    class="flex items-center gap-1.5 text-xs font-bold px-2 sm:px-3 py-1.5 rounded-lg border
+                    title="{{ pending_requests_count }} demande{{ pending_requests_count|pluralize }} en attente" aria-label="{{ pending_requests_count }} demande{{ pending_requests_count|pluralize }} en attente"
+                    class="flex min-h-11 min-w-11 items-center justify-center gap-1.5 text-xs font-bold px-2 sm:px-3 py-2 rounded-lg border
                            bg-red-500/10 text-red-400 border-red-500/30 hover:bg-red-500/20 transition-colors">
                 <i data-lucide="bell" class="w-3.5 h-3.5 animate-pulse"></i>
                 {{ pending_requests_count }}<span class="hidden sm:inline"> demande{{ pending_requests_count|pluralize }} en attente</span>
@@ -131,8 +134,8 @@
             <!-- Indicateur normes CTC en attente de réception (Président / Rapporteur) -->
             {% if can_acknowledge_reception and pending_pilotage_reception_count > 0 %}
             <button onclick="switchPilotagePanel('panel-reception')"
-                    title="{{ pending_pilotage_reception_count }} dossier{{ pending_pilotage_reception_count|pluralize }} technique{{ pending_pilotage_reception_count|pluralize }} à réceptionner"
-                    class="flex items-center gap-1.5 text-xs font-bold px-2 sm:px-3 py-1.5 rounded-lg border
+                    title="{{ pending_pilotage_reception_count }} dossier{{ pending_pilotage_reception_count|pluralize }} technique{{ pending_pilotage_reception_count|pluralize }} à réceptionner" aria-label="{{ pending_pilotage_reception_count }} dossier{{ pending_pilotage_reception_count|pluralize }} technique{{ pending_pilotage_reception_count|pluralize }} à réceptionner"
+                    class="flex min-h-11 min-w-11 items-center justify-center gap-1.5 text-xs font-bold px-2 sm:px-3 py-2 rounded-lg border
                            bg-emerald-500/10 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20 transition-colors">
                 <i data-lucide="file-check-2" class="w-3.5 h-3.5 animate-pulse"></i>
                 {{ pending_pilotage_reception_count }}<span class="hidden sm:inline"> dossier{{ pending_pilotage_reception_count|pluralize }} technique{{ pending_pilotage_reception_count|pluralize }} à réceptionner</span>
@@ -142,8 +145,8 @@
             <!-- Indicateur actions de cadrage en attente (Bureau Directoire) -->
             {% if can_trigger_steps and pending_cadrages_count > 0 %}
             <button onclick="switchPilotagePanel('panel-cadrage')"
-                    title="{{ pending_cadrages_count }} cadrage{{ pending_cadrages_count|pluralize }} à traiter"
-                    class="flex items-center gap-1.5 text-xs font-bold px-2 sm:px-3 py-1.5 rounded-lg border
+                    title="{{ pending_cadrages_count }} cadrage{{ pending_cadrages_count|pluralize }} à traiter" aria-label="{{ pending_cadrages_count }} cadrage{{ pending_cadrages_count|pluralize }} à traiter"
+                    class="flex min-h-11 min-w-11 items-center justify-center gap-1.5 text-xs font-bold px-2 sm:px-3 py-2 rounded-lg border
                            bg-[#0095c9]/10 text-[#0095c9] border-[#0095c9]/30 hover:bg-[#0095c9]/20 transition-colors">
                 <i data-lucide="compass" class="w-3.5 h-3.5 animate-pulse"></i>
                 {{ pending_cadrages_count }}<span class="hidden sm:inline"> cadrage{{ pending_cadrages_count|pluralize }} à traiter</span>
@@ -152,8 +155,8 @@
 
             <!-- Espace administratif Bureau Directoire (Postes 1 à 5) -->
             {% if can_trigger_steps %}
-            <a href="{% url 'web:pilotage_directoire_app' %}" title="Espace Bureau Directoire"
-               class="flex items-center gap-1.5 text-xs font-bold px-2 sm:px-3 py-1.5 rounded-lg border
+            <a href="{% url 'web:pilotage_directoire_app' %}" title="Espace Bureau Directoire" aria-label="Espace Bureau Directoire"
+               class="flex min-h-11 min-w-11 items-center justify-center gap-1.5 text-xs font-bold px-2 sm:px-3 py-2 rounded-lg border
                       bg-[#0095c9]/10 text-[#0095c9] border-[#0095c9]/30 hover:bg-[#0095c9]/20 transition-colors">
                 <i data-lucide="layout-panel-left" class="w-3.5 h-3.5"></i>
                 <span class="hidden sm:inline">Espace Bureau Directoire</span>
@@ -162,8 +165,8 @@
 
             <!-- Espace administratif Conseillers Institutionnels et Politiques (Postes 6 à 17) -->
             {% if pilotage_college == 'conseiller_politique' %}
-            <a href="{% url 'web:pilotage_conseillers_app' %}" title="Espace des Conseillers Institutionnels et Politiques"
-               class="flex items-center gap-1.5 text-xs font-bold px-2 sm:px-3 py-1.5 rounded-lg border
+            <a href="{% url 'web:pilotage_conseillers_app' %}" title="Espace des Conseillers Institutionnels et Politiques" aria-label="Espace des Conseillers Institutionnels et Politiques"
+               class="flex min-h-11 min-w-11 items-center justify-center gap-1.5 text-xs font-bold px-2 sm:px-3 py-2 rounded-lg border
                       bg-[#0095c9]/10 text-[#0095c9] border-[#0095c9]/30 hover:bg-[#0095c9]/20 transition-colors">
                 <i data-lucide="layout-panel-left" class="w-3.5 h-3.5"></i>
                 <span class="hidden sm:inline">Espace Conseillers</span>
@@ -172,8 +175,8 @@
 
             <!-- Espace administratif Administrateurs Techniques et Financiers (Postes 18 à 20) -->
             {% if pilotage_college == 'atf' %}
-            <a href="{% url 'web:pilotage_atf_app' %}" title="Espace Administrateurs Techniques et Financiers"
-               class="flex items-center gap-1.5 text-xs font-bold px-2 sm:px-3 py-1.5 rounded-lg border
+            <a href="{% url 'web:pilotage_atf_app' %}" title="Espace Administrateurs Techniques et Financiers" aria-label="Espace Administrateurs Techniques et Financiers"
+               class="flex min-h-11 min-w-11 items-center justify-center gap-1.5 text-xs font-bold px-2 sm:px-3 py-2 rounded-lg border
                       bg-emerald-500/10 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20 transition-colors">
                 <i data-lucide="layout-panel-left" class="w-3.5 h-3.5"></i>
                 <span class="hidden sm:inline">Espace Administrateurs Techniques et Financiers</span>
@@ -182,8 +185,8 @@
 
             <!-- Accès au profil déterminé par le poste connecté -->
             {% if poste and pilotage_college != 'directoire' and pilotage_college != 'membre' %}
-            <a href="{% url 'web:conseiller_spaces' %}" title="Mon interface de conseil"
-               class="flex items-center gap-1.5 text-xs font-bold px-2 sm:px-3 py-1.5 rounded-lg border
+            <a href="{% url 'web:conseiller_spaces' %}" title="Mon interface de conseil" aria-label="Mon interface de conseil"
+               class="flex min-h-11 min-w-11 items-center justify-center gap-1.5 text-xs font-bold px-2 sm:px-3 py-2 rounded-lg border
                       bg-sky-500/10 text-sky-500 border-sky-500/30 hover:bg-sky-500/20 transition-colors">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                 <span class="hidden sm:inline">Mon interface</span>
@@ -191,23 +194,23 @@
             {% endif %}
 
             <!-- Instructions historiques déjà prises en charge côté serveur -->
-            <a href="{% url 'web:instructions' %}" title="Instructions existantes"
-               class="flex items-center gap-1.5 text-xs font-bold px-2 sm:px-3 py-1.5 rounded-lg border
+            <a href="{% url 'web:instructions' %}" title="Instructions existantes" aria-label="Instructions existantes"
+               class="flex min-h-11 min-w-11 items-center justify-center gap-1.5 text-xs font-bold px-2 sm:px-3 py-2 rounded-lg border
                       bg-violet-500/10 text-violet-400 border-violet-500/30 hover:bg-violet-500/20 transition-colors">
                 <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
                 <span class="hidden sm:inline">Instructions existantes</span>
             </a>
 
             <!-- Assistant IA Pilotage -->
-            <a href="{% url 'web:pilotage_ia_console' %}" title="Assistant IA Pilotage"
-               class="p-2 rounded-lg border border-slate-200 dark:border-white/10
+            <a href="{% url 'web:pilotage_ia_console' %}" title="Assistant IA Pilotage" aria-label="Assistant IA Pilotage"
+               class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-slate-200 dark:border-white/10
                       hover:bg-slate-100 dark:hover:bg-white/5 transition-colors text-[#0095c9] dark:text-[#0095c9]">
                 <i data-lucide="sparkles" class="w-4 h-4"></i>
             </a>
 
             <!-- Bouton thème -->
-            <button type="button" data-theme-toggle title="Changer le thème"
-                    class="p-2 rounded-lg border border-slate-200 dark:border-white/10
+            <button type="button" data-theme-toggle title="Changer le thème" aria-label="Changer le thème"
+                    class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-slate-200 dark:border-white/10
                            hover:bg-slate-100 dark:hover:bg-white/5 transition-colors text-slate-500 dark:text-slate-400">
                 <i data-lucide="sun" class="w-4 h-4 dark:hidden"></i>
                 <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
@@ -268,8 +271,8 @@
                     <p class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-white mt-1 leading-tight">Tableau de bord</p>
                     <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 leading-tight">{{ pilotage_member_count }} membre{{ pilotage_member_count|pluralize }} enregistré{{ pilotage_member_count|pluralize }}</p>
                 </div>
-                <button onclick="setPilotageSidebarOpen(false)" title="Fermer le menu"
-                        class="p-1.5 -mr-1 -mt-1 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors shrink-0">
+                <button onclick="setPilotageSidebarOpen(false)" title="Fermer le menu" aria-label="Fermer le menu"
+                        class="inline-flex min-h-11 min-w-11 -mr-1 -mt-1 items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors shrink-0">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -277,6 +280,20 @@
             <nav class="flex-1 py-4 px-3 space-y-1.5">
                 {% include "pilotage/composants/activity_links.html" %}
 
+                {% if can_trigger_steps %}
+                <a href="{% url 'web:pilotage_directoire_app' %}" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-slate-600 dark:text-slate-300">
+                    <div class="w-9 h-9 rounded-xl bg-[#0095c9]/15 flex items-center justify-center shrink-0">
+                        <i data-lucide="layout-panel-left" class="w-4 h-4 text-[#0095c9]"></i>
+                    </div>
+                    <span class="text-xs sm:text-[13px] font-bold leading-snug">Espace Bureau Directoire</span>
+                </a>
+                {% endif %}
+                <a href="{% url 'web:instructions' %}" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-slate-600 dark:text-slate-300">
+                    <div class="w-9 h-9 rounded-xl bg-violet-500/15 flex items-center justify-center shrink-0">
+                        <i data-lucide="clipboard-list" class="w-4 h-4 text-violet-500"></i>
+                    </div>
+                    <span class="text-xs sm:text-[13px] font-bold leading-snug">Instructions existantes</span>
+                </a>
                 {% if can_trigger_steps %}
                 <button onclick="switchPilotagePanel('panel-cadrage')" data-panel="panel-cadrage"
                         class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left
@@ -287,7 +304,7 @@
                     </div>
                     <p class="text-xs sm:text-[13px] font-bold leading-snug flex-1">Cadrage Directoire</p>
                     {% if pending_cadrages_count > 0 %}
-                    <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#0095c9]/15 text-[#0095c9] border border-[#0095c9]/30 shrink-0">
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#0095c9]/15 text-[#0095c9] border border-[#0095c9]/30 shrink-0">
                         {{ pending_cadrages_count }}
                     </span>
                     {% endif %}
@@ -304,7 +321,7 @@
                     </div>
                     <p class="text-xs sm:text-[13px] font-bold leading-snug flex-1">Réception technique</p>
                     {% if pending_pilotage_reception_count > 0 %}
-                    <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-400 border border-emerald-400/30 shrink-0">
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-400 border border-emerald-400/30 shrink-0">
                         {{ pending_pilotage_reception_count }}
                     </span>
                     {% endif %}
@@ -325,7 +342,7 @@
                     </div>
                     <p class="text-xs sm:text-[13px] font-bold leading-snug flex-1">Demandes d'adhésion</p>
                     {% if pending_experts_count > 0 %}
-                    <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-400 border border-emerald-400/30 shrink-0">
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-400 border border-emerald-400/30 shrink-0">
                         {{ pending_experts_count }}
                     </span>
                     {% endif %}
@@ -342,7 +359,7 @@
                     </div>
                     <p class="text-xs sm:text-[13px] font-bold leading-snug flex-1">Demandes de dérogation</p>
                     {% if pending_requests_count > 0 %}
-                    <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-red-400/15 text-red-400 border border-red-400/30 shrink-0">
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-red-400/15 text-red-400 border border-red-400/30 shrink-0">
                         {{ pending_requests_count }}
                     </span>
                     {% endif %}
@@ -353,7 +370,7 @@
             <div class="p-4 border-t border-slate-200 dark:border-white/[8%]">
                 <button type="button" onclick="window.location.href='{% url 'web:pilotage_profile' %}'"
                         title="Ouvrir mon profil COPIL"
-                        class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold
+                        class="w-full min-h-11 flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold
                                text-slate-500 hover:text-slate-800 hover:bg-slate-100
                                dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/5 transition-colors">
                     <i data-lucide="settings" class="w-3.5 h-3.5"></i>
@@ -425,7 +442,7 @@
         <!-- ═══════════════════════════════════════════
              CONTENU PRINCIPAL — GRILLE DE MODULES
         ═══════════════════════════════════════════ -->
-        <div class="max-w-7xl mx-auto px-4 pb-16 space-y-10 mt-8">
+        <div class="max-w-7xl mx-auto px-4 pb-28 space-y-10 mt-8">
 
         <!-- ── Profil 1 : Bureau Directoire ─────────────────────────────── -->
         {% if can_view_global_console %}
@@ -628,7 +645,7 @@
                     Cadrage Directoire
                 </h2>
                 {% if pending_cadrages_count > 0 %}
-                <span class="text-[9px] font-bold px-2 py-0.5 rounded-full
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full
                              bg-[#0095c9]/15 text-[#0095c9] border border-[#0095c9]/30">
                     {{ pending_cadrages_count }} en attente
                 </span>
@@ -647,7 +664,7 @@
                     Réception technique
                 </h2>
                 {% if pending_pilotage_reception_count > 0 %}
-                <span class="text-[9px] font-bold px-2 py-0.5 rounded-full
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full
                              bg-emerald-400/15 text-emerald-400 border border-emerald-400/30">
                     {{ pending_pilotage_reception_count }} en attente
                 </span>
@@ -666,7 +683,7 @@
                     Demandes de dérogation
                 </h2>
                 {% if pending_requests_count > 0 %}
-                <span class="text-[9px] font-bold px-2 py-0.5 rounded-full
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full
                              bg-red-400/15 text-red-400 border border-red-400/30">
                     {{ pending_requests_count }} en attente
                 </span>
@@ -697,7 +714,7 @@
                     Demandes d'adhésion
                 </h2>
                 {% if pending_experts_count > 0 %}
-                <span class="text-[9px] font-bold px-2 py-0.5 rounded-full
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full
                              bg-emerald-400/15 text-emerald-400 border border-emerald-400/30">
                     {{ pending_experts_count }} en attente
                 </span>
@@ -925,7 +942,7 @@
             const colors = {
                 success: 'bg-emerald-500 text-white',
                 error:   'bg-red-500 text-white',
-                warning: 'bg-[#0095c9] text-white',
+                warning: 'bg-[#0369a1] text-white',
             };
             const t = document.createElement('div');
             t.className = `fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl text-sm font-semibold shadow-xl ${colors[type] || colors.success}`;

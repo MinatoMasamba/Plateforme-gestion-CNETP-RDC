@@ -78,17 +78,18 @@ def test_meeting_counts_include_only_visible_meetings_and_all_rows(actors):
 
 
 @pytest.mark.django_db
-def test_ptn_member_cannot_read_unassigned_norm_from_web_or_api(actors, norme_factory, client):
+def test_ptn_member_can_read_catalogue_without_access_to_assignment_workflows(actors, norme_factory, client):
     member, ctx = actors(12)
     process = CTCProcessus.objects.create(norme=norme_factory())
     assert not visible_processus(member, ctx).exists()
     client.force_login(member.user)
-    assert client.get(f'/ctc/norme/{process.norme_id}/lecture/').status_code == 403
+    assert client.get(f'/ctc/norme/{process.norme_id}/lecture/').status_code == 200
     assert client.get('/ctc/espace/indexation/').status_code == 403
     shell = client.get('/ctc/')
     assert shell.status_code == 200
     assert b'id="view-indexation"' not in shell.content
     assert b'id="view-ptn"' in shell.content
+    assert process.norme.reference_number.encode() in shell.content
     payload = client.get('/api/v1/mobile/ctc/dossiers/').json()
     assert payload['count'] == 0
 

@@ -22,11 +22,23 @@ venv/
 env/
 
 # Fichiers IDE
-.vscode/
+.vscode/*
+!.vscode/mcp.json
 .idea/
-.codex/
-.cursor/
-.claude/
+.codex/*
+!.codex/config.toml
+!.codex/hooks.json
+.cursor/*
+!.cursor/mcp.json
+!.cursor/rules/
+.cursor/rules/*
+!.cursor/rules/cnetp-design.mdc
+.claude/*
+!.claude/skills/
+!.claude/skills/**
+.deepcode/*
+!.deepcode/skills/
+!.deepcode/skills/**
 
 # Médias uploadées
 media/
@@ -79,5 +91,16 @@ private/report_sources/
 
 # Illustrations privées des normes
 /private/norm_images/
+/private/norm_notes/
 /.temporary_sc_archives/
 /.temporary_sc_work/
+
+# Captures locales de recette UI
+/reports/design/
+
+/tools/design-mcp/node_modules/
+/.playwright-mcp/
+
+# Compétences et graphe de connaissances
+graphify-out/
+.agents/skills/**/node_modules/

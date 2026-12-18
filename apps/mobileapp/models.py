@@ -186,6 +186,7 @@ class Notification(BaseModel):
     TYPE_CHOICES = [
         ('NORM_PUBLISHED', 'Norme publiée'),
         ('NORM_UPDATE', 'Mise à jour de norme'),
+        ('NORM_SUBMISSION', 'Norme soumise au secrétaire WG'),
         ('NORM_AMENDED', 'Norme modifiée'),
         ('TECHNICAL_NOTE', 'Nouvelle note technique'),
         ('EXPERT_INVITE', 'Invitation expert'),

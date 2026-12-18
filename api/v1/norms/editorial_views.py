@@ -3,6 +3,7 @@ import hashlib
 import json
 
 from django.conf import settings
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -12,7 +13,7 @@ from rest_framework.exceptions import APIException, PermissionDenied, Validation
 from rest_framework.response import Response
 
 from apps.core.models import AuditLog
-from apps.norms.editorial import current_assignments, editorial_capabilities, lock_operational_scope
+from apps.norms.editorial import current_assignments, editorial_capabilities, lock_operational_scope, notes_workspace_access
 from apps.norms.models import Norme, NormeTechnicalNote, NormeTechnicalNoteRevision, NormeAssistanceDraft
 
 
@@ -27,7 +28,8 @@ class NoteInput(serializers.Serializer):
     clause_reference = serializers.CharField(max_length=250, allow_blank=True, default='')
     justification = serializers.CharField(max_length=20000, allow_blank=True, default='')
     references = serializers.ListField(child=serializers.DictField(), required=False, default=list, max_length=20)
-    anchor = serializers.DictField(required=False, default=dict)
+    anchor = serializers.JSONField(required=False, default=dict)
+    attachment = serializers.FileField(required=False, allow_null=True)
     base_version = serializers.IntegerField(allow_null=True, min_value=1)
 
     def validate(self, attrs):
@@ -36,6 +38,8 @@ class NoteInput(serializers.Serializer):
         if attrs['kind'] == 'RAS' and not attrs['content'].strip():
             attrs['content'] = 'RAS — aucun point à signaler sur la version examinée.'
         anchor = attrs['anchor']
+        if not isinstance(anchor, dict):
+            raise serializers.ValidationError({'anchor': 'L’ancrage doit être un objet.'})
         scope = anchor.get('scope', 'DOCUMENT' if not anchor else None)
         if scope not in ('SELECTION', 'DOCUMENT'):
             raise serializers.ValidationError({'anchor': 'Portée invalide.'})
@@ -49,15 +53,31 @@ class NoteInput(serializers.Serializer):
         attrs['anchor'] = anchor
         return attrs
 
+    def validate_attachment(self, upload):
+        if upload:
+            from apps.messaging.dispatch_services import file_metadata
+            try:
+                self.attachment_metadata = file_metadata(upload)
+            except DjangoValidationError as error:
+                raise serializers.ValidationError(error.messages) from error
+        return upload
+
 
 def note_data(note, user=None):
+    norme = note.norme
+    group = norme.wg
+    group_label = f'WG {norme.ctm.number}.{group.number}' if norme.ctm and group else 'WG non renseigné'
     return {'id': note.pk, 'norme': note.norme_id, 'version': note.version_id,
+            'norme_reference': norme.reference_number, 'norme_title': norme.title,
+            'workgroup_label': group_label,
             'author': note.author_id, 'author_name': note.author.user.get_full_name() or note.author.user.username,
             'kind': note.kind, 'content': note.content, 'clause_reference': note.clause_reference,
             'justification': note.justification, 'references': note.references, 'anchor': note.anchor,
             'submitted_at': note.submitted_at, 'resolution': note.resolution, 'response': note.response,
             'reviewed_by': note.reviewed_by_id, 'reviewed_at': note.reviewed_at, 'revision': note.revision,
             'source_snapshot': note.source_snapshot,
+            'attachment_name': note.attachment_name,
+            'attachment_url': f'/api/v1/norms/{note.norme_id}/technical-notes/{note.pk}/attachment/' if note.attachment else '',
             'can_correct': bool(user and (note.author.user_id == user.pk or editorial_capabilities(user, note.norme)['can_review_notes'])),
             'corrections': [{'author': row.author_id, 'author_name': row.author.get_full_name() or row.author.username,
                              'created_at': row.created_at, 'previous_content': row.previous_content,
@@ -116,6 +136,44 @@ def require_draft_role(user, norme, purpose):
 
 
 class NormEditorialActions:
+    @action(detail=False, methods=['get'], url_path='technical-notes-inbox')
+    def technical_notes_inbox(self, request):
+        if not notes_workspace_access(request.user):
+            raise PermissionDenied('Cet espace est réservé aux secrétaires désignés des groupes de travail.')
+        from apps.governance.models import CTM
+        from apps.governance.temporary_sc import operational_ctms
+        rows = NormeTechnicalNote.objects.filter(
+            norme__circuit_version='LEGACY',
+            norme__wg__secretary=request.user.expert_profile,
+            norme__ctm__in=operational_ctms(CTM.objects.all()),
+        ).select_related('author__user', 'norme__wg', 'norme__ctm').order_by('-submitted_at', '-pk')
+        return Response({'results': [note_data(row, request.user) for row in rows]})
+
+    @action(detail=True, methods=['get'], url_path=r'technical-notes/(?P<note_id>[0-9]+)/attachment')
+    def technical_note_attachment(self, request, pk=None, note_id=None):
+        from django.http import FileResponse, Http404
+        norme = self.get_object()
+        if not editorial_capabilities(request.user, norme)['can_read_notes']:
+            raise PermissionDenied()
+        note = get_object_or_404(NormeTechnicalNote, norme=norme, pk=note_id)
+        if not note.attachment:
+            raise Http404
+        try:
+            response = FileResponse(note.attachment.open('rb'), as_attachment=True, filename=note.attachment_name, content_type='application/octet-stream')
+        except OSError as error:
+            raise Http404 from error
+        response['Cache-Control'] = 'private, no-store'
+        response['X-Content-Type-Options'] = 'nosniff'
+        return response
+
+    @action(detail=True, methods=['get'], url_path='notes-workspace')
+    def notes_workspace(self, request, pk=None):
+        norme = self.get_object()
+        caps = editorial_capabilities(request.user, norme)
+        if not caps['can_manage_notes']:
+            raise PermissionDenied('Cet espace est réservé au secrétaire désigné du GT de cette norme.')
+        return Response({'capabilities': caps})
+
     @action(detail=True, methods=['get', 'post'], url_path='technical-notes')
     def technical_notes(self, request, pk=None):
         norme = self.get_object()
@@ -123,7 +181,7 @@ class NormEditorialActions:
         if request.method == 'GET':
             if not caps['can_read_notes']:
                 raise PermissionDenied('Les avis sont réservés au GT et à ses responsables habilités.')
-            rows = norme.technical_notes.select_related('author__user').order_by('-submitted_at', '-pk')
+            rows = norme.technical_notes.select_related('author__user', 'norme__wg', 'norme__ctm').order_by('-submitted_at', '-pk')
             return Response({'capabilities': caps, 'results': [note_data(row, request.user) for row in rows]})
         if not caps['can_submit_note']:
             raise PermissionDenied('Une affectation active au GT ou un rôle de bureau désigné est nécessaire pour déposer un avis.')
@@ -139,6 +197,8 @@ class NormEditorialActions:
                 raise SourceConflict()
             values = dict(data.validated_data)
             values.pop('base_version')
+            if values.get('attachment'):
+                values['attachment_name'] = data.attachment_metadata['name']
             anchor = values['anchor']
             if anchor.get('scope') == 'SELECTION' and anchor.get('version_id') not in (None, version.pk if version else None):
                 raise SourceConflict('Le passage sélectionné ne correspond plus à la version courante.')
@@ -207,7 +267,7 @@ class NormEditorialActions:
             if revision != note.revision:
                 raise SourceConflict('Cet avis a déjà été traité. Rechargez sa réponse.')
             resolution = serializers.ChoiceField(choices=NormeTechnicalNote.RESOLUTION_CHOICES).run_validation(request.data.get('resolution'))
-            response = serializers.CharField(max_length=10000).run_validation(request.data.get('response'))
+            response = serializers.CharField(max_length=10000, allow_blank=True).run_validation(request.data.get('response', ''))
             before_resolution, before_response = note.resolution, note.response
             note.resolution, note.response = resolution, response
             note.reviewed_by, note.reviewed_at = request.user, timezone.now()

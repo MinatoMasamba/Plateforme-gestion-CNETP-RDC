@@ -102,9 +102,8 @@ class CtcModulePlaceholder extends StatelessWidget {
     spaceLabel.toUpperCase(),
     moduleTitle,
     moduleNote ??
-        "Ce module est prévu par la matrice du Secrétariat technique. Il n'est "
-            "pas encore raccordé dans cette version ; aucune donnée n'est affichée "
-            "pour éviter toute valeur inventée.",
+        "Ce module du Secrétariat technique n'est pas encore disponible. "
+            "Aucune information n'est affichée ici.",
     _Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 18),
@@ -754,7 +753,7 @@ class _DriveState extends State<_Drive> {
     return _Page(
       'OUTILS DOCUMENTAIRES',
       'Espace Drive CNE-ITP',
-      'Stockage partagé et centralisé des projets de normes.',
+      'Retrouvez les projets de normes partagés.',
       Column(
         children: [
           _Card(

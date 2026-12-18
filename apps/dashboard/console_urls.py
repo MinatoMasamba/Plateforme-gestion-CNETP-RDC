@@ -60,6 +60,7 @@ urlpatterns = [
     path('communications/<uuid:reference>/relancer/', communications.communication_retry, name='communication_retry'),
     path('communications/<uuid:reference>/supprimer/', communications.communication_delete, name='communication_delete'),
     path('experts/activite/', views.expert_activity, name='expert_activity'),
+    path('normes/lectures/', views.norm_readers, name='norm_readers'),
     path('utilisateurs/', views.users, name='users'),
     path('utilisateurs/creer/', views.user_create, name='user_create'),
     path('utilisateurs/<int:pk>/', views.user_detail, name='user_detail'),

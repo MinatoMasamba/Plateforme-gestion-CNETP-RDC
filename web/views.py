@@ -1,7 +1,7 @@
 import json
 import logging
 from pathlib import Path
-from django.shortcuts import render, redirect
+from django.shortcuts import get_object_or_404, render, redirect
 from django.views import View
 from django.contrib.auth.decorators import login_required
 from django.utils.decorators import method_decorator
@@ -128,6 +128,7 @@ class App(View):
     URL: /app/
     """
     template_name = 'app/app.html'
+    directory_kind = None
 
     def get(self, request):
         if not request.user.is_authenticated:
@@ -144,20 +145,26 @@ class App(View):
         response = render(request, self.template_name, self.get_context_data(request, expert))
         bootstrap = (
             f'<script>window.CNETP_CURRENT_USER_ID={int(request.user.pk)};</script>'
-            '<script src="/static/js/expert-messaging-polish.js?v=20261210-selection-3" defer></script>'
+            '<script src="/static/js/expert-messaging-polish.js?v=20261212-selection-readonly-4" defer></script>'
         ).encode()
         response.content = response.content.replace(b'</body>', bootstrap + b'</body>')
         return response
 
     def get_context_data(self, request, expert):
-        from .president_sc_views import _sc_bureau_ids
+        from .president_sc_views import _sc_bureau_ids, _presided_wgs
         from .profile_update_views import ctm_bureau_ids
+        from apps.norms.editorial import notes_workspace_access
+        from apps.governance.models import WG
 
         return {
+            'directory_kind': self.directory_kind,
+            'notes_workspace_access': notes_workspace_access(request.user),
+            'wg_secretary_access': expert.status == 'ACTIVE' and WG.objects.filter(secretary=expert).exists(),
             'sc_bureau_access': bool(_sc_bureau_ids(expert, timezone.localdate())),
+            'wg_presidency_access': _presided_wgs(expert).exists(),
             'bureau_ctm_ids': sorted(ctm_bureau_ids(expert)),
             'current_user_id': request.user.pk,
-            'initial_module': 'profil' if request.GET.get('module') == 'profil' else 'editor',
+            'initial_module': 'directory' if self.directory_kind else ('profil' if request.GET.get('module') == 'profil' else 'editor'),
         }
 
 
@@ -398,162 +405,45 @@ class ExpertProfileView(View):
             raise PermissionDenied("Ce profil est réservé aux membres du CTC. Utilisez l’onglet Profil de votre espace Expert.")
         return super().dispatch(request, *args, **kwargs)
 
-    @method_decorator(login_required(login_url='/se-connecter/'), name='dispatch')
     def get(self, request):
-        expert = (
-            Expert.objects
-            .filter(user=request.user)
-            .select_related('structure', 'user', 'ctm')
-            .first()
-        )
-        if not expert:
-            messages.error(request, "Profil expert introuvable.")
-            return redirect('web:home')
-
-        from apps.governance.models import Affectation, CTCMembership, PilotageMembreship
-        from web.ctc_views import get_ctc_context
-
-        affectations = (
-            Affectation.objects
-            .filter(expert=expert)
-            .select_related('ctm', 'wg')
-            .order_by('ctm__name', 'wg__name')
-        )
-        ctc_memberships = (
-            CTCMembership.objects
-            .filter(expert=expert)
-            .select_related('ctc')
-            .order_by('ctc__name')
-        )
-        pilotage_memberships = (
-            PilotageMembreship.objects
-            .filter(expert=expert)
-            .select_related('comite')
+        expert = get_object_or_404(Expert.objects.select_related('structure', 'user'), user=request.user)
+        return self._render_profile(
+            request, expert, UserProfileForm(instance=request.user), ExpertProfileForm(instance=expert),
         )
 
-        ctc_ctx = get_ctc_context(expert) or {}
-        sidebar_nav_config = ctc_ctx.get('sidebar_nav_config') or {
-            'principal': [
-                {'view': 'dashboard', 'label': 'Tableau de bord', 'icon': 'layout-dashboard'},
-                {'view': 'assignations', 'label': 'Mes Assignations', 'icon': 'file-check'},
-            ],
-            'system': [
-                {'view': 'archives', 'label': 'Archives', 'icon': 'history'},
-                {'view': 'parametres', 'label': 'Paramètres', 'icon': 'settings'},
-            ],
-        }
-
-        profile_badges = []
-        if expert.status:
-            profile_badges.append(expert.get_status_display())
-        if request.user.is_expert:
-            profile_badges.append("Expert")
-        if expert.user.is_ctc_staff:
-            profile_badges.append("CTC")
-
-        user_form = UserProfileForm(instance=request.user)
-        expert_form = ExpertProfileForm(instance=expert)
-
-        return render(request, self.template_name, {
-            'expert': expert,
-            'profile_user': request.user,
-            'user_form': user_form,
-            'expert_form': expert_form,
-            'affectations': affectations,
-            'ctc_memberships': ctc_memberships,
-            'pilotage_memberships': pilotage_memberships,
-            'profile_badges': profile_badges,
-            'sidebar_nav_config': sidebar_nav_config,
-            'pole_label': ctc_ctx.get('pole_label', 'Profil Expert'),
-            'sidebar_pole': ctc_ctx.get('ctc_sub_role', 'profil'),
-            'ctc_ctx_json': ctc_ctx or {
-                'is_ctc_member': False,
-                'ctc_sub_role': 'profil',
-                'ctc_pole': 'profil',
-                'pole_label': 'Profil Expert',
-                'pole_badge': '',
-                'poste': None,
-                'membership': None,
-                'pending_ctc_requests_count': 0,
-                'my_pending_reviews_count': 0,
-                'active_processus_count': 0,
-            },
-        })
-
-    @method_decorator(login_required(login_url='/se-connecter/'), name='dispatch')
     def post(self, request):
-        expert = (
-            Expert.objects
-            .filter(user=request.user)
-            .select_related('structure', 'user', 'ctm')
-            .first()
-        )
-        if not expert:
-            messages.error(request, "Profil expert introuvable.")
-            return redirect('web:home')
-
+        expert = get_object_or_404(Expert.objects.select_related('structure', 'user'), user=request.user)
         user_form = UserProfileForm(request.POST, request.FILES, instance=request.user)
         expert_form = ExpertProfileForm(request.POST, request.FILES, instance=expert)
-
-        if user_form.is_valid() and expert_form.is_valid():
+        user_valid = user_form.is_valid()
+        expert_valid = expert_form.is_valid()
+        if user_valid and expert_valid:
             user_form.save()
             expert_form.save()
             messages.success(request, "Profil mis à jour.")
             return redirect('web:expert_profile')
+        return self._render_profile(request, expert, user_form, expert_form)
 
-        from apps.governance.models import Affectation
+    def _render_profile(self, request, expert, user_form, expert_form):
+        from apps.governance.models import Affectation, PilotageMembreship
         from web.ctc_views import get_ctc_context
 
-        affectations = (
-            Affectation.objects
-            .filter(expert=expert)
-            .select_related('ctm', 'wg')
-            .order_by('ctm__name', 'wg__name')
-        )
-        ctc_memberships = CTCMembership.objects.filter(expert=expert).select_related('ctc').order_by('ctc__name')
-        pilotage_memberships = PilotageMembreship.objects.filter(expert=expert).select_related('comite')
-        ctc_ctx = get_ctc_context(expert) or {}
-        sidebar_nav_config = ctc_ctx.get('sidebar_nav_config') or {
-            'principal': [
-                {'view': 'dashboard', 'label': 'Tableau de bord', 'icon': 'layout-dashboard'},
-                {'view': 'assignations', 'label': 'Mes Assignations', 'icon': 'file-check'},
-            ],
-            'system': [
-                {'view': 'archives', 'label': 'Archives', 'icon': 'history'},
-                {'view': 'parametres', 'label': 'Paramètres', 'icon': 'settings'},
-            ],
-        }
-        profile_badges = []
-        if expert.status:
-            profile_badges.append(expert.get_status_display())
-        if request.user.is_expert:
-            profile_badges.append("Expert")
-        if expert.user.is_ctc_staff:
-            profile_badges.append("CTC")
+        expert_form.fields['cv'].widget.template_name = 'experts/widgets/profile_cv.html'
+        context = get_ctc_context(expert) or {}
         return render(request, self.template_name, {
+            'profile_page': True,
             'expert': expert,
             'profile_user': request.user,
-            'affectations': affectations,
-            'ctc_memberships': ctc_memberships,
-            'pilotage_memberships': pilotage_memberships,
-            'profile_badges': profile_badges,
-            'sidebar_nav_config': sidebar_nav_config,
-            'pole_label': ctc_ctx.get('pole_label', 'Profil Expert'),
-            'sidebar_pole': ctc_ctx.get('ctc_sub_role', 'profil'),
-            'ctc_ctx_json': ctc_ctx or {
-                'is_ctc_member': False,
-                'ctc_sub_role': 'profil',
-                'ctc_pole': 'profil',
-                'pole_label': 'Profil Expert',
-                'pole_badge': '',
-                'poste': None,
-                'membership': None,
-                'pending_ctc_requests_count': 0,
-                'my_pending_reviews_count': 0,
-                'active_processus_count': 0,
-            },
             'user_form': user_form,
             'expert_form': expert_form,
+            'affectations': Affectation.objects.filter(expert=expert).select_related('ctm', 'wg').order_by('ctm__name', 'wg__name'),
+            'ctc_memberships': CTCMembership.objects.filter(expert=expert).select_related('ctc').order_by('ctc__name'),
+            'pilotage_memberships': PilotageMembreship.objects.filter(expert=expert).select_related('comite'),
+            'sidebar_nav_config': context.get('sidebar_nav_config', {}),
+            'pole_label': context.get('pole_label') or 'Secrétariat technique',
+            'poste': context.get('poste'),
+            'st_post_code': context.get('st_post_code'),
+            'st_matrix_v3': context.get('st_matrix_v3'),
         })
 
 # ========== RÉINITIALISATION MOT DE PASSE ==========

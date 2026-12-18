@@ -145,7 +145,7 @@ with sync_playwright() as pw:
             root.wait_for(state='visible')
             record['sidebar_navigation'] = 'PASS'
 
-        assert root.locator('.rx-step--current').inner_text().find('Réception ST') >= 0
+        assert 'Réception ST' in root.locator('.rx-step--current').text_content()
         assert root.locator('.rx-step').count() == 7
         rows = root.locator('tr[data-reception-id]')
         assert rows.count() >= 3, rows.count()
@@ -157,7 +157,6 @@ with sync_playwright() as pw:
         search.fill('introuvable-zzzz')
         assert root.locator('[data-rx-no-result]').is_visible()
         search.fill('')
-        root.locator('[data-rx-reset]').click()
         assert root.locator('[data-rx-no-result]').is_hidden()
 
         status = root.locator('[data-rx-status]')
@@ -166,9 +165,10 @@ with sync_playwright() as pw:
         status.select_option('draft')
         assert root.locator('tr[data-reception-id]:visible').count() == 1
         root.locator('[data-rx-reset]').click()
-        assert root.locator('tr[data-reception-id]:visible').count() == record['rows']
+        assert root.locator('tr[data-reception-id]:visible').count() == root.locator('tr[data-reception-id]:not([data-rx-state=done])').count()
 
         tome = root.locator('select[data-rx-tome]')
+        status.select_option('')
         tome.select_option('Tome 1')
         assert root.locator('tr[data-reception-id]:visible').count() == 1
         tome.select_option('Tome 2')
@@ -179,6 +179,7 @@ with sync_playwright() as pw:
         root.locator(f'tr[data-reception-id="{pending_pk}"]').get_by_role('button', name='Préparer la réception').click()
         admin = page.locator('[data-post6-admin]')
         admin.wait_for(state='visible')
+        page.locator('dialog[open] [data-admin-reception-form]').wait_for(state='visible')
         assert page.evaluate("document.querySelector('[data-admin-panel=reception]').hidden === false")
         assert page.evaluate("document.querySelector('[data-admin-reception-form] [name=process_id]').value") == str(pending_pk)
         record['start_process'] = 'PASS'

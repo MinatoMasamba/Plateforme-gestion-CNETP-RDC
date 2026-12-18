@@ -5,9 +5,11 @@
     var reducedMotion = root.matchMedia('(prefers-reduced-motion: reduce)');
     function editorSurface() { return document.getElementById('ed-editor-surface'); }
     function candidate(target) {
+        if (target.closest('dialog[open]')) return null;
         var editor = editorSurface();
         if (editor?.contains(target) && target.closest('.ql-editor, #ed-main-textarea')) return editor;
         if (target.closest('#module-history .nvh-diff')) return target.closest('.nvh-analysis');
+        if (target.closest('#module-notes [data-tn-document]')) return target.closest('[data-tn-document-pane]');
         return null;
     }
     function viewportRect() {
@@ -60,7 +62,7 @@
         var previous = state = {
             node: node, placeholder: placeholder, style: node.getAttribute('style'), label: node.getAttribute('aria-label'),
             editor: editor, range: range, animation: null, closing: false,
-            addedTheme: !isEditor && !node.classList.contains('norm-version-history'),
+            addedTheme: !isEditor && !node.matches('[data-tn-document-pane]') && !node.classList.contains('norm-version-history'),
         };
         previous.workspace = document.getElementById('workspace-viewport');
         previous.inert = previous.workspace.inert;
@@ -78,7 +80,7 @@
         previous.workspace.inert = true;
         node.classList.add('is-workspace-focused');
         if (previous.addedTheme) node.classList.add('norm-version-history');
-        node.setAttribute('aria-label', isEditor ? 'Éditeur de norme agrandi' : 'Texte versionné de la norme agrandi');
+        node.setAttribute('aria-label', isEditor ? 'Éditeur de norme agrandi' : 'Document normatif agrandi');
         previous.button.hidden = false;
         var target = position(node);
         if (!reducedMotion.matches) {
@@ -89,7 +91,7 @@
         }
         if (editor && range) editor.quill.setSelection(range.index, range.length, 'silent');
         else if (!isEditor) {
-            node.querySelector('.nvh-diff')?.focus({ preventScroll: true });
+            node.querySelector('.nvh-diff, [data-tn-document]')?.focus({ preventScroll: true });
             restoreTextSelection(nativeRange);
         }
         previous.observer = new MutationObserver(function () {
@@ -127,7 +129,7 @@
             if (restoreFocus !== false) {
                 if (previous.editor && range) previous.editor.quill.setSelection(range.index, range.length, 'silent');
                 else if (node.isConnected) {
-                    node.querySelector('.nvh-diff, .ql-editor')?.focus({ preventScroll: true });
+                    node.querySelector('.nvh-diff, .ql-editor, [data-tn-document]')?.focus({ preventScroll: true });
                     restoreTextSelection(nativeRange);
                 }
             }
@@ -147,7 +149,7 @@
     });
     document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' && state) {
-            if (document.querySelector('.cnetp-math-dialog[open], .cnetp-image-panel:not([hidden]), .cnetp-rt-link:not(.hidden)')) return;
+            if (document.querySelector('.cnetp-math-dialog[open], .cnetp-selection-dialog[open], .cnetp-rt-table-dialog[open], .cnetp-image-panel:not([hidden]), .cnetp-rt-link:not(.hidden)')) return;
             event.preventDefault(); close();
         }
         if (event.altKey && event.key === 'Enter') {

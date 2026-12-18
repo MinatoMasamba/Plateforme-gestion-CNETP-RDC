@@ -1,0 +1,67 @@
+[data-appearance-surface="ctc"] .appearance-settings {
+    padding: clamp(14px, 2.5vw, 24px);
+    background: var(--ui-card);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-border);
+    border-radius: 20px;
+    overflow-wrap: anywhere;
+}
+[data-appearance-surface="ctc"] .appearance-heading h3 {
+    font-size: calc(1.125rem * var(--app-font-scale));
+    font-weight: 700;
+    line-height: 1.3;
+}
+[data-appearance-surface="ctc"] .appearance-heading svg { color: var(--ui-accent); }
+[data-appearance-surface="ctc"] .appearance-settings :is(.appearance-heading p, .appearance-preview p, [role="status"]) {
+    color: var(--ui-muted);
+    font-size: calc(.875rem * var(--app-font-scale));
+}
+[data-appearance-surface="ctc"] .appearance-settings :is(.appearance-field, .appearance-palettes legend, .appearance-palettes label, .appearance-borders label, footer) {
+    font-size: calc(.875rem * var(--app-font-scale));
+    line-height: 1.35;
+}
+[data-appearance-surface="ctc"] .appearance-settings select {
+    max-width: 100%;
+    background: var(--ui-page);
+    color: var(--ui-text);
+}
+[data-appearance-surface="ctc"] .appearance-preview {
+    background: var(--ui-page);
+    border-color: var(--ui-border);
+    font-size: calc(.875rem * var(--app-font-scale));
+}
+[data-appearance-surface="ctc"] .appearance-settings :is(select, .appearance-color input, footer button, .appearance-palettes label:not(:has(input:checked))) {
+    border-color: var(--ui-border);
+}
+[data-appearance-surface="ctc"] .appearance-settings footer button { min-height: 44px; }
+[data-appearance-surface="ctc"] .appearance-settings :focus-visible { outline-color: var(--ui-accent); }
+
+html[data-app-palette]:not([data-app-palette="institutional"]) [data-appearance-surface="ctc"] {
+    --ui-accent: var(--app-accent);
+    --ctc-appearance-selected: var(--app-accent-soft);
+}
+html.dark[data-app-palette]:not([data-app-palette="institutional"]) [data-appearance-surface="ctc"] {
+    --ui-accent: var(--app-accent-on-dark);
+    --ctc-appearance-selected: var(--app-accent-dark);
+}
+html[data-app-palette]:not([data-app-palette="institutional"]) [data-appearance-surface="ctc"] .institutional-primary {
+    background-color: var(--app-accent);
+}
+html[data-app-palette]:not([data-app-palette="institutional"]) [data-appearance-surface="ctc"] .institutional-primary:hover {
+    background-color: color-mix(in srgb, var(--app-accent), black 12%);
+}
+html[data-app-palette]:not([data-app-palette="institutional"]) [data-appearance-surface="ctc"] .sidebar-nav-btn.is-active { background-color: var(--ctc-appearance-selected); }
+[data-appearance-surface="ctc"] .sidebar-nav-btn.is-active svg { color: var(--ui-accent); }
+html[data-app-custom-border="true"] [data-appearance-surface="ctc"] { --ui-border: var(--app-border); }
+
+[data-appearance-surface="ctc"] .sidebar-nav-btn {
+    font-size: calc(.875rem * var(--app-font-scale));
+    line-height: 1.3;
+}
+[data-appearance-surface="ctc"] .sidebar-nav-btn > span { overflow-wrap: anywhere; }
+[data-appearance-surface="ctc"] .sidebar-nav-btn svg { flex: none; }
+
+@media (max-width: 767px) {
+    [data-appearance-surface="ctc"] .appearance-field select { min-width: 0; font-size: max(1rem, calc(.875rem * var(--app-font-scale))) !important; }
+    [data-appearance-surface="ctc"] .appearance-color { flex-wrap: wrap; }
+}

@@ -14,17 +14,71 @@ from apps.experts.models import Expert, ProfileUpdate
 from apps.governance.activity_supervision import activity_access_for
 from apps.governance.models import (
     ActivitySession, AffectationSousCommission, ChoixOrganisationExpert,
-    MandatOrganisation, Organe,
+    OrganisationVersion, Organe,
 )
 from apps.governance.phoenix_runtime import current_organisation_version
 from apps.norms.models import NormeVersion
 
 AFFECTATION_LABELS = {
-    'validée': 'Affectation validée',
+    'validée': 'Affectation enregistrée',
     'à examiner': 'Affectation proposée',
     'choix': "Choix exprimé par l'expert",
     'aucune': 'Non affectée',
 }
+
+
+def directory_version():
+    version = current_organisation_version()
+    if version and version.status in (OrganisationVersion.Status.ACTIVE, OrganisationVersion.Status.VALIDATED):
+        return version
+    return (
+        OrganisationVersion.objects.filter(
+            code='reorganisation-2026-10-15',
+            status__in=(OrganisationVersion.Status.PROPOSED, OrganisationVersion.Status.VALIDATED),
+        ).first()
+        or version
+    )
+
+
+def directory_assignments(version, expert_ids):
+    today = timezone.localdate()
+    return (
+        AffectationSousCommission.objects.filter(
+            version=version, expert_id__in=expert_ids,
+            status__in=(AffectationSousCommission.Status.MIGRATED, AffectationSousCommission.Status.REVIEW),
+        )
+        .filter(Q(effective_from__isnull=True) | Q(effective_from__lte=today))
+        .filter(Q(effective_to__isnull=True) | Q(effective_to__gte=today))
+        .select_related('sc', 'gt')
+        .order_by('-is_primary', 'sc__code', 'pk')
+    )
+
+
+def describe_affectation(assignments, choices):
+    migrated = [row for row in assignments if row.status == AffectationSousCommission.Status.MIGRATED and row.sc_id]
+    review = [row for row in assignments if row.status == AffectationSousCommission.Status.REVIEW]
+    if migrated:
+        state, entry = 'validée', migrated[0]
+    elif review:
+        state, entry = 'à examiner', next((row for row in review if row.sc_id), review[0])
+    elif choices:
+        state, entry = 'choix', choices[0]
+    else:
+        state, entry = 'aucune', None
+    sc = entry.sc if entry else None
+    group = (entry.groupe if state == 'choix' else entry.gt) if entry else None
+    return {
+        'affectation': state, 'affectation_label': AFFECTATION_LABELS[state],
+        'sc_code': sc.code if sc else None, 'sc_name': (sc.official_name or sc.name) if sc else None,
+        'group': group, 'primary': bool(state == 'validée' and entry.is_primary),
+    }
+
+
+def directory_structure(expert):
+    structure = expert.structure
+    if structure and structure.name.strip().casefold() != 'default structure':
+        return structure
+    return None
 
 
 def _completeness(expert):
@@ -44,7 +98,7 @@ def _completeness(expert):
 def build_expert_directory(expert):
     """Annuaire des experts (lecture seule) + effectifs et postes des SC."""
     access = activity_access_for(expert.user)
-    version = current_organisation_version()
+    version = directory_version()
     today = timezone.localdate()
 
     experts = list(
@@ -56,15 +110,16 @@ def build_expert_directory(expert):
     user_ids = [item.user_id for item in experts]
 
     assignments = defaultdict(list)
-    for row in AffectationSousCommission.objects.filter(
-        version=version, expert_id__in=expert_ids,
-    ).select_related('sc'):
+    members_by_sc = defaultdict(set)
+    for row in directory_assignments(version, expert_ids):
         assignments[row.expert_id].append(row)
+        if row.status == AffectationSousCommission.Status.MIGRATED and row.sc_id:
+            members_by_sc[row.sc_id].add(row.expert_id)
 
     choices = defaultdict(list)
     for row in ChoixOrganisationExpert.objects.filter(
         version=version, expert_id__in=expert_ids,
-    ).select_related('sc'):
+    ).select_related('sc', 'groupe'):
         choices[row.expert_id].append(row)
 
     profile_map = {
@@ -85,21 +140,8 @@ def build_expert_directory(expert):
     rows = []
     complete = incomplete = without_login = 0
     for item in experts:
-        asg = assignments.get(item.pk, [])
-        migrated = [a for a in asg if a.status == 'MIGRATED' and a.sc_id]
-        review = [a for a in asg if a.status == 'REVIEW']
-        choice = choices.get(item.pk, [])
-        sc = migrated[0].sc if migrated else (review[0].sc if review and review[0].sc else (choice[0].sc if choice else None))
-
-        if migrated:
-            affectation = 'validée'
-        elif review:
-            affectation = 'à examiner'
-        elif choice:
-            affectation = 'choix'
-        else:
-            affectation = 'aucune'
-
+        affectation = describe_affectation(assignments[item.pk], choices[item.pk])
+        structure = directory_structure(item)
         missing = _completeness(item)
         profile = profile_map.get(item.pk)
         if missing:
@@ -112,12 +154,9 @@ def build_expert_directory(expert):
         session = session_map.get(item.user_id, {})
         rows.append({
             'id': item.pk, 'name': item.full_name or item.user.username,
-            'email': item.user.email, 'structure': item.structure.acronym if item.structure else '',
-            'structure_name': item.structure.name if item.structure else '',
-            'sc_code': sc.code if sc else None,
-            'sc_name': sc.official_name or sc.name if sc else None,
-            'affectation': affectation,
-            'affectation_label': AFFECTATION_LABELS[affectation],
+            'email': item.user.email, 'structure': structure.acronym if structure else '',
+            'structure_name': structure.name if structure else '',
+            **affectation,
             'missing': missing,
             'complete': not missing,
             'profile_status': profile.get_status_display() if profile else 'Aucun dossier de mise à jour',
@@ -128,9 +167,12 @@ def build_expert_directory(expert):
 
     # Effectifs et postes des sept sous-commissions.
     scs = []
-    for sc in Organe.objects.filter(version=version, type=Organe.Type.SC).order_by('code'):
+    for sc in (
+        Organe.objects.filter(version=version, type=Organe.Type.SC)
+        .annotate(gt_count=Count('groupes')).prefetch_related('postes__mandates__expert__user').order_by('code')
+    ):
         post_rows = []
-        for post in sc.postes.prefetch_related('mandates__expert__user').order_by('code'):
+        for post in sorted(sc.postes.all(), key=lambda item: item.code):
             mandate = next((m for m in post.mandates.all()
                             if m.status == 'ACTIVE' and m.capacity == 'ORGANISATION'
                             and (not m.start_date or m.start_date <= today)
@@ -139,12 +181,9 @@ def build_expert_directory(expert):
                 'title': post.title or post.code,
                 'holder': mandate.expert.full_name if mandate else None,
             })
-        migrated_count = AffectationSousCommission.objects.filter(
-            version=version, sc=sc, status='MIGRATED',
-        ).count()
         scs.append({
             'code': sc.code, 'name': sc.official_name or sc.name,
-            'experts': migrated_count, 'gt_count': sc.groupes.count(),
+            'experts': len(members_by_sc[sc.pk]), 'gt_count': sc.gt_count,
             'posts': post_rows,
             'vacant': sum(1 for p in post_rows if p['holder'] is None),
         })

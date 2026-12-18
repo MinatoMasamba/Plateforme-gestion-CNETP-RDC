@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-11",
+  "reference_git": "e35ba755",
+  "worktree": "avec modifications preexistantes",
+  "migrations": "reelles sur bases SQLite neuves isolees, sans --no-migrations",
+  "check": "0 erreur",
+  "makemigrations_check": "No changes detected",
+  "campagnes": [
+    {
+      "campagne": "principale",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "128",
+      "time": "1456.039",
+      "timestamp": "2026-12-11T02:01:38.344714+01:00",
+      "hostname": "minato-HP-ProBook-455-G4"
+    },
+    {
+      "campagne": "complementaire",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "39",
+      "time": "1322.008",
+      "timestamp": "2026-12-11T02:03:19.072623+01:00",
+      "hostname": "minato-HP-ProBook-455-G4"
+    }
+  ],
+  "cas_distincts": 163,
+  "recette_production": false
+}

@@ -1,0 +1,66 @@
+<section class="st-planning" aria-labelledby="st-planning-title">
+    <header class="st-planning__header">
+        <div>
+            <p class="st-planning__eyebrow">{{ st_space_long_label }}</p>
+            <h2 id="st-planning-title">{{ st_workspace.title }}</h2>
+            <p class="st-planning__muted">{{ st_workspace.mission }}</p>
+        </div>
+        {% if 'planning' in st_allowed_views %}
+        <a class="institutional-primary st-planning__action" href="#planning"><i data-lucide="calendar-check" aria-hidden="true"></i> Ouvrir mon plan de travail</a>
+        {% elif 'deliverables' in st_allowed_views %}
+        <a class="institutional-primary st-planning__action" href="#deliverables"><i data-lucide="package-check" aria-hidden="true"></i> Ouvrir mes livrables</a>
+        {% endif %}
+    </header>
+
+    <dl class="st-planning__figures" aria-label="{% if st_is_supervisor %}Synthèse du pôle{% else %}Synthèse de mes dossiers et tâches{% endif %}">
+        <div><dt>En retard</dt><dd {% if st_space_dashboard.kpis.overdue %}class="st-planning__late"{% endif %}>{{ st_space_dashboard.kpis.overdue }}</dd></div>
+        <div><dt>Tâches bloquées</dt><dd {% if st_space_dashboard.kpis.blocked %}class="st-planning__late"{% endif %}>{{ st_space_dashboard.kpis.blocked }}</dd></div>
+        <div><dt>Tâches ouvertes</dt><dd>{{ st_space_dashboard.kpis.tasks }}</dd></div>
+        <div><dt>{% if st_is_supervisor %}Dossiers suivis{% else %}Mes dossiers{% endif %}</dt><dd>{{ st_space_dashboard.kpis.dossiers }}</dd></div>
+    </dl>
+
+    <div class="st-planning__columns">
+        {% include "ctc/app/components/planning_queue.html" with heading="Échéances et retards" items=st_workday.blocks.deadlines count=st_workday.counts.deadlines empty="Aucune échéance dans les sept prochains jours et aucun retard signalé." zoom=True %}
+        {% include "ctc/app/components/planning_queue.html" with heading="À traiter" items=st_workday.blocks.todo count=st_workday.counts.todo empty="Aucun dossier ni tâche à traiter pour votre poste." zoom=True %}
+    </div>
+
+    <nav class="st-planning__links" aria-label="Autres outils de planification">
+        {% for tool in st_space_menu %}
+            {% if tool.view == 'deliverables' and 'planning' in st_allowed_views or tool.view == 'alerts' or tool.view == 'statistiques' or tool.view == 'exams' %}
+            <a href="#{{ tool.view }}" class="institutional-secondary"><i data-lucide="{{ tool.icon }}" aria-hidden="true"></i>{{ tool.label }}</a>
+            {% endif %}
+        {% endfor %}
+        {% if 'assignations' in st_allowed_views %}<a class="institutional-secondary" href="#assignations">Mes demandes et tâches</a>{% endif %}
+        {% if 'tracabilite' in st_allowed_views %}<a class="institutional-secondary" href="#tracabilite">Traçabilité</a>{% endif %}
+    </nav>
+
+    <details class="st-planning__details">
+        <summary>Suivi complémentaire</summary>
+        <div class="st-planning__columns">
+            {% include "ctc/app/components/planning_queue.html" with heading="En attente" items=st_workday.blocks.waiting count=st_workday.counts.waiting empty="Aucun élément en attente." %}
+            {% include "ctc/app/components/planning_queue.html" with heading="Activité récente" items=st_workday.blocks.recent count=st_workday.counts.recent empty="Aucune action récente." %}
+            {% if st_space_dashboard.members %}
+            <section class="st-planning__queue">
+                <header><h3>Membres du pôle</h3></header>
+                {% for member in st_space_dashboard.members %}
+                <div class="st-planning__row">
+                    <strong>{{ member.name }}</strong>
+                    <span class="st-planning__muted">{{ member.title }} · {{ member.tasks }} tâche(s) en cours</span>
+                </div>
+                {% endfor %}
+            </section>
+            {% endif %}
+            <section class="st-planning__queue">
+                <header><h3>Prochaines réunions</h3></header>
+                {% for reunion in st_space_dashboard.upcoming_meetings %}
+                <div class="st-planning__row">
+                    <strong>{{ reunion.titre }}</strong>
+                    <span class="st-planning__muted">{{ reunion.date|date:"d/m/Y H:i" }} · {{ reunion.get_status_display }}</span>
+                </div>
+                {% empty %}
+                <p class="st-planning__empty">Aucune réunion planifiée.</p>
+                {% endfor %}
+            </section>
+        </div>
+    </details>
+</section>

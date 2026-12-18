@@ -1,0 +1,36 @@
+{% extends "dashboard/console/base.html" %}
+
+{% block page_actions %}<a href="{% url 'console:home' %}" class="console-btn">Retour au tableau de bord</a>{% endblock %}
+
+{% block content %}
+<section class="console-card" aria-labelledby="norm-readers-title">
+    <div class="console-card-head"><div><h2 id="norm-readers-title">Lectures mesurées des normes</h2>
+        <p>Seuil atteint après 60 secondes de consultation active dans une même ouverture. Cela ne prouve ni compréhension ni validation technique.</p></div></div>
+    <div class="console-stats" style="grid-template-columns: repeat(auto-fit,minmax(150px,1fr));">
+        <div class="console-stat"><div><div class="console-stat-label">Visites confirmées</div><div class="console-stat-value">{{ total_readings }}</div></div></div>
+        <div class="console-stat"><div><div class="console-stat-label">Normes</div><div class="console-stat-value">{{ total_norms }}</div></div></div>
+        <div class="console-stat"><div><div class="console-stat-label">Personnes</div><div class="console-stat-value">{{ total_readers }}</div></div></div>
+    </div>
+    <form method="get" class="norm-reading-filters" role="search">
+        <label>Recherche<input name="q" type="search" value="{{ query }}" placeholder="Norme ou personne"></label>
+        <label>Du<input name="date_from" type="date" value="{{ date_from }}"></label>
+        <label>Au<input name="date_to" type="date" value="{{ date_to }}"></label>
+        <button type="submit" class="console-btn console-btn-primary">Filtrer</button>
+        <button type="submit" name="export" value="csv" class="console-btn">Exporter en CSV</button>
+    </form>
+    <div class="norm-reading-table-wrap"><table class="norm-reading-table"><thead><tr><th>Norme</th><th>Personne</th><th>Début de visite</th><th>Seuil atteint</th><th>Durée active</th></tr></thead><tbody>
+    {% for visit in page %}<tr><td data-label="Norme"><strong>{{ visit.norme.reference_number }}</strong><br><span class="console-muted">{{ visit.norme.title|truncatechars:72 }}</span></td>
+        <td data-label="Personne">{{ visit.user.get_full_name|default:visit.user.username }}</td><td data-label="Début de visite">{{ visit.started_at|date:'d/m/Y H:i' }}</td>
+        <td data-label="Seuil atteint">{{ visit.read_at|date:'d/m/Y H:i' }}</td><td data-label="Durée active">{{ visit.active_seconds }} s</td></tr>
+    {% empty %}<tr><td colspan="5">Aucune lecture confirmée pour ces filtres.</td></tr>{% endfor %}
+    </tbody></table></div>
+    {% if page.paginator.num_pages > 1 %}<nav class="norm-reading-pagination" aria-label="Pages des lectures">
+        {% if page.has_previous %}<a class="console-btn" href="?q={{ query|urlencode }}&date_from={{ date_from }}&date_to={{ date_to }}&page={{ page.previous_page_number }}">Précédent</a>{% endif %}
+        <span>Page {{ page.number }} sur {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}<a class="console-btn" href="?q={{ query|urlencode }}&date_from={{ date_from }}&date_to={{ date_to }}&page={{ page.next_page_number }}">Suivant</a>{% endif %}
+    </nav>{% endif %}
+</section>
+<style>
+.norm-reading-filters{display:flex;flex-wrap:wrap;align-items:end;gap:.65rem;margin:1rem 0}.norm-reading-filters label{display:grid;gap:.3rem;font-size:.78rem;font-weight:700}.norm-reading-filters input{min-height:40px;padding:.5rem;border:1px solid var(--console-border);border-radius:8px;background:var(--console-surface);color:inherit}.norm-reading-filters input[type=search]{min-width:220px}.norm-reading-table-wrap{overflow-x:auto}.norm-reading-table{width:100%;border-collapse:collapse;font-size:.82rem}.norm-reading-table th,.norm-reading-table td{text-align:left;padding:.7rem;border-bottom:1px solid var(--console-border);vertical-align:top}.norm-reading-pagination{display:flex;align-items:center;gap:1rem;margin-top:1rem}@media(max-width:600px){.norm-reading-filters label,.norm-reading-filters input{width:100%}.norm-reading-table thead{display:none}.norm-reading-table tbody tr{display:grid;gap:.2rem;border-top:1px solid var(--console-border);padding:.55rem 0}.norm-reading-table td{display:grid;grid-template-columns:90px minmax(0,1fr);gap:.45rem;padding:.25rem 0;border:0;min-width:0;overflow-wrap:anywhere}.norm-reading-table td::before{content:attr(data-label);font-weight:800;color:var(--console-muted);font-size:.72rem;text-transform:uppercase}}
+</style>
+{% endblock %}

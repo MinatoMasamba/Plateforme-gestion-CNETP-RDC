@@ -20,27 +20,29 @@
     if (typeof document === 'undefined') return;
     function init() {
         const html = document.documentElement;
-        const settings = document.getElementById('profile-appearance-preferences');
-        if (!settings) return;
-        const key = 'cnetp:appearance:' + document.body.dataset.appearanceUser;
+        if (!document.body) return;
+        const key = 'cnetp:appearance:' + (document.body.dataset.appearanceUser || '');
         let value;
         try { value = normalize(JSON.parse(root.localStorage.getItem(key))); }
         catch (_) { value = normalize(null); }
+        const settings = document.getElementById('profile-appearance-preferences');
         const size = document.getElementById('appearance-text-size');
         const automatic = document.getElementById('appearance-border-auto');
         const border = document.getElementById('appearance-border-color');
         const status = document.getElementById('appearance-status');
-        // Les tailles fixes des utilitaires suivent le choix de lecture ; les icônes gardent leur taille.
-        const sizes = {xs: '.75rem', sm: '.875rem', base: '1rem', lg: '1.125rem', xl: '1.25rem', '2xl': '1.5rem', '3xl': '1.875rem', '4xl': '2.25rem'};
-        for (let px = 8; px <= 36; px += .5) sizes['[' + px + 'px]'] = px + 'px';
-        const sheet = document.createElement('style');
-        sheet.dataset.appearanceSizes = '';
-        sheet.textContent = Object.entries(sizes).map(([name, length]) =>
-            'html[data-app-text-adjusted="true"] [class~="text-' + name + '"]{font-size:calc(' + length + ' * var(--app-font-scale)) !important;}'
-        ).join('\n');
-        document.head.append(sheet);
+        if (document.body.dataset.appearanceSurface !== 'ctc') {
+            const sizes = {xs: '.75rem', sm: '.875rem', base: '1rem', lg: '1.125rem', xl: '1.25rem', '2xl': '1.5rem', '3xl': '1.875rem', '4xl': '2.25rem'};
+            for (let px = 8; px <= 36; px += .5) sizes['[' + px + 'px]'] = px + 'px';
+            const sheet = document.createElement('style');
+            sheet.dataset.appearanceSizes = '';
+            sheet.textContent = Object.entries(sizes).map(([name, length]) =>
+                'html[data-app-text-adjusted="true"] [class~="text-' + name + '"]{font-size:calc(' + length + ' * var(--app-font-scale)) !important;}'
+            ).join('\n');
+            document.head.append(sheet);
+        }
         function apply() {
             const colors = palettes[value.palette];
+            // La taille racine reste relative : le zoom du navigateur et la préférence système continuent de s'appliquer.
             html.style.setProperty('--app-font-scale', value.size / 100);
             html.dataset.appTextAdjusted = String(value.size !== 100);
             html.dataset.appPalette = value.palette;
@@ -52,31 +54,48 @@
             html.style.setProperty('--app-border', value.border || '#94a3b8');
             // Réutilisé par les composants existants et par l’éditeur déplacé dans le body.
             html.style.setProperty('--blue-primary', colors.accent);
-            size.value = String(value.size);
-            settings.querySelectorAll('[name="appearance-palette"]').forEach(input => { input.checked = input.value === value.palette; });
-            automatic.checked = !value.border;
-            border.disabled = automatic.checked;
-            if (value.border) border.value = value.border;
+            if (size) size.value = String(value.size);
+            if (settings) {
+                settings.querySelectorAll('[name="appearance-palette"]').forEach(input => { input.checked = input.value === value.palette; });
+            }
+            if (automatic) automatic.checked = !value.border;
+            if (border) {
+                border.disabled = automatic ? automatic.checked : false;
+                if (value.border) border.value = value.border;
+            }
+            document.dispatchEvent(new CustomEvent('cnetp:appearance'));
             document.dispatchEvent(new Event('scroll'));
         }
         function persist() {
             apply();
-            try { root.localStorage.setItem(key, JSON.stringify(value)); status.textContent = 'Préférences enregistrées'; }
-            catch (_) { status.textContent = 'Appliquées pour cette session · stockage indisponible'; }
+            try {
+                root.localStorage.setItem(key, JSON.stringify(value));
+                if (status) status.textContent = 'Préférences enregistrées';
+            } catch (_) {
+                if (status) status.textContent = 'Appliquées pour cette session · stockage indisponible';
+            }
         }
         function change(event) {
             // Ces réglages immédiats ne font pas partie de la fiche métier à enregistrer.
             event.stopPropagation();
-            if (event.target === size) value.size = Number(size.value);
+            if (size && event.target === size) value.size = Number(size.value);
             else if (event.target.name === 'appearance-palette') value.palette = event.target.value;
-            else if (event.target === automatic || event.target === border) value.border = automatic.checked ? null : border.value;
-            else return;
+            else if ((automatic && event.target === automatic) || (border && event.target === border)) {
+                value.border = automatic && automatic.checked ? null : (border ? border.value : null);
+            } else return;
             value = normalize(value);
             persist();
         }
-        settings.addEventListener('input', change);
-        settings.addEventListener('change', change);
-        document.getElementById('appearance-reset').addEventListener('click', () => { value = normalize(defaults); border.value = '#94a3b8'; persist(); });
+        if (settings) {
+            settings.addEventListener('input', change);
+            settings.addEventListener('change', change);
+            const reset = document.getElementById('appearance-reset');
+            if (reset) reset.addEventListener('click', () => {
+                value = normalize(defaults);
+                if (border) border.value = '#94a3b8';
+                persist();
+            });
+        }
         root.addEventListener('storage', event => {
             if (event.key !== key && event.key !== null) return;
             try { value = normalize(JSON.parse(event.newValue)); } catch (_) { value = normalize(null); }

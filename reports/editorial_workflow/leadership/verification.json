@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "notes": 2,
+  "versions": 2,
+  "archive_records": 16,
+  "tests_api": 17,
+  "math_tools_main": true,
+  "math_tools_expanded": true,
+  "mobile_zoom": true,
+  "editing": "Secrétaire désigné du GT uniquement",
+  "notes_tab": "Bureau désigné et supervision"
+}

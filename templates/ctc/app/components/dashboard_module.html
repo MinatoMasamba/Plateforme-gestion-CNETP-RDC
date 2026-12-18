@@ -1,22 +1,22 @@
 {% load l10n %}
-<section class="institutional-page premium-page premium-canvas mx-auto max-w-7xl space-y-5 p-4 sm:p-6 lg:p-8" aria-labelledby="ctc-dashboard-title">
-  <header class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white/90 p-5 shadow-sm dark:border-white/10 dark:bg-slate-950/40 lg:flex-row lg:items-end lg:justify-between">
+<section class="ctc-operational-dashboard institutional-page premium-page premium-canvas mx-auto max-w-7xl space-y-4 p-3 sm:p-5" aria-labelledby="ctc-dashboard-title">
+  <header class="flex flex-col gap-3 border-b border-slate-200 pb-3 dark:border-white/10 lg:flex-row lg:items-end lg:justify-between">
     <div class="min-w-0">
-      <p class="premium-eyebrow">Centre de commande · {{ pole_label }}</p>
-      <h2 id="ctc-dashboard-title" class="premium-page-title">Mon poste, maintenant</h2>
+      <p class="premium-eyebrow">{{ pole_label }}</p>
+      <h2 id="ctc-dashboard-title" class="text-xl font-bold leading-tight text-slate-900 dark:text-white">Suivi de mon poste</h2>
       <p class="mt-1 text-sm institutional-muted">
         {% if poste %}{{ poste.title }}{% else %}{{ ctc_sub_role }}{% endif %}
-        {% if st_workday %}· Actualisé le {{ st_workday.generated_at|date:"d/m/Y à H:i" }}{% endif %}
+        {% if st_workday %}<span class="block">Calculé le <time datetime="{{ st_workday.generated_at|date:"c" }}">{{ st_workday.generated_at|date:"d/m/Y à H:i" }}</time></span>{% endif %}
       </p>
     </div>
     <div class="flex flex-wrap gap-2">
       {% if assignation_tasks %}
-      <button type="button" onclick="window.switchView('assignations')" class="institutional-primary rounded-lg px-4 py-2 text-sm font-semibold">Traiter mes assignations</button>
+      <button type="button" onclick="window.switchView('assignations')" class="institutional-primary rounded-lg px-4 py-2 text-sm font-semibold">Voir mes travaux assignés</button>
       {% endif %}
       {% if can_approve_ctc_requests and pending_ctc_requests_count %}
-      <button type="button" onclick="window.switchView('ctc_requests')" class="institutional-secondary rounded-lg px-4 py-2 text-sm font-semibold">Décider les demandes</button>
+      <button type="button" onclick="window.switchView('ctc_requests')" class="institutional-secondary rounded-lg px-4 py-2 text-sm font-semibold">Examiner les demandes</button>
       {% endif %}
-      <button type="button" onclick="window.switchView('dossiers')" class="institutional-secondary rounded-lg px-4 py-2 text-sm font-semibold">Ouvrir le circuit</button>
+      <button type="button" onclick="window.switchView('dossiers')" class="institutional-secondary rounded-lg px-4 py-2 text-sm font-semibold">Voir les dossiers</button>
     </div>
   </header>
 
@@ -24,8 +24,7 @@
   <section aria-labelledby="ctc-dashboard-alerts" class="rounded-2xl border border-amber-300/60 bg-amber-50/90 p-4 dark:border-amber-400/20 dark:bg-amber-400/10">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <p class="text-[11px] font-black uppercase tracking-[0.18em] text-amber-700 dark:text-amber-300">Points d'attention</p>
-        <h3 id="ctc-dashboard-alerts" class="mt-1 font-bold text-slate-900 dark:text-white">Ce qui nécessite un arbitrage rapide</h3>
+        <h3 id="ctc-dashboard-alerts" class="font-bold text-slate-900 dark:text-white">À examiner en priorité</h3>
       </div>
       {% if pending_ctc_requests_count %}
       <button type="button" onclick="window.switchView('ctc_requests')" class="text-sm font-bold text-[#007ea8] underline underline-offset-4">Voir {{ pending_ctc_requests_count }} demande{{ pending_ctc_requests_count|pluralize }}</button>
@@ -58,29 +57,29 @@
   </section>
   {% endif %}
 
-  <section aria-label="Indicateurs du poste" class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-    <button type="button" onclick="window.switchView('assignations')" class="institutional-card p-4 text-left transition hover:border-[#0095c9]/50">
-      <p class="text-xs font-bold uppercase tracking-wider institutional-muted">À traiter</p>
-      <strong class="mt-2 block text-3xl font-black text-slate-900 dark:text-white">{% if st_workday %}{{ st_workday.counts.todo }}{% else %}{{ dashboard_assignations_count }}{% endif %}</strong>
-      <span class="mt-1 block text-xs institutional-muted">Éléments attribués à votre poste</span>
+  <section aria-label="Indicateurs du poste" class="dashboard-metrics">
+    <button type="button" onclick="window.switchView('assignations')" class="dashboard-tile">
+      <p class="dashboard-tile__label">À traiter</p>
+      <strong class="dashboard-tile__value">{% if st_workday %}{{ st_workday.counts.todo }}{% else %}{{ dashboard_assignations_count }}{% endif %}</strong>
+      <span class="dashboard-tile__detail">Voir les travaux assignés</span>
     </button>
-    <button type="button" onclick="window.switchView('assignations')" class="institutional-card p-4 text-left transition hover:border-[#db3832]/50">
-      <p class="text-xs font-bold uppercase tracking-wider institutional-muted">Bloqué ou en retard</p>
-      <strong class="mt-2 block text-3xl font-black text-[#db3832]">
-        {% if st_space_dashboard %}{{ st_space_dashboard.kpis.blocked }} / {{ st_space_dashboard.kpis.overdue }}{% else %}{{ ctc_statistics.overdue_count }}{% endif %}
-      </strong>
-      <span class="mt-1 block text-xs institutional-muted">{% if st_space_dashboard %}Bloquées / échéances dépassées{% else %}Échéances dépassées{% endif %}</span>
+    <button type="button" onclick="window.switchView('assignations')" class="dashboard-tile">
+      <p class="dashboard-tile__label">Tâches en retard</p>
+      <strong class="dashboard-tile__value">{% if st_space_dashboard %}{{ st_space_dashboard.kpis.overdue }}{% else %}{{ ctc_statistics.overdue_count }}{% endif %}</strong>
+      <span class="dashboard-tile__detail">{% if st_space_dashboard %}{{ st_space_dashboard.kpis.blocked }} tâche{{ st_space_dashboard.kpis.blocked|pluralize }} bloquée{{ st_space_dashboard.kpis.blocked|pluralize }}{% else %}Échéances dépassées{% endif %}</span>
     </button>
-    <button type="button" onclick="window.switchView('dossiers')" class="institutional-card p-4 text-left transition hover:border-[#0095c9]/50">
-      <p class="text-xs font-bold uppercase tracking-wider institutional-muted">En attente d'un tiers</p>
-      <strong class="mt-2 block text-3xl font-black text-slate-900 dark:text-white">{% if st_workday %}{{ st_workday.counts.waiting }}{% else %}{{ pending_ctc_requests_count }}{% endif %}</strong>
-      <span class="mt-1 block text-xs institutional-muted">Suivi sans action immédiate de votre part</span>
+    <button type="button" onclick="window.switchView('{% if st_workday %}dossiers{% else %}ctc_requests{% endif %}')" class="dashboard-tile">
+      <p class="dashboard-tile__label">{% if st_workday %}En attente d’un tiers{% else %}Demandes en attente{% endif %}</p>
+      <strong class="dashboard-tile__value">{% if st_workday %}{{ st_workday.counts.waiting }}{% else %}{{ pending_ctc_requests_count }}{% endif %}</strong>
+      <span class="dashboard-tile__detail">{% if st_workday %}Dossiers et travaux à suivre{% else %}Demandes adressées au CTC{% endif %}</span>
     </button>
-    <button type="button" onclick="window.switchView('assignations')" class="institutional-card p-4 text-left transition hover:border-[#fff24b]/70">
-      <p class="text-xs font-bold uppercase tracking-wider institutional-muted">Échéances à 7 jours</p>
-      <strong class="mt-2 block text-3xl font-black text-slate-900 dark:text-white">{% if st_workday %}{{ st_workday.counts.deadlines }}{% else %}{{ ctc_statistics.upcoming_tasks_count|default:"0" }}{% endif %}</strong>
-      <span class="mt-1 block text-xs institutional-muted">Travaux et réunions à anticiper</span>
+    {% if st_workday %}
+    <button type="button" onclick="window.switchView('assignations')" class="dashboard-tile">
+      <p class="dashboard-tile__label">Échéances à 7 jours</p>
+      <strong class="dashboard-tile__value">{{ st_workday.counts.deadlines }}</strong>
+      <span class="dashboard-tile__detail">Travaux et réunions à anticiper</span>
     </button>
+    {% endif %}
   </section>
 
   <div class="grid gap-5 xl:grid-cols-[minmax(0,1fr)_20rem]">
@@ -109,8 +108,7 @@
             </a>
             {% empty %}
             <div class="p-6">
-              <p class="font-bold">Aucun élément ne vous attend.</p>
-              <p class="mt-1 text-sm institutional-muted">Votre file opérationnelle est à jour.</p>
+              <p class="font-bold">Aucun travail à traiter pour le moment.</p>
             </div>
             {% endfor %}
           {% else %}

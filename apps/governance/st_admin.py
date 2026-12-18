@@ -66,6 +66,8 @@ def save_reception(user, data, pk=None):
     secretary(user)
     if pk:
         r = STReception.objects.select_for_update().select_related('process__norme').get(pk=pk)
+        if data.get('process_id', r.process_id) != r.process_id:
+            raise ValidationError('Le dossier sélectionné ne correspond pas à cette réception. Rouvrez la réception depuis la file.')
         if r.state == 'ENREGISTREE':
             raise ValidationError('Réception enregistrée : utiliser une rectification tracée.')
         if int(data.get('revision', -1)) != r.revision:

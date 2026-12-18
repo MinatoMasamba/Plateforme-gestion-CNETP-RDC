@@ -64,6 +64,10 @@ def test_register_without_report_idempotent_audited(setup,client,django_capture_
     client.force_login(secretary.user)
     response=client.get(f'/api/v1/st/receptions/{r.pk}/acknowledgement/')
     assert response.status_code==200 and response.content.startswith(b'%PDF')
+    preview = client.get(f'/api/v1/st/receptions/{r.pk}/acknowledgement/?preview=1')
+    assert preview.status_code == 200
+    assert preview['X-Frame-Options'] == 'SAMEORIGIN'
+    assert registered.reference.encode() in preview.content
     assert client.post(f'/ctc/dossiers/{p.pk}/reception/',{'action':'validate_intake'}).status_code==400  # Rapport absent.
 
 
@@ -89,6 +93,22 @@ def test_missing_piece_anomaly_and_correction(setup):
 
 
 @pytest.mark.django_db
+def test_revise_reception_rejects_mismatched_process(setup, client):
+    secretary, _, process, values = setup
+    reception = service.save_reception(secretary.user, values)
+    client.force_login(secretary.user)
+    response = client.post(
+        f'/api/v1/st/receptions/{reception.pk}/revise/',
+        {'revision': reception.revision, 'process_id': process.pk + 1, 'observations': 'Autre dossier'},
+        content_type='application/json',
+    )
+    assert response.status_code == 400
+    reception.refresh_from_db()
+    assert reception.process_id == process.pk
+    assert reception.observations == ''
+
+
+@pytest.mark.django_db
 def test_later_report_and_immutable_receipt(setup):
     secretary,_,p,r=prepared(setup)
     service.register_reception(secretary.user,r.pk,r.revision)
@@ -107,6 +127,7 @@ def test_private_pieces_and_wrong_post_denied(setup,client,user_factory,expert_f
     with pytest.raises(PermissionDenied):service.register_reception(outsider.user,r.pk,r.revision)
     client.force_login(outsider.user)
     assert client.get(f'/api/v1/st/receptions/{r.pk}/piece/{r.pieces.first().pk}/').status_code==404
+    assert client.get(f'/api/v1/st/receptions/{r.pk}/acknowledgement/?preview=1').status_code == 404
     with pytest.raises(ValidationError):service.add_piece(secretary.user,r.pk,'PROJECT',ContentFile(b'%PDF-broken',name='broken.pdf'))
 
 

@@ -1,0 +1,13 @@
+{
+  "state": "finished",
+  "overlay": false,
+  "percent": null,
+  "hidden": false,
+  "errors": [],
+  "scripts": [
+    {
+      "url": "http://127.0.0.1:8001/static/js/workspace-splash.js?v=20261209-7s-progress-2",
+      "status": 200
+    }
+  ]
+}

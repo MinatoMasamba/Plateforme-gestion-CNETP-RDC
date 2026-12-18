@@ -1,11 +1,24 @@
 <h3 class="ctc-page-title" id="expert-detail-title">{{ target.full_name|default:target.user.username }}</h3>
-<p class="ctc-subtitle">{{ target.structure.name }}</p>
+<p class="ctc-subtitle">{{ structure.name|default:"Structure non renseignée" }}</p>
 <dl class="ctc-detail">
+  <div>
+    <dt>{% if assignment.primary %}Sous-commission principale{% else %}Affectation{% endif %}</dt>
+    <dd>
+      {% if assignment.sc_code %}<strong data-assignment-code="{{ assignment.sc_code }}">{{ assignment.sc_name }}</strong><br>{% endif %}
+      {% if assignment.group %}{{ assignment.group.code }} · {{ assignment.group.name }}<br>{% elif assignment.sc_code and assignment.affectation == 'validée' %}Groupe de travail non renseigné<br>{% endif %}
+      <small>{{ assignment.affectation_label }}{% if referential %} · Version {{ referential.get_status_display|lower }}{% endif %}</small>
+    </dd>
+  </div>
+  {% if historical_assignments %}
+  <div>
+    <dt>Affectations du circuit historique</dt>
+    <dd><ul>{% for item in historical_assignments %}<li>CTM {{ item.ctm.number }} · {{ item.ctm.name }}{% if item.wg %}<br>{{ item.wg.name }}{% endif %}</li>{% endfor %}</ul></dd>
+  </div>
+  {% elif target.ctm %}<div><dt>CTM du profil historique</dt><dd>{{ target.ctm.name }}</dd></div>{% endif %}
   <div><dt>Email</dt><dd>{{ target.user.email|default:'Non renseigné' }}</dd></div>
   <div><dt>Téléphone</dt><dd>{{ target.user.phone|default:'Non renseigné' }}</dd></div>
   <div><dt>WhatsApp</dt><dd>{{ target.whatsapp_number|default:'Non renseigné' }}</dd></div>
   <div><dt>Statut</dt><dd>{{ target.get_status_display }}</dd></div>
-  <div><dt>Sous-commission principale</dt><dd>{{ target.ctm.name|default:'Non renseignée' }}</dd></div>
   <div><dt>Compétences et spécialités</dt><dd>{{ target.specialties|default:'Non renseignées'|linebreaksbr }}</dd></div>
   <div><dt>Présentation</dt><dd>{{ target.user.bio|default:'Non renseignée'|linebreaksbr }}</dd></div>
   <div><dt>Nomination</dt><dd>{{ target.appointment_decree_number|default:'Référence non renseignée' }}{% if target.appointment_date %} · {{ target.appointment_date|date:'d/m/Y' }}{% endif %}</dd></div>
@@ -14,14 +27,16 @@
 </dl>
 {% if can_view_contributions %}
 <div class="ctc-card">
-  <h4>Temps actif enregistré</h4><strong>{{ time_display }}</strong>
+  <h4>Temps actif enregistré</h4>
+  {% if session_count %}<strong>{{ time_display }}</strong>
   <p class="ctc-muted">{{ session_count }} session{{ session_count|pluralize }} · Ensemble des sessions conservées. Le travail hors connexion n’est pas inclus.</p>
+  {% else %}<p class="ctc-muted">Aucune session d’activité enregistrée pour cet expert.</p>{% endif %}
 </div>
 <section class="ctc-card" aria-labelledby="expert-editions-title">
   <h4 id="expert-editions-title">Éditions · {{ editions|length }} version{{ editions|length|pluralize }}</h4>
   <div class="ctc-table-wrap"><table class="ctc-table"><thead><tr><th>Norme</th><th>Version</th><th>Date</th><th>Modifications</th></tr></thead><tbody>
   {% for edition in editions %}<tr>
-    <td><a class="ctc-link" href="{% url 'web:ctc_norme_read' edition.norme_id %}?version={{ edition.pk }}" target="_blank" rel="noopener">{{ edition.norme.reference_number }} · {{ edition.norme.title }}</a></td>
+    <td><a class="ctc-link" href="{% url 'web:ctc_norme_read' edition.norme_id %}?version={{ edition.pk }}">{{ edition.norme.reference_number }} · {{ edition.norme.title }}</a></td>
     <td>V{{ edition.version_number }}{% if edition.is_draft %} · Brouillon{% endif %}</td>
     <td>{{ edition.created_at|date:'d/m/Y H:i' }}</td><td>{{ edition.summary|default:'Résumé non renseigné' }}</td>
   </tr>{% empty %}<tr><td colspan="4">Aucune version attribuée à cet expert.</td></tr>{% endfor %}

@@ -8,13 +8,13 @@
     <meta name="theme-color" content="#0095c9">
     <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}">
     <script src="{% static 'js/theme.js' %}"></script>
-    <link rel="stylesheet" href="{% static 'css/institutional-ui.css' %}">
+    <link rel="stylesheet" href="{% static 'css/institutional-ui.css' %}?v=20261215-dashboard">
     <script src="{% static 'vendor/tailwindcss.js' %}"></script>
     <script src="{% static 'vendor/lucide.js' %}"></script>
     <script>
         tailwind.config = { darkMode: 'class' };
     </script>
-    <link rel="stylesheet" href="{% static 'css/console-admin.css' %}?v=20261127-conferences">
+    <link rel="stylesheet" href="{% static 'css/console-admin.css' %}?v=20261215-dashboard">
 </head>
 <body class="console-shell">
     <header class="console-topbar">
@@ -112,6 +112,9 @@
                 <a href="{% url 'console:model_list' 'norms' 'norme' %}" class="console-nav-link" title="Normes">
                     <i data-lucide="book-open"></i><span>Normes</span>
                 </a>
+                <a href="{% url 'console:norm_readers' %}" class="console-nav-link{% if request.resolver_match.url_name == 'norm_readers' %} is-active{% endif %}" title="Lectures mesurées des normes">
+                    <i data-lucide="eye"></i><span>Lectures des normes</span>
+                </a>
                 <a href="{% url 'console:model_list' 'experts' 'expert' %}" class="console-nav-link{% if app_label == 'experts' and model_name == 'expert' %} is-active{% endif %}" title="Experts">
                     <i data-lucide="user-check"></i><span>Experts</span>
                 </a>
@@ -160,7 +163,7 @@
     </div>
 
     <script src="{% static 'js/network-utils.js' %}"></script>
-    <script src="{% static 'js/console.js' %}?v=20261027-airy"></script>
+    <script src="{% static 'js/console.js' %}?v=20261215-dashboard"></script>
     {% if request.user.is_staff %}
     {% include 'ia_agent/composants/agent_widget.html' with widget_scope='admin' widget_position='bottom-6 right-6' %}
     {% endif %}

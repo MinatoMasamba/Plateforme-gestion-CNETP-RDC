@@ -1,99 +1,205 @@
-Rapport_Audit_Fonctionnel_Plateforme_CNE-ITP_2026-11-28.pdf
+J'ai reçu les 13 documents produits par DeepSeek. L'audit confirme que l'installation est structurellement réussie, mais que l'exploitation réelle des compétences reste à démontrer.
+
+Il y a cependant un point que je souhaite corriger dans son approche, conformément à ta dernière instruction : **aucune des 120 compétences ne doit être modifiée pour les adapter à la plateforme.**
+
+## **1. Résultat général de l'audit**
+
+| Indicateur                   | Résultat |
+| ---------------------------- | -------- |
+| Compétences demandées        | 84       |
+| Compétences installées       | 120      |
+| Compétences externes         | 66       |
+| Compétences internes CNE-ITP | 54       |
+| Erreurs structurelles        | 0        |
+| Avertissements audités       | 35       |
+| Liens symboliques            | 240      |
+
+Les chiffres du premier rapport ont été réconciliés. Graphify est désormais correctement comptabilisé parmi les compétences externes.&#x20;
+
+AUDIT_GENERAL.md
 
 
-1. Portail et authentification
-- Page d'accueil générale
-- Page de connexion
-- Page d'inscription des experts
-- Page de choix entre expert indépendant et expert agréé
-- Page de récupération du mot de passe
 
-2. Enregistrement et habilitation des experts
-- Formulaire d'inscription d'un expert indépendant
-- Formulaire d'inscription d'un expert agréé
-- Choix du ministère et de la structure de provenance (ACGT, OR, OVD, BEAU, BTC, FONER, CI…)
-- Profil personnel de l'expert
-- Demande d'accès aux ressources documentaires auprès de la DRN
-- Interface de traitement des demandes par la DRN
-- Notification ou confirmation de l'habilitation
+## **2. Évaluation des compétences**
 
-3. Espace de travail de l'expert
-- Tableau de bord de l'expert agréé
-- Tableau de bord de l'expert indépendant
-- Choix de la Sous-Commission d'appartenance
-- Espace membre effectif
-- Espace membre observateur
-- Liste des Sous-Commissions
-- Liste des Groupes de Travail
-- Interface des notifications
+D'après le fichier `SKILLS_SCORECARD.md`, voici la distribution des notes.
 
-4. Bibliothèque et gestion documentaire
-- Page d'accueil de la bibliothèque
-- Classement des documents par tome et domaine
-- Recherche de normes et de références documentaires
-- Fiche détaillée d'une norme
-- Consultation et téléchargement d'un document
-- Accès aux fichiers sources modifiables
-- Dépôt d'un document
-- Historique des versions
-- Identification des versions officielles
-- Archives documentaires
-- Gestion des droits d'accès
-- Banque nationale de connaissances et d'expériences (BNCE), si disponible
+| Qualification        | Nombre  | Pourcentage |
+| -------------------- | ------- | ----------- |
+| Qualifiées (85–100)  | 20      | 16,7 %      |
+| À enrichir (70–84)   | 34      | 28,3 %      |
+| Insuffisantes (0–69) | 66      | 55 %        |
+| **Total**            | **120** | **100 %**   |
 
-5. Élaboration collaborative des normes
-- Tableau de bord d'un Groupe de Travail
-- Création d'une proposition de travail normatif par le GT
-- Proposition d'un travail normatif par le Secrétariat
-- Examen préalable et affectation de la proposition au GT compétent
-- Interface de rédaction d'une norme
-- Interface de contribution des experts
-- Commentaires et observations techniques
-- Traitement et consolidation des contributions
-- Comparaison des versions, si disponible
-- Soumission du projet au vote du GT
+\#chatgpt-mermaid-\_r_107\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI","Helvetica","Apple Color Emoji","Arial",sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_107\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_107\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_107\_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-\_r_107\_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_107\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_107\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_107\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_107\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_107\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_107\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_107\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_107\_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_107\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI","Helvetica","Apple Color Emoji","Arial",sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_107\_ p{margin:0;}#chatgpt-mermaid-\_r_107\_ .pieCircle{stroke:rgb(0, 0, 0);stroke-width:2px;opacity:0.7;}#chatgpt-mermaid-\_r_107\_ .pieCircle.highlighted{scale:1.05;opacity:1;}#chatgpt-mermaid-\_r_107\_ .pieCircle.highlightedOnHover:hover{transition-duration:250ms;scale:1.05;opacity:1;}#chatgpt-mermaid-\_r_107\_ .pieOuterCircle{stroke:rgb(0, 0, 0);stroke-width:2px;fill:none;}#chatgpt-mermaid-\_r_107\_ .pieTitleText{text-anchor:middle;font-size:25px;fill:rgb(237, 237, 237);font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI","Helvetica","Apple Color Emoji","Arial",sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}#chatgpt-mermaid-\_r_107\_ .slice{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI","Helvetica","Apple Color Emoji","Arial",sans-serif,"Segoe UI Emoji","Segoe UI Symbol";fill:rgb(237, 237, 237);font-size:17px;}#chatgpt-mermaid-\_r_107\_ .legend text{fill:rgb(237, 237, 237);font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI","Helvetica","Apple Color Emoji","Arial",sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:17px;}#chatgpt-mermaid-\_r_107\_ .node .neo-node{stroke:rgb(58, 132, 63);}#chatgpt-mermaid-\_r_107\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_107\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_107\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_107\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_107\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_107\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_107\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_107\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_107\_ [data-look="neo"].node .neo-line path{stroke:rgb(58, 132, 63);filter:none;}#chatgpt-mermaid-\_r_107\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_107\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_107\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_107\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_107\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_107\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_107\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_107\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI","Helvetica","Apple Color Emoji","Arial",sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}17%28%55%Qualification selon le barème DeepSeekQualifiées [20]À enrichir [34]Insuffisantes [66]
 
-6. Votes et décisions
-- Création ou ouverture d'un vote
-- Interface de vote d'un expert
-- Consultation des résultats du vote
-- Traitement des observations et désaccords
-- Validation du travail au niveau du GT
-- Transmission du document à la Sous-Commission
+Source :&#x20;
 
-7. Réunions des Sous-Commissions
-- Tableau de bord du président de Sous-Commission
-- Convocation d'une réunion
-- Élaboration de l'ordre du jour
-- Liste des participants et présences
-- Présentation des documents soumis à validation
-- Interface de vote de la Sous-Commission
-- Génération automatique du procès-verbal
-- Consultation et téléchargement du procès-verbal
+SKILLS_SCORECARD.md
 
-8. Grande plénière et Comité de pilotage
-- Espace de la grande plénière
-- Documents transmis par les Sous-Commissions
-- Examen et validation des travaux en plénière
-- Transmission au Comité de pilotage
-- Tableau de bord du Comité de pilotage
-- Interface de décision et d'arbitrage
-- Statut final du document et scellement, si disponible
 
-9. Secrétariat, coordination et administration
-- Tableau de bord du Secrétariat technique
-- Tableau de bord général de l'administration Django
-- Gestion des utilisateurs, groupes et permissions
-- Gestion des Sous-Commissions et GT
-- Relecture juridique
-- Suivi administratif des activités
-- Tableau de bord de suivi des travaux normatifs
-- Historique des activités et traçabilité des décisions
 
-10. Travail en connectivité limitée
-- Téléchargement des documents pour consultation hors connexion
-- Exportation des fichiers sources
-- Exportation des normes en PDF
-- Exportation des procès-verbaux
-- Réintégration des contributions préparées hors connexion
-- Synchronisation hors connexion, uniquement si cette fonctionnalité existe
+**Je conteste toutefois cette méthode de notation.**
+
+Sur les 100 points, 40 sont attribués au volume du contenu, 10 aux exemples de code et 10 aux ressources annexes.&#x20;
+
+SKILLS_SCORECARD.md
+
+
+
+Une compétence concise peut être extrêmement efficace. Une compétence de 3 000 mots peut être médiocre. La quantité de texte n'est pas une mesure fiable de l'intelligence technique.
+
+Ponytail, dont l'objectif est justement de réduire la complexité inutile, ne devrait pas être pénalisé simplement parce que ses instructions sont courtes.
+
+## **3. Ce que DeepSeek doit corriger**
+
+| Document                       | Décision recommandée                    |
+| ------------------------------ | --------------------------------------- |
+| `CATALOG.md`                   | Conserver                               |
+| `INSTALL.md`                   | Conserver                               |
+| `SECURITY.md`                  | Conserver et clarifier les restrictions |
+| `STANDARD.md`                  | Conserver                               |
+| `AUDIT_GENERAL.md`             | Compléter avec des tests réels          |
+| `SKILLS_SCORECARD.md`          | Revoir la méthode de notation           |
+| `CUSTOM_SKILLS_AUDIT.md`       | Conserver comme diagnostic              |
+| `SECURITY_AUDIT.md`            | Appliquer les mesures de sécurité       |
+| `MULTI_AGENT_COMPATIBILITY.md` | Poursuivre les vérifications            |
+| `SKILLS_CONFLICTS.md`          | Éviter une précédence trop rigide       |
+| `SKILLS_ROUTING.md`            | Rendre le routage plus dynamique        |
+| `PRACTICAL_TEST_RESULTS.md`    | Exécuter les tests manquants            |
+| `IMPROVEMENT_PLAN.md`          | Réorienter selon ta directive           |
+
+Le plan d'amélioration propose déjà de conserver les fichiers `SKILL.md` originaux, mais prévoit d'ajouter des références aux 53 compétences personnalisées.&#x20;
+
+IMPROVEMENT_PLAN.md
+
+
+
+Je recommande de placer les nouvelles connaissances contextuelles en dehors des dossiers des compétences si tu souhaites réellement les conserver toutes inchangées.
+
+## **4. Architecture définitive recommandée**
+
+\#chatgpt-mermaid-\_r_10e\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI","Helvetica","Apple Color Emoji","Arial",sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_10e\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_10e\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_10e\_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-\_r_10e\_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_10e\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_10e\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_10e\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_10e\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_10e\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_10e\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_10e\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_10e\_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_10e\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI","Helvetica","Apple Color Emoji","Arial",sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_10e\_ p{margin:0;}#chatgpt-mermaid-\_r_10e\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI","Helvetica","Apple Color Emoji","Arial",sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_10e\_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_10e\_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_10e\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_10e\_ .label text,#chatgpt-mermaid-\_r_10e\_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_10e\_ .node rect,#chatgpt-mermaid-\_r_10e\_ .node circle,#chatgpt-mermaid-\_r_10e\_ .node ellipse,#chatgpt-mermaid-\_r_10e\_ .node polygon,#chatgpt-mermaid-\_r_10e\_ .node path{fill:rgb(17, 40, 19);stroke:rgb(58, 132, 63);stroke-width:1px;}#chatgpt-mermaid-\_r_10e\_ .rough-node .label text,#chatgpt-mermaid-\_r_10e\_ .node .label text,#chatgpt-mermaid-\_r_10e\_ .image-shape .label,#chatgpt-mermaid-\_r_10e\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_10e\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_10e\_ .rough-node .label,#chatgpt-mermaid-\_r_10e\_ .node .label,#chatgpt-mermaid-\_r_10e\_ .image-shape .label,#chatgpt-mermaid-\_r_10e\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_10e\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_10e\_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_10e\_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_10e\_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-\_r_10e\_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-\_r_10e\_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_10e\_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_10e\_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_10e\_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-\_r_10e\_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-\_r_10e\_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_10e\_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_10e\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI","Helvetica","Apple Color Emoji","Arial",sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_10e\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_10e\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_10e\_ .icon-shape,#chatgpt-mermaid-\_r_10e\_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_10e\_ .icon-shape p,#chatgpt-mermaid-\_r_10e\_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-\_r_10e\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_10e\_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_10e\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_10e\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_10e\_ .node .neo-node{stroke:rgb(58, 132, 63);}#chatgpt-mermaid-\_r_10e\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_10e\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_10e\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_10e\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_10e\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_10e\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_10e\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_10e\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_10e\_ [data-look="neo"].node .neo-line path{stroke:rgb(58, 132, 63);filter:none;}#chatgpt-mermaid-\_r_10e\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_10e\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_10e\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_10e\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_10e\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_10e\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_10e\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_10e\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(140, 223, 173);}#chatgpt-mermaid-\_r_10e\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(140, 223, 173);}#chatgpt-mermaid-\_r_10e\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_10e\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_10e\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(2, 28, 12);stroke:rgb(26, 75, 45);stroke-width:1px;}#chatgpt-mermaid-\_r_10e\_ .node rect,#chatgpt-mermaid-\_r_10e\_ .node circle,#chatgpt-mermaid-\_r_10e\_ .node ellipse,#chatgpt-mermaid-\_r_10e\_ .node polygon,#chatgpt-mermaid-\_r_10e\_ .node path{fill:rgb(0, 55, 22);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_10e\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_10e\_ .mermaid-decision .label-container{fill:rgb(2, 28, 12);stroke:rgb(26, 75, 45);stroke-dasharray:2px,2px;}#chatgpt-mermaid-\_r_10e\_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_10e\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_10e\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI","Helvetica","Apple Color Emoji","Arial",sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Agents IAAGENTS.mdOrchestration intelligente120 compétences intactesGraphifyContexte CNE-ITPArchitectureDesign SystemRègles métierDocumentationRôles et permissionsExécution contextualiséeTests et validation
+
+L'agent doit être libre de combiner plusieurs compétences, même lorsqu'elles couvrent des domaines similaires, à condition de résoudre leurs éventuelles contradictions.
+
+## **5. Prompt final à transmettre à DeepSeek**
+
+# DIRECTIVE FINALE — INTÉGRATION ET EXPLOITATION DES COMPÉTENCES
+
+Les 13 documents d'installation et d'audit ont été examinés. Le travail réalisé est satisfaisant.
+
+Cependant, nous souhaitons apporter les précisions suivantes avant de poursuivre.
+
+## 1. Préservation intégrale
+
+Conserver les 120 compétences dans leur état actuel.
+
+Ne modifier, supprimer, résumer, fusionner, remplacer ou réécrire aucune compétence.
+
+Ne pas ajouter de contraintes métier directement dans les compétences externes ou internes.
+
+Préserver leurs fichiers, leurs méthodes, leurs références, leurs scripts et leurs capacités originales. Les restrictions de sécurité doivent être appliquées au niveau de leur exécution.
+
+## 2. Intégration permanente
+
+Les 120 compétences doivent faire partie intégrante de l'environnement de développement de la plateforme.
+
+Tout agent intervenant sur CNE-ITP doit pouvoir découvrir automatiquement les compétences disponibles, les charger, les combiner et les exploiter sans que l'utilisateur soit obligé de les mentionner manuellement.
+
+Cette capacité doit être indépendante du modèle IA utilisé.
+
+## 3. Adaptation contextuelle
+
+C'est l'agent qui doit s'adapter au contexte de la plateforme, et non les compétences qui doivent être modifiées.
+
+Utiliser conjointement :
+
+- AGENTS.md ;
+- Graphify ;
+- DESIGN.md ;
+- le code source ;
+- la documentation technique ;
+- la documentation métier ;
+- les 120 compétences disponibles.
+
+Si une couche contextuelle supplémentaire est nécessaire, la créer séparément des dossiers des compétences.
+
+## 4. Liberté de combinaison
+
+Ne pas limiter artificiellement les agents à une seule compétence par domaine.
+
+Un agent peut utiliser simultanément Frontend Design, Impeccable, UI/UX Pro Max, Dashboard Design, Iconography et les compétences Flutter si la mission le justifie.
+
+Les chevauchements ne constituent pas automatiquement des conflits.
+
+Les agents doivent exploiter les complémentarités et résoudre les contradictions en fonction du contexte réel.
+
+## 5. Révision du système de notation
+
+Ne pas considérer la longueur d'un fichier SKILL.md comme une preuve de qualité.
+
+Évaluer principalement les compétences selon :
+
+- leur efficacité réelle ;
+- leur pertinence ;
+- leur précision technique ;
+- la qualité des résultats produits ;
+- leur capacité à résoudre des problèmes ;
+- leur complémentarité ;
+- leur consommation de ressources ;
+- leur sécurité.
+
+Ne pas enrichir artificiellement une compétence uniquement pour augmenter sa note.
+
+## 6. Tests pratiques
+
+Résoudre les prérequis de l'environnement de test dans un environnement isolé.
+
+Exécuter les tests pratiques manquants.
+
+Vérifier que les compétences sont effectivement découvertes, chargées et utilisées par OpenCode avec DeepSeek.
+
+Tester les autres environnements lorsqu'ils sont disponibles.
+
+Comparer les résultats avec et sans activation des compétences.
+
+## 7. Vérification de l'intégrité
+
+Établir un manifeste contenant les empreintes SHA-256 des fichiers des 120 compétences dans leur état actuel.
+
+Vérifier leur intégrité après les opérations d'orchestration et de contextualisation.
+
+Toute modification ultérieure d'une compétence doit être explicitement autorisée.
+
+## 8. Sécurité
+
+Maintenir les compétences intactes, mais contrôler l'exécution de leurs scripts et hooks.
+
+Interdire les communications réseau non autorisées.
+
+Ne jamais transmettre des données confidentielles, des identifiants ou des documents institutionnels à des services externes non approuvés.
+
+## 9. Résultat attendu
+
+Nous voulons une plateforme dont l'environnement de développement dispose nativement de 120 compétences complètes, accessibles à tous les agents compatibles.
+
+Ces agents doivent comprendre le contexte CNE-ITP et mobiliser intelligemment les compétences nécessaires pour accomplir leurs missions.
+
+Ne pas chercher à transformer les compétences en compétences exclusivement CNE-ITP.
+
+Préserver les compétences. Adapter leur utilisation. Valider les résultats.
+
+Mettre à jour les rapports d'audit et le plan d'amélioration conformément à cette directive.
+
+## **6. État actuel de la mission**
+
+Le rapport des tests indique qu'un seul test dynamique a réellement été exécuté, celui de Graphify. Un scénario a été rédigé, un test a échoué à cause de l'environnement de base de données et douze tests n'ont pas été exécutés.&#x20;
+
+PRACTICAL_TEST_RESULTS.md
+
+
+
+La priorité est donc désormais **l'exploitation effective des compétences**, et non leur réécriture.
+
+Mon analyse repose sur les documents transmis. Je n'ai pas directement inspecté le dépôt, les scripts ou les 120 dossiers de compétences. Les résultats d'installation et d'audit restent ceux rapportés par DeepSeek.

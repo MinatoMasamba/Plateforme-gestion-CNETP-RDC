@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "node",
+      "args": [
+        "tools/design-mcp/node_modules/@playwright/mcp/cli.js",
+        "--browser",
+        "chrome",
+        "--headless",
+        "--isolated"
+      ],
+      "type": "stdio"
+    },
+    "shadcn": {
+      "command": "node",
+      "args": [
+        "tools/design-mcp/node_modules/shadcn/dist/index.js",
+        "mcp"
+      ],
+      "type": "stdio"
+    },
+    "context7": {
+      "command": "node",
+      "args": [
+        "tools/design-mcp/node_modules/@upstash/context7-mcp/dist/index.js"
+      ],
+      "type": "stdio"
+    },
+    "figma": {
+      "url": "https://mcp.figma.com/mcp",
+      "type": "http"
+    }
+  }
+}

@@ -56,7 +56,7 @@
         if (!total) {
             const empty = document.createElement('p');
             empty.className = 'text-xs text-center text-slate-400 mt-2';
-            empty.textContent = 'Aucune donnée sur cette période.';
+            empty.textContent = 'Aucun résultat pour cette période.';
             container.append(empty);
         }
         container.append(legend);

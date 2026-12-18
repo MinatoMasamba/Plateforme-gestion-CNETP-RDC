@@ -23,6 +23,7 @@ from apps.meetings.models import ProcessusVerbaux
 def serialize_reception(r):
     return {'id':r.pk,'reference':r.reference,'state':r.state,'revision':r.revision,
         'process_id':r.process_id,'norme':r.process.norme.reference_number,'title':r.process.norme.title,
+        'can_attach_report':r.state == 'ENREGISTREE' and r.process.current_stage == 'RECEPTION' and not r.process.sc_report_received_at,
         'sc_id':r.sc_id,'group_id':r.group_id,'sender_id':r.sender_id,'vote_date':str(r.vote_date) if r.vote_date else '',
         'vote_percentage':str(r.vote_percentage) if r.vote_percentage is not None else '',
         'observations':r.observations,'verified':r.verified,'received_at':r.received_at,
@@ -100,6 +101,16 @@ class STReceptionViewSet(AdminBase):
     @action(detail=True,methods=['get'])
     def acknowledgement(self,request,pk=None):
         r=get_object_or_404(service.readable_receptions(request.user),pk=pk,state='ENREGISTREE')
+        if request.query_params.get('preview') == '1':
+            from django.shortcuts import render
+            response = render(request, 'ctc/app/reception_acknowledgement.html', {
+                'receipt': r.snapshot,
+                'received_at': r.received_at,
+                'vote_date': r.vote_date,
+            })
+            response['Cache-Control'] = 'private, no-store'
+            response['X-Frame-Options'] = 'SAMEORIGIN'
+            return response
         from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer
         from reportlab.lib.styles import getSampleStyleSheet
         output=io.BytesIO();styles=getSampleStyleSheet();s=r.snapshot
@@ -112,6 +123,7 @@ class STReceptionViewSet(AdminBase):
         for i,t in enumerate(texts):story.extend([Paragraph(escape(t),styles['Heading1'] if i==2 else styles['Normal']),Spacer(1,12)])
         SimpleDocTemplate(output,title=s['reference']).build(story)
         response=HttpResponse(output.getvalue(),content_type='application/pdf');response['Content-Disposition']=f'inline; filename="{r.reference}.pdf"';response['Cache-Control']='private, no-store'
+        response['X-Frame-Options']='SAMEORIGIN'
         return response
 
     @action(detail=True,methods=['get'])
@@ -138,7 +150,7 @@ class STReceptionViewSet(AdminBase):
         return Response({'today':today.isoformat(),'processes':list(CTCProcessus.objects.filter(current_stage='RECEPTION',norme__circuit_version='LEGACY',received_at__isnull=True).values('id','norme__title','norme__reference_number')),
             'scs':list(Organe.objects.filter(type='SC',status__in=['VALIDATED','ACTIVE']).values('id','code','name','version_id')),
             'groups':list(GroupeCible.objects.filter(sc__status__in=['VALIDATED','ACTIVE']).values('id','sc_id','name','code')),
-            'senders':[{'id':m.expert_id,'name':m.expert.full_name,'sc_id':m.poste.organe_id} for m in senders.select_related('expert__user','poste__organe')]})
+            'senders':[{'id':m.expert_id,'name':m.expert.full_name or m.expert.user.get_username(),'sc_id':m.poste.organe_id} for m in senders.select_related('expert__user','poste__organe')]})
 
     @action(detail=False,methods=['get'])
     def export(self,request):
@@ -205,11 +217,17 @@ class STPVViewSet(AdminBase):
             'Ordre du jour : '+str(snapshot.get('agenda','')),
             'Invitations : '+str(snapshot.get('participants',[])),
             'Présences constatées : '+str(snapshot.get('presences',[])),v.content]
-        texts+=['Décision préparée : '+str(d) for d in v.decisions]
+        for decision in v.decisions:
+            texts.append('Décision préparée : ' + str(decision.get('text', '')))
+            if decision.get('responsible'):
+                texts.append('Responsable : ' + str(decision['responsible']))
+            if decision.get('due_date'):
+                texts.append('Échéance : ' + str(decision['due_date']))
         story=[]
         for text in texts:story.extend([Paragraph(escape(text).replace('\n','<br/>'),styles['Normal']),Spacer(1,12)])
         SimpleDocTemplate(output,title=f'PV-{pv.pk}-v{v.number}').build(story)
         response=HttpResponse(output.getvalue(),content_type='application/pdf');response['Content-Disposition']=f'inline; filename="PV-{pv.pk}-v{v.number}-travail.pdf"';response['Cache-Control']='private, no-store'
+        response['X-Frame-Options']='SAMEORIGIN'
         return response
 
     @transaction.atomic

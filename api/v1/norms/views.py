@@ -9,7 +9,10 @@ from html import unescape
 from xml.etree import ElementTree
 
 from django.utils import timezone
+from django.db import transaction
+from django.db.models import Q
 from django.http import HttpResponse
+from django.shortcuts import get_object_or_404
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -20,7 +23,8 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter, OrderingFilter
 
 from apps.norms.models import Norme, NormeVersion, ChangementVersion, NormeVote, NormeComment
-from apps.norms.notifications import notify_working_group_norm_event
+from apps.norms.notifications import notify_working_group_norm_event, notify_norm_intake
+from apps.norms.read_tracking import record_read_visit, readers_for_norm
 from apps.norms.diff_utils import build_inline_diff_segments
 from apps.experts.models import Expert
 from apps.governance.models import WG
@@ -63,6 +67,22 @@ class NormeViewSet(NormEditorialActions, NormImageActions, viewsets.ModelViewSet
     TEXT_EXTENSIONS = {'.txt', '.md', '.json'}
     WORD_XML_NS = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
     LOCK_DURATION_MINUTES = 30
+
+    @action(detail=True, methods=['get', 'post'], url_path='reading')
+    def reading(self, request, pk=None):
+        """Lecteurs mesurés et battement d'une lecture dans l'espace expert."""
+        norme = get_object_or_404(self.get_queryset(), pk=pk)
+        if request.method == 'GET':
+            readers = readers_for_norm(norme)
+            return Response({'count': len(readers), 'results': [
+                {'name': row['name'], 'read_at': row['read_at'].isoformat()} for row in readers
+            ]})
+        try:
+            visit = record_read_visit(user=request.user, norme=norme,
+                visit_id=request.data.get('visit_id'), visible=request.data.get('visible'))
+        except ValueError as exc:
+            raise ValidationError(str(exc)) from exc
+        return Response({'read': visit.read_at is not None, 'active_seconds': visit.active_seconds})
 
     @action(detail=False, methods=['get'], url_path='stored-file')
     def stored_file(self, request):
@@ -110,6 +130,11 @@ class NormeViewSet(NormEditorialActions, NormImageActions, viewsets.ModelViewSet
         une vue transverse (``user_ctm_scope`` renvoie ``None``).
         """
         qs = super().get_queryset()
+        expert = getattr(self.request.user, 'expert_profile', None)
+        visibility = Q(intake_status='ACCEPTED') | Q(intake_status='PENDING', created_by=self.request.user)
+        if expert and expert.status == 'ACTIVE':
+            visibility |= Q(intake_status='PENDING', wg__secretary=expert)
+        qs = qs.filter(visibility)
         if self.action in ('publish_to_jo', 'publication_status') and self.request.user.is_minister:
             return qs
         scope = user_ctm_scope(self.request.user)
@@ -189,22 +214,65 @@ class NormeViewSet(NormEditorialActions, NormImageActions, viewsets.ModelViewSet
                     reference_number = candidate
                     break
         
+        if not serializer.validated_data['wg'].secretary_id:
+            raise ValidationError({'wg': 'Ce groupe de travail doit avoir un secrétaire désigné avant la soumission.'})
         norme = serializer.save(
             created_by=self.request.user, 
             updated_by=self.request.user,
-            reference_number=reference_number
+            reference_number=reference_number,
+            intake_status='PENDING',
+            is_public=False,
         )
-        notify_working_group_norm_event(
-            norme,
-            event='created',
-            actor=self.request.user,
-        )
+        notify_norm_intake(norme)
+
+    @action(detail=True, methods=['post'], url_path='review-intake')
+    def review_intake(self, request, pk=None):
+        decision = request.data.get('decision')
+        if decision not in ('ACCEPTED', 'REJECTED'):
+            raise ValidationError({'decision': 'Choisissez Accepter ou Refuser.'})
+        reason = str(request.data.get('reason') or '').strip()
+        if decision == 'REJECTED' and not reason:
+            raise ValidationError({'reason': 'Indiquez le motif du refus.'})
+        with transaction.atomic():
+            norme = get_object_or_404(self.get_queryset().select_for_update().select_related('wg__secretary__user'), pk=pk)
+            expert = getattr(request.user, 'expert_profile', None)
+            if not expert or expert.status != 'ACTIVE' or norme.wg.secretary_id != expert.pk:
+                raise PermissionDenied('Seul le secrétaire désigné de ce WG peut décider.')
+            if norme.intake_status != 'PENDING':
+                raise ValidationError({'detail': 'Cette soumission a déjà été examinée.'})
+            from apps.governance.temporary_sc import ensure_operational
+            ensure_operational(norme.ctm)
+            norme.intake_status = decision
+            norme.intake_reviewed_by = request.user
+            norme.intake_reviewed_at = timezone.now()
+            norme.intake_rejection_reason = reason if decision == 'REJECTED' else ''
+            norme.updated_by = request.user
+            fields = ['intake_status', 'intake_reviewed_by', 'intake_reviewed_at', 'intake_rejection_reason', 'updated_by', 'updated_at']
+            if decision == 'REJECTED':
+                norme.status = 'ARCHIVED'
+                norme.is_public = False
+                fields += ['status', 'is_public']
+            norme.save(update_fields=fields)
+            from apps.core.models import AuditLog
+            AuditLog.objects.create(user=request.user, action='APPROVE' if decision == 'ACCEPTED' else 'REJECT',
+                                    content_type='norms.Norme', object_id=norme.pk,
+                                    object_repr=str(norme)[:200],
+                                    changes={'intake_status': decision, 'reason': reason})
+            notify_norm_intake(norme, decision=decision)
+            if decision == 'ACCEPTED':
+                transaction.on_commit(lambda: notify_working_group_norm_event(norme, event='created', actor=request.user))
+        return Response(NormeDetailSerializer(norme, context={'request': request}).data)
 
     def perform_update(self, serializer):
         """Associer l'utilisateur actuel à la modification"""
         norme = serializer.instance
         require_secretary(self.request.user, norme)
         self._check_edit_lock(norme, self.request.user)
+        if norme.intake_status == 'PENDING':
+            if any(key in serializer.validated_data for key in ('ctm', 'wg')):
+                raise ValidationError('Le CTM et le WG sont figés pendant la validation de la soumission.')
+            if serializer.validated_data.get('is_public'):
+                raise ValidationError({'is_public': 'Une norme en attente ne peut pas être publique.'})
         serializer.save(updated_by=self.request.user)
 
     def perform_destroy(self, instance):
@@ -218,6 +286,8 @@ class NormeViewSet(NormEditorialActions, NormImageActions, viewsets.ModelViewSet
         from django.core.exceptions import ValidationError as DjangoValidationError
 
         norme = self.get_object()
+        if norme.intake_status != 'ACCEPTED':
+            raise ValidationError('La norme doit être acceptée par le secrétaire WG avant de changer de statut.')
         target_wg_id = request.data.get('wg')
         if target_wg_id in (None, ''):
             raise ValidationError({'wg': 'Choisissez le groupe de travail de destination.'})
@@ -436,6 +506,8 @@ class NormeViewSet(NormEditorialActions, NormImageActions, viewsets.ModelViewSet
     def update_status(self, request, pk=None):
         """Mettre à jour le statut d'une norme (CTC uniquement)"""
         norme = self.get_object()
+        if norme.intake_status != 'ACCEPTED':
+            raise ValidationError('La norme doit être acceptée par le secrétaire WG.')
         serializer = NormeStatusUpdateSerializer(norme, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
         serializer.save()
@@ -445,7 +517,12 @@ class NormeViewSet(NormEditorialActions, NormImageActions, viewsets.ModelViewSet
     def create_version(self, request, pk=None):
         """Créer une nouvelle version d'une norme"""
         norme = self.get_object()
-        require_secretary(request.user, norme)
+        initial_submission = (
+            norme.intake_status == 'PENDING' and norme.created_by_id == request.user.pk
+            and not norme.versions.exists()
+        )
+        if not initial_submission:
+            require_secretary(request.user, norme)
         self._check_edit_lock(norme, request.user)
 
         # Vérifier les permissions
@@ -464,7 +541,7 @@ class NormeViewSet(NormEditorialActions, NormImageActions, viewsets.ModelViewSet
 
         # La version initiale est déjà couverte par l'email de création de la
         # norme : seules les versions suivantes déclenchent un nouvel envoi.
-        if version.version_number > 1:
+        if version.version_number > 1 and norme.intake_status == 'ACCEPTED':
             notify_working_group_norm_event(
                 norme,
                 event='version',
@@ -855,6 +932,11 @@ class NormeVersionViewSet(viewsets.ReadOnlyModelViewSet):
 
     def get_queryset(self):
         qs = super().get_queryset()
+        expert = getattr(self.request.user, 'expert_profile', None)
+        visibility = Q(norme__intake_status='ACCEPTED') | Q(norme__intake_status='PENDING', norme__created_by=self.request.user)
+        if expert and expert.status == 'ACTIVE':
+            visibility |= Q(norme__intake_status='PENDING', norme__wg__secretary=expert)
+        qs = qs.filter(visibility)
         scope = user_ctm_scope(self.request.user)
         if scope is None:
             return qs
@@ -886,6 +968,11 @@ class ChangementVersionViewSet(viewsets.ReadOnlyModelViewSet):
 
     def get_queryset(self):
         qs = super().get_queryset()
+        expert = getattr(self.request.user, 'expert_profile', None)
+        visibility = Q(version__norme__intake_status='ACCEPTED') | Q(version__norme__intake_status='PENDING', version__norme__created_by=self.request.user)
+        if expert and expert.status == 'ACTIVE':
+            visibility |= Q(version__norme__intake_status='PENDING', version__norme__wg__secretary=expert)
+        qs = qs.filter(visibility)
         scope = user_ctm_scope(self.request.user)
         if scope is None:
             return qs

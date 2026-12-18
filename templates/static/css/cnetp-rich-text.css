@@ -61,6 +61,15 @@
     color: #007aa6;
 }
 
+.cnetp-rt-toolbar .cnetp-rt-icon-only { display: inline-grid; place-items: center; width: 36px; min-width: 36px; padding: 0; border: 1px solid rgba(0,149,201,.2); background: #eef9fc; color: #007aa6; }
+.cnetp-rt-toolbar .cnetp-rt-icon-only svg { width: 20px; height: 20px; }
+.cnetp-rt-toolbar .cnetp-rt-icon-only:hover { border-color: #0095c9; background: #dff3fa; color: #006b91; }
+.cnetp-rt-table-controls { display: inline-flex; align-items: center; gap: 3px; padding-left: 4px; border-left: 1px solid #cbd5e1; }
+.cnetp-rt-table-controls button:disabled { opacity: .42; cursor: not-allowed; }
+.cnetp-rt-table-controls button:disabled:hover { border-color: rgba(0,149,201,.2); background: #eef9fc; color: #007aa6; }
+.cnetp-rt-toolbar .cnetp-rt-icon-only.cnetp-rt-danger { border-color: rgba(219,56,50,.16); background: #fff5f4; color: #b52b25; }
+.cnetp-rt-toolbar .cnetp-rt-icon-only.cnetp-rt-danger:hover { border-color: #db3832; background: #fde9e7; }
+
 .cnetp-rt-mark {
     padding: 0 3px;
     background: #fff24b;
@@ -74,6 +83,46 @@
 
 .cnetp-rt-primary:hover {
     background: #007aa6;
+}
+
+.cnetp-rt-table-dialog {
+    width: min(440px, calc(100vw - 28px));
+    max-width: none;
+    padding: 0;
+    border: 1px solid rgba(148, 163, 184, .35);
+    border-radius: 18px;
+    background: #fff;
+    color: #0f172a;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, .24);
+}
+
+.cnetp-rt-table-dialog::backdrop { background: rgba(15, 23, 42, .42); backdrop-filter: blur(3px); }
+.cnetp-rt-table-form { padding: 22px; }
+.cnetp-rt-table-heading { display: flex; align-items: flex-start; gap: 12px; }
+.cnetp-rt-table-icon { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; background: #e0f2fe; color: #007aa6; font-size: 24px; }
+.cnetp-rt-table-heading h2 { margin: 0; color: #0a2540; font-size: 17px; font-weight: 750; }
+.cnetp-rt-table-heading p { margin: 5px 0 0; color: #64748b; font-size: 12px; line-height: 1.5; }
+.cnetp-rt-table-heading [data-table-close] { margin-left: auto; padding: 2px 8px; font-size: 22px; }
+.cnetp-rt-table-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.cnetp-rt-table-fields label { display: grid; gap: 7px; color: #334155; font-size: 12px; font-weight: 650; }
+.cnetp-rt-table-fields select { width: 100%; min-height: 40px; }
+.cnetp-rt-table-preview { margin: 14px 0 0; color: #64748b; font-size: 12px; }
+.cnetp-rt-table-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
+.cnetp-rt-table-actions .cnetp-rt-btn { border-color: #cbd5e1; background: #fff; }
+.cnetp-rt-table-actions .cnetp-rt-primary { border-color: #0095c9; background: #0095c9; color: #fff; }
+.cnetp-rt-table-dialog :focus-visible { outline: 2px solid #0095c9; outline-offset: 2px; }
+
+.cnetp-rt-editor .ql-editor table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cnetp-rt-editor .ql-editor td { min-width: 72px; padding: 8px 10px; border: 1px solid #cbd5e1; vertical-align: top; }
+.cnetp-rt-editor .ql-editor tr:first-child td { background: #f1f5f9; font-weight: 700; }
+
+@media (max-width: 640px) {
+    .cnetp-rt-toolbar { gap: 3px; padding: 6px; }
+    .cnetp-rt-btn, .cnetp-rt-select { min-height: 36px; padding: 5px 7px; }
+    .cnetp-rt-table-form { padding: 18px; }
+    .cnetp-rt-table-fields { grid-template-columns: 1fr; }
+    .cnetp-rt-editor .ql-editor { overflow-x: auto; }
+    .cnetp-rt-editor .ql-editor table { min-width: 420px; }
 }
 
 .cnetp-rt-editor {
@@ -193,10 +242,12 @@
 }
 
 /* Lecture seule (mobile) : pas de barre, texte mis en forme uniquement. */
-.cnetp-rt.is-readonly .cnetp-rt-toolbar,
-.cnetp-rt.is-readonly .cnetp-rt-mini {
+.cnetp-rt.is-readonly .cnetp-rt-toolbar {
     display: none !important;
 }
+.cnetp-rt.is-readonly .cnetp-rt-mini [data-rt]:not([data-rt="note"]):not([data-rt="share"]){display:none!important}
+.cnetp-rt-mini [hidden]{display:none!important}
+.cnetp-rt-mini.hidden{display:none!important}
 
 .cnetp-rt.is-readonly .cnetp-rt-editor {
     height: auto;

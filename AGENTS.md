@@ -1,5 +1,18 @@
 # AGENTS.md
 
+## Bibliothèque de compétences partagée
+- Référentiel canonique : `.agents/skills/` (120 skills au 2026-12-16 : 66 externes — 65 épinglées + `graphify` — et 54 CNE-ITP — 53 créées + `cnetp-design`) ; catalogue des 84 compétences et de leur statut : [docs/agent-skills/CATALOG.md](docs/agent-skills/CATALOG.md).
+- `AGENTS.md` est la source principale des instructions communes. `CLAUDE.md`, `GEMINI.md` et `DEEPSEEK.md` sont des pointeurs courts vers ce fichier.
+- Découverte : OpenCode, Codex, Gemini CLI, Cursor et GitHub Copilot lisent `.agents/skills/`. Claude Code et Deep Code utilisent des liens par skill créés par `scripts/setup_agent_skills.sh` dans `.claude/skills/` et `.deepcode/skills/`. Voir [docs/agent-skills/STANDARD.md](docs/agent-skills/STANDARD.md).
+- Charger uniquement les compétences pertinentes à la mission (divulgation progressive) : ne pas charger tout le catalogue. La liberté de combinaison est totale (un chevauchement n'est pas un conflit) ; sécurité, accessibilité et règles métier ne sont jamais sacrifiées.
+- Contexte d'application : lire [docs/agent-skills/CONTEXT_CNE_ITP.md](docs/agent-skills/CONTEXT_CNE_ITP.md) et la carte de routage [docs/agent-skills/audit/SKILLS_ROUTING.md](docs/agent-skills/audit/SKILLS_ROUTING.md). Les compétences ne sont jamais modifiées pour s'adapter : c'est l'agent qui applique le contexte.
+- Les compétences externes sont épinglées dans `skills-lock.json` et leurs scripts/hooks sont audités avant usage : voir [docs/agent-skills/SECURITY.md](docs/agent-skills/SECURITY.md) et [docs/agent-skills/INSTALL.md](docs/agent-skills/INSTALL.md). Communications réseau interdites par défaut ; aucune donnée confidentielle vers des services non approuvés.
+- Validation obligatoire après ajout ou modification : `python scripts/check_skills.py` ; régénérer les liens avec `./scripts/setup_agent_skills.sh`. Intégrité des compétences : `python scripts/verify_skills_integrity.py` (manifeste SHA-256 dans `docs/agent-skills/audit/skills-manifest.json`).
+- Pour les questions d'architecture, interroger Graphify (`graphify query "..."`) avant de relire de gros fichiers. `graphify-out/` n'est pas versionné.
+
+## Design des interfaces
+Pour toute création, modification ou revue UI/UX Django ou Flutter, lire [.agents/skills/cnetp-design/SKILL.md](.agents/skills/cnetp-design/SKILL.md) et [DESIGN.md](DESIGN.md) avant de concevoir. Les [prompts et objets de mission](docs/design/prompts.md) sont partagés entre agents. Pour une réalisation, ouvrir le rendu réel sur ordinateur et mobile, inspecter les captures, corriger puis revérifier. Signaler les états non observés. Une tâche exclusivement serveur ne déclenche pas ce parcours.
+
 ## Structure du projet
 - Django 6.0.5 + DRF + Channels/Daphne. SQLite est la base par défaut (WAL + IMMEDIATE) ; mettre `DB_ENGINE=postgresql` pour PostgreSQL. Redis est facultatif : sans `CELERY_BROKER_URL`, Celery s'exécute en mode eager et Channels utilise une couche en mémoire.
 - `apps/<domain>/` contient les modèles, services métier et migrations. Les `apps/*/views.py` sont des stubs vides sauf `apps/dashboard` et `apps/gemini_drafts` ; les vrais endpoints REST sont dans `api/v1/<domain>/` (routeurs dans `api/v1/urls.py`).
@@ -39,3 +52,17 @@
 - `templates/app/app.html` est énorme ; faire des recherches grep/select au lieu de le lire en entier.
 - `/app/` charge Tailwind et Lucide depuis des CDN publics ; les exécutions UI/captures hors ligne seront non stylées si le réseau est absent.
 - Déploiement : `deploy/update_prod.sh` est un script bash/Linux, refuse un worktree sale, avance `main` en fast-forward, sauvegarde la base, migre, lance collectstatic et nécessite `RESTART_CMD`.
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
+
+Rules:
+- When graphify-out/graph.json exists, use the graph before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. For a precise structural lookup, run a terse `file:line` command — `graphify def NAME`, `graphify callers NAME` / `graphify callees NAME` (add `--depth 3` for callers of callers), `graphify chain FROM TO`, `graphify importers FILE`, `graphify tests NAME`, or `graphify outline FILE`; `callers` already cross-checks with rg, so do not grep again to confirm. Use `graphify query "<question>"` for a broad question about how a feature spans files. Read raw files only for the lines these commands point to. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- Dirty graphify-out/ files are expected after hooks or incremental updates; dirty graph files are not a reason to skip graphify. Only skip graphify if the task is about stale or incorrect graph output, or the user explicitly says not to use it.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- `graphify-out/` reste local et n'est pas versionné. Après une modification de code, lancer `graphify update .` pour garder le graphe à jour.

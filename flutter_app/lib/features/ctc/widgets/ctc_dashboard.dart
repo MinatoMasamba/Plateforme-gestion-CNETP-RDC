@@ -465,7 +465,7 @@ class _BreakdownCard extends StatelessWidget {
         const SizedBox(height: 14),
         if (rows.isEmpty)
           const Text(
-            'Aucune donnée disponible.',
+            'Aucun résultat pour cette rubrique.',
             style: TextStyle(color: AppColors.muted),
           )
         else

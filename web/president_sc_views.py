@@ -41,6 +41,34 @@ def _sc_bureau_ids(expert, today):
     return sorted(ids)
 
 
+def _presided_wgs(expert):
+    if not expert or not expert.user.is_active or expert.status != 'ACTIVE':
+        return WG.objects.none()
+    return WG.objects.filter(president=expert).select_related('ctm').order_by('ctm__number', 'number')
+
+
+def _wg_scope(request):
+    expert = Expert.objects.filter(user=request.user).first()
+    groups = list(_presided_wgs(expert))
+    if not groups:
+        raise PermissionDenied('Accès réservé au président confirmé d’un WG.')
+    raw = request.GET.get('wg', '')
+    if raw and (not raw.isdecimal() or int(raw) not in {group.pk for group in groups}):
+        raise PermissionDenied
+    group = next((item for item in groups if item.pk == int(raw)), groups[0]) if raw else groups[0]
+    scopes = [{'kind': 'wg', 'id': item.pk, 'code': f'WG {item.ctm.number}.{item.number}', 'name': item.name}
+              for item in groups]
+    selected = next(item for item in scopes if item['id'] == group.pk)
+    return selected, scopes, group, timezone.localdate()
+
+
+def _wg_norms(group, today, user):
+    norms = list(Norme.all_objects.filter(wg=group).order_by('reference_number', 'pk'))
+    dossiers = {item.norme_id: item for item in DossierPhoenix.objects.filter(norme_id__in=[norm.pk for norm in norms]).select_related('norme', 'gt__sc', 'circuit__version')}
+    return [norm for norm in norms if norm.circuit_version != 'PHOENIX' or
+            (norm.pk in dossiers and can_consult(user, dossiers[norm.pk]))]
+
+
 def _scope(request, *, observer=False):
     expert = Expert.objects.filter(user=request.user).first()
     today = timezone.localdate()
@@ -114,7 +142,12 @@ def _norm_payload(norms, selected, today, *, observer=False):
     tasks = list(Tache.objects.filter(norme_id__in=norm_ids).filter(
         Q(assigned_to__isnull=False) | Q(backup_assignee__isnull=False)
     ).select_related('assigned_to__user', 'backup_assignee__user'))
-    group_ids = set(GroupeCible.objects.filter(sc_id=selected['id']).values_list('pk', flat=True))
+    if selected['kind'] == 'wg':
+        group_ids = set(CorrespondanceGroupe.objects.filter(
+            wg_id=selected['id'], status='VALIDATED', version__status=OrganisationVersion.Status.ACTIVE,
+        ).values_list('gt_id', flat=True))
+    else:
+        group_ids = set(GroupeCible.objects.filter(sc_id=selected['id']).values_list('pk', flat=True))
     wg_by_norm = dict(Norme.all_objects.filter(pk__in=norm_ids).values_list('pk', 'wg_id'))
     tasks = [task for task in tasks if task.target_group_id in group_ids or
              (task.working_group_id and task.working_group_id == wg_by_norm.get(task.norme_id))]
@@ -156,6 +189,25 @@ def _norm_payload(norms, selected, today, *, observer=False):
             'dossier_url': reverse('web:phoenix_dossier', args=[dossier_ids[norm.pk]]) if norm.pk in dossier_ids and not observer else None,
         })
     return payload
+
+
+@login_required(login_url='/se-connecter/')
+@require_GET
+def president_wg_page(request):
+    selected, scopes, group, today = _wg_scope(request)
+    return render(request, 'pilotage/president_sc.html', {
+        'selected': selected, 'scopes': scopes, 'wg_presidency': True,
+    })
+
+
+@login_required(login_url='/se-connecter/')
+@require_GET
+def president_wg_data(request):
+    selected, scopes, group, today = _wg_scope(request)
+    return JsonResponse({
+        'scope': selected, 'scopes': scopes,
+        'norms': _norm_payload(_wg_norms(group, today, request.user), selected, today),
+    })
 
 
 @login_required(login_url='/se-connecter/')

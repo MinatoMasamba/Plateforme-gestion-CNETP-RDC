@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design CNE-ITP"
+  short_description: "Concevoir et vérifier les écrans Django et Flutter"
+  default_prompt: "Utilise $cnetp-design pour améliorer cet écran et vérifier le parcours sur ordinateur et mobile."

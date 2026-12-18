@@ -8,6 +8,10 @@
     <title>{{ norme.reference_number }} — Lecture | Coordination du Secrétariat technique · CNE-ITP</title>
     <script src="{% static 'vendor/tailwindcss.js' %}"></script>
     <script src="{% static 'vendor/lucide.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'css/norm-version-history.css' %}?v=20261212-table-support-1-header-2">
+    <script defer src="{% static 'js/network-utils.js' %}"></script>
+    <script defer src="{% static 'js/norm-version-history.js' %}?v=20261212-history-header-4"></script>
+    <meta name="csrf-token" content="{{ csrf_token }}">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
         :root {
@@ -60,6 +64,9 @@
         @media (max-width: 900px) {
             .a4-sheet { width: 100%; min-height: auto; padding: 20px 18px; box-shadow: none; border-radius: 0; }
         }
+        @container (max-width: 650px) {
+            #ctc-norm-history .nvh-analysis { order: -1; }
+        }
 
         /* ─── Impression : seule la feuille A4 sort, sans bandeau ni pied fixe ── */
         @page { size: A4; margin: 12mm; }
@@ -73,18 +80,21 @@
         html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none; width: 0; height: 0; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col" style="background: var(--paper-bg);">
+<body class="min-h-screen flex flex-col" style="background: var(--paper-bg);" data-norm-read-id="{{ norme.id }}"{% if embedded %} data-ctc-embedded-norm{% endif %}>
 
     <!-- ════════════════ EN-TÊTE / BANDEAU D'ÉTAT RDC ════════════════ -->
     <div class="no-print">
+        {% if not embedded %}
         <div class="h-1.5 flex">
             <div class="flex-1 bg-[#0095c9]"></div>
             <div class="flex-1 bg-[#fff24b]"></div>
             <div class="flex-1 bg-[#db3832]"></div>
         </div>
+        {% endif %}
 
         <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center {% if embedded %}justify-end{% else %}justify-between{% endif %} gap-4">
+                {% if not embedded %}
                 <!-- Bloc-armoirie + Ligne d'État (parts égales) + Intitulé officiel -->
                 <div class="flex items-center gap-3 min-w-0">
                     <img src="{% static 'img/logo-cnetp.png' %}" alt="Logo CNE-ITP"
@@ -100,19 +110,30 @@
                         <p class="text-[11px] italic text-slate-400 truncate">Lecteur normatif – Secrétariat technique</p>
                     </div>
                 </div>
+                {% endif %}
 
                 <!-- Actions -->
                 <div class="flex items-center gap-2 shrink-0">
+                    <a href="#norm-readers-title" aria-label="Voir les {{ readers|length }} lectures mesurées" title="Lectures mesurées"
+                       class="no-print inline-flex items-center gap-1 rounded-md border border-slate-300 px-2 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100">
+                        <i data-lucide="eye" class="w-4 h-4"></i><span>{{ readers|length }}</span>
+                    </a>
+                    {% if not embedded %}
                     <button type="button" data-theme-toggle aria-label="Changer le thème" title="Changer le thème" class="rounded-md border border-slate-300 px-2 py-2 text-slate-700"><i data-lucide="sun-moon" class="w-4 h-4"></i></button>
                     <a href="{% url 'web:ctc_dashboard' %}"
                        class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors">
                         <i data-lucide="arrow-left" class="w-4 h-4"></i><span class="hidden sm:inline">Retour</span>
                     </a>
-                    <a href="/api/v1/norms/{{ norme.id }}/pdf/" target="_blank"
+                    {% endif %}
+                    <button type="button" id="ctc-norm-history-toggle" aria-controls="ctc-norm-history" aria-expanded="false"
+                            class="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-slate-300 px-3 text-sm font-semibold text-slate-700">
+                        <i data-lucide="history" class="w-4 h-4" aria-hidden="true"></i>Historique
+                    </button>
+                    <a href="?download=pdf{% if latest_version %}&amp;version={{ latest_version.pk }}{% endif %}" aria-label="Télécharger le PDF"
                        class="inline-flex items-center gap-1.5 rounded-md border border-[#0095c9]/40 bg-[#0095c9]/5 px-3 py-2 text-sm font-semibold text-[#0076a3] hover:bg-[#0095c9]/10 transition-colors">
                         <i data-lucide="file-down" class="w-4 h-4"></i><span class="hidden sm:inline">Télécharger PDF</span>
                     </a>
-                    <button onclick="window.print()"
+                    <button type="button" onclick="window.print()" aria-label="Imprimer"
                             class="inline-flex items-center gap-1.5 rounded-md bg-[#0095c9] px-3 py-2 text-sm font-semibold text-white hover:bg-[#0086b4] transition-colors">
                         <i data-lucide="printer" class="w-4 h-4"></i><span class="hidden sm:inline">Imprimer</span>
                     </button>
@@ -123,8 +144,12 @@
 
     {% include "ctc/app/components/review_workspace.html" %}
 
+    <section id="ctc-norm-history" class="no-print w-full max-w-6xl mx-auto p-3 sm:p-6" hidden>
+        <div data-ctc-version-history data-version="{{ latest_version.version_number|default:'' }}" data-label="{{ norme.reference_number }} · {{ norme.title }}"></div>
+    </section>
+
     <!-- ════════════════ CORPS : FEUILLE A4 ════════════════ -->
-    <main class="flex-1 px-2 sm:px-4 py-6 sm:py-8" style="padding-bottom: 7rem;">
+    <main class="flex-1 px-2 sm:px-4 py-6 sm:py-8"{% if not embedded %} style="padding-bottom: 7rem;"{% endif %}>
         <article class="a4-sheet">
             <!-- En-tête du document -->
             <header class="text-center border-b border-slate-300 pb-5">
@@ -145,8 +170,8 @@
                         <p class="mt-0.5 font-mono text-sm font-bold text-slate-900">{{ norme.reference_number }}</p>
                     </div>
                     <div class="px-3 py-2.5">
-                        <p class="text-[9px] font-bold uppercase tracking-widest text-slate-400">CTM / WG</p>
-                        <p class="mt-0.5 text-sm font-bold text-slate-900">{{ norme.ctm.number }} / {{ norme.ctm.number }}.{{ norme.wg.number }}</p>
+                        <p class="text-[9px] font-bold uppercase tracking-widest text-slate-400">{% if norme.ctm_id %}CTM / WG{% else %}Circuit{% endif %}</p>
+                        <p class="mt-0.5 text-sm font-bold text-slate-900">{% if norme.ctm_id %}{{ norme.ctm.number }} / {{ norme.ctm.number }}.{{ norme.wg.number }}{% else %}{{ norme.get_circuit_version_display }}{% endif %}</p>
                     </div>
                     <div class="px-3 py-2.5">
                         <p class="text-[9px] font-bold uppercase tracking-widest text-slate-400">Statut</p>
@@ -205,8 +230,21 @@
             </footer>
         </article>
     </main>
+    <section class="no-print w-full max-w-4xl mx-auto px-4 sm:px-6 pb-24" aria-labelledby="norm-readers-title">
+        <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5">
+            <h2 id="norm-readers-title" class="text-base font-bold text-slate-900">Lectures mesurées</h2>
+            <p class="text-sm text-slate-600 mt-1">Une personne apparaît après 60 secondes cumulées de consultation active dans une même ouverture du lecteur. Cette mesure ne vaut pas avis technique ni validation.</p>
+            <p class="text-sm text-slate-600 mt-2" data-norm-read-self>La lecture de cette page est en cours de mesure.</p>
+            {% if readers %}
+            <ul class="mt-3 space-y-2 text-sm text-slate-800">
+                {% for reader in readers %}<li class="flex flex-wrap gap-2 justify-between border-t border-slate-100 pt-2"><strong>{{ reader.name }}</strong><time datetime="{{ reader.read_at|date:'c' }}">{{ reader.read_at|date:'d/m/Y H:i' }}</time></li>{% endfor %}
+            </ul>
+            {% elif show_readers %}<p class="text-sm text-slate-500 mt-3">Aucune lecture de 60 secondes n'est encore enregistrée pour cette norme.</p>{% endif %}
+        </div>
+    </section>
 
     <!-- ════════════════ PIED DE PAGE RÉGLEMENTAIRE (toujours collé en bas) ════════════════ -->
+    {% if not embedded %}
     <footer class="no-print fixed bottom-0 left-0 right-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-3 text-[11px] text-slate-500">
             <p class="text-center sm:text-left">
@@ -217,9 +255,31 @@
             <p class="text-center">© 2026 Gouvernement de la République Démocratique du Congo. Tous droits réservés.</p>
         </div>
     </footer>
+    {% endif %}
 
     <script>
         if (window.lucide) lucide.createIcons();
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggle = document.getElementById('ctc-norm-history-toggle');
+            const panel = document.getElementById('ctc-norm-history');
+            const host = panel.querySelector('[data-ctc-version-history]');
+            let history;
+            function requestHistory(params) {
+                return NormVersionHistory.requestJSON(location.pathname + '?' + new URLSearchParams(params));
+            }
+            toggle.addEventListener('click', () => {
+                panel.hidden = !panel.hidden;
+                toggle.setAttribute('aria-expanded', String(!panel.hidden));
+                if (!panel.hidden && !history) {
+                    history = new NormVersionHistory(host, {
+                        loadVersions: async () => (await requestHistory({ history: 'versions' })).results,
+                        compare: (source, target) => requestHistory({ history: 'diff', source: source.id, target: target.id }),
+                    });
+                    history.open(document.body.dataset.normReadId, host.dataset.label, { versionNumber: Number(host.dataset.version) });
+                }
+            });
+        });
     </script>
+    <script defer src="{% static 'js/norm-reading.js' %}?v=20261214-1"></script>
 </body>
 </html>

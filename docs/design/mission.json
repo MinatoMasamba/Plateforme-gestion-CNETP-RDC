@@ -1,0 +1,15 @@
+{
+  "ecran": "Connexion Expert",
+  "role": "Visiteur non connecté",
+  "objectif": "Trouver les champs et atteindre le bouton de connexion au clavier",
+  "surface": "Django",
+  "url": "http://127.0.0.1:1111/se-connecter/",
+  "repere": "form[method=post] input[type=password]",
+  "reference": "templates/expert/expert_auth/expert_login.html",
+  "preserver": ["Identité CNE-ITP", "Récupération du mot de passe"],
+  "composition": "Titre, champs étiquetés, action principale puis aide",
+  "mobile": "Une colonne, action accessible après saisie et défilement",
+  "etats": ["initial", "focus clavier", "champ obligatoire vide"],
+  "formats": {"ordinateur": [1440, 900], "mobile": [390, 844]},
+  "criteres": ["Aucun débordement global", "Ordre de tabulation cohérent", "Focus visible"]
+}

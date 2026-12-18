@@ -558,3 +558,13 @@ html.dark .expert-status--neutral { color: #c5d1df; background: #223248; border-
 .console-list{margin:0;padding-left:20px;color:#40566e;font-size:13px;line-height:1.6}
 .console-btn-sm{padding:6px 10px;font-size:12px}
 html.dark .console-input{background:#16263a;border-color:#2b4058;color:#e6eef7}
+
+.dashboard-chart-heading h2 { font-size: 1rem; }
+.dashboard-chart-heading p { font-size: .8125rem; line-height: 1.45; }
+.dashboard-chart-values { border-top: 1px solid var(--ui-border); }
+.dashboard-chart-values summary { padding: .75rem .25rem; color: var(--ui-text); font-weight: 650; cursor: pointer; }
+.dashboard-chart-values table { width: 100%; border-collapse: collapse; font-size: .8125rem; }
+.dashboard-chart-values :is(th, td) { padding: .5rem; border-top: 1px solid var(--ui-border); text-align: left; line-height: 1.4; }
+.dashboard-chart-values td { text-align: right; font-variant-numeric: tabular-nums; }
+.dashboard-chart-values th[scope="col"]:not(:first-child) { text-align: right; }
+.dashboard-chart-values th[scope="row"] { font-weight: 500; overflow-wrap: anywhere; }

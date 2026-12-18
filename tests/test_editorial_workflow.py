@@ -69,6 +69,107 @@ def test_secretary_can_write_but_rapporteur_cannot(dossier):
     assert dossier.norme.versions.count() == 2
 
 
+def test_notes_workspace_is_reserved_to_the_designated_secretary(dossier):
+    assert api(dossier.member).get(endpoint(dossier, 'notes-workspace')).status_code == 403
+    assert api(dossier.rapporteur).get(endpoint(dossier, 'notes-workspace')).status_code == 403
+    response = api(dossier.secretary).get(endpoint(dossier, 'notes-workspace'))
+    assert response.status_code == 200
+    assert response.data['capabilities']['can_write'] is True
+    # Le dépôt d’un avis par le membre reste possible sans l’espace de traitement.
+    assert submit(dossier).status_code == 201
+
+
+def test_technical_notes_inbox_lists_only_designated_groups_with_card_context(
+    dossier, user_factory, expert_factory, wg_factory, norme_factory,
+):
+    own_note = submit(dossier).data['id']
+    other_secretary = expert_factory(user=user_factory(username='autre_secretaire', is_expert=True))
+    other_wg = wg_factory(ctm=dossier.ctm, secretary=other_secretary)
+    other_norme = norme_factory(ctm=dossier.ctm, wg=other_wg)
+    NormeTechnicalNote.objects.create(
+        norme=other_norme, author=dossier.member, kind='OBSERVATION', content='Avis autre WG',
+    )
+    assert api(dossier.member).get('/api/v1/norms/technical-notes-inbox/').status_code == 403
+    response = api(dossier.secretary).get('/api/v1/norms/technical-notes-inbox/')
+    assert response.status_code == 200, response.data
+    assert [row['id'] for row in response.data['results']] == [own_note]
+    row = response.data['results'][0]
+    assert row['norme_reference'] == dossier.norme.reference_number
+    assert row['norme_title'] == dossier.norme.title
+    assert row['workgroup_label'] == f'WG {dossier.ctm.number}.{dossier.wg.number}'
+    assert row['author_name']
+
+
+def test_only_the_current_designated_secretary_can_create_a_version(dossier):
+    dossier.wg.secretary = dossier.member
+    dossier.wg.save(update_fields=['secretary'])
+    body = {'title': 'Consolidation', 'content': 'Texte du secrétaire désigné.'}
+    assert api(dossier.secretary).post(endpoint(dossier, 'create_version'), body, format='json').status_code == 403
+    assert api(dossier.member).post(endpoint(dossier, 'create_version'), body, format='json').status_code == 201
+
+
+def test_readonly_message_identifies_the_norms_own_group(dossier):
+    response = api(dossier.member).get(f'/api/v1/norms/{dossier.norme.pk}/')
+    assert response.status_code == 200
+    reason = response.data['editorial_capabilities']['read_only_reason']
+    assert f'GT {dossier.ctm.number}.{dossier.wg.number}' in reason
+    assert 'secretaire' in reason
+    assert api(dossier.secretary).get(f'/api/v1/norms/{dossier.norme.pk}/').data['editorial_capabilities']['read_only_reason'] == ''
+    dossier.wg.secretary = None
+    dossier.wg.save(update_fields=['secretary'])
+    reason = api(dossier.member).get(f'/api/v1/norms/{dossier.norme.pk}/').data['editorial_capabilities']['read_only_reason']
+    assert 'Aucun secrétaire' in reason
+
+
+def test_selected_passage_note_supports_a_private_attachment(dossier, settings, tmp_path, expert_factory, user_factory, ctm_factory, wg_factory):
+    import json
+    from django.core.files.uploadedfile import SimpleUploadedFile
+    settings.NORM_NOTES_ROOT = tmp_path / 'notes'
+    client = api(dossier.member)
+    result = client.post(endpoint(dossier, 'technical-notes'), {
+        'kind': 'OBSERVATION', 'base_version': dossier.version.pk, 'content': 'Observation sur ce passage.',
+        'anchor': json.dumps({'scope': 'SELECTION', 'excerpt': 'Texte', 'start': 0, 'end': 5, 'version_id': dossier.version.pk}),
+        'attachment': SimpleUploadedFile('justification.txt', b'Justification documentaire', content_type='text/plain'),
+    }, format='multipart')
+    assert result.status_code == 201, result.data
+    url = result.data['attachment_url']
+    assert result.data['attachment_name'] == 'justification.txt'
+    assert result.data['anchor']['excerpt'] == 'Texte'
+    response = api(dossier.secretary).get(url)
+    assert response.status_code == 200
+    assert b''.join(response.streaming_content) == b'Justification documentaire'
+    assert response['Cache-Control'] == 'private, no-store'
+    stranger = expert_factory(user=user_factory(username='hors-gt', is_expert=True))
+    other_sc = ctm_factory()
+    other_gt = wg_factory(ctm=other_sc)
+    Affectation.objects.create(expert=stranger, ctm=other_sc, wg=other_gt)
+    assert api(stranger).get(url).status_code in (403, 404)
+    assert dossier.norme.versions.count() == 1
+
+
+def test_notes_navigation_is_only_rendered_for_bureau_and_is_not_duplicated(dossier, client):
+    client.force_login(dossier.member.user)
+    response = client.get('/app/')
+    assert response.status_code == 200
+    assert b'data-expert-nav="notes"' not in response.content
+    assert b'data-bottom-tab="notes"' not in response.content
+    client.force_login(dossier.secretary.user)
+    response = client.get('/app/')
+    assert response.status_code == 200
+    assert response.content.count(b'id="btn-notes"') == 1
+    assert b'data-expert-nav="notes"' in response.content
+    client.force_login(dossier.rapporteur.user)
+    assert b'data-expert-nav="notes"' not in client.get('/app/').content
+
+
+def test_suspended_designated_secretary_cannot_access_the_notes_workspace(dossier):
+    from apps.norms.editorial import notes_workspace_access
+    dossier.secretary.status = 'SUSPENDED'
+    dossier.secretary.save(update_fields=['status'])
+    assert not notes_workspace_access(dossier.secretary.user)
+    assert api(dossier.secretary).get(endpoint(dossier, 'notes-workspace')).status_code in (403, 404)
+
+
 def test_secretary_authority_comes_from_designation_not_a_generic_expert_flag(dossier):
     dossier.secretary.user.is_expert = False
     dossier.secretary.user.save(update_fields=['is_expert'])
@@ -154,6 +255,61 @@ def test_review_is_secretary_scoped_and_optimistic(dossier):
     assert api(dossier.member).post(url, body, format='json').status_code == 403
     assert api(dossier.secretary).post(url, body, format='json').status_code == 200
     assert api(dossier.secretary).post(url, body, format='json').status_code == 409
+
+
+def test_review_accepts_resolution_without_motivated_response(dossier):
+    note_id = submit(dossier).data['id']
+    url = endpoint(dossier, f'technical-notes/{note_id}/review')
+    response = api(dossier.secretary).post(url, {'revision': 0, 'resolution': 'RETAINED'}, format='json')
+    assert response.status_code == 200, response.data
+    assert response.data['response'] == ''
+
+
+def test_notes_workbench_omits_add_button(dossier, client):
+    client.force_login(dossier.secretary.user)
+    page = client.get('/app/')
+    assert page.status_code == 200
+    assert b'data-tn-add-note' not in page.content
+
+
+@pytest.mark.django_db(transaction=True)
+def test_notes_workbench_browser_has_compact_review(live_server, dossier, client):
+    from urllib.parse import urlparse
+    from playwright.sync_api import sync_playwright
+
+    second = NormeVersion.objects.create(norme=dossier.norme, version_number=2,
+                                         title='Version revue', content='Texte officiel révisé',
+                                         version_author=dossier.secretary.user)
+    note_id = submit(dossier, base_version=second.pk).data['id']
+    client.force_login(dossier.secretary.user)
+    host = urlparse(live_server.url).hostname
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        for width, height in ((1440, 900), (390, 844)):
+            context = browser.new_context(viewport={'width': width, 'height': height})
+            context.add_cookies([{'name': 'sessionid', 'value': client.cookies['sessionid'].value,
+                                  'domain': host, 'path': '/'}])
+            page = context.new_page()
+            page.goto(f'{live_server.url}/app/', wait_until='commit', timeout=60000)
+            page.wait_for_function("typeof initTechnicalNotesModule === 'function'", timeout=60000)
+            page.evaluate("async id => { await loadModule('notes'); await initTechnicalNotesModule(id); }", dossier.norme.pk)
+            page.wait_for_selector('.tn-note-card')
+            page.locator('.tn-note-card').first.click()
+            page.wait_for_function("() => !!document.querySelector('.tn-review select')")
+            assert page.locator('[data-tn-add-note], .tn-detail-meta, .tn-review textarea').count() == 0
+            if width < 700:
+                page.locator('[data-tn-panel="notes"]').click()
+            assert page.locator('[data-tn-detail]').get_by_text('Vérifier la clause 4.2.').is_visible()
+            page.screenshot(path=f'/tmp/notes-compact-{width}.png', full_page=True)
+            if width < 700:
+                page.locator('[data-tn-panel="document"]').click()
+            page.locator('[data-tn-compare]').click()
+            page.wait_for_function("() => document.querySelector('#module-history')?.classList.contains('active')")
+            page.wait_for_function("() => document.querySelector('.nvh-note')?.textContent.includes('Comparaison de v1 vers v2')")
+            assert page.locator('.nvh-document').inner_text().find(dossier.norme.title) >= 0
+            page.screenshot(path=f'/tmp/notes-history-{width}.png', full_page=True)
+            context.close()
+        browser.close()
 
 
 def test_expired_assignment_cannot_submit(dossier):

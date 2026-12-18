@@ -113,7 +113,7 @@ class NormeBasicSerializer(serializers.ModelSerializer):
         fields = [
             'id', 'reference_number', 'title', 'description', 'status', 'standard_family', 'norm_type', 'target_count',
             'source_reference',
-            'ctm', 'ctm_name', 'wg', 'wg_name', 'is_public', 'created_at', 'updated_by_name', 'votes_summary'
+            'ctm', 'ctm_name', 'wg', 'wg_name', 'is_public', 'intake_status', 'created_at', 'updated_by_name', 'votes_summary'
         ]
         read_only_fields = ['id', 'ctm_name', 'wg_name', 'created_at', 'updated_by_name', 'votes_summary']
 
@@ -161,7 +161,8 @@ class NormeDetailSerializer(serializers.ModelSerializer):
             'public_inquiry_start', 'public_inquiry_end', 'pilotage_validation_date',
             'adoption_date', 'homologation_date',
             'publication_date', 'jo_reference', 'jo_file',
-            'current_version', 'tags', 'is_public',
+            'current_version', 'tags', 'is_public', 'intake_status', 'intake_rejection_reason',
+            'intake_reviewed_at',
             'latest_version', 'version_count', 'structured_summary', 'created_at', 'updated_at', 'editorial_capabilities'
         ]
         read_only_fields = ['id', 'ctm_name', 'wg_name', 'created_at', 'updated_at']
@@ -200,9 +201,9 @@ class NormeCreateUpdateSerializer(serializers.ModelSerializer):
             'standard_family', 'category',
             'norm_type', 'target_count',
             'ctm', 'wg', 'iso_reference', 'arso_reference',
-            'tags', 'is_public'
+            'tags', 'is_public', 'intake_status'
         ]
-        read_only_fields = ['id']
+        read_only_fields = ['id', 'intake_status']
 
     def validate(self, data):
         """Vérifier que WG appartient au CTM"""
@@ -290,7 +291,13 @@ class NormeVersionCreateSerializer(serializers.Serializer):
         from apps.norms.editorial import lock_operational_scope, require_secretary
         norme = Norme.objects.select_for_update().select_related('ctm', 'wg').get(pk=norme.pk)
         lock_operational_scope(norme)
-        require_secretary(self.context['request'].user, norme)
+        initial_submission = (
+            norme.intake_status == 'PENDING'
+            and norme.created_by_id == self.context['request'].user.pk
+            and not norme.versions.exists()
+        )
+        if not initial_submission:
+            require_secretary(self.context['request'].user, norme)
 
         # Calculer le prochain numéro de version
         latest = norme.versions.order_by('-version_number').first()

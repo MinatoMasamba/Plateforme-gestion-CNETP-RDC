@@ -88,6 +88,7 @@ def is_head(post):
 MENUS = {
     'ST': [
         {'view': 'coordination', 'label': 'Tableau de bord', 'icon': 'layout-dashboard'},
+        {'view': 'statistiques', 'label': 'Supervision SC / CTM', 'icon': 'chart-no-axes-combined'},
         {'view': 'dossiers', 'label': 'Circuit des normes', 'icon': 'folders'},
         {'view': 'ctc_requests', 'label': 'Demandes à traiter', 'icon': 'send'},
         {'view': 'delays', 'label': 'Arbitrage des retards', 'icon': 'alarm-clock'},
@@ -187,6 +188,8 @@ def menu_for_post(post):
     specialised[16] = specialised[15]
     if number in specialised:
         menu = [dict(view=v, label=l, icon=i) for v, l, i in specialised[number]]
+    if not any(item['view'] == 'rapports' for item in menu):
+        menu.append({'view': 'rapports', 'label': 'Mes rapports', 'icon': 'file-chart-column'})
     seen = {item['view'] for item in menu}
     for item in TRANSVERSAL:
         if len(menu) >= 7:
@@ -200,17 +203,15 @@ def menu_for_post(post):
 def allowed_views_for_post(post):
     """Modules rendus par Django, y compris les raccourcis hors du menu."""
     views = {item['view'] for item in menu_for_post(post)}
-    views.update({'parametres', 'reunions', 'tracabilite', 'aide', 'travaux', 'dossiers', 'assignations', 'notifications'})
+    views.update({'parametres', 'reunions', 'tracabilite', 'aide', 'travaux', 'dossiers', 'assignations', 'notifications', 'rapports'})
     number = _post_number(post)
     if number in (1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 13, 14):
         views.add('dossiers')
     if number in (1, 2, 3, 4, 5):
         views.update({'experts', 'statistiques'})
-    if number == 6:
-        views.add('rapports')
     if number in (10, 11):
         views.update({'espace_p2', 'indexation', 'ged', 'codification', 'versions',
-                      'ged_versions_todo', 'ged_anomalies', 'ged_activity', 'rapports'})
+                      'ged_versions_todo', 'ged_anomalies', 'ged_activity'})
     if number in (13, 14):
         views.add('expenses')
     return sorted(views)

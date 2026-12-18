@@ -129,10 +129,11 @@ def build_ctc_statistics():
     for ctm in ctms:
         sc = sc_by_name.get(ctm.name.casefold())
         groups = []
-        sc_direct_tasks = direct_tasks[SC_CATALOGUE[ctm.number][0]]
+        sc_code, tome, _ = SC_CATALOGUE[ctm.number]
+        sc_direct_tasks = direct_tasks[sc_code]
         scoped_tasks = list(sc_direct_tasks)
         for wg in sorted(ctm.working_groups.all(), key=lambda value: value.name.casefold()):
-            tasks = tasks_by_wg[wg.pk]
+            tasks = list({task.pk: task for task in tasks_by_wg[wg.pk]}.values())
             norms = norms_by_wg[wg.pk]
             scoped_tasks.extend(tasks)
             group_performance = _performance(tasks)
@@ -143,18 +144,24 @@ def build_ctc_statistics():
                 if norm.pk not in source_norm_ids:
                     stages[norm.get_status_display()] += 1
                     source_norm_ids.add(norm.pk)
+        scoped_tasks = list({task.pk: task for task in scoped_tasks}.values())
+        row_overdue = 0
         for task in scoped_tasks:
             source_tasks[task.pk] = task
             if task.due_date and task.due_date < today and task.status != 'COMPLETED':
                 overdue_ids.add(task.pk)
+                row_overdue += 1
+        performance = _performance(scoped_tasks)
         rows.append({'id': f'ctm-{ctm.pk}', 'code': f'CTM {ctm.number}', 'name': ctm.name,
+                     'sc_code': sc_code, 'tome': tome,
                      'status': 'Actif', 'historical': False,
                      'coordination': _coordination(sc) if sc else _legacy_coordination(ctm),
                      'groups': groups,
                      'direct_tasks': sc_direct_tasks,
-                     'task_count': len({task.pk for task in scoped_tasks}),
-                     'performance': _performance(scoped_tasks),
-                     'color': _performance_color(_performance(scoped_tasks))})
+                     'task_count': len(scoped_tasks), 'overdue_count': row_overdue,
+                     'norm_count': sum(len(group['norms']) for group in groups),
+                     'performance': performance,
+                     'color': _performance_color(performance)})
 
     rows.sort(key=lambda item: (item['name'].casefold(), item['code']))
     largest_stage = max(stages.values(), default=0)
