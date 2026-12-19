@@ -14,7 +14,7 @@
     <script>
         tailwind.config = { darkMode: 'class' };
     </script>
-    <link rel="stylesheet" href="{% static 'css/console-admin.css' %}?v=20261215-dashboard">
+    <link rel="stylesheet" href="{% static 'css/console-admin.css' %}?v=20261219-assignment">
 </head>
 <body class="console-shell">
     <header class="console-topbar">
@@ -98,6 +98,9 @@
                 <a href="{% url 'console:expert_activity' %}"
                    title="Activité des experts" class="console-nav-link{% if request.resolver_match.url_name == 'expert_activity' %} is-active{% endif %}">
                     <i data-lucide="activity"></i><span>Activité des experts</span>
+                </a>
+                <a href="{% url 'console:assignment_requests' %}" class="console-nav-link{% if request.resolver_match.url_name == 'assignment_requests' %} is-active{% endif %}" title="Demandes d’affectation">
+                    <i data-lucide="user-round-check"></i><span>Demandes d’affectation</span>
                 </a>
                 <a href="{% url 'console:audit' %}"
                    title="Journal d’audit" class="console-nav-link{% if request.resolver_match.url_name == 'audit' %} is-active{% endif %}">

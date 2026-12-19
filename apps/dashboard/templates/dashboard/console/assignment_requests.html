@@ -1,0 +1,44 @@
+{% extends "dashboard/console/base.html" %}
+
+{% block content %}
+<section class="console-card" aria-labelledby="assignment-title">
+    <div class="console-card-head">
+        <div>
+            <h2 id="assignment-title">Demandes de changement d’affectation</h2>
+            <p>Vérifiez le CTM et le WG, ou la SC et le GT Phoenix, avant de décider.</p>
+        </div>
+    </div>
+    <nav class="console-quick assignment-filters" aria-label="Filtrer les demandes">
+        <a href="?status=PENDING" {% if status_filter == 'PENDING' %}aria-current="page"{% endif %}>En attente</a>
+        <a href="?status=APPROVED" {% if status_filter == 'APPROVED' %}aria-current="page"{% endif %}>Approuvées</a>
+        <a href="?status=REJECTED" {% if status_filter == 'REJECTED' %}aria-current="page"{% endif %}>Rejetées</a>
+    </nav>
+    {% for change in assignment_requests %}
+    <article class="console-card assignment-card" aria-labelledby="assignment-{{ change.pk }}">
+        <div class="console-card-head">
+            <div>
+                <h3 id="assignment-{{ change.pk }}">{{ change.expert }} · {{ change.get_circuit_display }}</h3>
+                <p>Demande du {{ change.created_at|date:'d/m/Y à H:i' }} · {{ change.get_status_display }}</p>
+            </div>
+        </div>
+        <dl class="assignment-details">
+            <div><dt>Affectation actuelle</dt><dd>{% if change.circuit == 'LEGACY' %}{{ change.old_ctm|default:'Aucune' }} / {{ change.old_wg|default:'aucun WG' }}{% else %}{{ change.old_sc|default:'Aucune' }} / {{ change.old_gt|default:'aucun GT' }}{% endif %}</dd></div>
+            <div><dt>Affectation demandée</dt><dd>{% if change.circuit == 'LEGACY' %}{{ change.legacy_ctm }} / {{ change.legacy_wg|default:'aucun WG' }}{% else %}{{ change.phoenix_sc }} / {{ change.phoenix_gt|default:'aucun GT' }}{% endif %}</dd></div>
+            <div><dt>Date d’effet</dt><dd>{{ change.effective_from|date:'d/m/Y' }}</dd></div>
+            <div><dt>Motif</dt><dd>{{ change.reason }}</dd></div>
+            <div><dt>Pièce justificative</dt><dd>{{ change.evidence_reference }}</dd></div>
+            {% if change.status != 'PENDING' %}<div><dt>Décision</dt><dd>{{ change.decision_actor|default:'—' }} · {{ change.decision_reference|default:change.decision_reason }}</dd></div>{% endif %}
+        </dl>
+        {% if change.status == 'PENDING' and change.requester_id != request.user.pk %}
+        <form method="post" action="{% url 'console:assignment_decision' change.pk %}" class="assignment-decision">
+            {% csrf_token %}
+            <label>Référence de décision <input class="console-input" type="text" name="decision_reference" maxlength="250" autocomplete="off"></label>
+            <label>Motif du rejet <textarea class="console-input" name="decision_reason" rows="2"></textarea></label>
+            <button class="console-btn console-btn-primary" type="submit" name="decision" value="approve">Approuver</button>
+            <button class="console-btn" type="submit" name="decision" value="reject">Rejeter</button>
+        </form>
+        {% endif %}
+    </article>
+    {% empty %}<p class="console-empty">Aucune demande pour cet état.</p>{% endfor %}
+</section>
+{% endblock %}

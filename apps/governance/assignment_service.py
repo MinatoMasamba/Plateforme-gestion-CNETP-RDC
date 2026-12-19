@@ -1,10 +1,14 @@
 """Service commun des demandes, décisions et historiques d'affectation."""
 import uuid
+import logging
 
+from django.conf import settings
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.core.mail import get_connection, send_mail
 from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
+from django.urls import reverse
 
 from apps.core.models import AuditLog
 from apps.experts.models import Expert
@@ -15,6 +19,8 @@ from .phoenix_models import (
     AffectationSousCommission, GroupeCible, OrganisationVersion, Organe,
 )
 from .phoenix_runtime import current_organisation_version
+
+logger = logging.getLogger(__name__)
 
 
 def _expert_for(user):
@@ -120,7 +126,48 @@ def request_assignment_change(
         changes={'circuit': circuit, 'reason': change.reason,
                  'target': _target_snapshot(change)},
     )
+    transaction.on_commit(lambda change_id=change.pk: _notify_assignment_reviewers(change_id))
     return change
+
+
+def _notify_assignment_reviewers(change_id):
+    from apps.core.models import User
+    from apps.dashboard.console_permissions import has_console_access
+
+    change = ExpertAssignmentChange.objects.select_related(
+        'expert__user', 'legacy_ctm', 'legacy_wg', 'phoenix_sc', 'phoenix_gt',
+    ).filter(pk=change_id).first()
+    if not change:
+        return
+    recipients = sorted({user.email.strip() for user in User.objects.filter(
+        is_active=True,
+    ).exclude(email='').prefetch_related('groups', 'user_permissions')
+        if user.pk != change.requester_id
+        and has_console_access(user)
+        and can_decide_assignment(user, change.circuit)
+        and user.email.strip()})
+    if not recipients:
+        return
+    target = (f'{change.legacy_ctm} / {change.legacy_wg or "sans WG"}'
+              if change.circuit == ExpertAssignmentChange.Circuit.LEGACY
+              else f'{change.phoenix_sc} / {change.phoenix_gt or "sans GT"}')
+    url = settings.SITE_URL.rstrip('/') + reverse('console:assignment_requests')
+    try:
+        send_mail(
+            subject=f'[CNE-ITP] Demande d’affectation expert #{change.pk}',
+            message=(f'Une demande d’affectation attend votre décision.\n\n'
+                     f'Expert : {change.expert}\nCircuit : {change.get_circuit_display()}\n'
+                     f'CTM/WG ou SC/GT demandé : {target}\n'
+                     f'Motif : {change.reason}\nPièce : {change.evidence_reference}\n'
+                     f'Date d’effet souhaitée : {change.effective_from:%d/%m/%Y}\n\n'
+                     f'Consulter la demande : {url}'),
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=recipients,
+            fail_silently=False,
+            connection=get_connection(timeout=getattr(settings, 'EMAIL_TIMEOUT', 10)),
+        )
+    except Exception:
+        logger.exception('Échec de notification de la demande d’affectation %s', change_id)
 
 
 def _target_snapshot(change):

@@ -13,6 +13,8 @@ urlpatterns = [
     path('sc-temporaires/<int:pk>/archive/', temporary_sc_archive, name='temporary_sc_archive'),
     path('conferences/', conferences, name='conferences'),
     path('', views.home, name='home'),
+    path('affectations/', views.assignment_requests, name='assignment_requests'),
+    path('affectations/<int:pk>/decision/', views.assignment_decision, name='assignment_decision'),
     path('telechargements/', views.downloads, name='downloads'),
     path('modeles/', views.models_index, name='models'),
     path(

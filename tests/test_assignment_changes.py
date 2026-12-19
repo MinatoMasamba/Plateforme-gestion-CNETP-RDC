@@ -1,8 +1,13 @@
 from datetime import date
 
 import pytest
+from django.contrib.auth.models import Group
 from django.contrib.auth.models import Permission
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.core import mail
+from django.urls import reverse
+
+from apps.dashboard.console_permissions import console_group_name
 
 from apps.core.models import AuditLog, User
 from apps.experts.models import Expert, Structure
@@ -185,3 +190,44 @@ def test_rejection_requires_reason_and_keeps_assignment_unchanged():
     assert change.status == 'REJECTED'
     assert old.status == 'ACTIVE'
     assert Affectation.objects.filter(expert=expert).count() == 1
+
+
+def test_console_review_and_mail_only_reach_authorized_accounts(client, django_capture_on_commit_callbacks):
+    requester, expert = user_with_expert('requester-mail', email='requester@example.test')
+    reviewer, _ = user_with_expert('reviewer-mail', email='reviewer@example.test')
+    outsider, _ = user_with_expert('outsider-mail', email='outsider@example.test')
+    group, _ = Group.objects.get_or_create(name=console_group_name())
+    reviewer.groups.add(group)
+    reviewer.user_permissions.add(Permission.objects.get(codename='approve_legacy_assignment'))
+    old_ctm, old_wg, new_ctm, new_wg = legacy_targets()
+    Affectation.objects.create(expert=expert, ctm=old_ctm, wg=old_wg,
+                               effective_from=date(2026, 1, 1))
+
+    with django_capture_on_commit_callbacks(execute=True):
+        change = request_assignment_change(
+            expert=expert, requester=requester, circuit='LEGACY',
+            ctm=new_ctm, wg=new_wg, effective_from=date(2026, 12, 1),
+            reason='Changement demandé', evidence_reference='PIECE-1',
+        )
+    assert len(mail.outbox) == 1
+    assert mail.outbox[0].to == ['reviewer@example.test']
+    assert 'CTM nouvelle' in mail.outbox[0].body
+    assert 'WG nouveau' in mail.outbox[0].body
+
+    client.force_login(outsider)
+    assert client.get(reverse('console:assignment_requests')).status_code == 403
+    denied = client.post(reverse('console:assignment_decision', args=[change.pk]), {
+        'decision': 'approve', 'decision_reference': 'DEC-1',
+    })
+    assert denied.status_code == 403
+
+    client.force_login(reviewer)
+    page = client.get(reverse('console:assignment_requests'))
+    assert page.status_code == 200
+    assert b'CTM nouvelle' in page.content
+    approved = client.post(reverse('console:assignment_decision', args=[change.pk]), {
+        'decision': 'approve', 'decision_reference': 'DEC-1',
+    })
+    assert approved.status_code == 302
+    change.refresh_from_db()
+    assert change.status == 'APPROVED', list(approved.wsgi_request._messages)

@@ -18,6 +18,7 @@ from django.db.models import Count, Max, Q, Sum
 from django.db.models.functions import TruncMonth
 from django.http import Http404, HttpResponse, HttpResponseBadRequest
 from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404
 from django.urls import NoReverseMatch, reverse
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
@@ -31,6 +32,8 @@ from apps.core.account_services import (
 from apps.core.models import AuditLog, User
 from apps.experts.models import ProfileUpdate
 from apps.governance.models import ActivitySession
+from apps.governance.assignment_models import ExpertAssignmentChange
+from apps.governance.assignment_service import can_decide_assignment, decide_assignment_change
 from apps.messaging.models import Message
 from apps.norms.models import (
     Norme,
@@ -368,6 +371,52 @@ def _expert_activity_data(expert_queryset, days=30):
 
 
 @console_required
+def assignment_requests(request):
+    circuits = [circuit for circuit in ('LEGACY', 'PHOENIX')
+                if can_decide_assignment(request.user, circuit)]
+    requests = ExpertAssignmentChange.objects.filter(
+        circuit__in=circuits,
+    ).select_related(
+        'expert__user', 'requester', 'legacy_ctm', 'legacy_wg',
+        'phoenix_sc', 'phoenix_gt', 'decision_actor',
+    )
+    status_filter = request.GET.get('status', 'PENDING')
+    if status_filter in ExpertAssignmentChange.Status.values:
+        requests = requests.filter(status=status_filter)
+    else:
+        status_filter = 'PENDING'
+        requests = requests.filter(status=status_filter)
+    return render(request, 'dashboard/console/assignment_requests.html', {
+        'page_title': 'Demandes d’affectation',
+        'assignment_requests': requests[:100],
+        'status_filter': status_filter,
+    })
+
+
+@console_required
+@require_http_methods(['POST'])
+def assignment_decision(request, pk):
+    change = get_object_or_404(ExpertAssignmentChange, pk=pk)
+    if not can_decide_assignment(request.user, change.circuit):
+        raise PermissionDenied
+    approved = request.POST.get('decision') == 'approve'
+    if request.POST.get('decision') not in ('approve', 'reject'):
+        messages.error(request, 'Décision invalide.')
+        return redirect('console:assignment_requests')
+    try:
+        decide_assignment_change(
+            change=change, actor=request.user, approved=approved,
+            decision_reference=request.POST.get('decision_reference', ''),
+            decision_reason=request.POST.get('decision_reason', ''),
+        )
+    except (PermissionDenied, ValidationError) as exc:
+        messages.error(request, '; '.join(getattr(exc, 'messages', [str(exc)])))
+    else:
+        messages.success(request, 'Demande approuvée.' if approved else 'Demande rejetée.')
+    return redirect('console:assignment_requests')
+
+
+@console_required
 def home(request):
     UserModel = apps.get_model('core', 'User')
     Expert = apps.get_model('experts', 'Expert')
@@ -410,6 +459,16 @@ def home(request):
             'count': pending_experts,
             'url': reverse('console:model_list', args=['experts', 'expert']) + '?status=PENDING',
             'icon': 'user-clock',
+        })
+    decision_circuits = [circuit for circuit in ('LEGACY', 'PHOENIX')
+                         if can_decide_assignment(request.user, circuit)]
+    pending_assignments = ExpertAssignmentChange.objects.filter(
+        status=ExpertAssignmentChange.Status.PENDING, circuit__in=decision_circuits,
+    ).exclude(requester=request.user).count()
+    if pending_assignments:
+        alerts.append({
+            'label': 'Demandes d’affectation', 'count': pending_assignments,
+            'url': reverse('console:assignment_requests'), 'icon': 'user-round-check',
         })
     pending_norms = Norme._base_manager.exclude(status__in=['PUBLISHED', 'ARCHIVED']).count()
     if pending_norms:
